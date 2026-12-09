@@ -5,7 +5,11 @@ if (document.body.classList.contains("profile-page")) {
     "#all-projects": "projects.html#all-projects",
   };
   const destination = movedSections[location.hash];
-  if (destination) location.replace(destination);
+  if (destination) {
+    const url = new URL(destination, location.href);
+    url.searchParams.set("v", document.body.dataset.pageVersion);
+    location.replace(url);
+  }
 }
 
 const tabList = document.querySelector(".project-tabs");

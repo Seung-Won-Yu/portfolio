@@ -8,8 +8,14 @@ ROOT = Path(__file__).resolve().parent
 PROJECTS = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
 PROJECT_BY_ID = {project["id"]: project for project in PROJECTS}
 GITHUB = "https://github.com/Seung-Won-Yu"
+EMAIL = "a98857283@gmail.com"
 STYLE_VERSION = sha256((ROOT / "styles.css").read_bytes()).hexdigest()[:10]
 SCRIPT_VERSION = sha256((ROOT / "portfolio.js").read_bytes()).hexdigest()[:10]
+PAGE_VERSION = sha256(
+    Path(__file__).read_bytes()
+    + (ROOT / "projects.json").read_bytes()
+    + f"{STYLE_VERSION}:{SCRIPT_VERSION}".encode()
+).hexdigest()[:10]
 ARROW = '<span class="arrow" aria-hidden="true">↗</span>'
 PUBLIC_ACTIONS = {
     "공개 데모": "공개 데모",
@@ -18,6 +24,11 @@ PUBLIC_ACTIONS = {
     "팀 저장소": "팀 GitHub",
     "대표 발행 사례": "발행 글",
 }
+
+
+def page_href(path, *, base="", fragment=""):
+    anchor = f"#{fragment}" if fragment else ""
+    return f"{base}{path}?v={PAGE_VERSION}{anchor}"
 
 
 def page(title, description, content, *, current):
@@ -30,7 +41,7 @@ def page(title, description, content, *, current):
         ("projects", "projects.html", "프로젝트"),
     ):
         active = ' aria-current="page"' if current == section else ""
-        menu.append(f'<a href="{base}{path}"{active}>{label}</a>')
+        menu.append(f'<a href="{page_href(path, base=base)}"{active}>{label}</a>')
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -44,11 +55,11 @@ def page(title, description, content, *, current):
   <link rel="stylesheet" href="{base}styles.css?v={STYLE_VERSION}">
   <script src="{base}portfolio.js?v={SCRIPT_VERSION}" defer></script>
 </head>
-<body class="{body_class}">
+<body class="{body_class}" data-page-version="{PAGE_VERSION}">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="{base}index.html"><img class="brand-mark" src="{base}assets/icon.png" alt="" width="34" height="34">유승원</a>
+      <a class="brand" href="{page_href("index.html", base=base)}"><img class="brand-mark" src="{base}assets/icon.png" alt="" width="34" height="34">유승원</a>
       <nav aria-label="주 메뉴">
         {' '.join(menu)}
       </nav>
@@ -57,10 +68,7 @@ def page(title, description, content, *, current):
   <main id="main">{content}</main>
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <p class="footer-name">유승원</p>
-      <div class="footer-links">
-        <a href="{GITHUB}">GitHub 프로필 {ARROW}</a>
-      </div>
+      <a class="footer-name" href="{page_href("index.html", base=base)}">유승원 프로필</a>
     </div>
   </footer>
 </body>
@@ -78,6 +86,14 @@ def tags(names, label="사용 기술"):
 
 def mark(kind):
     return f'<span class="mark mark-{kind}" aria-hidden="true"><i></i></span>'
+
+
+def profile_link(label, value, href, icon):
+    return f"""<a class="profile-link" href="{escape(href)}">
+      {mark(icon)}
+      <span class="profile-link-text"><strong>{escape(label)}</strong><span>{escape(value)}</span></span>
+      {ARROW}
+    </a>"""
 
 
 def img(base, name, alt, width, height, *, eager=False):
@@ -184,7 +200,7 @@ def featured_projects():
               <p class="feature-role"><strong>내 역할</strong>{escape(project["role"])}</p>
               <div class="feature-proof">{proof}</div>
               <div class="feature-actions">
-                <a class="feature-link" href="cases/{project_id}.html" aria-label="{escape(project['title'])} 구현과 검증 보기">구현과 검증 보기 <span aria-hidden="true">→</span></a>
+                <a class="feature-link" href="{page_href(f'cases/{project_id}.html')}" aria-label="{escape(project['title'])} 구현과 검증 보기">구현과 검증 보기 <span aria-hidden="true">→</span></a>
                 {public_actions(project)}
               </div>
             </div>
@@ -225,7 +241,7 @@ def archive():
         actions = f'<div class="archive-actions">{links}</div>' if links else ""
         rows.append(f"""
           <li class="work-row tone-{project['id']}" data-category="{escape(project['category'])}">
-            <a class="work-detail" href="cases/{project['id']}.html">
+            <a class="work-detail" href="{page_href('cases/' + project['id'] + '.html')}">
               {archive_art(project)}
               <div class="work-copy">
                 <div class="work-meta"><span>{escape(project["category"])}</span><span>{escape(project["period"])}</span></div>
@@ -271,7 +287,10 @@ def technical_skills():
     )
     rows = []
     for kind, title, intro, groups, examples in areas:
-        related = "".join(f'<a href="cases/{slug}.html">{escape(label)} {ARROW}</a>' for slug, label in examples)
+        related = "".join(
+            f'<a href="{page_href(f"cases/{slug}.html")}">{escape(label)} <span aria-hidden="true">→</span></a>'
+            for slug, label in examples
+        )
         tools = "".join(f'<div><h3>{escape(label)}</h3>{tags(names, escape(label))}</div>' for label, names in groups)
         rows.append(f"""
           <article class="skill-card skill-{kind}">
@@ -289,8 +308,8 @@ def technical_skills():
         </header>
         <div class="skill-grid">{''.join(rows)}</div>
         <nav class="page-steps" aria-label="포트폴리오 페이지 이동">
-          <a class="text-link" href="index.html"><span aria-hidden="true">←</span> 프로필</a>
-          <a class="next-page" href="projects.html">프로젝트 보기 <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="{page_href("index.html")}"><span aria-hidden="true">←</span> 프로필</a>
+          <a class="next-page" href="{page_href("projects.html")}">프로젝트 보기 <span aria-hidden="true">→</span></a>
         </nav>
       </section>
     """
@@ -307,17 +326,16 @@ def profile():
         <figure class="profile-photo"><div>{photo}</div></figure>
         <div class="profile-intro">
           <div class="profile-story">
-            <p class="profile-lead">AI가 생성한 답변과 검출 결과를 직접 확인하고, 검증 기준을 서비스에 반영합니다.</p>
-            <p>이스트소프트에서 AI 캐릭터 대화를 검증했고, 지금은 교육기관 웹사이트의 운영 기능을 개발하고 있습니다.</p>
+            <p class="profile-lead">대화형 AI의 응답을 검증하고, 이미지와 영상에서 필요한 정보를 찾는 기능을 개발했습니다.</p>
+            <p>이스트소프트에서는 에스파·라이즈 캐릭터의 말투와 보이스를 설계하고 출시 전 답변을 검증했습니다. 지금은 교육기관 웹사이트에서 운영자가 쓰는 검색과 계정 관리 기능을 개발하고 있습니다.</p>
           </div>
-          <a class="profile-github" href="{GITHUB}">
-            {mark("flow")}
-            <span><strong>GitHub 프로필</strong><span>github.com/Seung-Won-Yu</span></span>
-            {ARROW}
-          </a>
+          <div class="profile-links">
+            {profile_link("이메일", EMAIL, f"mailto:{EMAIL}", "mail")}
+            {profile_link("GitHub", GITHUB.removeprefix("https://"), GITHUB, "flow")}
+          </div>
           <div class="profile-actions">
-            <a class="next-page" href="skills.html">기술 스택 보기 <span aria-hidden="true">→</span></a>
-            <a class="text-link" href="projects.html">프로젝트 바로 보기</a>
+            <a class="next-page" href="{page_href("skills.html")}">기술 스택 보기 <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="{page_href("projects.html")}">프로젝트 바로 보기</a>
           </div>
         </div>
       </section>
@@ -405,14 +423,14 @@ def case_page(project, following):
     )
     source_section = f'<section class="case-sources"><h2>공개 자료</h2><ul>{sources}</ul></section>' if sources else ""
     next_link = (
-        f'<a href="{following["id"]}.html"><span>다음 프로젝트</span><strong>{escape(following["title"])} {ARROW}</strong></a>'
+        f'<a href="{page_href(following["id"] + ".html")}"><span>다음 프로젝트</span><strong>{escape(following["title"])} {ARROW}</strong></a>'
         if following else ""
     )
     return page(f'{project["title"]} · 유승원', project["summary"], f"""
       <article class="case case-{project['id']}">
         <header class="case-head">
           <div class="wrap">
-            <a class="back-link" href="../projects.html#all-projects"><span aria-hidden="true">←</span> 프로젝트 목록</a>
+            <a class="back-link" href="{page_href("projects.html", base="../", fragment="all-projects")}"><span aria-hidden="true">←</span> 프로젝트 목록</a>
             <div class="case-heading">
               <div>
                 <p class="project-meta">{escape(project["category"])}</p><h1>{title}</h1>
@@ -432,7 +450,7 @@ def case_page(project, following):
             {case_story(project)}
           </div>
           {source_section}
-          <nav class="case-nav" aria-label="프로젝트 탐색"><a href="../projects.html#all-projects"><span aria-hidden="true">←</span> 전체 프로젝트</a>{next_link}</nav>
+          <nav class="case-nav" aria-label="프로젝트 탐색"><a href="{page_href("projects.html", base="../", fragment="all-projects")}"><span aria-hidden="true">←</span> 전체 프로젝트</a>{next_link}</nav>
         </div>
       </article>
     """, current="case")
