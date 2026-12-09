@@ -23,7 +23,7 @@ def page(title, description, content, *, detail=False):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171229">
+  <meta name="theme-color" content="#faf8f5">
   <meta name="description" content="{escape(description)}">
   <title>{escape(title)}</title>
   <link rel="icon" href="{base}assets/icon.png" type="image/png">
@@ -94,44 +94,13 @@ def sample_list(project):
 
 
 def hero():
-    project = PROJECT_BY_ID["autolabel"]
-    screenshot = img("", "autolabel", "PCB 결함 후보와 검수 상태를 보여주는 AutoLabel 공개 데모", 646, 447, eager=True)
-    return f"""
-      <section class="hero" aria-labelledby="headline">
-        <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <p class="hero-role">AI 서비스 · 컴퓨터비전 개발자</p>
-            <h1 id="headline">AI 결과를,<br>쓸 수 있게.</h1>
-            <p class="hero-intro">이미지 라벨링과 CCTV 안전 관제 기능을 개발했습니다. 에스파·라이즈 캐릭터 대화에서는 프롬프트와 보이스를 설계하고 응답 품질을 검증했습니다.</p>
-            <div class="hero-actions">
-              <a class="button hero-primary" href="#projects">대표 프로젝트 <span aria-hidden="true">↓</span></a>
-              <a class="hero-profile" href="#profile">프로필</a>
-            </div>
-          </div>
-          <div class="hero-visual">
-            <div class="inspector" data-inspector>
-              <div class="inspector-bar">
-                <span class="inspect-title"><i aria-hidden="true"></i>AutoLabel</span>
-                <div class="inspect-tabs" role="tablist" aria-label="AutoLabel 자료" hidden>
-                  <button type="button" id="inspect-screen-tab" role="tab" aria-selected="true" aria-controls="inspect-screen">작업 화면</button>
-                  <button type="button" id="inspect-results-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="inspect-results">검증 결과</button>
-                </div>
-              </div>
-              <div class="inspect-views">
-                <figure class="inspect-view inspect-image" id="inspect-screen" role="tabpanel" aria-labelledby="inspect-screen-tab">
-                  {screenshot}
-                  <figcaption class="sr-only">객체 후보와 사람이 검수할 항목을 표시한 공개 데모</figcaption>
-                </figure>
-                <div class="inspect-view inspect-results" id="inspect-results" role="tabpanel" aria-labelledby="inspect-results-tab" hidden>
-                  {metric_summary(project)}
-                  {sample_list(project)}
-                </div>
-              </div>
-              <noscript><div class="inspect-fallback">{metric_summary(project)}</div></noscript>
-              <a class="inspect-footer" href="cases/autolabel.html"><span>PCB 결함 라벨링 · 개인 개발</span><span>사례 보기 {ARROW}</span></a>
-            </div>
-          </div>
+    return """
+      <section class="wrap intro-grid" aria-labelledby="headline">
+        <div>
+          <h1 id="headline">유승원</h1>
+          <p class="intro-role">AI 서비스 · 컴퓨터비전 개발자</p>
         </div>
+        <p class="intro-copy">에스파·라이즈 캐릭터의 응답 품질을 검증하고, 이미지 라벨링과 CCTV 산업안전 관제 기능을 개발했습니다.</p>
       </section>
     """
 
@@ -165,46 +134,54 @@ def evidence(project, *, base="../", eager=False):
     return f'<figure class="evidence evidence-{name}"><div class="evidence-media">{media}</div><figcaption>{escape(project["caption"])}</figcaption></figure>'
 
 
-def autolabel_flow():
-    return """
-      <figure class="feature-flow">
-        <figcaption>AutoLabel 구현 흐름</figcaption>
-        <ol>
-          <li><div class="flow-mark flow-detect" aria-hidden="true"><i></i></div><strong>결함 후보 제안</strong><span>Grounding DINO · SAM</span></li>
-          <li><div class="flow-mark flow-review" aria-hidden="true"><i></i></div><strong>수정과 승인</strong><span>검수 화면</span></li>
-          <li><div class="flow-mark flow-eval" aria-hidden="true"><i></i></div><strong>학습과 교체 평가</strong><span>YOLO</span></li>
-        </ol>
-      </figure>
-    """
+def pcb_preview():
+    image = img("", "autolabel", "기판의 회로 위에 검출 후보와 검수 표시가 보이는 AutoLabel 화면", 646, 447, eager=True)
+    return f"""<figure class="evidence evidence-pcb">
+      <div class="pcb-crop">{image}</div>
+      <figcaption>AutoLabel 공개 데모의 PCB 결함 후보 확대</figcaption>
+    </figure>"""
 
 
 def featured_projects():
-    rows = []
-    for project_id in ("autolabel", "character", "aivis"):
+    selections = (
+        ("autolabel", "AutoLabel", "PCB 결함 라벨링"),
+        ("character", "에스파·라이즈", "AI 대화 품질 검증"),
+        ("aivis", "AIVIS", "CCTV 안전 관제"),
+    )
+    tabs = []
+    previews = []
+    for project_id, name, description in selections:
         project = PROJECT_BY_ID[project_id]
-        visual = autolabel_flow() if project_id == "autolabel" else evidence(project, base="")
-        metric = metric_summary(project) if "metric" in project else (
+        visual = pcb_preview() if project_id == "autolabel" else evidence(project, base="")
+        proof = metric_summary(project) if "metric" in project else (
             f'<p class="feature-check"><strong>검증</strong> {escape(project["highlight"])}</p>'
         )
-        rows.append(f"""
-          <article class="feature feature-{project_id}" aria-labelledby="featured-{project_id}">
+        tabs.append(f"""
+          <button type="button" class="project-tab" id="tab-{project_id}" aria-controls="preview-{project_id}"
+                  aria-labelledby="tab-name-{project_id}" aria-describedby="tab-description-{project_id}">
+            <strong id="tab-name-{project_id}">{name}</strong>
+            <span id="tab-description-{project_id}">{description}</span>
+          </button>""")
+        previews.append(f"""
+          <article class="feature feature-{project_id}" id="preview-{project_id}" aria-labelledby="featured-{project_id}">
             {visual}
             <div class="feature-copy">
               <p class="project-meta">{escape(project["type"])} <span>{escape(project["period"])}</span></p>
               <h3 id="featured-{project_id}">{escape(project["title"])}</h3>
               <p class="feature-summary">{escape(project["summary"])}</p>
               <p class="feature-role"><strong>내 역할</strong>{escape(project["role"])}</p>
-              {metric}
-              <a class="text-link" href="cases/{project_id}.html" aria-label="{escape(project['title'])} 상세 보기">구현과 검증 보기 {ARROW}</a>
+              {proof}
+              <a class="feature-link" href="cases/{project_id}.html" aria-label="{escape(project['title'])} 상세 보기">구현과 검증 보기 {ARROW}</a>
             </div>
           </article>""")
     return f"""
-      <section class="wrap featured section" id="projects" aria-labelledby="featured-title">
-        <header class="section-head">
+      <section class="wrap featured" id="projects" aria-labelledby="featured-title">
+        <header class="feature-header">
           <h2 id="featured-title">대표 프로젝트</h2>
           <a class="text-link" href="#all-projects">전체 프로젝트 <span aria-hidden="true">↓</span></a>
         </header>
-        {''.join(rows)}
+        <div class="project-tabs" role="tablist" aria-labelledby="featured-title" hidden>{''.join(tabs)}</div>
+        <div class="project-previews">{''.join(previews)}</div>
       </section>
     """
 

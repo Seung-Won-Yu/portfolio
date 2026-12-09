@@ -1,8 +1,7 @@
-const inspector = document.querySelector("[data-inspector]");
+const tabList = document.querySelector(".project-tabs");
 
-if (inspector) {
-  const tabList = inspector.querySelector('[role="tablist"]');
-  const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+if (tabList) {
+  const tabs = Array.from(tabList.querySelectorAll("button"));
   const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
 
   function selectTab(index, focus = false) {
@@ -16,9 +15,13 @@ if (inspector) {
     if (focus) tabs[index].focus();
   }
 
-  panels.forEach((panel) => { panel.tabIndex = 0; });
-  tabList.hidden = false;
   tabs.forEach((tab, index) => {
+    const panel = panels[index];
+    tab.setAttribute("role", "tab");
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    panel.tabIndex = 0;
+
     tab.addEventListener("click", () => selectTab(index));
     tab.addEventListener("keydown", (event) => {
       const destinations = {
@@ -32,6 +35,9 @@ if (inspector) {
       selectTab(destinations[event.key], true);
     });
   });
+
+  selectTab(0);
+  tabList.hidden = false;
 }
 
 const filters = document.querySelector(".filters");
