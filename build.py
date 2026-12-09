@@ -51,13 +51,11 @@ def page(title, description, content, *, current):
       <a class="brand" href="{base}index.html"><img class="brand-mark" src="{base}assets/icon.png" alt="" width="34" height="34">유승원</a>
       <nav aria-label="주 메뉴">
         {' '.join(menu)}
-        <a href="#contact">연락처</a>
       </nav>
-      <a class="header-github" href="{GITHUB}">GitHub {ARROW}</a>
     </div>
   </header>
   <main id="main">{content}</main>
-  <footer class="site-footer" id="contact">
+  <footer class="site-footer">
     <div class="wrap footer-row">
       <p class="footer-name">유승원</p>
       <div class="footer-links">
@@ -76,6 +74,10 @@ def tag_list(names):
 
 def tags(names, label="사용 기술"):
     return f'<ul class="tags" aria-label="{label}">{tag_list(names)}</ul>'
+
+
+def mark(kind):
+    return f'<span class="mark mark-{kind}" aria-hidden="true"><i></i></span>'
 
 
 def img(base, name, alt, width, height, *, eager=False):
@@ -154,33 +156,33 @@ def pcb_preview():
 
 def featured_projects():
     selections = (
-        ("autolabel", "AutoLabel", "PCB 결함 라벨링"),
-        ("character", "에스파·라이즈", "AI 대화 품질 검증"),
-        ("aivis", "AIVIS", "CCTV 안전 관제"),
+        ("autolabel", "AutoLabel", "PCB 결함 라벨링", "vision"),
+        ("character", "에스파·라이즈", "AI 대화 품질 검증", "voice"),
+        ("aivis", "AIVIS", "CCTV 안전 관제", "safety"),
     )
     tabs = []
     previews = []
-    for project_id, name, description in selections:
+    for project_id, name, description, icon in selections:
         project = PROJECT_BY_ID[project_id]
         visual = pcb_preview() if project_id == "autolabel" else evidence(project, base="")
         proof = metric_summary(project) if "metric" in project else (
-            f'<p class="feature-check"><strong>검증</strong> {escape(project["highlight"])}</p>'
+            f'<div class="feature-check"><strong>동일 질문 재검증</strong><p>{escape(project["highlight"])}</p></div>'
         )
         tabs.append(f"""
-          <button type="button" class="project-tab" id="tab-{project_id}" aria-controls="preview-{project_id}"
+          <button type="button" class="project-tab tone-{project_id}" id="tab-{project_id}" aria-controls="preview-{project_id}"
                   aria-labelledby="tab-name-{project_id}" aria-describedby="tab-description-{project_id}">
-            <strong id="tab-name-{project_id}">{name}</strong>
-            <span id="tab-description-{project_id}">{description}</span>
+            {mark(icon)}
+            <span class="tab-copy"><strong id="tab-name-{project_id}">{name}</strong><span id="tab-description-{project_id}">{description}</span></span>
           </button>""")
         previews.append(f"""
-          <article class="feature feature-{project_id}" id="preview-{project_id}" aria-labelledby="featured-{project_id}">
+          <article class="feature tone-{project_id}" id="preview-{project_id}" aria-labelledby="featured-{project_id}">
             {visual}
             <div class="feature-copy">
               <p class="project-meta">{escape(project["type"])} <span>{escape(project["period"])}</span></p>
               <h3 id="featured-{project_id}">{escape(project["title"])}</h3>
               <p class="feature-summary">{escape(project["summary"])}</p>
               <p class="feature-role"><strong>내 역할</strong>{escape(project["role"])}</p>
-              {proof}
+              <div class="feature-proof">{proof}</div>
               <div class="feature-actions">
                 <a class="feature-link" href="cases/{project_id}.html" aria-label="{escape(project['title'])} 구현과 검증 보기">구현과 검증 보기 <span aria-hidden="true">→</span></a>
                 {public_actions(project)}
@@ -199,18 +201,38 @@ def featured_projects():
     """
 
 
+def archive_art(project):
+    project_id = project["id"]
+    photos = {
+        "autolabel": ("autolabel", 646, 447, "검수 데모"),
+        "aivis": ("aivis-dashboard", 544, 481, "팀 발표 화면"),
+        "character": ("aespa", 301, 550, "공식 공개 화면"),
+        "blog": ("tistory", 705, 558, "공개 발행 글"),
+    }
+    if project_id in photos:
+        name, width, height, label = photos[project_id]
+        art = img("", name, "", width, height)
+    else:
+        art = mark("flow" if project_id == "handoff" else "web")
+        label = "기능 개요"
+    return f'<div class="work-art">{art}<span class="work-art-label">{label}</span></div>'
+
+
 def archive():
     rows = []
     for project in PROJECTS:
         links = public_actions(project)
         actions = f'<div class="archive-actions">{links}</div>' if links else ""
         rows.append(f"""
-          <li class="work-row" data-category="{escape(project['category'])}">
+          <li class="work-row tone-{project['id']}" data-category="{escape(project['category'])}">
             <a class="work-detail" href="cases/{project['id']}.html">
-              <span class="work-period">{escape(project["period"])}</span>
-              <div><h3>{escape(project['title'])}</h3><p>{escape(project['summary'])}</p></div>
-              <span class="work-category">{escape(project['category'])}</span>
-              {ARROW}
+              {archive_art(project)}
+              <div class="work-copy">
+                <div class="work-meta"><span>{escape(project["category"])}</span><span>{escape(project["period"])}</span></div>
+                <h3>{escape(project['title'])} {ARROW}</h3>
+                <p>{escape(project['summary'])}</p>
+                <p class="work-proof">{escape(project['archive_evidence'])}</p>
+              </div>
             </a>
             {actions}
           </li>""")
@@ -234,32 +256,38 @@ def archive():
 
 def technical_skills():
     areas = (
-        ("컴퓨터비전", "객체 후보 생성, 라벨 검수, 검출 모델 평가, CCTV 위험 탐지를 구현했습니다.",
-         ("Python", "Grounding DINO", "SAM", "YOLO", "YOLO Pose", "AdaFace", "FAISS"),
+        ("vision", "컴퓨터비전", "이미지 라벨을 검수해 모델을 학습시키고, 영상에서 작업자와 위험 상황을 식별했습니다.",
+         (("객체 검출·분할", ("Python", "Grounding DINO", "SAM", "YOLO")),
+          ("작업자 식별·낙상 판단", ("YOLO Pose", "AdaFace", "FAISS"))),
          (("autolabel", "AutoLabel"), ("aivis", "AIVIS"))),
-        ("AI 서비스·자동화", "캐릭터별 프롬프트와 보이스를 설계하고 같은 질문으로 응답을 재검증했습니다. 블로그에서는 글감 수집과 원고 검수를 연결했습니다.",
-         ("Python", "GitHub Actions", "Playwright", "응답 회귀 검증"),
+        ("flow", "AI 서비스·자동화", "캐릭터의 말투와 음성을 설계하고 응답을 재검증했습니다. 글감 수집과 발행 전 점검도 자동화했습니다.",
+         (("대화 품질", ("프롬프트 설계", "보이스 제작", "응답 회귀 검증")),
+          ("블로그 작업 흐름", ("Python", "GitHub Actions", "Playwright"))),
          (("character", "캐릭터 대화 QA"), ("blog", "블로그 초안 자동화"))),
-        ("웹 서비스 개발", "FastAPI·React로 라벨 검수 화면을 연결했습니다. Spring·MyBatis로 관리자 조회와 상태별 안내를 개발하고, 협업 도구에서 인계 전후 변경점을 보여줬습니다.",
-         ("FastAPI", "React", "Java", "Spring", "MyBatis", "PostgreSQL", "TypeScript", "Express", "SQLite"),
+        ("web", "웹 서비스 개발", "라벨 검수 화면, 관리자 검색과 계정 상태 안내, 인계 전후를 비교하는 협업 도구를 구현했습니다.",
+         (("검수·협업 화면", ("React", "TypeScript", "FastAPI", "Express", "SQLite")),
+          ("교육기관 운영 기능", ("Java", "Spring", "MyBatis", "PostgreSQL"))),
          (("autolabel", "AutoLabel 검수 화면"), ("education", "교육기관 웹사이트"), ("handoff", "기획·개발 협업 도구"))),
     )
     rows = []
-    for title, intro, tools, examples in areas:
+    for kind, title, intro, groups, examples in areas:
         related = "".join(f'<a href="cases/{slug}.html">{escape(label)} {ARROW}</a>' for slug, label in examples)
+        tools = "".join(f'<div><h3>{escape(label)}</h3>{tags(names, escape(label))}</div>' for label, names in groups)
         rows.append(f"""
-          <article class="skill-row">
+          <article class="skill-card skill-{kind}">
+            {mark(kind)}
             <h2>{escape(title)}</h2>
-            <div><p>{escape(intro)}</p>{tags(tools, "기술과 검증 방법")}</div>
-            <div class="skill-links">{related}</div>
+            <p class="skill-intro">{escape(intro)}</p>
+            <div class="skill-groups">{tools}</div>
+            <div class="skill-cases"><h3>적용 사례</h3><div class="skill-links">{related}</div></div>
           </article>""")
     return f"""
       <section class="wrap skills-content" aria-labelledby="skills-title">
         <header class="overview-heading">
           <h1 id="skills-title">기술 스택</h1>
-          <p>어떤 기술로 무엇을 구현했는지, 실제 적용 사례와 연결했습니다.</p>
+          <p>기술을 사용한 작업과 해당 프로젝트를 묶었습니다.</p>
         </header>
-        <div class="skill-rows">{''.join(rows)}</div>
+        <div class="skill-grid">{''.join(rows)}</div>
         <nav class="page-steps" aria-label="포트폴리오 페이지 이동">
           <a class="text-link" href="index.html"><span aria-hidden="true">←</span> 프로필</a>
           <a class="next-page" href="projects.html">프로젝트 보기 <span aria-hidden="true">→</span></a>
@@ -276,21 +304,28 @@ def profile():
           <h1 id="profile-title">유승원</h1>
           <p class="profile-role">AI 서비스 · 컴퓨터비전 개발자</p>
         </div>
-        <figure class="profile-photo">{photo}</figure>
+        <figure class="profile-photo"><div>{photo}</div></figure>
         <div class="profile-intro">
           <div class="profile-story">
-            <p>이스트소프트에서 에스파·라이즈 캐릭터의 프롬프트·보이스 설계와 응답 QA를 맡았고, 현재는 교육기관 웹사이트의 운영 기능을 개발하고 있습니다.</p>
-            <p>인공지능사관학교 팀 프로젝트에서는 작업자 식별과 보호구·낙상 판단을 맡았습니다. 개인 프로젝트 AutoLabel에서는 이미지 라벨 검수부터 YOLO 학습과 평가까지 연결했습니다.</p>
+            <p class="profile-lead">AI가 생성한 답변과 검출 결과를 직접 확인하고, 검증 기준을 서비스에 반영합니다.</p>
+            <p>이스트소프트에서 AI 캐릭터 대화를 검증했고, 지금은 교육기관 웹사이트의 운영 기능을 개발하고 있습니다.</p>
           </div>
-          <div class="profile-award">
-            <strong>대상(광주광역시장상)</strong>
-            <p>인공지능사관학교 6기 성과발표회 및 수료식 <span aria-hidden="true">·</span> <time datetime="2025-12">2025.12</time></p>
-          </div>
+          <a class="profile-github" href="{GITHUB}">
+            {mark("flow")}
+            <span><strong>GitHub 프로필</strong><span>github.com/Seung-Won-Yu</span></span>
+            {ARROW}
+          </a>
           <div class="profile-actions">
             <a class="next-page" href="skills.html">기술 스택 보기 <span aria-hidden="true">→</span></a>
             <a class="text-link" href="projects.html">프로젝트 바로 보기</a>
           </div>
         </div>
+      </section>
+      <section class="wrap profile-records" aria-labelledby="records-title">
+        <h2 class="sr-only" id="records-title">주요 경험</h2>
+        <div><p>실무</p><h3>에스파·라이즈 대화 QA</h3><p>캐릭터별 프롬프트와 보이스를 설계하고, 같은 질문으로 수정한 응답을 재검증했습니다.</p></div>
+        <div><p>컴퓨터비전</p><h3>라벨 검수와 위험 탐지</h3><p>AutoLabel에서 YOLO 학습을 연결하고, AIVIS에서 작업자 식별과 보호구·낙상 판단을 맡았습니다.</p></div>
+        <div><p>수상 <time datetime="2025-12">2025.12</time></p><h3>대상(광주광역시장상)</h3><p>인공지능사관학교 6기 성과발표회 및 수료식</p></div>
       </section>
     """
 

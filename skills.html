@@ -8,7 +8,7 @@
   <title>기술 스택 · 유승원</title>
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=15c0db0df4">
+  <link rel="stylesheet" href="styles.css?v=20b5362985">
   <script src="portfolio.js?v=65e3e63dd7" defer></script>
 </head>
 <body class="overview-page skills-page">
@@ -18,32 +18,36 @@
       <a class="brand" href="index.html"><img class="brand-mark" src="assets/icon.png" alt="" width="34" height="34">유승원</a>
       <nav aria-label="주 메뉴">
         <a href="index.html">프로필</a> <a href="skills.html" aria-current="page">기술 스택</a> <a href="projects.html">프로젝트</a>
-        <a href="#contact">연락처</a>
       </nav>
-      <a class="header-github" href="https://github.com/Seung-Won-Yu">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
     </div>
   </header>
   <main id="main">
       <section class="wrap skills-content" aria-labelledby="skills-title">
         <header class="overview-heading">
           <h1 id="skills-title">기술 스택</h1>
-          <p>어떤 기술로 무엇을 구현했는지, 실제 적용 사례와 연결했습니다.</p>
+          <p>기술을 사용한 작업과 해당 프로젝트를 묶었습니다.</p>
         </header>
-        <div class="skill-rows">
-          <article class="skill-row">
+        <div class="skill-grid">
+          <article class="skill-card skill-vision">
+            <span class="mark mark-vision" aria-hidden="true"><i></i></span>
             <h2>컴퓨터비전</h2>
-            <div><p>객체 후보 생성, 라벨 검수, 검출 모델 평가, CCTV 위험 탐지를 구현했습니다.</p><ul class="tags" aria-label="기술과 검증 방법"><li>Python</li><li>Grounding DINO</li><li>SAM</li><li>YOLO</li><li>YOLO Pose</li><li>AdaFace</li><li>FAISS</li></ul></div>
-            <div class="skill-links"><a href="cases/autolabel.html">AutoLabel <span class="arrow" aria-hidden="true">↗</span></a><a href="cases/aivis.html">AIVIS <span class="arrow" aria-hidden="true">↗</span></a></div>
+            <p class="skill-intro">이미지 라벨을 검수해 모델을 학습시키고, 영상에서 작업자와 위험 상황을 식별했습니다.</p>
+            <div class="skill-groups"><div><h3>객체 검출·분할</h3><ul class="tags" aria-label="객체 검출·분할"><li>Python</li><li>Grounding DINO</li><li>SAM</li><li>YOLO</li></ul></div><div><h3>작업자 식별·낙상 판단</h3><ul class="tags" aria-label="작업자 식별·낙상 판단"><li>YOLO Pose</li><li>AdaFace</li><li>FAISS</li></ul></div></div>
+            <div class="skill-cases"><h3>적용 사례</h3><div class="skill-links"><a href="cases/autolabel.html">AutoLabel <span class="arrow" aria-hidden="true">↗</span></a><a href="cases/aivis.html">AIVIS <span class="arrow" aria-hidden="true">↗</span></a></div></div>
           </article>
-          <article class="skill-row">
+          <article class="skill-card skill-flow">
+            <span class="mark mark-flow" aria-hidden="true"><i></i></span>
             <h2>AI 서비스·자동화</h2>
-            <div><p>캐릭터별 프롬프트와 보이스를 설계하고 같은 질문으로 응답을 재검증했습니다. 블로그에서는 글감 수집과 원고 검수를 연결했습니다.</p><ul class="tags" aria-label="기술과 검증 방법"><li>Python</li><li>GitHub Actions</li><li>Playwright</li><li>응답 회귀 검증</li></ul></div>
-            <div class="skill-links"><a href="cases/character.html">캐릭터 대화 QA <span class="arrow" aria-hidden="true">↗</span></a><a href="cases/blog.html">블로그 초안 자동화 <span class="arrow" aria-hidden="true">↗</span></a></div>
+            <p class="skill-intro">캐릭터의 말투와 음성을 설계하고 응답을 재검증했습니다. 글감 수집과 발행 전 점검도 자동화했습니다.</p>
+            <div class="skill-groups"><div><h3>대화 품질</h3><ul class="tags" aria-label="대화 품질"><li>프롬프트 설계</li><li>보이스 제작</li><li>응답 회귀 검증</li></ul></div><div><h3>블로그 작업 흐름</h3><ul class="tags" aria-label="블로그 작업 흐름"><li>Python</li><li>GitHub Actions</li><li>Playwright</li></ul></div></div>
+            <div class="skill-cases"><h3>적용 사례</h3><div class="skill-links"><a href="cases/character.html">캐릭터 대화 QA <span class="arrow" aria-hidden="true">↗</span></a><a href="cases/blog.html">블로그 초안 자동화 <span class="arrow" aria-hidden="true">↗</span></a></div></div>
           </article>
-          <article class="skill-row">
+          <article class="skill-card skill-web">
+            <span class="mark mark-web" aria-hidden="true"><i></i></span>
             <h2>웹 서비스 개발</h2>
-            <div><p>FastAPI·React로 라벨 검수 화면을 연결했습니다. Spring·MyBatis로 관리자 조회와 상태별 안내를 개발하고, 협업 도구에서 인계 전후 변경점을 보여줬습니다.</p><ul class="tags" aria-label="기술과 검증 방법"><li>FastAPI</li><li>React</li><li>Java</li><li>Spring</li><li>MyBatis</li><li>PostgreSQL</li><li>TypeScript</li><li>Express</li><li>SQLite</li></ul></div>
-            <div class="skill-links"><a href="cases/autolabel.html">AutoLabel 검수 화면 <span class="arrow" aria-hidden="true">↗</span></a><a href="cases/education.html">교육기관 웹사이트 <span class="arrow" aria-hidden="true">↗</span></a><a href="cases/handoff.html">기획·개발 협업 도구 <span class="arrow" aria-hidden="true">↗</span></a></div>
+            <p class="skill-intro">라벨 검수 화면, 관리자 검색과 계정 상태 안내, 인계 전후를 비교하는 협업 도구를 구현했습니다.</p>
+            <div class="skill-groups"><div><h3>검수·협업 화면</h3><ul class="tags" aria-label="검수·협업 화면"><li>React</li><li>TypeScript</li><li>FastAPI</li><li>Express</li><li>SQLite</li></ul></div><div><h3>교육기관 운영 기능</h3><ul class="tags" aria-label="교육기관 운영 기능"><li>Java</li><li>Spring</li><li>MyBatis</li><li>PostgreSQL</li></ul></div></div>
+            <div class="skill-cases"><h3>적용 사례</h3><div class="skill-links"><a href="cases/autolabel.html">AutoLabel 검수 화면 <span class="arrow" aria-hidden="true">↗</span></a><a href="cases/education.html">교육기관 웹사이트 <span class="arrow" aria-hidden="true">↗</span></a><a href="cases/handoff.html">기획·개발 협업 도구 <span class="arrow" aria-hidden="true">↗</span></a></div></div>
           </article></div>
         <nav class="page-steps" aria-label="포트폴리오 페이지 이동">
           <a class="text-link" href="index.html"><span aria-hidden="true">←</span> 프로필</a>
@@ -51,7 +55,7 @@
         </nav>
       </section>
     </main>
-  <footer class="site-footer" id="contact">
+  <footer class="site-footer">
     <div class="wrap footer-row">
       <p class="footer-name">유승원</p>
       <div class="footer-links">
