@@ -8,187 +8,127 @@
   <title>프로젝트 · 유승원</title>
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=7f792133a9">
-  <script src="portfolio.js?v=cdf54895c7" defer></script>
+  <link rel="stylesheet" href="styles.css?v=dd4145c520">
+  <script src="portfolio.js?v=02838f08b0" defer></script>
 </head>
-<body class="overview-page projects-page" data-page-version="780a90a297">
+<body class="overview-page projects-page" data-page-version="af78e613a1">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="index.html?v=780a90a297"><img class="brand-mark" src="assets/icon.png" alt="" width="34" height="34">유승원</a>
+      <a class="brand" href="index.html?v=af78e613a1"><img class="brand-mark" src="assets/icon.png" alt="" width="34" height="34">유승원</a>
       <nav aria-label="주 메뉴">
-        <a href="index.html?v=780a90a297">프로필</a> <a href="skills.html?v=780a90a297">기술 스택</a> <a href="projects.html?v=780a90a297" aria-current="page">프로젝트</a>
+        <a href="index.html?v=af78e613a1">프로필</a> <a href="skills.html?v=af78e613a1">기술 스택</a> <a href="projects.html?v=af78e613a1" aria-current="page">프로젝트</a>
       </nav>
     </div>
   </header>
   <main id="main">
-      <section class="wrap featured" id="projects" aria-labelledby="featured-title">
-        <header class="feature-header">
-          <h1 id="featured-title">프로젝트</h1>
-          <a class="text-link" href="#all-projects">전체 6개 보기 <span aria-hidden="true">↓</span></a>
+      <div class="wrap project-directory" id="all-projects">
+        <header class="overview-heading">
+          <h1>프로젝트</h1>
         </header>
-        <div class="project-tabs" role="tablist" aria-label="대표 프로젝트 선택" hidden>
-          <button type="button" class="project-tab tone-autolabel" id="tab-autolabel" aria-controls="preview-autolabel"
-                  aria-labelledby="tab-name-autolabel" aria-describedby="tab-description-autolabel">
-            <span class="mark mark-vision" aria-hidden="true"><i></i></span>
-            <span class="tab-copy"><strong id="tab-name-autolabel">AutoLabel</strong><span id="tab-description-autolabel">PCB 결함 라벨링</span></span>
-          </button>
-          <button type="button" class="project-tab tone-character" id="tab-character" aria-controls="preview-character"
-                  aria-labelledby="tab-name-character" aria-describedby="tab-description-character">
-            <span class="mark mark-voice" aria-hidden="true"><i></i></span>
-            <span class="tab-copy"><strong id="tab-name-character">에스파·라이즈</strong><span id="tab-description-character">AI 대화 품질 검증</span></span>
-          </button>
-          <button type="button" class="project-tab tone-aivis" id="tab-aivis" aria-controls="preview-aivis"
-                  aria-labelledby="tab-name-aivis" aria-describedby="tab-description-aivis">
-            <span class="mark mark-safety" aria-hidden="true"><i></i></span>
-            <span class="tab-copy"><strong id="tab-name-aivis">AIVIS</strong><span id="tab-description-aivis">CCTV 안전 관제</span></span>
-          </button></div>
-        <div class="project-previews">
-          <article class="feature tone-autolabel" id="preview-autolabel" aria-labelledby="featured-autolabel">
-            <div class="feature-copy">
-              <p class="project-meta">개인 프로젝트 <span>2026.07 – 2026.08</span></p>
-              <h2 id="featured-autolabel">AutoLabel 이미지 라벨링</h2>
-              <p class="feature-summary">PCB 결함 후보를 사람이 검수하고, 승인한 라벨로 다음 검출 모델을 학습하는 도구입니다.</p>
-              <dl class="feature-facts">
-                <div><dt>해결할 문제</dt><dd>초기 모델은 평가 점수가 높았지만, 기본 설정에서 검출이 0건이었습니다</dd></div>
-                <div><dt>내 역할</dt><dd>후보 생성부터 검수 화면, 데이터 내보내기, YOLO 학습과 운영 모델 교체 기준까지 구현했습니다.</dd></div>
-                <div class="feature-result"><dt>검증 결과</dt><dd><strong>0.963 mAP@0.50</strong> <span class="feature-condition">승인 300장 · DeepPCB 고정 홀드아웃 자체 평가</span></dd></div>
-                <div><dt>주요 기술</dt><dd>Grounding DINO · SAM · YOLO</dd></div>
-              </dl>
-              <div class="feature-actions">
-                <a class="feature-link" href="cases/autolabel.html?v=780a90a297" aria-label="AutoLabel 이미지 라벨링 상세 보기">상세 보기 <span aria-hidden="true">→</span></a>
-                <a class="public-link" href="https://seung-won-yu.github.io/autolabel/" aria-label="AutoLabel 이미지 라벨링 공개 데모">공개 데모 <span class="arrow" aria-hidden="true">↗</span></a><a class="public-link" href="https://github.com/Seung-Won-Yu/autolabel" aria-label="AutoLabel 이미지 라벨링 GitHub 코드">GitHub 코드 <span class="arrow" aria-hidden="true">↗</span></a>
+        <section class="project-group" id="projects" aria-labelledby="featured-title">
+          <h2 id="featured-title">대표 프로젝트</h2>
+          <ul class="project-list">
+          <li class="project-row tone-autolabel" id="preview-autolabel">
+            <a href="cases/autolabel.html?v=af78e613a1"
+               aria-labelledby="project-name-autolabel" aria-describedby="project-role-autolabel">
+              <span class="project-art" aria-hidden="true"><img src="assets/autolabel.jpg" alt="" width="646" height="447" loading="lazy" decoding="async"></span>
+              <div class="project-row-copy">
+                <h3 id="project-name-autolabel">AutoLabel 이미지 라벨링</h3>
+                <p id="project-role-autolabel">PCB 결함 후보를 검수하고, 승인한 라벨로 YOLO를 학습하는 흐름을 구현했습니다.</p>
               </div>
-            </div>
-            <figure class="evidence evidence-pcb">
-      <div class="pcb-crop"><img src="assets/autolabel.jpg" alt="기판의 회로 위에 검출 후보와 검수 표시가 보이는 AutoLabel 화면" width="646" height="447" loading="eager" decoding="async"></div>
-      <figcaption>AutoLabel 공개 데모의 PCB 결함 후보 확대</figcaption>
-    </figure>
-          </article>
-          <article class="feature tone-character" id="preview-character" aria-labelledby="featured-character">
-            <div class="feature-copy">
-              <p class="project-meta">이스트소프트 실무 <span>2026.01 – 2026.03</span></p>
-              <h2 id="featured-character">에스파·라이즈 캐릭터 대화</h2>
-              <p class="feature-summary">시즌그리팅 구매자가 에스파·라이즈 3D 캐릭터와 대화하는 서비스입니다.</p>
-              <dl class="feature-facts">
-                <div><dt>해결할 문제</dt><dd>질문에 맞는 답변도 캐릭터답지 않을 수 있었습니다</dd></div>
-                <div><dt>내 역할</dt><dd>캐릭터별 프롬프트와 보이스 설계·제작, 출시 전 응답 QA, MWC26 현장 시연을 맡았습니다.</dd></div>
-                <div class="feature-result"><dt>검증 결과</dt><dd>프롬프트 수정 후 동일 질문으로 재검증</dd></div>
-                <div><dt>작업 방식</dt><dd>프롬프트 설계 · 보이스 제작 · 응답 QA</dd></div>
-              </dl>
-              <div class="feature-actions">
-                <a class="feature-link" href="cases/character.html?v=780a90a297" aria-label="에스파·라이즈 캐릭터 대화 상세 보기">상세 보기 <span aria-hidden="true">→</span></a>
-
+              <div class="project-row-meta">
+                <span>개인 프로젝트</span>
+                <span>2026.07 – 2026.08</span>
               </div>
-            </div>
-            <figure class="evidence evidence-character"><div class="evidence-media"><div class="paired"><img src="assets/aespa.jpg" alt="에스파 캐릭터 대화 서비스 공개 시작 화면" width="301" height="550" loading="lazy" decoding="async"><img src="assets/riize.jpg" alt="라이즈 캐릭터 대화 서비스 공개 시작 화면" width="494" height="712" loading="lazy" decoding="async"></div></div><figcaption>에스파·라이즈 캐릭터 대화 공식 공개 화면</figcaption></figure>
-          </article>
-          <article class="feature tone-aivis" id="preview-aivis" aria-labelledby="featured-aivis">
-            <div class="feature-copy">
-              <p class="project-meta">인공지능사관학교 6기 · 4인 팀 <span>2025.10 – 2025.12</span></p>
-              <h2 id="featured-aivis">AIVIS 산업안전 통합 관제</h2>
-              <p class="feature-summary">CCTV 영상에서 작업자와 보호구·낙상 위험을 감지해 관제 화면으로 보내는 산업안전 프로토타입입니다.</p>
-              <dl class="feature-facts">
-                <div><dt>해결할 문제</dt><dd>관제 담당자가 영상만 보고 위험과 작업자를 연결해야 했습니다</dd></div>
-                <div><dt>내 역할</dt><dd>작업자 식별, 보호구 탐지 개선, 포즈 기반 낙상 판단과 통합 테스트를 담당했습니다.</dd></div>
-                <div class="feature-result"><dt>검증 결과</dt><dd><strong>30 FPS 팀 시연 기록</strong> <span class="feature-condition">2025년 최종 발표 데모 환경 기준</span></dd></div>
-                <div><dt>주요 기술</dt><dd>AdaFace · FAISS · YOLO · YOLO Pose</dd></div>
-              </dl>
-              <div class="feature-actions">
-                <a class="feature-link" href="cases/aivis.html?v=780a90a297" aria-label="AIVIS 산업안전 통합 관제 상세 보기">상세 보기 <span aria-hidden="true">→</span></a>
-                <a class="public-link" href="https://github.com/Ihan0316/AIVIS" aria-label="AIVIS 산업안전 통합 관제 팀 GitHub">팀 GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-            <figure class="evidence evidence-aivis"><div class="evidence-media"><img src="assets/aivis-dashboard.jpg" alt="AIVIS 발표 데모의 위험 이벤트 및 안전 점수 대시보드" width="544" height="481" loading="lazy" decoding="async"></div><figcaption>개인 식별 정보를 제외한 팀 발표 화면 일부</figcaption></figure>
-          </article></div>
-      </section>
-
-      <section class="archive section" id="all-projects" aria-labelledby="archive-title">
-        <div class="wrap">
-          <header class="section-head">
-            <div><h2 id="archive-title">전체 프로젝트</h2><p>시작월 최신순 · 시작월 미확인 작업은 최근 작업월 기준</p></div>
-            <div class="filters" role="group" aria-label="프로젝트 분야 필터" hidden><button type="button" aria-pressed="true" data-filter="전체">전체</button><button type="button" aria-pressed="false" data-filter="AI 서비스">AI 서비스</button><button type="button" aria-pressed="false" data-filter="컴퓨터비전">컴퓨터비전</button><button type="button" aria-pressed="false" data-filter="웹·자동화">웹·자동화</button></div>
-          </header>
-          <p class="sr-only" id="filter-status" aria-live="polite"></p>
-          <ul class="work-list">
-          <li class="work-row tone-handoff" data-category="웹·자동화">
-            <a class="work-detail" href="cases/handoff.html?v=780a90a297">
-              <div class="work-art"><span class="mark mark-flow" aria-hidden="true"><i></i></span><span class="work-art-label">기능 개요</span></div>
-              <div class="work-copy">
-                <div class="work-meta"><span>웹·자동화</span><span>최근 작업 · 2026.12</span></div>
-                <h3>기획·개발 협업 작업공간 <span class="arrow" aria-hidden="true">↗</span></h3>
-                <p>업무 인계 전후의 요구사항을 한 화면에서 비교하는 협업 도구입니다.</p>
-                <p class="work-proof">변경 알림과 검토 완료 흐름 확인</p>
-              </div>
+              <span class="project-row-arrow" aria-hidden="true">→</span>
             </a>
-
           </li>
-          <li class="work-row tone-education" data-category="웹·자동화">
-            <a class="work-detail" href="cases/education.html?v=780a90a297">
-              <div class="work-art"><span class="mark mark-web" aria-hidden="true"><i></i></span><span class="work-art-label">기능 개요</span></div>
-              <div class="work-copy">
-                <div class="work-meta"><span>웹·자동화</span><span>2026.10 시작 · 진행 중</span></div>
-                <h3>교육기관 웹사이트 운영 기능 <span class="arrow" aria-hidden="true">↗</span></h3>
-                <p>교육기관 관리자가 게시물과 사용자 계정을 관리하는 웹사이트입니다.</p>
-                <p class="work-proof">검색 조건 유지와 계정 제한 동작 검증</p>
+          <li class="project-row tone-character" id="preview-character">
+            <a href="cases/character.html?v=af78e613a1"
+               aria-labelledby="project-name-character" aria-describedby="project-role-character">
+              <span class="project-art" aria-hidden="true"><img src="assets/aespa.jpg" alt="" width="301" height="550" loading="lazy" decoding="async"></span>
+              <div class="project-row-copy">
+                <h3 id="project-name-character">에스파·라이즈 캐릭터 대화</h3>
+                <p id="project-role-character">캐릭터의 말투와 보이스를 설계하고, 같은 질문으로 수정된 답변을 검증했습니다.</p>
               </div>
+              <div class="project-row-meta">
+                <span>이스트소프트 실무</span>
+                <span>2026.01 – 2026.03</span>
+              </div>
+              <span class="project-row-arrow" aria-hidden="true">→</span>
             </a>
-
           </li>
-          <li class="work-row tone-blog" data-category="웹·자동화">
-            <a class="work-detail" href="cases/blog.html?v=780a90a297">
-              <div class="work-art"><img src="assets/tistory.jpg" alt="" width="705" height="558" loading="lazy" decoding="async"><span class="work-art-label">공개 발행 글</span></div>
-              <div class="work-copy">
-                <div class="work-meta"><span>웹·자동화</span><span>2026.07 시작 · 진행 중</span></div>
-                <h3>블로그 초안 제작 자동화 <span class="arrow" aria-hidden="true">↗</span></h3>
-                <p>기술 블로그의 글감 수집과 초안 작성, 발행 전 검수를 연결합니다.</p>
-                <p class="work-proof">편집 실행 1건에서 테스트 599개 통과</p>
+          <li class="project-row tone-aivis" id="preview-aivis">
+            <a href="cases/aivis.html?v=af78e613a1"
+               aria-labelledby="project-name-aivis" aria-describedby="project-role-aivis">
+              <span class="project-art" aria-hidden="true"><img src="assets/aivis-dashboard.jpg" alt="" width="544" height="481" loading="lazy" decoding="async"></span>
+              <div class="project-row-copy">
+                <h3 id="project-name-aivis">AIVIS 산업안전 통합 관제</h3>
+                <p id="project-role-aivis">작업자 식별·보호구·낙상 탐지를 맡아 팀과 관제 이벤트를 검증했습니다.</p>
               </div>
-            </a>
-            <div class="archive-actions"><a class="public-link" href="https://seung-won-yu.github.io/blog-writing/" aria-label="블로그 초안 제작 자동화 발행 준비 도구">발행 준비 도구 <span class="arrow" aria-hidden="true">↗</span></a><a class="public-link" href="https://won0322.tistory.com/259" aria-label="블로그 초안 제작 자동화 발행 글">발행 글 <span class="arrow" aria-hidden="true">↗</span></a><a class="public-link" href="https://github.com/Seung-Won-Yu/blog-writing" aria-label="블로그 초안 제작 자동화 GitHub 코드">GitHub 코드 <span class="arrow" aria-hidden="true">↗</span></a></div>
-          </li>
-          <li class="work-row tone-autolabel" data-category="컴퓨터비전">
-            <a class="work-detail" href="cases/autolabel.html?v=780a90a297">
-              <div class="work-art"><img src="assets/autolabel.jpg" alt="" width="646" height="447" loading="lazy" decoding="async"><span class="work-art-label">검수 데모</span></div>
-              <div class="work-copy">
-                <div class="work-meta"><span>컴퓨터비전</span><span>2026.07 – 2026.08</span></div>
-                <h3>AutoLabel 이미지 라벨링 <span class="arrow" aria-hidden="true">↗</span></h3>
-                <p>PCB 결함 후보를 사람이 검수하고, 승인한 라벨로 다음 검출 모델을 학습하는 도구입니다.</p>
-                <p class="work-proof">승인 300장 자체 평가 · mAP@0.50 0.963</p>
+              <div class="project-row-meta">
+                <span>인공지능사관학교 6기 · 4인 팀</span>
+                <span>2025.10 – 2025.12</span>
               </div>
+              <span class="project-row-arrow" aria-hidden="true">→</span>
             </a>
-            <div class="archive-actions"><a class="public-link" href="https://seung-won-yu.github.io/autolabel/" aria-label="AutoLabel 이미지 라벨링 공개 데모">공개 데모 <span class="arrow" aria-hidden="true">↗</span></a><a class="public-link" href="https://github.com/Seung-Won-Yu/autolabel" aria-label="AutoLabel 이미지 라벨링 GitHub 코드">GitHub 코드 <span class="arrow" aria-hidden="true">↗</span></a></div>
-          </li>
-          <li class="work-row tone-character" data-category="AI 서비스">
-            <a class="work-detail" href="cases/character.html?v=780a90a297">
-              <div class="work-art"><img src="assets/aespa.jpg" alt="" width="301" height="550" loading="lazy" decoding="async"><span class="work-art-label">공식 공개 화면</span></div>
-              <div class="work-copy">
-                <div class="work-meta"><span>AI 서비스</span><span>2026.01 – 2026.03</span></div>
-                <h3>에스파·라이즈 캐릭터 대화 <span class="arrow" aria-hidden="true">↗</span></h3>
-                <p>시즌그리팅 구매자가 에스파·라이즈 3D 캐릭터와 대화하는 서비스입니다.</p>
-                <p class="work-proof">프롬프트 수정 후 동일 질문으로 재검증</p>
-              </div>
-            </a>
-
-          </li>
-          <li class="work-row tone-aivis" data-category="컴퓨터비전">
-            <a class="work-detail" href="cases/aivis.html?v=780a90a297">
-              <div class="work-art"><img src="assets/aivis-dashboard.jpg" alt="" width="544" height="481" loading="lazy" decoding="async"><span class="work-art-label">팀 발표 화면</span></div>
-              <div class="work-copy">
-                <div class="work-meta"><span>컴퓨터비전</span><span>2025.10 – 2025.12</span></div>
-                <h3>AIVIS 산업안전 통합 관제 <span class="arrow" aria-hidden="true">↗</span></h3>
-                <p>CCTV 영상에서 작업자와 보호구·낙상 위험을 감지해 관제 화면으로 보내는 산업안전 프로토타입입니다.</p>
-                <p class="work-proof">팀 최종 발표 데모 · 30 FPS</p>
-              </div>
-            </a>
-            <div class="archive-actions"><a class="public-link" href="https://github.com/Ihan0316/AIVIS" aria-label="AIVIS 산업안전 통합 관제 팀 GitHub">팀 GitHub <span class="arrow" aria-hidden="true">↗</span></a></div>
           </li></ul>
-        </div>
-      </section>
+        </section>
+        <section class="project-group" aria-labelledby="other-projects-title">
+          <h2 id="other-projects-title">다른 프로젝트</h2>
+          <ul class="project-list">
+          <li class="project-row tone-handoff" id="preview-handoff">
+            <a href="cases/handoff.html?v=af78e613a1"
+               aria-labelledby="project-name-handoff" aria-describedby="project-role-handoff">
+              <span class="project-art" aria-hidden="true"><span class="mark mark-flow" aria-hidden="true"><i></i></span></span>
+              <div class="project-row-copy">
+                <h3 id="project-name-handoff">기획·개발 협업 작업공간</h3>
+                <p id="project-role-handoff">업무 인계 전후의 요구사항을 비교하고 변경 시 담당자에게 알리는 기능을 만들었습니다.</p>
+              </div>
+              <div class="project-row-meta">
+                <span>개인 개발 · 사내 사용</span>
+                <span>최근 작업 · 2026.12</span>
+              </div>
+              <span class="project-row-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="project-row tone-education" id="preview-education">
+            <a href="cases/education.html?v=af78e613a1"
+               aria-labelledby="project-name-education" aria-describedby="project-role-education">
+              <span class="project-art" aria-hidden="true"><span class="mark mark-web" aria-hidden="true"><i></i></span></span>
+              <div class="project-row-copy">
+                <h3 id="project-name-education">교육기관 웹사이트 운영 기능</h3>
+                <p id="project-role-education">검색 조건을 유지하는 게시물 목록과 계정 제한·재발급 안내를 개발했습니다.</p>
+              </div>
+              <div class="project-row-meta">
+                <span>이스트소프트 프리랜서 · 공개 준비 중</span>
+                <span>2026.10 시작 · 진행 중</span>
+              </div>
+              <span class="project-row-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="project-row tone-blog" id="preview-blog">
+            <a href="cases/blog.html?v=af78e613a1"
+               aria-labelledby="project-name-blog" aria-describedby="project-role-blog">
+              <span class="project-art" aria-hidden="true"><img src="assets/tistory.jpg" alt="" width="705" height="558" loading="lazy" decoding="async"></span>
+              <div class="project-row-copy">
+                <h3 id="project-name-blog">블로그 초안 제작 자동화</h3>
+                <p id="project-role-blog">기술 블로그의 글감 재수집 조건과 발행 전 원고 검수 흐름을 구현했습니다.</p>
+              </div>
+              <div class="project-row-meta">
+                <span>개인 프로젝트</span>
+                <span>2026.07 시작 · 진행 중</span>
+              </div>
+              <span class="project-row-arrow" aria-hidden="true">→</span>
+            </a>
+          </li></ul>
+        </section>
+      </div>
     </main>
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <a class="footer-name" href="index.html?v=780a90a297">유승원 프로필</a>
+      <a class="footer-name" href="index.html?v=af78e613a1">유승원 프로필</a>
     </div>
   </footer>
 </body>

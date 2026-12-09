@@ -6,7 +6,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 PROJECTS = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
+FEATURED_IDS = ("autolabel", "character", "aivis")
 PROJECT_BY_ID = {project["id"]: project for project in PROJECTS}
+FEATURED_PROJECTS = [PROJECT_BY_ID[key] for key in FEATURED_IDS]
+OTHER_PROJECTS = [project for project in PROJECTS if project["id"] not in FEATURED_IDS]
 GITHUB = "https://github.com/Seung-Won-Yu"
 EMAIL = "a98857283@gmail.com"
 STYLE_VERSION = sha256((ROOT / "styles.css").read_bytes()).hexdigest()[:10]
@@ -162,117 +165,67 @@ def evidence(project, *, base="../", eager=False):
     return f'<figure class="evidence evidence-{name}"><div class="evidence-media">{media}</div><figcaption>{escape(project["caption"])}</figcaption></figure>'
 
 
-def pcb_preview():
-    image = img("", "autolabel", "기판의 회로 위에 검출 후보와 검수 표시가 보이는 AutoLabel 화면", 646, 447, eager=True)
+def pcb_preview(base):
+    image = img(base, "autolabel", "기판 회로 위의 결함 후보와 검수 표시", 646, 447, eager=True)
     return f"""<figure class="evidence evidence-pcb">
       <div class="pcb-crop">{image}</div>
       <figcaption>AutoLabel 공개 데모의 PCB 결함 후보 확대</figcaption>
     </figure>"""
 
 
-def featured_projects():
-    selections = (
-        ("autolabel", "AutoLabel", "PCB 결함 라벨링", "vision", ("Grounding DINO", "SAM", "YOLO")),
-        ("character", "에스파·라이즈", "AI 대화 품질 검증", "voice", ("프롬프트 설계", "보이스 제작", "응답 QA")),
-        ("aivis", "AIVIS", "CCTV 안전 관제", "safety", ("AdaFace", "FAISS", "YOLO", "YOLO Pose")),
-    )
-    tabs = []
-    previews = []
-    for project_id, name, description, icon, tools in selections:
-        project = PROJECT_BY_ID[project_id]
-        visual = pcb_preview() if project_id == "autolabel" else evidence(project, base="")
-        result = escape(project["archive_evidence"])
-        if "metric" in project:
-            value, label, condition = map(escape, project["metric"])
-            result = f'<strong>{value} {label}</strong> <span class="feature-condition">{condition}</span>'
-        tools_label = "작업 방식" if project_id == "character" else "주요 기술"
-        tabs.append(f"""
-          <button type="button" class="project-tab tone-{project_id}" id="tab-{project_id}" aria-controls="preview-{project_id}"
-                  aria-labelledby="tab-name-{project_id}" aria-describedby="tab-description-{project_id}">
-            {mark(icon)}
-            <span class="tab-copy"><strong id="tab-name-{project_id}">{name}</strong><span id="tab-description-{project_id}">{description}</span></span>
-          </button>""")
-        previews.append(f"""
-          <article class="feature tone-{project_id}" id="preview-{project_id}" aria-labelledby="featured-{project_id}">
-            <div class="feature-copy">
-              <p class="project-meta">{escape(project["type"])} <span>{escape(project["period"])}</span></p>
-              <h2 id="featured-{project_id}">{escape(project["title"])}</h2>
-              <p class="feature-summary">{escape(project["summary"])}</p>
-              <dl class="feature-facts">
-                <div><dt>해결할 문제</dt><dd>{escape(project["challenge"])}</dd></div>
-                <div><dt>내 역할</dt><dd>{escape(project["role"])}</dd></div>
-                <div class="feature-result"><dt>검증 결과</dt><dd>{result}</dd></div>
-                <div><dt>{tools_label}</dt><dd>{escape(" · ".join(tools))}</dd></div>
-              </dl>
-              <div class="feature-actions">
-                <a class="feature-link" href="{page_href(f'cases/{project_id}.html')}" aria-label="{escape(project['title'])} 상세 보기">상세 보기 <span aria-hidden="true">→</span></a>
-                {public_actions(project)}
-              </div>
-            </div>
-            {visual}
-          </article>""")
-    return f"""
-      <section class="wrap featured" id="projects" aria-labelledby="featured-title">
-        <header class="feature-header">
-          <h1 id="featured-title">프로젝트</h1>
-          <a class="text-link" href="#all-projects">전체 {len(PROJECTS)}개 보기 <span aria-hidden="true">↓</span></a>
-        </header>
-        <div class="project-tabs" role="tablist" aria-label="대표 프로젝트 선택" hidden>{''.join(tabs)}</div>
-        <div class="project-previews">{''.join(previews)}</div>
-      </section>
-    """
-
-
-def archive_art(project):
-    project_id = project["id"]
+def project_art(project_id):
     photos = {
-        "autolabel": ("autolabel", 646, 447, "검수 데모"),
-        "aivis": ("aivis-dashboard", 544, 481, "팀 발표 화면"),
-        "character": ("aespa", 301, 550, "공식 공개 화면"),
-        "blog": ("tistory", 705, 558, "공개 발행 글"),
+        "autolabel": ("autolabel", 646, 447),
+        "aivis": ("aivis-dashboard", 544, 481),
+        "character": ("aespa", 301, 550),
+        "blog": ("tistory", 705, 558),
     }
     if project_id in photos:
-        name, width, height, label = photos[project_id]
+        name, width, height = photos[project_id]
         art = img("", name, "", width, height)
     else:
         art = mark("flow" if project_id == "handoff" else "web")
-        label = "기능 개요"
-    return f'<div class="work-art">{art}<span class="work-art-label">{label}</span></div>'
+    return f'<span class="project-art" aria-hidden="true">{art}</span>'
 
 
-def archive():
+def project_rows(projects):
     rows = []
-    for project in PROJECTS:
-        links = public_actions(project)
-        actions = f'<div class="archive-actions">{links}</div>' if links else ""
+    for project in projects:
+        project_id = project["id"]
         rows.append(f"""
-          <li class="work-row tone-{project['id']}" data-category="{escape(project['category'])}">
-            <a class="work-detail" href="{page_href('cases/' + project['id'] + '.html')}">
-              {archive_art(project)}
-              <div class="work-copy">
-                <div class="work-meta"><span>{escape(project["category"])}</span><span>{escape(project["period"])}</span></div>
-                <h3>{escape(project['title'])} {ARROW}</h3>
-                <p>{escape(project['summary'])}</p>
-                <p class="work-proof">{escape(project['archive_evidence'])}</p>
+          <li class="project-row tone-{project_id}" id="preview-{project_id}">
+            <a href="{page_href(f'cases/{project_id}.html')}"
+               aria-labelledby="project-name-{project_id}" aria-describedby="project-role-{project_id}">
+              {project_art(project_id)}
+              <div class="project-row-copy">
+                <h3 id="project-name-{project_id}">{escape(project["title"])}</h3>
+                <p id="project-role-{project_id}">{escape(project["listing_role"])}</p>
               </div>
+              <div class="project-row-meta">
+                <span>{escape(project["type"])}</span>
+                <span>{escape(project["period"])}</span>
+              </div>
+              <span class="project-row-arrow" aria-hidden="true">→</span>
             </a>
-            {actions}
           </li>""")
-    filters = "".join(
-        f'<button type="button" aria-pressed="{str(label == "전체").lower()}" data-filter="{label}">{label}</button>'
-        for label in ("전체", "AI 서비스", "컴퓨터비전", "웹·자동화")
-    )
+    return "".join(rows)
+
+
+def project_directory():
     return f"""
-      <section class="archive section" id="all-projects" aria-labelledby="archive-title">
-        <div class="wrap">
-          <header class="section-head">
-            <div><h2 id="archive-title">전체 프로젝트</h2><p>시작월 최신순 · 시작월 미확인 작업은 최근 작업월 기준</p></div>
-            <div class="filters" role="group" aria-label="프로젝트 분야 필터" hidden>{filters}</div>
-          </header>
-          <p class="sr-only" id="filter-status" aria-live="polite"></p>
-          <ul class="work-list">{''.join(rows)}</ul>
-        </div>
-      </section>
+      <div class="wrap project-directory" id="all-projects">
+        <header class="overview-heading">
+          <h1>프로젝트</h1>
+        </header>
+        <section class="project-group" id="projects" aria-labelledby="featured-title">
+          <h2 id="featured-title">대표 프로젝트</h2>
+          <ul class="project-list">{project_rows(FEATURED_PROJECTS)}</ul>
+        </section>
+        <section class="project-group" aria-labelledby="other-projects-title">
+          <h2 id="other-projects-title">다른 프로젝트</h2>
+          <ul class="project-list">{project_rows(OTHER_PROJECTS)}</ul>
+        </section>
+      </div>
     """
 
 
@@ -366,7 +319,7 @@ def skills_page():
 
 def projects_page():
     description = "유승원의 개발 프로젝트. 서비스 화면, 담당 역할, 구현과 검증 사례."
-    return page("프로젝트 · 유승원", description, featured_projects() + archive(), current="projects")
+    return page("프로젝트 · 유승원", description, project_directory(), current="projects")
 
 
 def case_facts(project):
@@ -416,6 +369,15 @@ def case_story(project):
 def case_page(project, following):
     title = escape(project["title"])
     top_actions = public_actions(project)
+    visual = evidence(project, eager=project["id"] != "autolabel")
+    if project["id"] == "autolabel":
+        visual = f"""
+          {pcb_preview("../")}
+          <details class="original-screen">
+            <summary>전체 검수 화면 보기</summary>
+            {visual}
+          </details>
+        """
     case_actions = f'<div class="case-actions">{top_actions}</div>' if top_actions else ""
     sources = "".join(
         f'<li><a href="{escape(url)}">{escape(label)} {ARROW}</a></li>'
@@ -442,7 +404,7 @@ def case_page(project, following):
           </div>
         </header>
         <div class="wrap case-content">
-          <div class="case-evidence">{evidence(project, eager=True)}</div>
+          <div class="case-evidence">{visual}</div>
           <div class="case-body">
             <nav class="case-index" aria-label="사례 목차">
               <a href="#problem">문제</a><a href="#implementation">구현과 판단</a><a href="#verification">검증</a>
@@ -466,8 +428,9 @@ def main():
     write_page(ROOT / "index.html", homepage())
     write_page(ROOT / "skills.html", skills_page())
     write_page(ROOT / "projects.html", projects_page())
-    for i, project in enumerate(PROJECTS):
-        following = PROJECTS[i + 1] if i + 1 < len(PROJECTS) else None
+    directory_order = FEATURED_PROJECTS + OTHER_PROJECTS
+    for i, project in enumerate(directory_order):
+        following = directory_order[i + 1] if i + 1 < len(directory_order) else None
         write_page(cases / f'{project["id"]}.html', case_page(project, following))
 
 
