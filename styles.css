@@ -89,7 +89,7 @@ section[id], footer[id] { scroll-margin-top: 2rem; }
 .showcase-panel .evidence.autolabel .media > img { object-fit: cover; object-position: 50% 44%; }
 .showcase-panel .paired { width: 100%; height: 100%; background: transparent; padding: .55rem; }
 .showcase-panel .paired img { width: 100%; height: min(22vw, 18rem); }
-.showcase-panel figcaption { padding-top: .42rem; color: #c1ccec; font-size: .85rem; }
+.showcase-panel .evidence figcaption { padding-top: .42rem; color: #d3def6; font-size: .875rem; }
 .stage-copy > p:not(.stage-type):not(.stage-proof) { color: #e2e9fa; margin-top: .66rem; max-width: 30rem; }
 .stage-type { color: var(--soft-blue); font-size: .9rem; font-weight: 700; }
 .stage-copy h3 { font-size: clamp(1.65rem, 3.45vw, 2.85rem); letter-spacing: -.06em; margin-top: .28rem; }

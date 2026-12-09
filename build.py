@@ -1,3 +1,4 @@
+from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
@@ -6,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 PROJECTS = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
 GITHUB = "https://github.com/Seung-Won-Yu"
+STYLE_VERSION = sha256((ROOT / "styles.css").read_bytes()).hexdigest()[:10]
 
 
 def page(title, content, *, detail=False):
@@ -21,7 +23,7 @@ def page(title, content, *, detail=False):
   <title>{escape(title)}</title>
   <link rel="icon" href="{base}assets/icon.png" type="image/png">
   <link rel="preload" href="{base}assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{base}styles.css">
+  <link rel="stylesheet" href="{base}styles.css?v={STYLE_VERSION}">
   <script src="{base}portfolio.js" defer></script>
 </head>
 <body>
