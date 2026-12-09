@@ -1,60 +1,44 @@
-const filters = document.querySelector(".filters");
-const showcase = document.querySelector(".showcase");
+const inspector = document.querySelector("[data-inspector]");
 
-if (showcase) {
-  const controls = showcase.querySelector(".showcase-controls");
-  const tabs = Array.from(controls.querySelectorAll('[role="tab"]'));
-  const panels = Array.from(showcase.querySelectorAll(".showcase-panel"));
+if (inspector) {
+  const tabList = inspector.querySelector('[role="tablist"]');
+  const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
 
-  function selectWork(index) {
-    const panelId = tabs[index].getAttribute("aria-controls");
-    controls.style.setProperty("--work-index", index);
-
+  function selectTab(index, focus = false) {
     tabs.forEach((tab, tabIndex) => {
-      const selected = tabIndex === index;
+      const selected = index === tabIndex;
       tab.setAttribute("aria-selected", String(selected));
       tab.tabIndex = selected ? 0 : -1;
+      panels[tabIndex].hidden = !selected;
     });
 
-    panels.forEach((panel) => {
-      const inactive = panel.id !== panelId;
-      panel.setAttribute("aria-hidden", String(inactive));
-      panel.inert = inactive;
-    });
+    if (focus) tabs[index].focus();
   }
 
-  selectWork(0);
-  showcase.classList.add("showcase-ready");
-  panels.forEach((panel) => { panel.hidden = false; });
-  controls.hidden = false;
-
-  controls.addEventListener("click", (event) => {
-    const index = tabs.indexOf(event.target.closest('[role="tab"]'));
-    if (index >= 0) selectWork(index);
-  });
-
-  controls.addEventListener("keydown", (event) => {
-    const index = tabs.indexOf(event.target);
-    if (index < 0) return;
-
-    const targets = {
-      ArrowLeft: (index + tabs.length - 1) % tabs.length,
-      ArrowRight: (index + 1) % tabs.length,
-      Home: 0,
-      End: tabs.length - 1,
-    };
-    if (!Object.hasOwn(targets, event.key)) return;
-
-    event.preventDefault();
-    const nextIndex = targets[event.key];
-    selectWork(nextIndex);
-    tabs[nextIndex].focus();
+  panels.forEach((panel) => { panel.tabIndex = 0; });
+  tabList.hidden = false;
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => selectTab(index));
+    tab.addEventListener("keydown", (event) => {
+      const destinations = {
+        ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      };
+      if (!Object.hasOwn(destinations, event.key)) return;
+      event.preventDefault();
+      selectTab(destinations[event.key], true);
+    });
   });
 }
 
+const filters = document.querySelector(".filters");
+
 if (filters) {
   const buttons = Array.from(filters.querySelectorAll("button"));
-  const cards = Array.from(document.querySelectorAll(".work-card"));
+  const projects = Array.from(document.querySelectorAll(".work-row"));
   const status = document.querySelector("#filter-status");
   filters.hidden = false;
 
@@ -64,9 +48,9 @@ if (filters) {
 
     const category = button.dataset.filter;
     buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-    cards.forEach((card) => {
-      card.hidden = category !== "전체" && card.dataset.category !== category;
+    projects.forEach((project) => {
+      project.hidden = category !== "전체" && project.dataset.category !== category;
     });
-    status.textContent = `${category} 프로젝트 ${cards.filter((card) => !card.hidden).length}개`;
+    status.textContent = `${category} 프로젝트 ${projects.filter((project) => !project.hidden).length}개`;
   });
 }

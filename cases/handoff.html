@@ -3,59 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fc">
-  <meta name="description" content="유승원 개발 포트폴리오. AI 서비스, 컴퓨터비전, 웹 운영과 자동화의 구현·검증 사례.">
+  <meta name="theme-color" content="#171229">
+  <meta name="description" content="업무 인계 전후의 요구사항을 한 화면에서 비교하는 협업 도구입니다.">
   <title>기획·개발 협업 작업공간 · 유승원</title>
   <link rel="icon" href="../assets/icon.png" type="image/png">
   <link rel="preload" href="../assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=1b7ae6e39a">
-  <script src="../portfolio.js?v=31310165e7" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=e2e911576a">
+  <script src="../portfolio.js?v=be6574348b" defer></script>
 </head>
-<body>
+<body class="detail-page">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="../index.html"><span>SW</span>유승원</a>
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">SW</span>유승원</a>
       <nav aria-label="주 메뉴">
         <a href="../index.html#projects">프로젝트</a>
         <a href="../index.html#skills">기술</a>
         <a href="../index.html#profile">프로필</a>
         <a href="../index.html#contact">연락처</a>
       </nav>
+      <a class="header-github" href="https://github.com/Seung-Won-Yu">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
     </div>
   </header>
   <main id="main">
-      <article class="case wrap">
+      <article class="case case-handoff">
         <header class="case-head">
-          <a class="back-link" href="../index.html#projects">프로젝트 목록</a>
-          <p class="eyebrow">웹·자동화 · 개인 개발 · 사내 사용</p>
-          <h1>기획·개발 협업 작업공간</h1>
-          <p class="case-summary">업무 인계 전후의 요구사항을 한 화면에서 비교하는 협업 도구입니다.</p>
+          <div class="wrap">
+            <a class="back-link" href="../index.html#all-projects"><span aria-hidden="true">←</span> 프로젝트 목록</a>
+            <div class="case-heading">
+              <div><p class="project-meta">웹·자동화</p><h1>기획·개발 협업 작업공간</h1><p class="case-summary">업무 인계 전후의 요구사항을 한 화면에서 비교하는 협업 도구입니다.</p></div>
+
+      <dl class="case-facts">
+        <div><dt>기간</dt><dd>최근 작업 · 2026.12</dd></div>
+        <div><dt>구분</dt><dd>개인 개발 · 사내 사용</dd></div>
+        <div class="fact-role"><dt>담당 역할</dt><dd>요구사항 인계 기록, 변경 비교, 담당자 알림을 설계하고 구현했습니다.</dd></div>
+      </dl>
+      <div class="case-stack"><p>사용 기술</p><ul class="tags" aria-label="사용 기술"><li>React</li><li>TypeScript</li><li>Express</li><li>SQLite</li></ul></div>
+
+            </div>
+          </div>
         </header>
-
-
-        <dl class="facts">
-          <div><dt>기간</dt><dd>최근 작업 · 2026.12</dd></div>
-          <div><dt>담당 역할</dt><dd>요구사항 인계 기록, 변경 비교, 담당자 알림을 설계하고 구현했습니다.</dd></div>
-          <div><dt>사용 기술</dt><dd><ul class="tags"><li>React</li><li>TypeScript</li><li>Express</li><li>SQLite</li></ul></dd></div>
-        </dl>
-
-          <div class="case-grid">
-            <div class="evidence-column"><figure class="evidence handoff"><div class="media"><div class="diagram comparison">
-          <div><strong>인계 당시</strong><p>문서와 화면 위치<br>완료 조건</p></div>
-          <div><strong>변경 후</strong><p>최신 연결 자료<br>수정된 완료 조건</p></div>
-          <p>조건 변경 감지 · 담당자 알림 · 해소 시 검토 목록에서 제외</p>
+        <div class="wrap case-content">
+          <div class="case-evidence"><figure class="evidence evidence-handoff"><div class="evidence-media"><div class="concept-comparison">
+          <div><strong>인계 당시</strong><p>원래 연결 문서</p><p>기존 완료 조건</p></div>
+          <div><strong>변경 후</strong><p>최신 연결 문서</p><p>수정된 완료 조건</p></div>
+          <p>조건 변경 감지 <span aria-hidden="true">→</span> 담당자 알림 <span aria-hidden="true">→</span> 검토 완료</p>
         </div></div><figcaption>인계 시점과 현재 요구사항을 비교하는 기능 개념도</figcaption></figure></div>
-            <div class="case-story"><section><h2>해결할 문제</h2><p>인계한 후 문서나 완료 조건이 바뀌면, 개발자가 처음 받은 조건과 최신 조건을 따로 찾아야 했습니다.</p></section><section><h2>직접 구현</h2><p>인계 시점의 문서·화면 위치·완료 조건을 저장하고, 현재 값과 나란히 볼 수 있게 했습니다. 변경된 티켓은 담당자에게 알리고, 해소되면 검토 목록에서 제외했습니다.</p></section><section><h2>검증</h2><p>변경 알림과 검토 목록 제외를 확인했습니다. 티켓 상세에서 목록으로 돌아왔을 때 원래 탐색 위치가 복원되는지도 점검했습니다.</p></section></div>
+          <div class="case-body">
+            <nav class="case-index" aria-label="사례 목차">
+              <a href="#problem">문제</a><a href="#implementation">구현과 판단</a><a href="#verification">검증</a>
+            </nav>
+
+      <div class="case-writing">
+        <section id="problem" aria-labelledby="problem-title">
+          <p class="story-kicker">문제</p>
+          <h2 id="problem-title">업무 인계가 끝난 뒤 어떤 조건이 바뀌었는지 알기 어려웠습니다</h2>
+          <p>기획에서 개발로 업무를 넘긴 뒤 문서 링크나 완료 조건이 바뀌면, 작업자는 처음 받은 내용과 현재 기준을 여러 곳에서 찾아 대조해야 했습니다. 개인적으로 만든 도구를 사내 업무 인계에 사용했습니다.</p>
+        </section>
+        <section id="implementation" aria-labelledby="implementation-title">
+          <p class="story-kicker">구현과 판단</p>
+          <h2 id="implementation-title">인계 당시의 기준을 남기고 이후 변경점을 비교했습니다</h2>
+          <ol class="steps"><li><h3>인계 시점 기록</h3><p>최초 인계의 문서, 화면 위치, 완료 조건을 기록했습니다. 티켓에서 당시 내용과 현재 내용을 나란히 볼 수 있게 했습니다.</p></li><li><h3>변경된 항목만 검토</h3><p>조건이 달라진 티켓의 담당자에게 알리고, 변경을 확인해 해소하면 검토 목록에서 제외하도록 구성했습니다.</p></li><li><h3>목록으로 돌아갈 때 위치 복원</h3><p>티켓을 열어 변경점을 확인한 다음 목록으로 돌아가도 이전에 보던 위치에서 탐색을 이어갈 수 있게 했습니다.</p></li></ol>
+        </section>
+        <section id="verification" aria-labelledby="verification-title">
+          <p class="story-kicker">검증</p>
+          <h2 id="verification-title">변경 확인부터 검토 완료까지 실제 탐색 순서로 점검했습니다</h2>
+
+          <ul class="checks"><li><h3>변경 알림과 검토 완료</h3><p>인계 후 조건을 바꿨을 때 담당자에게 알림이 가고, 처리 후 검토 목록에서 제외되는지 확인했습니다.</p></li><li><h3>목록 위치 복원</h3><p>목록에서 티켓을 연 뒤 뒤로 돌아와 이전 탐색 위치가 복원되는지 확인했습니다.</p></li></ul>
+        </section>
+      </div>
+
           </div>
 
-        <nav class="case-nav" aria-label="프로젝트 탐색"><a href="../index.html#projects">전체 프로젝트</a><a href="education.html"><span>다음 프로젝트</span><strong>교육기관 웹사이트 운영 기능</strong></a></nav>
+          <nav class="case-nav" aria-label="프로젝트 탐색"><a href="../index.html#all-projects"><span aria-hidden="true">←</span> 전체 프로젝트</a><a href="education.html"><span>다음 프로젝트</span><strong>교육기관 웹사이트 운영 기능 <span class="arrow" aria-hidden="true">↗</span></strong></a></nav>
+        </div>
       </article>
     </main>
   <footer class="site-footer" id="contact">
     <div class="wrap footer-row">
-      <div><h2>연락처</h2><p>유승원 · AI 서비스와 컴퓨터비전 개발</p></div>
-      <div class="contact-links"><a href="https://github.com/Seung-Won-Yu">GitHub 프로필</a></div>
+      <div><h2>유승원</h2><p>AI 서비스 · 컴퓨터비전 개발</p></div>
+      <div class="footer-links">
+        <a href="../index.html#projects">프로젝트</a>
+        <a href="https://github.com/Seung-Won-Yu">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </footer>
 </body>
