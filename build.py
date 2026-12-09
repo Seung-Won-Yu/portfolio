@@ -14,6 +14,7 @@ SCRIPT_VERSION = sha256((ROOT / "portfolio.js").read_bytes()).hexdigest()[:10]
 def page(title, content, *, detail=False):
     base = "../" if detail else ""
     home = f"{base}index.html"
+    nav_home = home if detail else ""
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -33,10 +34,10 @@ def page(title, content, *, detail=False):
     <div class="wrap header-row">
       <a class="brand" href="{home}"><span>SW</span>유승원</a>
       <nav aria-label="주 메뉴">
-        <a href="{home}#projects">프로젝트</a>
-        <a href="{home}#skills">기술</a>
-        <a href="{home}#profile">프로필</a>
-        <a href="{home}#contact">연락처</a>
+        <a href="{nav_home}#projects">프로젝트</a>
+        <a href="{nav_home}#skills">기술</a>
+        <a href="{nav_home}#profile">프로필</a>
+        <a href="{nav_home}#contact">연락처</a>
       </nav>
     </div>
   </header>
