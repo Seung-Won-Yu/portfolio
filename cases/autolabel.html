@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="유승원 개발 포트폴리오. AI 서비스, 컴퓨터비전, 웹 운영과 자동화의 구현·검증 사례.">
+  <title>AutoLabel 이미지 라벨링 · 유승원</title>
+  <link rel="icon" href="../assets/icon.png" type="image/png">
+  <link rel="preload" href="../assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../portfolio.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../index.html"><span>SW</span>유승원</a>
+      <nav aria-label="주 메뉴">
+        <a href="../index.html#projects">프로젝트</a>
+        <a href="../index.html#profile">프로필</a>
+        <a href="../index.html#contact">연락처</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+      <article class="case wrap evaluation-case">
+        <header class="case-head">
+          <a class="back-link" href="../index.html#projects">프로젝트 목록</a>
+          <p class="eyebrow">컴퓨터비전 · 개인 프로젝트</p>
+          <h1>AutoLabel 이미지 라벨링</h1>
+          <p class="case-summary">이미지 속 객체 후보를 검수하고 검출 모델을 학습하는 도구입니다.</p>
+        </header>
+
+          <div class="case-spotlight">
+            <figure class="evidence autolabel"><div class="media"><img src="../assets/autolabel.jpg" alt="AutoLabel 라벨 검수 공개 데모" width="646" height="447" loading="lazy" decoding="async"></div><figcaption>객체 후보와 라벨 검수 상태를 보여주는 공개 데모</figcaption></figure>
+            <aside class="result" aria-label="평가 결과와 담당 범위"><div class="metric"><strong>0.571</strong><span>mAP@0.50</span><small>DeepPCB 보류 이미지 자체 평가</small><dl><div><dt>학습 이미지</dt><dd>42장</dd></div><div><dt>보류 이미지</dt><dd>10장</dd></div><div><dt>정답 객체</dt><dd>81개</dd></div></dl></div>
+        <dl class="facts">
+          <div><dt>기간</dt><dd>2026.07 – 2026.08</dd></div>
+          <div><dt>담당 역할</dt><dd>객체 후보 생성, 검수 화면, 데이터 내보내기, YOLO 학습과 평가를 연결했습니다.</dd></div>
+          <div><dt>사용 기술</dt><dd><ul class="tags"><li>Python</li><li>Grounding DINO</li><li>SAM</li><li>YOLO</li></ul></dd></div>
+        </dl>
+    <div class="actions case-links"><a class="button secondary" href="https://seung-won-yu.github.io/autolabel/">공개 데모</a><a class="button secondary" href="https://github.com/Seung-Won-Yu/autolabel">저장소</a></div></aside>
+          </div>
+          <div class="case-story case-story-columns"><section><h2>해결할 문제</h2><p>범용 모델은 PCB 미세 결함을 놓칠 수 있었습니다. 잘못된 후보가 그대로 승인되면 이후 모델 학습에도 반영됩니다.</p></section><section><h2>직접 구현</h2><p>Grounding DINO와 SAM으로 초안을 제안하고, 검수자가 수정·승인한 기록을 COCO·YOLO 형식으로 내보내도록 구성했습니다. 범용 모델과 신뢰도가 보정되지 않은 모델의 예측은 자동 승인 대상에서 제외했습니다.</p></section><section><h2>검증</h2><p>사람이 승인한 이미지 42장으로 학습했습니다. 학습에 쓰지 않은 DeepPCB 이미지 10장과 정답 객체 81개를 비교한 자체 평가에서 mAP@0.50 0.571을 기록했습니다. 클래스별 성능이 떨어질 때 모델 교체를 막는 조건도 테스트했습니다.</p></section></div>
+
+        <nav class="case-nav" aria-label="프로젝트 탐색"><a href="../index.html#projects">전체 프로젝트</a><a href="character.html"><span>다음 프로젝트</span><strong>에스파·라이즈 캐릭터 대화</strong></a></nav>
+      </article>
+    </main>
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-row">
+      <div><h2>연락처</h2><p>유승원 · AI 서비스와 컴퓨터비전 개발</p></div>
+      <div class="contact-links"><a href="https://github.com/Seung-Won-Yu">GitHub 프로필</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="유승원 개발 포트폴리오. AI 서비스, 컴퓨터비전, 웹 운영과 자동화의 구현·검증 사례.">
+  <title>교육기관 웹사이트 운영 기능 · 유승원</title>
+  <link rel="icon" href="../assets/icon.png" type="image/png">
+  <link rel="preload" href="../assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../portfolio.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../index.html"><span>SW</span>유승원</a>
+      <nav aria-label="주 메뉴">
+        <a href="../index.html#projects">프로젝트</a>
+        <a href="../index.html#profile">프로필</a>
+        <a href="../index.html#contact">연락처</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+      <article class="case wrap">
+        <header class="case-head">
+          <a class="back-link" href="../index.html#projects">프로젝트 목록</a>
+          <p class="eyebrow">웹·자동화 · 이스트소프트 프리랜서 · 공개 준비 중</p>
+          <h1>교육기관 웹사이트 운영 기능</h1>
+          <p class="case-summary">교육기관 관리자가 게시물과 사용자 계정을 관리하는 웹사이트입니다.</p>
+        </header>
+
+
+        <dl class="facts">
+          <div><dt>기간</dt><dd>2026.10 시작 · 진행 중</dd></div>
+          <div><dt>담당 역할</dt><dd>검색 조건을 유지하는 게시물 탐색과 계정 제한·재발급 안내를 개발했습니다.</dd></div>
+          <div><dt>사용 기술</dt><dd><ul class="tags"><li>Java</li><li>Spring</li><li>MyBatis</li><li>PostgreSQL</li></ul></dd></div>
+        </dl>
+
+          <div class="case-grid">
+            <div class="evidence-column"><figure class="evidence education"><div class="media"><div class="diagram app-table">
+          <div><strong>게시물 목록</strong><span>검색어 · 공지</span></div>
+          <ul><li><span>20</span> 게시물 A</li><li><span>19</span> 게시물 B</li><li><span>18</span> 게시물 C</li></ul>
+          <p>첫 페이지 · 끝 페이지 · 표시 건수 변경 시 검색 조건 유지</p>
+        </div></div><figcaption>관리자 게시물 조회의 기능 개념도 · 예시 데이터</figcaption></figure></div>
+            <div class="case-story"><section><h2>해결할 문제</h2><p>여러 페이지를 오가며 게시물을 검색할 때 같은 조회 범위를 유지할 필요가 있었습니다. 계정이 막혔을 때는 기다리면 풀리는 제한과 관리자 조치가 필요한 잠김을 구분해야 했습니다.</p></section><section><h2>직접 구현</h2><p>첫·끝 페이지 이동과 10·20·50건 보기에도 검색 조건을 함께 전달했습니다. 계정 상태별로 자동 해제 여부와 임시 비밀번호 재발급 안내를 표시했습니다.</p></section><section><h2>검증</h2><p>조회 조건을 설정한 뒤 페이지와 건수를 바꿔 같은 범위가 유지되는지 확인했습니다. 반복 로그인 실패 후 제한 상태 표시와 제한 종료 후 복귀를 웹 테스트에 추가했습니다.</p></section></div>
+          </div>
+
+        <nav class="case-nav" aria-label="프로젝트 탐색"><a href="../index.html#projects">전체 프로젝트</a><a href="blog.html"><span>다음 프로젝트</span><strong>블로그 초안 제작 자동화</strong></a></nav>
+      </article>
+    </main>
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-row">
+      <div><h2>연락처</h2><p>유승원 · AI 서비스와 컴퓨터비전 개발</p></div>
+      <div class="contact-links"><a href="https://github.com/Seung-Won-Yu">GitHub 프로필</a></div>
+    </div>
+  </footer>
+</body>
+</html>

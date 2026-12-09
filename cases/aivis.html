@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="유승원 개발 포트폴리오. AI 서비스, 컴퓨터비전, 웹 운영과 자동화의 구현·검증 사례.">
+  <title>AIVIS 산업안전 통합 관제 · 유승원</title>
+  <link rel="icon" href="../assets/icon.png" type="image/png">
+  <link rel="preload" href="../assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../portfolio.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../index.html"><span>SW</span>유승원</a>
+      <nav aria-label="주 메뉴">
+        <a href="../index.html#projects">프로젝트</a>
+        <a href="../index.html#profile">프로필</a>
+        <a href="../index.html#contact">연락처</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+      <article class="case wrap">
+        <header class="case-head">
+          <a class="back-link" href="../index.html#projects">프로젝트 목록</a>
+          <p class="eyebrow">컴퓨터비전 · 인공지능사관학교 6기 · 4인 팀</p>
+          <h1>AIVIS 산업안전 통합 관제</h1>
+          <p class="case-summary">CCTV에서 감지한 위험을 작업자 정보와 함께 보여주는 관제 도구입니다.</p>
+        </header>
+
+
+        <dl class="facts">
+          <div><dt>기간</dt><dd>2025.10 – 2025.12</dd></div>
+          <div><dt>담당 역할</dt><dd>작업자 식별, 보호구 탐지 개선, 포즈 기반 낙상 판단과 통합 테스트를 담당했습니다.</dd></div>
+          <div><dt>사용 기술</dt><dd><ul class="tags"><li>Python</li><li>AdaFace</li><li>FAISS</li><li>YOLO</li><li>YOLO Pose</li></ul></dd></div>
+        </dl>
+
+          <div class="case-grid">
+            <div class="evidence-column"><figure class="evidence aivis"><div class="media"><img src="../assets/aivis-dashboard.jpg" alt="AIVIS 시연의 위험 이벤트와 안전 점수 대시보드" width="544" height="481" loading="lazy" decoding="async"></div><figcaption>개인 식별 정보를 제외한 팀 발표 화면 일부</figcaption></figure><div class="metric"><strong>30 FPS</strong><span>팀 시연 기록</span><small>2025년 최종 발표 데모 환경 기준</small></div></div>
+            <div class="case-story"><section><h2>해결할 문제</h2><p>위험 상황을 감지한 뒤 관제 담당자가 누가 어떤 위험에 노출됐는지 한 화면에서 확인할 수 있어야 했습니다.</p></section><section><h2>직접 구현</h2><p>얼굴 데이터를 수집·증강·정렬해 AdaFace와 FAISS로 등록 작업자를 식별했습니다. YOLO로 안전모·안전조끼 착용을 판별하고, 포즈 키포인트의 몸통 기울기와 검출 영역 비율로 낙상을 판단했습니다.</p></section><section><h2>검증</h2><p>팀과 카메라 영상을 입력해 작업자 정보와 보호구 미착용·낙상 결과가 관제 이벤트로 이어지는지 확인했습니다. 팀 최종 발표 기록은 데모 환경에서 30 FPS였습니다.</p></section><div class="actions case-links"><a class="button secondary" href="https://github.com/Ihan0316/AIVIS">팀 저장소</a></div></div>
+          </div>
+
+        <nav class="case-nav" aria-label="프로젝트 탐색"><a href="../index.html#projects">전체 프로젝트</a></nav>
+      </article>
+    </main>
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-row">
+      <div><h2>연락처</h2><p>유승원 · AI 서비스와 컴퓨터비전 개발</p></div>
+      <div class="contact-links"><a href="https://github.com/Seung-Won-Yu">GitHub 프로필</a></div>
+    </div>
+  </footer>
+</body>
+</html>
