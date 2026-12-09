@@ -13,3 +13,9 @@ python3 -m http.server 8000
 GitHub Pages는 `main` 브랜치의 루트를 게시합니다.
 
 한글 서체에는 SIL Open Font License의 [Pretendard](assets/fonts/OFL.txt)를 사용했습니다.
+
+## 화면 구성
+
+홈은 개발 분야, 대표 작업, 전체 프로젝트, 기술과 적용 사례 순으로 읽힙니다. 대표 작업은 역할과 검증 근거를 먼저 보여주고, 상세 사례에서 구현 과정과 공개 자료를 확인할 수 있습니다.
+
+글자 크기와 간격은 [Carbon의 타이포그래피](https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview) 및 [간격 기준](https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview)을 참고했습니다. 사이트에 맞춘 토큰은 `styles.css`에 있습니다. 대표 작업은 방향키로 바꿀 수 있고, 시스템에서 움직임 줄이기를 켠 경우 바로 전환됩니다.

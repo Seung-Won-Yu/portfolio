@@ -44,7 +44,7 @@
     "visual": "blog",
     "caption": "티스토리 공개 발행 사례",
     "metric": ["599", "개 테스트 통과", "2026.11.23 원고 검수 실행 1건"],
-    "links": [["발행 사례", "https://won0322.tistory.com/259"], ["검수 기록", "https://github.com/Seung-Won-Yu/blog-writing/blob/main/reports/editorial-runs/2026-11-23.md"], ["저장소", "https://github.com/Seung-Won-Yu/blog-writing"]]
+    "links": [["티스토리 블로그", "https://won0322.tistory.com/"], ["실제 발행 글", "https://won0322.tistory.com/259"], ["검수 기록", "https://github.com/Seung-Won-Yu/blog-writing/blob/main/reports/editorial-runs/2026-11-23.md"], ["저장소", "https://github.com/Seung-Won-Yu/blog-writing"]]
   },
   {
     "id": "autolabel",

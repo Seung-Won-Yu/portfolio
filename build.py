@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent
 PROJECTS = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
 GITHUB = "https://github.com/Seung-Won-Yu"
 STYLE_VERSION = sha256((ROOT / "styles.css").read_bytes()).hexdigest()[:10]
+SCRIPT_VERSION = sha256((ROOT / "portfolio.js").read_bytes()).hexdigest()[:10]
 
 
 def page(title, content, *, detail=False):
@@ -24,7 +25,7 @@ def page(title, content, *, detail=False):
   <link rel="icon" href="{base}assets/icon.png" type="image/png">
   <link rel="preload" href="{base}assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{base}styles.css?v={STYLE_VERSION}">
-  <script src="{base}portfolio.js" defer></script>
+  <script src="{base}portfolio.js?v={SCRIPT_VERSION}" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
@@ -33,6 +34,7 @@ def page(title, content, *, detail=False):
       <a class="brand" href="{home}"><span>SW</span>유승원</a>
       <nav aria-label="주 메뉴">
         <a href="{home}#projects">프로젝트</a>
+        <a href="{home}#skills">기술</a>
         <a href="{home}#profile">프로필</a>
         <a href="{home}#contact">연락처</a>
       </nav>
@@ -81,22 +83,27 @@ def showcase():
     panels = []
     for index, (project_id, short_title) in enumerate(titles):
         project = selected[project_id]
+        stack_label = "작업 방식" if project_id == "character" else "사용 기술"
         controls.append(
-            f'<button type="button" aria-pressed="{str(index == 0).lower()}" '
-            f'aria-controls="work-{project_id}" data-work="{project_id}">{escape(short_title)}</button>'
+            f'<button type="button" role="tab" id="tab-{project_id}" aria-selected="{str(index == 0).lower()}" '
+            f'tabindex="{0 if index == 0 else -1}" aria-controls="work-{project_id}">{escape(short_title)}</button>'
         )
         proof = ""
         if "metric" in project:
             value, label, context = map(escape, project["metric"])
             proof = f'<p class="stage-proof"><strong>{value}</strong> <span>{label}</span><small>{context}</small></p>'
         panels.append(f"""
-          <article class="showcase-panel" id="work-{project_id}" {"hidden" if index else ""}>
+          <article class="showcase-panel" id="work-{project_id}" role="tabpanel" aria-labelledby="tab-{project_id}" {"hidden" if index else ""}>
             {evidence(project, base="", eager=index == 0)}
             <div class="stage-copy">
-              <p class="stage-type">{escape(project["category"])}</p>
+              <p class="stage-type">{escape(project["category"])} · {escape(project["type"])}</p>
               <h3>{escape(project["title"])}</h3>
-              <p>{escape(project["role"])}</p>
+              <p class="stage-role"><strong>담당 역할</strong>{escape(project["role"])}</p>
               {proof}
+              <div class="stage-tools">
+                <p>{stack_label}</p>
+                <ul class="tags stage-tags" aria-label="{stack_label}">{tag_list(project["stack"])}</ul>
+              </div>
               <a href="cases/{project_id}.html" class="stage-link">구현과 검증 보기</a>
             </div>
           </article>
@@ -105,9 +112,51 @@ def showcase():
       <section class="showcase wrap" aria-labelledby="showcase-title">
         <div class="showcase-bar">
           <h2 id="showcase-title">대표 작업</h2>
-          <div class="showcase-controls" role="group" aria-label="대표 작업 선택" hidden>{''.join(controls)}</div>
+          <div class="showcase-controls" role="tablist" aria-label="대표 작업 선택" hidden>{''.join(controls)}</div>
         </div>
-        {''.join(panels)}
+        <div class="showcase-stage">{''.join(panels)}</div>
+      </section>
+    """
+
+
+def technical_skills():
+    areas = (
+        (
+            "컴퓨터비전",
+            "이미지 라벨 검수와 모델 학습을 연결하고, 실시간 영상의 작업자 식별·보호구·낙상 판단을 구현했습니다.",
+            ("Python", "Grounding DINO", "SAM", "YOLO", "YOLO Pose", "AdaFace", "FAISS"),
+            (("autolabel", "AutoLabel"), ("aivis", "AIVIS")),
+        ),
+        (
+            "웹 서비스 개발",
+            "관리자 목록과 계정 상태를 다루고, 인계 전후의 요구사항을 비교하는 도구를 개발했습니다.",
+            ("Java", "Spring", "MyBatis", "PostgreSQL", "React", "TypeScript", "Express", "SQLite"),
+            (("education", "교육기관 웹사이트"), ("handoff", "기획·개발 협업")),
+        ),
+        (
+            "업무 자동화와 검증",
+            "글감 수집부터 초안 검수까지 연결하고, 대화형 AI에서는 동일 입력으로 응답을 재검증했습니다.",
+            ("Python", "GitHub Actions", "Playwright", "응답 회귀 검증"),
+            (("blog", "블로그 초안 자동화"), ("character", "캐릭터 대화 QA")),
+        ),
+    )
+    cards = []
+    for title, intro, tools, examples in areas:
+        related = "".join(f'<a href="cases/{slug}.html">{escape(label)}</a>' for slug, label in examples)
+        cards.append(f"""
+          <article class="skill-card">
+            <h3>{escape(title)}</h3>
+            <p>{escape(intro)}</p>
+            <ul class="tags" aria-label="기술 및 검증 방법">{tag_list(tools)}</ul>
+            <div class="skill-links">{related}</div>
+          </article>
+        """)
+    return f"""
+      <section class="section skill-section" id="skills" aria-labelledby="skills-title">
+        <div class="wrap">
+          <div class="section-head"><div><h2 id="skills-title">기술과 적용 사례</h2><p>프로젝트에서 사용한 기술을 맡은 일과 연결했습니다.</p></div></div>
+          <div class="skill-grid">{''.join(cards)}</div>
+        </div>
       </section>
     """
 
@@ -142,6 +191,7 @@ def homepage():
         <p class="sr-only" id="filter-status" aria-live="polite"></p>
         <ul class="work-list">{cases}</ul>
       </section>
+      {technical_skills()}
       <section class="section profile-section" id="profile" aria-labelledby="profile-title">
         <div class="wrap profile-grid">
           <figure class="profile-photo">{photo}</figure>
