@@ -11,13 +11,26 @@ GITHUB = "https://github.com/Seung-Won-Yu"
 STYLE_VERSION = sha256((ROOT / "styles.css").read_bytes()).hexdigest()[:10]
 SCRIPT_VERSION = sha256((ROOT / "portfolio.js").read_bytes()).hexdigest()[:10]
 ARROW = '<span class="arrow" aria-hidden="true">↗</span>'
+PUBLIC_ACTIONS = {
+    "공개 데모": "공개 데모",
+    "발행 준비 도구": "발행 준비 도구",
+    "저장소": "GitHub 코드",
+    "팀 저장소": "팀 GitHub",
+    "대표 발행 사례": "발행 글",
+}
 
 
-def page(title, description, content, *, detail=False):
-    base = "../" if detail else ""
-    home = f"{base}index.html"
-    nav_home = home if detail else ""
-    body_class = "detail-page" if detail else "home-page"
+def page(title, description, content, *, current):
+    base = "../" if current == "case" else ""
+    body_class = "detail-page" if base else f"overview-page {current}-page"
+    menu = []
+    for section, path, label in (
+        ("profile", "index.html", "프로필"),
+        ("skills", "skills.html", "기술 스택"),
+        ("projects", "projects.html", "프로젝트"),
+    ):
+        active = ' aria-current="page"' if current == section else ""
+        menu.append(f'<a href="{base}{path}"{active}>{label}</a>')
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -35,12 +48,10 @@ def page(title, description, content, *, detail=False):
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="{home}"><span class="brand-mark" aria-hidden="true">SW</span>유승원</a>
+      <a class="brand" href="{base}index.html"><img class="brand-mark" src="{base}assets/icon.png" alt="" width="34" height="34">유승원</a>
       <nav aria-label="주 메뉴">
-        <a href="{nav_home}#projects">프로젝트</a>
-        <a href="{nav_home}#skills">기술</a>
-        <a href="{nav_home}#profile">프로필</a>
-        <a href="{nav_home}#contact">연락처</a>
+        {' '.join(menu)}
+        <a href="#contact">연락처</a>
       </nav>
       <a class="header-github" href="{GITHUB}">GitHub {ARROW}</a>
     </div>
@@ -48,10 +59,9 @@ def page(title, description, content, *, detail=False):
   <main id="main">{content}</main>
   <footer class="site-footer" id="contact">
     <div class="wrap footer-row">
-      <div><h2>유승원</h2><p>AI 서비스 · 컴퓨터비전 개발</p></div>
+      <p class="footer-name">유승원</p>
       <div class="footer-links">
-        <a href="{nav_home}#projects">프로젝트</a>
-        <a href="{GITHUB}">GitHub {ARROW}</a>
+        <a href="{GITHUB}">GitHub 프로필 {ARROW}</a>
       </div>
     </div>
   </footer>
@@ -83,6 +93,18 @@ def metric_summary(project):
     </div>"""
 
 
+def public_actions(project):
+    links = []
+    for label, url in project.get("links", []):
+        if label in PUBLIC_ACTIONS:
+            action = PUBLIC_ACTIONS[label]
+            description = escape(f'{project["title"]} {action}')
+            links.append(
+                f'<a class="public-link" href="{escape(url)}" aria-label="{description}">{escape(action)} {ARROW}</a>'
+            )
+    return "".join(links)
+
+
 def sample_list(project):
     samples = project.get("evaluation_samples")
     if not samples:
@@ -91,18 +113,6 @@ def sample_list(project):
         f'<div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>'
         for label, value in samples
     ) + "</dl>"
-
-
-def hero():
-    return """
-      <section class="wrap intro-grid" aria-labelledby="headline">
-        <div>
-          <h1 id="headline">유승원</h1>
-          <p class="intro-role">AI 서비스 · 컴퓨터비전 개발자</p>
-        </div>
-        <p class="intro-copy">에스파·라이즈 캐릭터의 응답 품질을 검증하고, 이미지 라벨링과 CCTV 산업안전 관제 기능을 개발했습니다.</p>
-      </section>
-    """
 
 
 def evidence(project, *, base="../", eager=False):
@@ -171,7 +181,10 @@ def featured_projects():
               <p class="feature-summary">{escape(project["summary"])}</p>
               <p class="feature-role"><strong>내 역할</strong>{escape(project["role"])}</p>
               {proof}
-              <a class="feature-link" href="cases/{project_id}.html" aria-label="{escape(project['title'])} 상세 보기">구현과 검증 보기 {ARROW}</a>
+              <div class="feature-actions">
+                <a class="feature-link" href="cases/{project_id}.html" aria-label="{escape(project['title'])} 구현과 검증 보기">구현과 검증 보기 <span aria-hidden="true">→</span></a>
+                {public_actions(project)}
+              </div>
             </div>
           </article>""")
     return f"""
@@ -189,14 +202,17 @@ def featured_projects():
 def archive():
     rows = []
     for project in PROJECTS:
+        links = public_actions(project)
+        actions = f'<div class="archive-actions">{links}</div>' if links else ""
         rows.append(f"""
           <li class="work-row" data-category="{escape(project['category'])}">
-            <a href="cases/{project['id']}.html">
+            <a class="work-detail" href="cases/{project['id']}.html">
               <span class="work-period">{escape(project["period"])}</span>
               <div><h3>{escape(project['title'])}</h3><p>{escape(project['summary'])}</p></div>
               <span class="work-category">{escape(project['category'])}</span>
               {ARROW}
             </a>
+            {actions}
           </li>""")
     filters = "".join(
         f'<button type="button" aria-pressed="{str(label == "전체").lower()}" data-filter="{label}">{label}</button>'
@@ -221,45 +237,58 @@ def technical_skills():
         ("컴퓨터비전", "객체 후보 생성, 라벨 검수, 검출 모델 평가, CCTV 위험 탐지를 구현했습니다.",
          ("Python", "Grounding DINO", "SAM", "YOLO", "YOLO Pose", "AdaFace", "FAISS"),
          (("autolabel", "AutoLabel"), ("aivis", "AIVIS"))),
-        ("웹 서비스 개발", "운영자용 검색·페이지 이동과 상태별 안내를 개발하고, 인계 전후의 변경점을 비교했습니다.",
-         ("Java", "Spring", "MyBatis", "PostgreSQL", "React", "TypeScript", "Express", "SQLite"),
-         (("education", "교육기관 웹사이트"), ("handoff", "기획·개발 협업 도구"))),
-        ("자동화·AI 품질", "정기 수집과 원고 검수를 연결하고, 같은 질문을 재입력해 캐릭터 응답의 수정 여부를 확인했습니다.",
+        ("AI 서비스·자동화", "캐릭터별 프롬프트와 보이스를 설계하고 같은 질문으로 응답을 재검증했습니다. 블로그에서는 글감 수집과 원고 검수를 연결했습니다.",
          ("Python", "GitHub Actions", "Playwright", "응답 회귀 검증"),
-         (("blog", "블로그 초안 자동화"), ("character", "캐릭터 대화 QA"))),
+         (("character", "캐릭터 대화 QA"), ("blog", "블로그 초안 자동화"))),
+        ("웹 서비스 개발", "FastAPI·React로 라벨 검수 화면을 연결했습니다. Spring·MyBatis로 관리자 조회와 상태별 안내를 개발하고, 협업 도구에서 인계 전후 변경점을 보여줬습니다.",
+         ("FastAPI", "React", "Java", "Spring", "MyBatis", "PostgreSQL", "TypeScript", "Express", "SQLite"),
+         (("autolabel", "AutoLabel 검수 화면"), ("education", "교육기관 웹사이트"), ("handoff", "기획·개발 협업 도구"))),
     )
     rows = []
     for title, intro, tools, examples in areas:
         related = "".join(f'<a href="cases/{slug}.html">{escape(label)} {ARROW}</a>' for slug, label in examples)
         rows.append(f"""
           <article class="skill-row">
-            <h3>{escape(title)}</h3>
+            <h2>{escape(title)}</h2>
             <div><p>{escape(intro)}</p>{tags(tools, "기술과 검증 방법")}</div>
             <div class="skill-links">{related}</div>
           </article>""")
     return f"""
-      <section class="section wrap" id="skills" aria-labelledby="skills-title">
-        <header class="section-head"><h2 id="skills-title">기술과 적용 사례</h2></header>
+      <section class="wrap skills-content" aria-labelledby="skills-title">
+        <header class="overview-heading">
+          <h1 id="skills-title">기술 스택</h1>
+          <p>어떤 기술로 무엇을 구현했는지, 실제 적용 사례와 연결했습니다.</p>
+        </header>
         <div class="skill-rows">{''.join(rows)}</div>
+        <nav class="page-steps" aria-label="포트폴리오 페이지 이동">
+          <a class="text-link" href="index.html"><span aria-hidden="true">←</span> 프로필</a>
+          <a class="next-page" href="projects.html">프로젝트 보기 <span aria-hidden="true">→</span></a>
+        </nav>
       </section>
     """
 
 
 def profile():
-    photo = img("", "profile", "유승원 프로필 사진", 1086, 1448)
+    photo = img("", "profile", "유승원 프로필 사진", 1086, 1448, eager=True)
     return f"""
-      <section class="section profile-section" id="profile" aria-labelledby="profile-title">
-        <div class="wrap profile-grid">
-          <figure class="profile-photo">{photo}</figure>
-          <div class="profile-copy">
-            <p class="project-meta">프로필</p>
-            <h2 id="profile-title">유승원</h2>
-            <p>이스트소프트에서 AI 캐릭터의 프롬프트·보이스·응답 QA를 맡았고, 현재 교육기관 웹사이트 운영 기능을 개발하고 있습니다. 인공지능사관학교 팀 프로젝트에서는 영상 속 작업자 식별과 보호구·낙상 판단을 담당했습니다.</p>
-            <dl>
-              <div><dt>실무</dt><dd>이스트소프트 · AI 캐릭터 대화 및 웹 운영 기능</dd></div>
-              <div><dt>교육</dt><dd>인공지능사관학교 6기 컴퓨터비전 과정</dd></div>
-              <div><dt>수상</dt><dd><strong>대상(광주광역시장상)</strong><br>인공지능사관학교 6기 성과발표회 및 수료식 · 2025.12</dd></div>
-            </dl>
+      <section class="wrap profile-cover" id="profile" aria-labelledby="profile-title">
+        <div class="profile-identity">
+          <h1 id="profile-title">유승원</h1>
+          <p class="profile-role">AI 서비스 · 컴퓨터비전 개발자</p>
+        </div>
+        <figure class="profile-photo">{photo}</figure>
+        <div class="profile-intro">
+          <div class="profile-story">
+            <p>이스트소프트에서 에스파·라이즈 캐릭터의 프롬프트·보이스 설계와 응답 QA를 맡았고, 현재는 교육기관 웹사이트의 운영 기능을 개발하고 있습니다.</p>
+            <p>인공지능사관학교 팀 프로젝트에서는 작업자 식별과 보호구·낙상 판단을 맡았습니다. 개인 프로젝트 AutoLabel에서는 이미지 라벨 검수부터 YOLO 학습과 평가까지 연결했습니다.</p>
+          </div>
+          <div class="profile-award">
+            <strong>대상(광주광역시장상)</strong>
+            <p>인공지능사관학교 6기 성과발표회 및 수료식 <span aria-hidden="true">·</span> <time datetime="2025-12">2025.12</time></p>
+          </div>
+          <div class="profile-actions">
+            <a class="next-page" href="skills.html">기술 스택 보기 <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="projects.html">프로젝트 바로 보기</a>
           </div>
         </div>
       </section>
@@ -267,9 +296,24 @@ def profile():
 
 
 def homepage():
-    description = "유승원 개발 포트폴리오. AI 캐릭터 응답 QA, 컴퓨터비전, 웹 서비스와 업무 자동화 프로젝트의 구현·검증 기록."
-    return page("유승원 · AI 서비스와 컴퓨터비전 개발", description,
-                hero() + featured_projects() + archive() + technical_skills() + profile())
+    description = "유승원 프로필. AI 서비스와 컴퓨터비전 개발 경험, 인공지능사관학교 수상 이력."
+    return page("유승원 · AI 서비스와 컴퓨터비전 개발", description, profile(), current="profile")
+
+
+def skills_page():
+    description = "유승원이 컴퓨터비전, 웹 서비스, 자동화와 AI 품질 검증에 적용한 기술."
+    return page("기술 스택 · 유승원", description, technical_skills(), current="skills")
+
+
+def projects_page():
+    description = "유승원의 개발 프로젝트. 서비스 화면, 담당 역할, 구현과 검증 사례."
+    header = """
+      <header class="wrap overview-heading">
+        <h1>프로젝트</h1>
+        <p>직접 맡은 역할과 구현을 확인한 방법을 정리했습니다.</p>
+      </header>
+    """
+    return page("프로젝트 · 유승원", description, header + featured_projects() + archive(), current="projects")
 
 
 def case_facts(project):
@@ -318,6 +362,8 @@ def case_story(project):
 
 def case_page(project, following):
     title = escape(project["title"])
+    top_actions = public_actions(project)
+    case_actions = f'<div class="case-actions">{top_actions}</div>' if top_actions else ""
     sources = "".join(
         f'<li><a href="{escape(url)}">{escape(label)} {ARROW}</a></li>'
         for label, url in project.get("links", [])
@@ -331,9 +377,13 @@ def case_page(project, following):
       <article class="case case-{project['id']}">
         <header class="case-head">
           <div class="wrap">
-            <a class="back-link" href="../index.html#all-projects"><span aria-hidden="true">←</span> 프로젝트 목록</a>
+            <a class="back-link" href="../projects.html#all-projects"><span aria-hidden="true">←</span> 프로젝트 목록</a>
             <div class="case-heading">
-              <div><p class="project-meta">{escape(project["category"])}</p><h1>{title}</h1><p class="case-summary">{escape(project["summary"])}</p></div>
+              <div>
+                <p class="project-meta">{escape(project["category"])}</p><h1>{title}</h1>
+                <p class="case-summary">{escape(project["summary"])}</p>
+                {case_actions}
+              </div>
               {case_facts(project)}
             </div>
           </div>
@@ -347,10 +397,10 @@ def case_page(project, following):
             {case_story(project)}
           </div>
           {source_section}
-          <nav class="case-nav" aria-label="프로젝트 탐색"><a href="../index.html#all-projects"><span aria-hidden="true">←</span> 전체 프로젝트</a>{next_link}</nav>
+          <nav class="case-nav" aria-label="프로젝트 탐색"><a href="../projects.html#all-projects"><span aria-hidden="true">←</span> 전체 프로젝트</a>{next_link}</nav>
         </div>
       </article>
-    """, detail=True)
+    """, current="case")
 
 
 def write_page(path, markup):
@@ -361,6 +411,8 @@ def main():
     cases = ROOT / "cases"
     cases.mkdir(exist_ok=True)
     write_page(ROOT / "index.html", homepage())
+    write_page(ROOT / "skills.html", skills_page())
+    write_page(ROOT / "projects.html", projects_page())
     for i, project in enumerate(PROJECTS):
         following = PROJECTS[i + 1] if i + 1 < len(PROJECTS) else None
         write_page(cases / f'{project["id"]}.html', case_page(project, following))

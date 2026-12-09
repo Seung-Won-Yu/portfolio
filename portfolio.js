@@ -1,3 +1,13 @@
+if (document.body.classList.contains("profile-page")) {
+  const movedSections = {
+    "#skills": "skills.html",
+    "#projects": "projects.html",
+    "#all-projects": "projects.html#all-projects",
+  };
+  const destination = movedSections[location.hash];
+  if (destination) location.replace(destination);
+}
+
 const tabList = document.querySelector(".project-tabs");
 
 if (tabList) {
