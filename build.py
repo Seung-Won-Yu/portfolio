@@ -172,18 +172,20 @@ def pcb_preview():
 
 def featured_projects():
     selections = (
-        ("autolabel", "AutoLabel", "PCB 결함 라벨링", "vision"),
-        ("character", "에스파·라이즈", "AI 대화 품질 검증", "voice"),
-        ("aivis", "AIVIS", "CCTV 안전 관제", "safety"),
+        ("autolabel", "AutoLabel", "PCB 결함 라벨링", "vision", ("Grounding DINO", "SAM", "YOLO")),
+        ("character", "에스파·라이즈", "AI 대화 품질 검증", "voice", ("프롬프트 설계", "보이스 제작", "응답 QA")),
+        ("aivis", "AIVIS", "CCTV 안전 관제", "safety", ("AdaFace", "FAISS", "YOLO", "YOLO Pose")),
     )
     tabs = []
     previews = []
-    for project_id, name, description, icon in selections:
+    for project_id, name, description, icon, tools in selections:
         project = PROJECT_BY_ID[project_id]
         visual = pcb_preview() if project_id == "autolabel" else evidence(project, base="")
-        proof = metric_summary(project) if "metric" in project else (
-            f'<div class="feature-check"><strong>동일 질문 재검증</strong><p>{escape(project["highlight"])}</p></div>'
-        )
+        result = escape(project["archive_evidence"])
+        if "metric" in project:
+            value, label, condition = map(escape, project["metric"])
+            result = f'<strong>{value} {label}</strong> <span class="feature-condition">{condition}</span>'
+        tools_label = "작업 방식" if project_id == "character" else "주요 기술"
         tabs.append(f"""
           <button type="button" class="project-tab tone-{project_id}" id="tab-{project_id}" aria-controls="preview-{project_id}"
                   aria-labelledby="tab-name-{project_id}" aria-describedby="tab-description-{project_id}">
@@ -192,26 +194,30 @@ def featured_projects():
           </button>""")
         previews.append(f"""
           <article class="feature tone-{project_id}" id="preview-{project_id}" aria-labelledby="featured-{project_id}">
-            {visual}
             <div class="feature-copy">
               <p class="project-meta">{escape(project["type"])} <span>{escape(project["period"])}</span></p>
-              <h3 id="featured-{project_id}">{escape(project["title"])}</h3>
+              <h2 id="featured-{project_id}">{escape(project["title"])}</h2>
               <p class="feature-summary">{escape(project["summary"])}</p>
-              <p class="feature-role"><strong>내 역할</strong>{escape(project["role"])}</p>
-              <div class="feature-proof">{proof}</div>
+              <dl class="feature-facts">
+                <div><dt>해결할 문제</dt><dd>{escape(project["challenge"])}</dd></div>
+                <div><dt>내 역할</dt><dd>{escape(project["role"])}</dd></div>
+                <div class="feature-result"><dt>검증 결과</dt><dd>{result}</dd></div>
+                <div><dt>{tools_label}</dt><dd>{escape(" · ".join(tools))}</dd></div>
+              </dl>
               <div class="feature-actions">
-                <a class="feature-link" href="{page_href(f'cases/{project_id}.html')}" aria-label="{escape(project['title'])} 구현과 검증 보기">구현과 검증 보기 <span aria-hidden="true">→</span></a>
+                <a class="feature-link" href="{page_href(f'cases/{project_id}.html')}" aria-label="{escape(project['title'])} 상세 보기">상세 보기 <span aria-hidden="true">→</span></a>
                 {public_actions(project)}
               </div>
             </div>
+            {visual}
           </article>""")
     return f"""
       <section class="wrap featured" id="projects" aria-labelledby="featured-title">
         <header class="feature-header">
-          <h2 id="featured-title">대표 프로젝트</h2>
-          <a class="text-link" href="#all-projects">전체 프로젝트 <span aria-hidden="true">↓</span></a>
+          <h1 id="featured-title">프로젝트</h1>
+          <a class="text-link" href="#all-projects">전체 {len(PROJECTS)}개 보기 <span aria-hidden="true">↓</span></a>
         </header>
-        <div class="project-tabs" role="tablist" aria-labelledby="featured-title" hidden>{''.join(tabs)}</div>
+        <div class="project-tabs" role="tablist" aria-label="대표 프로젝트 선택" hidden>{''.join(tabs)}</div>
         <div class="project-previews">{''.join(previews)}</div>
       </section>
     """
@@ -360,13 +366,7 @@ def skills_page():
 
 def projects_page():
     description = "유승원의 개발 프로젝트. 서비스 화면, 담당 역할, 구현과 검증 사례."
-    header = """
-      <header class="wrap overview-heading">
-        <h1>프로젝트</h1>
-        <p>직접 맡은 역할과 구현을 확인한 방법을 정리했습니다.</p>
-      </header>
-    """
-    return page("프로젝트 · 유승원", description, header + featured_projects() + archive(), current="projects")
+    return page("프로젝트 · 유승원", description, featured_projects() + archive(), current="projects")
 
 
 def case_facts(project):
