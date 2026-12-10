@@ -306,8 +306,8 @@ def profile():
         <figure class="profile-photo"><div>{photo}</div></figure>
         <div class="profile-intro">
           <div class="profile-story">
-            <p class="profile-lead">AI가 찾은 결과를 사람이 확인할 수 있게 만듭니다.</p>
-            <p>기판의 결함 후보를 사람이 검수하고, 그 결과로 모델을 다시 학습시키는 도구를 만들었습니다. 지금은 교육기관 웹사이트에서 운영자가 쓰는 검색과 계정 관리 기능을 개발하고 있습니다.</p>
+            <p class="profile-lead">작은 불편을 그냥 지나치지 않는 사람입니다.</p>
+            <p>반복되는 일이 있으면 조금 더 편한 방법을 찾아봅니다. 떠오른 아이디어를 직접 만들어 써보는 걸 좋아합니다.</p>
           </div>
           <div class="profile-actions">
             <a class="next-page" href="{page_href("projects.html")}">대표 프로젝트 보기 <span aria-hidden="true">→</span></a>
