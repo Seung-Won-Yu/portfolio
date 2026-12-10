@@ -8,16 +8,16 @@
   <title>기술 스택 · 유승원</title>
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=dd4145c520">
+  <link rel="stylesheet" href="styles.css?v=10126ca77c">
   <script src="portfolio.js?v=02838f08b0" defer></script>
 </head>
-<body class="overview-page skills-page" data-page-version="af78e613a1">
+<body class="overview-page skills-page" data-page-version="d34b3b9bf0">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="index.html?v=af78e613a1"><img class="brand-mark" src="assets/icon.png" alt="" width="34" height="34">유승원</a>
+      <a class="brand" href="index.html?v=d34b3b9bf0"><img class="brand-mark" src="assets/icon.png" alt="" width="34" height="34">유승원</a>
       <nav aria-label="주 메뉴">
-        <a href="index.html?v=af78e613a1">프로필</a> <a href="skills.html?v=af78e613a1" aria-current="page">기술 스택</a> <a href="projects.html?v=af78e613a1">프로젝트</a>
+        <a href="index.html?v=d34b3b9bf0">프로필</a> <a href="skills.html?v=d34b3b9bf0" aria-current="page">기술 스택</a> <a href="projects.html?v=d34b3b9bf0">프로젝트</a>
       </nav>
     </div>
   </header>
@@ -25,39 +25,64 @@
       <section class="wrap skills-content" aria-labelledby="skills-title">
         <header class="overview-heading">
           <h1 id="skills-title">기술 스택</h1>
-          <p>기술을 사용한 작업과 해당 프로젝트를 묶었습니다.</p>
         </header>
         <div class="skill-grid">
           <article class="skill-card skill-vision">
-            <span class="mark mark-vision" aria-hidden="true"><i></i></span>
-            <h2>컴퓨터비전</h2>
-            <p class="skill-intro">이미지 라벨을 검수해 모델을 학습시키고, 영상에서 작업자와 위험 상황을 식별했습니다.</p>
-            <div class="skill-groups"><div><h3>객체 검출·분할</h3><ul class="tags" aria-label="객체 검출·분할"><li>Python</li><li>Grounding DINO</li><li>SAM</li><li>YOLO</li></ul></div><div><h3>작업자 식별·낙상 판단</h3><ul class="tags" aria-label="작업자 식별·낙상 판단"><li>YOLO Pose</li><li>AdaFace</li><li>FAISS</li></ul></div></div>
-            <div class="skill-cases"><h3>적용 사례</h3><div class="skill-links"><a href="cases/autolabel.html?v=af78e613a1">AutoLabel <span aria-hidden="true">→</span></a><a href="cases/aivis.html?v=af78e613a1">AIVIS <span aria-hidden="true">→</span></a></div></div>
+            <header><span class="mark mark-vision" aria-hidden="true"><i></i></span><h2>컴퓨터비전</h2></header>
+            <div class="skill-examples">
+              <div class="skill-example">
+                <h3>PCB 라벨 검수와 모델 학습</h3>
+                <a class="skill-case-link" href="cases/autolabel.html?v=d34b3b9bf0">AutoLabel <span aria-hidden="true">→</span></a>
+                <ul class="tags" aria-label="사용 기술"><li>Python</li><li>Grounding DINO</li><li>SAM</li><li>YOLO</li></ul>
+              </div>
+              <div class="skill-example">
+                <h3>작업자 식별과 위험 탐지</h3>
+                <a class="skill-case-link" href="cases/aivis.html?v=d34b3b9bf0">AIVIS <span aria-hidden="true">→</span></a>
+                <ul class="tags" aria-label="사용 기술"><li>YOLO Pose</li><li>AdaFace</li><li>FAISS</li></ul>
+              </div></div>
           </article>
           <article class="skill-card skill-flow">
-            <span class="mark mark-flow" aria-hidden="true"><i></i></span>
-            <h2>AI 서비스·자동화</h2>
-            <p class="skill-intro">캐릭터의 말투와 음성을 설계하고 응답을 재검증했습니다. 글감 수집과 발행 전 점검도 자동화했습니다.</p>
-            <div class="skill-groups"><div><h3>대화 품질</h3><ul class="tags" aria-label="대화 품질"><li>프롬프트 설계</li><li>보이스 제작</li><li>응답 회귀 검증</li></ul></div><div><h3>블로그 작업 흐름</h3><ul class="tags" aria-label="블로그 작업 흐름"><li>Python</li><li>GitHub Actions</li><li>Playwright</li></ul></div></div>
-            <div class="skill-cases"><h3>적용 사례</h3><div class="skill-links"><a href="cases/character.html?v=af78e613a1">캐릭터 대화 QA <span aria-hidden="true">→</span></a><a href="cases/blog.html?v=af78e613a1">블로그 초안 자동화 <span aria-hidden="true">→</span></a></div></div>
+            <header><span class="mark mark-flow" aria-hidden="true"><i></i></span><h2>AI 서비스·자동화</h2></header>
+            <div class="skill-examples">
+              <div class="skill-example">
+                <h3>캐릭터 대화 설계와 검증</h3>
+                <a class="skill-case-link" href="cases/character.html?v=d34b3b9bf0">에스파·라이즈 <span aria-hidden="true">→</span></a>
+                <ul class="tags" aria-label="사용 기술"><li>캐릭터 프롬프팅</li><li>보이스 설계</li><li>응답 회귀 검증</li></ul>
+              </div>
+              <div class="skill-example">
+                <h3>글감 수집과 발행 전 점검</h3>
+                <a class="skill-case-link" href="cases/blog.html?v=d34b3b9bf0">블로그 초안 자동화 <span aria-hidden="true">→</span></a>
+                <ul class="tags" aria-label="사용 기술"><li>Python</li><li>GitHub Actions</li><li>Playwright</li></ul>
+              </div></div>
           </article>
           <article class="skill-card skill-web">
-            <span class="mark mark-web" aria-hidden="true"><i></i></span>
-            <h2>웹 서비스 개발</h2>
-            <p class="skill-intro">라벨 검수 화면, 관리자 검색과 계정 상태 안내, 인계 전후를 비교하는 협업 도구를 구현했습니다.</p>
-            <div class="skill-groups"><div><h3>검수·협업 화면</h3><ul class="tags" aria-label="검수·협업 화면"><li>React</li><li>TypeScript</li><li>FastAPI</li><li>Express</li><li>SQLite</li></ul></div><div><h3>교육기관 운영 기능</h3><ul class="tags" aria-label="교육기관 운영 기능"><li>Java</li><li>Spring</li><li>MyBatis</li><li>PostgreSQL</li></ul></div></div>
-            <div class="skill-cases"><h3>적용 사례</h3><div class="skill-links"><a href="cases/autolabel.html?v=af78e613a1">AutoLabel 검수 화면 <span aria-hidden="true">→</span></a><a href="cases/education.html?v=af78e613a1">교육기관 웹사이트 <span aria-hidden="true">→</span></a><a href="cases/handoff.html?v=af78e613a1">기획·개발 협업 도구 <span aria-hidden="true">→</span></a></div></div>
+            <header><span class="mark mark-web" aria-hidden="true"><i></i></span><h2>웹 서비스 개발</h2></header>
+            <div class="skill-examples">
+              <div class="skill-example">
+                <h3>라벨 검수 화면과 API</h3>
+                <a class="skill-case-link" href="cases/autolabel.html?v=d34b3b9bf0">AutoLabel <span aria-hidden="true">→</span></a>
+                <ul class="tags" aria-label="사용 기술"><li>React</li><li>FastAPI</li></ul>
+              </div>
+              <div class="skill-example">
+                <h3>기획·개발 인계 화면</h3>
+                <a class="skill-case-link" href="cases/handoff.html?v=d34b3b9bf0">협업 작업공간 <span aria-hidden="true">→</span></a>
+                <ul class="tags" aria-label="사용 기술"><li>React</li><li>TypeScript</li><li>Express</li><li>SQLite</li></ul>
+              </div>
+              <div class="skill-example">
+                <h3>검색과 계정 관리</h3>
+                <a class="skill-case-link" href="cases/education.html?v=d34b3b9bf0">교육기관 웹사이트 <span aria-hidden="true">→</span></a>
+                <ul class="tags" aria-label="사용 기술"><li>Java</li><li>Spring</li><li>MyBatis</li><li>PostgreSQL</li></ul>
+              </div></div>
           </article></div>
         <nav class="page-steps" aria-label="포트폴리오 페이지 이동">
-          <a class="text-link" href="index.html?v=af78e613a1"><span aria-hidden="true">←</span> 프로필</a>
-          <a class="next-page" href="projects.html?v=af78e613a1">프로젝트 보기 <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="index.html?v=d34b3b9bf0"><span aria-hidden="true">←</span> 프로필</a>
+          <a class="next-page" href="projects.html?v=d34b3b9bf0">대표 프로젝트 보기 <span aria-hidden="true">→</span></a>
         </nav>
       </section>
     </main>
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <a class="footer-name" href="index.html?v=af78e613a1">유승원 프로필</a>
+      <a class="footer-name" href="index.html?v=d34b3b9bf0">유승원 프로필</a>
     </div>
   </footer>
 </body>

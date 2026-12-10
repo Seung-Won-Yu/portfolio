@@ -91,10 +91,9 @@ def mark(kind):
     return f'<span class="mark mark-{kind}" aria-hidden="true"><i></i></span>'
 
 
-def profile_link(label, value, href, icon):
+def profile_link(label, value, href):
     return f"""<a class="profile-link" href="{escape(href)}">
-      {mark(icon)}
-      <span class="profile-link-text"><strong>{escape(label)}</strong><span>{escape(value)}</span></span>
+      <strong>{escape(label)}</strong><span>{escape(value)}</span>
       {ARROW}
     </a>"""
 
@@ -112,6 +111,16 @@ def metric_summary(project):
       <p class="metric-number"><strong>{value}</strong> <span>{label}</span></p>
       <p class="metric-context">{context}</p>
     </div>"""
+
+
+def verification_summary(project):
+    if "listing_proof" in project:
+        result, context = project["listing_proof"]
+    else:
+        value, metric, context = project["metric"]
+        result = f"{metric} {value}"
+    condition = f'<span class="proof-context">{escape(context)}</span>' if context else ""
+    return f'<strong>{escape(result)}</strong> {condition}'
 
 
 def public_actions(project):
@@ -192,18 +201,33 @@ def project_rows(projects):
     rows = []
     for project in projects:
         project_id = project["id"]
+        is_featured = project_id in FEATURED_IDS
+        row_class = " project-row-featured" if is_featured else ""
+        role_id = f"project-role-{project_id}"
+        descriptions = role_id
+        role_text = escape(project["listing_role"])
+        proof = ""
+        if is_featured:
+            proof_id = f"project-proof-{project_id}"
+            descriptions = f"{role_id} {proof_id}"
+            role_text = f'<span class="project-row-label">맡은 일</span><span>{role_text}</span>'
+            proof = f"""
+                <p class="project-proof" id="{proof_id}">
+                  <span class="project-row-label">검증</span><span>{verification_summary(project)}</span>
+                </p>"""
         rows.append(f"""
-          <li class="project-row tone-{project_id}" id="preview-{project_id}">
+          <li class="project-row tone-{project_id}{row_class}" id="preview-{project_id}">
             <a href="{page_href(f'cases/{project_id}.html')}"
-               aria-labelledby="project-name-{project_id}" aria-describedby="project-role-{project_id}">
+               aria-labelledby="project-name-{project_id}" aria-describedby="{descriptions}">
               {project_art(project_id)}
-              <div class="project-row-copy">
-                <h3 id="project-name-{project_id}">{escape(project["title"])}</h3>
-                <p id="project-role-{project_id}">{escape(project["listing_role"])}</p>
-              </div>
+              <h3 id="project-name-{project_id}">{escape(project["title"])}</h3>
               <div class="project-row-meta">
-                <span>{escape(project["type"])}</span>
+                <span>{escape(project.get("listing_type", project["type"]))}</span>
                 <span>{escape(project["period"])}</span>
+              </div>
+              <div class="project-row-copy">
+                <p id="{role_id}">{role_text}</p>
+                {proof}
               </div>
               <span class="project-row-arrow" aria-hidden="true">→</span>
             </a>
@@ -231,44 +255,41 @@ def project_directory():
 
 def technical_skills():
     areas = (
-        ("vision", "컴퓨터비전", "이미지 라벨을 검수해 모델을 학습시키고, 영상에서 작업자와 위험 상황을 식별했습니다.",
-         (("객체 검출·분할", ("Python", "Grounding DINO", "SAM", "YOLO")),
-          ("작업자 식별·낙상 판단", ("YOLO Pose", "AdaFace", "FAISS"))),
-         (("autolabel", "AutoLabel"), ("aivis", "AIVIS"))),
-        ("flow", "AI 서비스·자동화", "캐릭터의 말투와 음성을 설계하고 응답을 재검증했습니다. 글감 수집과 발행 전 점검도 자동화했습니다.",
-         (("대화 품질", ("프롬프트 설계", "보이스 제작", "응답 회귀 검증")),
-          ("블로그 작업 흐름", ("Python", "GitHub Actions", "Playwright"))),
-         (("character", "캐릭터 대화 QA"), ("blog", "블로그 초안 자동화"))),
-        ("web", "웹 서비스 개발", "라벨 검수 화면, 관리자 검색과 계정 상태 안내, 인계 전후를 비교하는 협업 도구를 구현했습니다.",
-         (("검수·협업 화면", ("React", "TypeScript", "FastAPI", "Express", "SQLite")),
-          ("교육기관 운영 기능", ("Java", "Spring", "MyBatis", "PostgreSQL"))),
-         (("autolabel", "AutoLabel 검수 화면"), ("education", "교육기관 웹사이트"), ("handoff", "기획·개발 협업 도구"))),
+        ("vision", "컴퓨터비전",
+         (("autolabel", "PCB 라벨 검수와 모델 학습", "AutoLabel", ("Python", "Grounding DINO", "SAM", "YOLO")),
+          ("aivis", "작업자 식별과 위험 탐지", "AIVIS", ("YOLO Pose", "AdaFace", "FAISS")))),
+        ("flow", "AI 서비스·자동화",
+         (("character", "캐릭터 대화 설계와 검증", "에스파·라이즈", PROJECT_BY_ID["character"]["stack"]),
+          ("blog", "글감 수집과 발행 전 점검", "블로그 초안 자동화", PROJECT_BY_ID["blog"]["stack"]))),
+        ("web", "웹 서비스 개발",
+         (("autolabel", "라벨 검수 화면과 API", "AutoLabel", ("React", "FastAPI")),
+          ("handoff", "기획·개발 인계 화면", "협업 작업공간", PROJECT_BY_ID["handoff"]["stack"]),
+          ("education", "검색과 계정 관리", "교육기관 웹사이트", PROJECT_BY_ID["education"]["stack"]))),
     )
     rows = []
-    for kind, title, intro, groups, examples in areas:
-        related = "".join(
-            f'<a href="{page_href(f"cases/{slug}.html")}">{escape(label)} <span aria-hidden="true">→</span></a>'
-            for slug, label in examples
-        )
-        tools = "".join(f'<div><h3>{escape(label)}</h3>{tags(names, escape(label))}</div>' for label, names in groups)
+    for kind, title, examples in areas:
+        applications = []
+        for slug, task, label, names in examples:
+            applications.append(f"""
+              <div class="skill-example">
+                <h3>{escape(task)}</h3>
+                <a class="skill-case-link" href="{page_href(f"cases/{slug}.html")}">{escape(label)} <span aria-hidden="true">→</span></a>
+                {tags(names)}
+              </div>""")
         rows.append(f"""
           <article class="skill-card skill-{kind}">
-            {mark(kind)}
-            <h2>{escape(title)}</h2>
-            <p class="skill-intro">{escape(intro)}</p>
-            <div class="skill-groups">{tools}</div>
-            <div class="skill-cases"><h3>적용 사례</h3><div class="skill-links">{related}</div></div>
+            <header>{mark(kind)}<h2>{escape(title)}</h2></header>
+            <div class="skill-examples">{''.join(applications)}</div>
           </article>""")
     return f"""
       <section class="wrap skills-content" aria-labelledby="skills-title">
         <header class="overview-heading">
           <h1 id="skills-title">기술 스택</h1>
-          <p>기술을 사용한 작업과 해당 프로젝트를 묶었습니다.</p>
         </header>
         <div class="skill-grid">{''.join(rows)}</div>
         <nav class="page-steps" aria-label="포트폴리오 페이지 이동">
           <a class="text-link" href="{page_href("index.html")}"><span aria-hidden="true">←</span> 프로필</a>
-          <a class="next-page" href="{page_href("projects.html")}">프로젝트 보기 <span aria-hidden="true">→</span></a>
+          <a class="next-page" href="{page_href("projects.html")}">대표 프로젝트 보기 <span aria-hidden="true">→</span></a>
         </nav>
       </section>
     """
@@ -285,16 +306,16 @@ def profile():
         <figure class="profile-photo"><div>{photo}</div></figure>
         <div class="profile-intro">
           <div class="profile-story">
-            <p class="profile-lead">대화형 AI의 응답을 검증하고, 이미지와 영상에서 필요한 정보를 찾는 기능을 개발했습니다.</p>
-            <p>이스트소프트에서는 에스파·라이즈 캐릭터의 말투와 보이스를 설계하고 출시 전 답변을 검증했습니다. 지금은 교육기관 웹사이트에서 운영자가 쓰는 검색과 계정 관리 기능을 개발하고 있습니다.</p>
-          </div>
-          <div class="profile-links">
-            {profile_link("이메일", EMAIL, f"mailto:{EMAIL}", "mail")}
-            {profile_link("GitHub", GITHUB.removeprefix("https://"), GITHUB, "flow")}
+            <p class="profile-lead">AI가 찾은 결과를 사람이 확인할 수 있게 만듭니다.</p>
+            <p>기판의 결함 후보를 사람이 검수하고, 그 결과로 모델을 다시 학습시키는 도구를 만들었습니다. 지금은 교육기관 웹사이트에서 운영자가 쓰는 검색과 계정 관리 기능을 개발하고 있습니다.</p>
           </div>
           <div class="profile-actions">
-            <a class="next-page" href="{page_href("skills.html")}">기술 스택 보기 <span aria-hidden="true">→</span></a>
-            <a class="text-link" href="{page_href("projects.html")}">프로젝트 바로 보기</a>
+            <a class="next-page" href="{page_href("projects.html")}">대표 프로젝트 보기 <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="{page_href("skills.html")}">기술 스택 보기</a>
+          </div>
+          <div class="profile-links">
+            {profile_link("이메일", EMAIL, f"mailto:{EMAIL}")}
+            {profile_link("GitHub", GITHUB.removeprefix("https://github.com/"), GITHUB)}
           </div>
         </div>
       </section>
@@ -324,11 +345,15 @@ def projects_page():
 
 def case_facts(project):
     stack_label = "작업 방식" if project["id"] == "character" else "사용 기술"
+    proof = ""
+    if project["id"] in FEATURED_IDS:
+        proof = f'<div class="case-proof"><dt>검증</dt><dd>{verification_summary(project)}</dd></div>'
     return f"""
       <dl class="case-facts">
         <div><dt>기간</dt><dd>{escape(project["period"])}</dd></div>
         <div><dt>구분</dt><dd>{escape(project["type"])}</dd></div>
         <div class="fact-role"><dt>담당 역할</dt><dd>{escape(project["role"])}</dd></div>
+        {proof}
       </dl>
       <div class="case-stack"><p>{stack_label}</p>{tags(project["stack"], stack_label)}</div>
     """
