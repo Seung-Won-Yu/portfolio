@@ -183,17 +183,12 @@ def pcb_preview(base):
 
 
 def project_art(project_id):
-    photos = {
-        "autolabel": ("autolabel", 646, 447),
-        "aivis": ("aivis-dashboard", 544, 481),
-        "character": ("aespa", 301, 550),
-        "blog": ("tistory", 705, 558),
-    }
-    if project_id in photos:
-        name, width, height = photos[project_id]
-        art = img("", name, "", width, height)
+    if project_id == "character":
+        art = img("", "aespa", "", 301, 550) + img("", "riize", "", 494, 712)
+    elif project_id == "autolabel":
+        art = img("", "autolabel", "", 646, 447, eager=True)
     else:
-        art = mark("flow" if project_id == "handoff" else "web")
+        art = img("", "aivis-dashboard", "", 544, 481)
     return f'<span class="project-art" aria-hidden="true">{art}</span>'
 
 
@@ -207,7 +202,9 @@ def project_rows(projects):
         descriptions = role_id
         role_text = escape(project["listing_role"])
         proof = ""
+        art = ""
         if is_featured:
+            art = project_art(project_id)
             proof_id = f"project-proof-{project_id}"
             descriptions = f"{role_id} {proof_id}"
             role_text = f'<span class="project-row-label">맡은 일</span><span>{role_text}</span>'
@@ -219,7 +216,7 @@ def project_rows(projects):
           <li class="project-row tone-{project_id}{row_class}" id="preview-{project_id}">
             <a href="{page_href(f'cases/{project_id}.html')}"
                aria-labelledby="project-name-{project_id}" aria-describedby="{descriptions}">
-              {project_art(project_id)}
+              {art}
               <h3 id="project-name-{project_id}">{escape(project["title"])}</h3>
               <div class="project-row-meta">
                 <span>{escape(project.get("listing_type", project["type"]))}</span>
@@ -243,7 +240,7 @@ def project_directory():
         </header>
         <section class="project-group" id="projects" aria-labelledby="featured-title">
           <h2 id="featured-title">대표 프로젝트</h2>
-          <ul class="project-list">{project_rows(FEATURED_PROJECTS)}</ul>
+          <ul class="project-list featured-list">{project_rows(FEATURED_PROJECTS)}</ul>
         </section>
         <section class="project-group" aria-labelledby="other-projects-title">
           <h2 id="other-projects-title">다른 프로젝트</h2>
@@ -258,10 +255,10 @@ def technical_skills():
         ("vision", "컴퓨터비전",
          (("autolabel", "PCB 라벨 검수와 모델 학습", "AutoLabel", ("Python", "Grounding DINO", "SAM", "YOLO")),
           ("aivis", "작업자 식별과 위험 탐지", "AIVIS", ("YOLO Pose", "AdaFace", "FAISS")))),
-        ("flow", "AI 서비스·자동화",
+        ("flow", "AI·자동화",
          (("character", "캐릭터 대화 설계와 검증", "에스파·라이즈", PROJECT_BY_ID["character"]["stack"]),
           ("blog", "글감 수집과 발행 전 점검", "블로그 초안 자동화", PROJECT_BY_ID["blog"]["stack"]))),
-        ("web", "웹 서비스 개발",
+        ("web", "웹 개발",
          (("autolabel", "라벨 검수 화면과 API", "AutoLabel", ("React", "FastAPI")),
           ("handoff", "기획·개발 인계 화면", "협업 작업공간", PROJECT_BY_ID["handoff"]["stack"]),
           ("education", "검색과 계정 관리", "교육기관 웹사이트", PROJECT_BY_ID["education"]["stack"]))),
@@ -272,21 +269,26 @@ def technical_skills():
         for slug, task, label, names in examples:
             applications.append(f"""
               <div class="skill-example">
-                <h3>{escape(task)}</h3>
-                <a class="skill-case-link" href="{page_href(f"cases/{slug}.html")}">{escape(label)} <span aria-hidden="true">→</span></a>
-                {tags(names)}
+                <ul class="skill-tools" aria-label="사용 기술 및 작업 방식">{tag_list(names)}</ul>
+                <div class="skill-use">
+                  <p>{escape(task)}</p>
+                  <a class="skill-case-link" href="{page_href(f"cases/{slug}.html")}">{escape(label)} <span aria-hidden="true">→</span></a>
+                </div>
               </div>""")
         rows.append(f"""
-          <article class="skill-card skill-{kind}">
+          <section class="skill-area skill-{kind}">
             <header>{mark(kind)}<h2>{escape(title)}</h2></header>
             <div class="skill-examples">{''.join(applications)}</div>
-          </article>""")
+          </section>""")
     return f"""
       <section class="wrap skills-content" aria-labelledby="skills-title">
         <header class="overview-heading">
           <h1 id="skills-title">기술 스택</h1>
         </header>
-        <div class="skill-grid">{''.join(rows)}</div>
+        <div class="skill-index">
+          <div class="skill-columns" aria-hidden="true"><span>분야</span><span>사용 기술</span><span>적용 사례</span></div>
+          {''.join(rows)}
+        </div>
         <nav class="page-steps" aria-label="포트폴리오 페이지 이동">
           <a class="text-link" href="{page_href("index.html")}"><span aria-hidden="true">←</span> 프로필</a>
           <a class="next-page" href="{page_href("projects.html")}">대표 프로젝트 보기 <span aria-hidden="true">→</span></a>
