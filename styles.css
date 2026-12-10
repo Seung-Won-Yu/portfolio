@@ -31,8 +31,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; line-height: 1.65; }
-h1, h2, h3, p, figure, dl, dd, ul, ol { margin: 0; }
-h1, h2, h3 { word-break: keep-all; overflow-wrap: anywhere; }
+h1, h2, h3, h4, p, figure, dl, dd, ul, ol { margin: 0; }
+h1, h2, h3, h4 { word-break: keep-all; overflow-wrap: anywhere; }
 p, dd { word-break: keep-all; overflow-wrap: anywhere; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -104,7 +104,7 @@ img { display: block; max-width: 100%; height: auto; }
 .header-row nav a { display: grid; align-items: center; min-height: 2.75rem; font-size: .94rem; font-weight: 650; white-space: nowrap; }
 .header-row a:hover { text-decoration: underline; text-underline-offset: .26em; }
 
-.header-row nav a[aria-current="page"] {
+.header-row nav a[aria-current="location"] {
   color: var(--brand);
   text-decoration: underline;
   text-underline-offset: .38em;
@@ -152,7 +152,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 .profile-identity { grid-area: identity; align-self: end; }
 
-.profile-identity h1, .overview-heading h1 {
+.profile-identity h1 {
   font-size: clamp(3.1rem, 6.1vw, 5.6rem);
   font-weight: 755;
   letter-spacing: -.053em;
@@ -226,13 +226,12 @@ img { display: block; max-width: 100%; height: auto; }
 .profile-link:hover > span:first-of-type { color: var(--brand); text-decoration: underline; text-underline-offset: .2em; }
 .profile-link .arrow { color: var(--brand); }
 
-.profile-actions, .page-steps { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.3rem; }
-.profile-actions { margin-top: 1.25rem; }
+.profile-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.3rem; margin-top: 1.25rem; }
 
 .profile-records {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding-bottom: clamp(2.5rem, 5.8vw, 5.2rem);
+  padding-bottom: clamp(2rem, 4.5vw, 3.5rem);
 }
 
 .profile-records > div { padding: 1.15rem clamp(.7rem, 2vw, 1.45rem) .35rem 0; border-top: 1px solid var(--stroke); }
@@ -260,12 +259,10 @@ img { display: block; max-width: 100%; height: auto; }
 
 .next-page:hover { background: #1a3ca0; }
 .next-page:active { background: #153081; }
+.portfolio-section { border-top: 1px solid var(--stroke); }
 .overview-heading { padding-block: var(--overview-top) clamp(1.3rem, 2.6vw, 2rem); }
-.overview-heading h1 { font-size: clamp(2.35rem, 4.1vw, 3.75rem); }
-.projects-page .overview-heading h1, .skills-page .overview-heading h1 { font-size: clamp(2.35rem, 4.1vw, 3.3rem); }
-.overview-heading p { margin-top: .62rem; color: var(--muted); font-size: clamp(.98rem, 1.55vw, 1.14rem); }
-.skills-content { padding-bottom: clamp(3rem, 6vw, 5.25rem); }
-.page-steps { justify-content: space-between; margin-top: 1.25rem; }
+.overview-heading h2 { font-size: clamp(2.2rem, 4.1vw, 3.3rem); font-weight: 755; letter-spacing: -.053em; line-height: 1.04; }
+.skills-content { padding-bottom: clamp(2.05rem, 4.5vw, 3.5rem); }
 
 .project-meta {
   font-weight: 720;
@@ -358,7 +355,7 @@ img { display: block; max-width: 100%; height: auto; }
 .project-directory { padding-bottom: clamp(2.6rem, 5.2vw, 4.5rem); }
 .project-group + .project-group { margin-top: clamp(1.5rem, 3.4vw, 2.65rem); }
 
-.project-group h2 {
+.project-group h3 {
   margin-bottom: .55rem;
   color: var(--muted);
   font-size: clamp(.99rem, 1.65vw, 1.22rem);
@@ -386,12 +383,12 @@ img { display: block; max-width: 100%; height: auto; }
 
 @media (hover: hover) {
   .project-row a:hover { background: var(--row-hover); }
-  .project-row a:hover h3 { color: var(--brand); }
+  .project-row a:hover .project-title { color: var(--brand); }
 }
 
 .project-row a:active { background: var(--row-press); }
 .project-row-copy { grid-area: copy; align-self: start; min-width: 0; }
-.project-row h3 { grid-area: title; font-size: clamp(1.12rem, 1.8vw, 1.35rem); font-weight: 735; letter-spacing: -.036em; line-height: 1.24; }
+.project-title { grid-area: title; font-size: clamp(1.12rem, 1.8vw, 1.35rem); font-weight: 735; letter-spacing: -.036em; line-height: 1.24; }
 .project-row-copy p { color: var(--muted); font-size: .94rem; line-height: 1.45; }
 .project-row-label { font-size: .78rem; font-weight: 690; color: var(--muted); }
 .project-row-copy .project-proof { color: var(--ink); }
@@ -418,8 +415,8 @@ img { display: block; max-width: 100%; height: auto; }
   border-radius: inherit;
 }
 .featured-list .tone-autolabel a { --row-hover: #e8efff; --row-press: #e1eaff; }
-.featured-list .project-row h3, .featured-list .project-row-copy, .featured-list .project-row-meta { margin-inline: .4rem; }
-.featured-list .project-row h3 { font-size: clamp(1.12rem, 1.95vw, 1.42rem); }
+.featured-list .project-title, .featured-list .project-row-copy, .featured-list .project-row-meta { margin-inline: .4rem; }
+.featured-list .project-title { font-size: clamp(1.12rem, 1.95vw, 1.42rem); }
 .featured-list .project-row-meta { display: flex; flex-wrap: wrap; gap: .18rem .55rem; margin-top: .28rem; text-align: left; }
 .featured-list .project-row-meta > span + span { margin-top: 0; }
 .featured-list .project-row-arrow { margin-right: .34rem; }
@@ -450,7 +447,7 @@ img { display: block; max-width: 100%; height: auto; }
 .skill-area { display: grid; grid-template-columns: var(--skill-category) minmax(0, 1fr); column-gap: var(--skill-gap); padding-block: .85rem; border-top: 1px solid var(--stroke); }
 .skill-area header { display: flex; align-items: center; align-self: start; gap: .58rem; }
 .skill-area .mark { --mark-size: 2.12rem; border-radius: .52rem; }
-.skill-area h2 { font-size: clamp(1.08rem, 1.8vw, 1.45rem); line-height: 1.2; letter-spacing: -.037em; }
+.skill-area h3 { font-size: clamp(1.08rem, 1.8vw, 1.45rem); line-height: 1.2; letter-spacing: -.037em; }
 .skill-example { display: grid; grid-template-columns: var(--skill-fields); align-items: baseline; column-gap: var(--skill-gap); padding-block: .35rem; }
 .skill-example + .skill-example { margin-top: .2rem; }
 .skill-tools { display: flex; flex-wrap: wrap; gap: .22rem .82rem; padding: 0; list-style: none; font-size: clamp(.91rem, 1.4vw, 1.04rem); font-weight: 690; line-height: 1.5; }
@@ -637,7 +634,7 @@ img { display: block; max-width: 100%; height: auto; }
     gap: .27rem .64rem;
     padding: .71rem .62rem;
   }
-  .project-row h3 { font-size: clamp(1.05rem, 4.45vw, 1.24rem); }
+  .project-title { font-size: clamp(1.05rem, 4.45vw, 1.24rem); }
   .project-row-copy { padding-top: .16rem; }
   .project-row-copy p { font-size: .9rem; line-height: 1.42; }
   .project-row-meta { justify-items: start; text-align: left; font-size: .72rem; }
