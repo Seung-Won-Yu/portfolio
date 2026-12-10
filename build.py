@@ -228,10 +228,13 @@ def project_rows(projects):
         role_text = escape(project["listing_role"])
         proof = ""
         art = ""
+        service = ""
         if is_featured:
             art = project_art(project_id)
+            service_id = f"project-service-{project_id}"
+            service = f'<p class="project-service" id="{service_id}">{escape(project["listing_service"])}</p>'
             proof_id = f"project-proof-{project_id}"
-            descriptions = f"{role_id} {proof_id}"
+            descriptions = f"{service_id} {role_id} {proof_id}"
             role_text = f'<span class="project-row-label">맡은 일</span><span>{role_text}</span>'
             proof = f"""
                 <p class="project-proof" id="{proof_id}">
@@ -247,6 +250,7 @@ def project_rows(projects):
                 <span>{escape(project.get("listing_type", project["type"]))}</span>
                 <span>{escape(project["period"])}</span>
               </div>
+              {service}
               <div class="project-row-copy">
                 <p id="{role_id}">{role_text}</p>
                 {proof}
@@ -278,11 +282,11 @@ def project_directory():
 def technical_skills():
     areas = (
         ("vision", "컴퓨터비전",
-         (("autolabel", "PCB 라벨 검수와 모델 학습", "AutoLabel", ("Python", "Grounding DINO", "SAM", "YOLO")),
-          ("aivis", "작업자 식별과 위험 탐지", "AIVIS", ("YOLO Pose", "AdaFace", "FAISS")))),
+         (("autolabel", "PCB 결함 찾기와 모델 학습", "AutoLabel", ("Python", "Grounding DINO", "SAM", "YOLO")),
+          ("aivis", "영상 속 작업자와 위험 감지", "AIVIS", ("YOLO Pose", "AdaFace", "FAISS")))),
         ("flow", "AI·자동화",
-         (("character", "캐릭터 대화 설계와 검증", "에스파·라이즈", PROJECT_BY_ID["character"]["stack"]),
-          ("blog", "글감 수집과 발행 전 점검", "블로그 초안 자동화", PROJECT_BY_ID["blog"]["stack"]))),
+         (("character", "캐릭터 말투·음성 설계", "에스파·라이즈", PROJECT_BY_ID["character"]["stack"]),
+          ("blog", "글감 모으기와 발행 전 점검", "블로그 초안 자동화", PROJECT_BY_ID["blog"]["stack"]))),
         ("web", "웹 개발",
          (("autolabel", "라벨 검수 화면과 API", "AutoLabel", ("React", "FastAPI")),
           ("handoff", "기획·개발 인계 화면", "협업 작업공간", PROJECT_BY_ID["handoff"]["stack"]),
@@ -295,10 +299,10 @@ def technical_skills():
             applications.append(f"""
               <div class="skill-example">
                 <ul class="skill-tools" aria-label="사용 기술 및 작업 방식">{''.join(map(skill_tool, names))}</ul>
-                <div class="skill-use">
-                  <a class="skill-case-link" href="{page_href(f"cases/{slug}.html")}">{escape(label)} <span aria-hidden="true">→</span></a>
-                  <p>{escape(task)}</p>
-                </div>
+                <a class="skill-case-link" href="{page_href(f"cases/{slug}.html")}">
+                  <span class="skill-project-name">{escape(label)} <span aria-hidden="true">→</span></span>
+                  <span class="skill-task">{escape(task)}</span>
+                </a>
               </div>""")
         rows.append(f"""
           <section class="skill-area skill-{kind}">
@@ -331,8 +335,8 @@ def profile():
           </figure>
           <div class="profile-intro">
             <div class="profile-story">
-              <p class="profile-lead">작은 불편을 그냥 지나치지 않는 사람입니다.</p>
-              <p>반복되는 일이 있으면 조금 더 편한 방법을 찾아봅니다. 떠오른 아이디어를 직접 만들어 써보는 걸 좋아합니다.</p>
+              <p class="profile-lead">같은 일이 반복되면,<br>더 편한 방법을 찾아봅니다.</p>
+              <p>작은 도구를 만들어 직접 써보는 걸 좋아합니다. 처음엔 미처 생각하지 못했던 불편은 써본 뒤 하나씩 고칩니다.</p>
             </div>
             <div class="profile-actions">
               <a class="next-page" href="#projects">대표 프로젝트 보기 <span aria-hidden="true">↓</span></a>
@@ -346,8 +350,8 @@ def profile():
         </div>
         <section class="wrap profile-records" aria-labelledby="records-title">
           <h2 class="sr-only" id="records-title">주요 경험</h2>
-          <div><p>실무</p><h3>에스파·라이즈 대화 QA</h3><p>캐릭터별 프롬프트와 보이스를 설계하고, 같은 질문으로 수정한 응답을 재검증했습니다.</p></div>
-          <div><p>컴퓨터비전</p><h3>라벨 검수와 위험 탐지</h3><p>AutoLabel에서 YOLO 학습을 연결하고, AIVIS에서 작업자 식별과 보호구·낙상 판단을 맡았습니다.</p></div>
+          <div><p>실무</p><h3>에스파·라이즈 캐릭터 대화</h3><p>캐릭터마다 말투와 목소리를 설계하고, 같은 질문을 다시 던져 답변이 어떻게 달라졌는지 확인했습니다.</p></div>
+          <div><p>컴퓨터비전</p><h3>라벨 검수와 위험 탐지</h3><p>AutoLabel에서는 검수한 라벨로 YOLO를 학습시켰고, AIVIS에서는 영상 속 작업자와 위험을 찾는 기능을 맡았습니다.</p></div>
           <div><p>수상 <time datetime="2025-12">2025.12</time></p><h3>대상(광주광역시장상)</h3><p>인공지능사관학교 6기 성과발표회 및 수료식</p></div>
         </section>
       </section>
@@ -380,7 +384,7 @@ def case_facts(project):
     proof = verification_summary(project) if project["id"] in FEATURED_IDS else escape(project["verification_title"])
     return f"""
       <dl class="case-facts">
-        <div class="fact-role"><dt>담당 역할</dt><dd>{escape(project["role"])}</dd></div>
+        <div class="fact-role"><dt>맡은 일</dt><dd>{escape(project["role"])}</dd></div>
         <div class="case-proof"><dt>검증</dt><dd>{proof}</dd></div>
       </dl>
       <div class="case-stack"><p>{stack_label}</p>{tags(project["stack"], stack_label)}</div>
