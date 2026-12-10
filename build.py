@@ -319,7 +319,6 @@ def technical_skills():
 
 
 def profile():
-    photo = img("", "profile", "유승원 프로필 사진", 1086, 1448, eager=True)
     return f"""
       <section id="profile" aria-labelledby="profile-title" tabindex="-1">
         <div class="wrap profile-cover">
@@ -327,7 +326,9 @@ def profile():
             <h1 id="profile-title">유승원</h1>
             <p class="profile-role">AI 서비스 · 컴퓨터비전 개발자</p>
           </div>
-          <figure class="profile-photo"><div>{photo}</div></figure>
+          <figure class="profile-character">
+            <img src="assets/profile-character.webp" alt="검은 뿔테 안경을 쓴 유승원 프로필 캐릭터" width="768" height="768" loading="eager" decoding="async">
+          </figure>
           <div class="profile-intro">
             <div class="profile-story">
               <p class="profile-lead">작은 불편을 그냥 지나치지 않는 사람입니다.</p>
