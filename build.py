@@ -20,6 +20,23 @@ PAGE_VERSION = sha256(
     + f"{STYLE_VERSION}:{SCRIPT_VERSION}".encode()
 ).hexdigest()[:10]
 ARROW = '<span class="arrow" aria-hidden="true">↗</span>'
+TECH_ICONS = {
+    "Python": "python",
+    "React": "react",
+    "TypeScript": "typescript",
+    "FastAPI": "fastapi",
+    "Java": "java",
+    "Spring": "spring",
+    "PostgreSQL": "postgresql",
+    "GitHub Actions": "githubactions",
+    "Playwright": "playwright",
+    "SQLite": "sqlite",
+}
+SKILL_SYMBOLS = {
+    "vision": '<path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><circle cx="12" cy="12" r="3"/>',
+    "flow": '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M6 9v6a3 3 0 0 0 3 3h6"/>',
+    "web": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-12 3-2 2 2 2m6-4 2 2-2 2"/>',
+}
 PUBLIC_ACTIONS = {
     "공개 데모": "공개 데모",
     "발행 준비 도구": "발행 준비 도구",
@@ -87,8 +104,16 @@ def tags(names, label="사용 기술"):
     return f'<ul class="tags" aria-label="{label}">{tag_list(names)}</ul>'
 
 
-def mark(kind):
-    return f'<span class="mark mark-{kind}" aria-hidden="true"><i></i></span>'
+def skill_symbol(kind):
+    return f"""<span class="skill-symbol" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false">{SKILL_SYMBOLS[kind]}</svg>
+    </span>"""
+
+
+def skill_tool(name):
+    filename = TECH_ICONS.get(name)
+    icon = f'<img src="assets/devicon/{filename}.svg" width="18" height="18" alt="" loading="lazy">' if filename else ""
+    return f'<li>{icon}<span>{escape(name)}</span></li>'
 
 
 def profile_link(label, value, href):
@@ -269,15 +294,15 @@ def technical_skills():
         for slug, task, label, names in examples:
             applications.append(f"""
               <div class="skill-example">
-                <ul class="skill-tools" aria-label="사용 기술 및 작업 방식">{tag_list(names)}</ul>
+                <ul class="skill-tools" aria-label="사용 기술 및 작업 방식">{''.join(map(skill_tool, names))}</ul>
                 <div class="skill-use">
-                  <p>{escape(task)}</p>
                   <a class="skill-case-link" href="{page_href(f"cases/{slug}.html")}">{escape(label)} <span aria-hidden="true">→</span></a>
+                  <p>{escape(task)}</p>
                 </div>
               </div>""")
         rows.append(f"""
           <section class="skill-area skill-{kind}">
-            <header>{mark(kind)}<h3>{escape(title)}</h3></header>
+            <header>{skill_symbol(kind)}<h3>{escape(title)}</h3></header>
             <div class="skill-examples">{''.join(applications)}</div>
           </section>""")
     return f"""
@@ -351,15 +376,11 @@ def section_redirect(section, label):
 
 def case_facts(project):
     stack_label = "작업 방식" if project["id"] == "character" else "사용 기술"
-    proof = ""
-    if project["id"] in FEATURED_IDS:
-        proof = f'<div class="case-proof"><dt>검증</dt><dd>{verification_summary(project)}</dd></div>'
+    proof = verification_summary(project) if project["id"] in FEATURED_IDS else escape(project["verification_title"])
     return f"""
       <dl class="case-facts">
-        <div><dt>기간</dt><dd>{escape(project["period"])}</dd></div>
-        <div><dt>구분</dt><dd>{escape(project["type"])}</dd></div>
         <div class="fact-role"><dt>담당 역할</dt><dd>{escape(project["role"])}</dd></div>
-        {proof}
+        <div class="case-proof"><dt>검증</dt><dd>{proof}</dd></div>
       </dl>
       <div class="case-stack"><p>{stack_label}</p>{tags(project["stack"], stack_label)}</div>
     """
@@ -400,13 +421,13 @@ def case_story(project):
 def case_page(project, following):
     title = escape(project["title"])
     top_actions = public_actions(project)
-    visual = evidence(project, eager=project["id"] != "autolabel")
+    visual = evidence(project, eager=True)
     if project["id"] == "autolabel":
         visual = f"""
-          {pcb_preview("../")}
-          <details class="original-screen">
-            <summary>전체 검수 화면 보기</summary>
-            {visual}
+          {visual}
+          <details class="case-zoom">
+            <summary>PCB 결함 표시 확대 보기</summary>
+            {pcb_preview("../")}
           </details>
         """
     case_actions = f'<div class="case-actions">{top_actions}</div>' if top_actions else ""
@@ -420,22 +441,27 @@ def case_page(project, following):
         if following else ""
     )
     return page(f'{project["title"]} · 유승원', project["summary"], f"""
-      <article class="case case-{project['id']}">
+      <article class="case case-{project['id']} tone-{project['id']}">
         <header class="case-head">
           <div class="wrap">
             <a class="back-link" href="{overview_href(f'preview-{project["id"]}', base="../")}"><span aria-hidden="true">←</span> 프로젝트 목록</a>
             <div class="case-heading">
-              <div>
-                <p class="project-meta">{escape(project["category"])}</p><h1>{title}</h1>
+              <div class="case-intro">
+                <div class="case-meta">
+                  <span>{escape(project["type"])}</span><span>{escape(project["period"])}</span>
+                </div>
+                <h1>{title}</h1>
                 <p class="case-summary">{escape(project["summary"])}</p>
+              </div>
+              <div class="case-evidence">{visual}</div>
+              <div class="case-at-a-glance">
+                {case_facts(project)}
                 {case_actions}
               </div>
-              {case_facts(project)}
             </div>
           </div>
         </header>
         <div class="wrap case-content">
-          <div class="case-evidence">{visual}</div>
           <div class="case-body">
             <nav class="case-index" aria-label="사례 목차">
               <a href="#problem">문제</a><a href="#implementation">구현과 판단</a><a href="#verification">검증</a>
