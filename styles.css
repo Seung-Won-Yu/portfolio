@@ -410,6 +410,7 @@ img { display: block; max-width: 100%; height: auto; }
   background: var(--surface);
 }
 .work-visual-autolabel {
+  --board-inset: clamp(1rem, 3vw, 2rem);
   height: auto;
   min-height: clamp(18rem, 30vw, 23.25rem);
   background:
@@ -417,7 +418,6 @@ img { display: block; max-width: 100%; height: auto; }
     linear-gradient(90deg, #a1b6c81c 1px, transparent 1px),
     #142432;
   background-size: 28px 28px;
-  padding: clamp(1rem, 3vw, 2rem);
 }
 .work-visual-character { background: linear-gradient(120deg, #f1e8f6 50%, #fff0db 50%); }
 .work-visual-aivis { background: #19313c; }
@@ -429,7 +429,12 @@ img { display: block; max-width: 100%; height: auto; }
   object-fit: contain;
   border-radius: .3rem;
 }
-.work-visual-autolabel > img { outline: 1px solid #81b2bd; outline-offset: .25rem; }
+.work-visual-autolabel > img {
+  position: absolute;
+  inset: var(--board-inset);
+  width: calc(100% - var(--board-inset) * 2);
+  height: calc(100% - var(--board-inset) * 2);
+}
 .work-visual-aivis > img { outline: 1px solid #69828b; }
 .work-visual .paired { width: min(100%, 13.5rem); }
 .work-visual .character-shot span { display: none; }
