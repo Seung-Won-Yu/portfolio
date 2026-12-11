@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/autolabel/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=1114e39604">
+  <link rel="stylesheet" href="../../styles.css?v=5f31a5a755">
   <script src="../../portfolio.js?v=bfbc0c69d2" defer></script>
 </head>
-<body class="detail-page" data-page-version="2a7f188161">
+<body class="detail-page" data-page-version="77e04af2ef">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -24,7 +24,7 @@
   </header>
   <main id="main">
       <nav class="folio-page case-jump" aria-label="사례 탐색">
-        <a href="../../#preview-autolabel">← 포트폴리오에서 보기</a>
+        <a href="../../#preview-autolabel">← 포트폴리오</a>
         <a href="#problem">문제</a><a href="#implementation">구현과 판단</a><a href="#verification">검증</a>
       </nav>
 
@@ -32,12 +32,13 @@
 
       <header class="folio-page chapter-opener">
         <div class="chapter-intro">
-          <p class="chapter-number">01</p>
-          <div class="chapter-lead">
-            <h1 class="chapter-title" id="chapter-title">AutoLabel 이미지 라벨링</h1>
-            <p class="chapter-meta"><span>개인 프로젝트</span><span>2026.07 – 2026.08</span></p>
-            <p class="chapter-summary">PCB 사진에서 결함 후보를 제안하고, 사람이 검수해 승인한 라벨로 다음 탐지 모델을 학습하는 도구입니다.</p>
-          </div>
+          <h1 class="chapter-title" id="chapter-title">AutoLabel 이미지 라벨링</h1>
+          <p class="chapter-meta"><span>개인 프로젝트</span><span>2026.07 – 2026.08</span></p>
+          <p class="chapter-summary">PCB 사진에서 결함 후보를 제안하고, 사람이 검수해 승인한 라벨로 다음 탐지 모델을 학습하는 도구입니다.</p>
+          <dl class="chapter-facts">
+            <div><dt>맡은 일</dt><dd>후보 생성부터 라벨 검수, YOLO 학습과 교체 기준까지 구현했습니다.</dd></div>
+            <div><dt>검증 결과</dt><dd><strong>0.963 mAP@0.50</strong> <span class="proof-context">승인 300장 학습 · DeepPCB 고정 홀드아웃 자체 평가</span></dd></div>
+          </dl>
         </div>
         <div class="chapter-media">
           <figure class="evidence evidence-pcb">

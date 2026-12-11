@@ -129,9 +129,11 @@ def metric_summary(project):
 def verification_summary(project):
     if "listing_proof" in project:
         result, context = project["listing_proof"]
-    else:
+    elif "metric" in project:
         value, metric, context = project["metric"]
-        result = f"{metric} {value}"
+        result = f"{value} {metric}"
+    else:
+        result, context = project["verification_title"], ""
     condition = f'<span class="proof-context">{escape(context)}</span>' if context else ""
     return f'<strong>{escape(result)}</strong> {condition}'
 
@@ -338,7 +340,7 @@ def archive():
 
 def homepage():
     description = "AI 서비스와 컴퓨터비전 개발자 유승원의 소개와 프로젝트 포트폴리오."
-    chapters = "".join(render_chapter(project, number=number) for number, project in enumerate(FEATURED_PROJECTS, 1))
+    chapters = "".join(render_chapter(project) for project in FEATURED_PROJECTS)
     work = f'<div id="all-projects">{contents()}{chapters}{archive()}</div>'
     return page("유승원 · AI 서비스와 컴퓨터비전 개발", description, cover() + profile() + work)
 
@@ -364,9 +366,9 @@ def spread_heading(label, heading, heading_id):
     return f'<header class="spread-heading"><{heading} id="{heading_id}">{label}</{heading}></header>'
 
 
-def chapter_opener(project, number, title_id, *, base, detail):
+def chapter_opener(project, title_id, *, base, detail):
     heading = "h1" if detail else "h2"
-    sequence = f'<p class="chapter-number">{number:02}</p>' if number else ""
+    role = escape(project.get("listing_role", project["role"]))
     visual = evidence(project, base=base, eager=detail and project["id"] != "autolabel")
     if project["id"] == "autolabel":
         visual = f"""
@@ -379,19 +381,20 @@ def chapter_opener(project, number, title_id, *, base, detail):
     return f"""
       <header class="folio-page chapter-opener">
         <div class="chapter-intro">
-          {sequence}
-          <div class="chapter-lead">
-            <{heading} class="chapter-title" id="{title_id}">{escape(project["title"])}</{heading}>
-            <p class="chapter-meta"><span>{escape(project["type"])}</span><span>{escape(project["period"])}</span></p>
-            <p class="chapter-summary">{escape(project["summary"])}</p>
-          </div>
+          <{heading} class="chapter-title" id="{title_id}">{escape(project["title"])}</{heading}>
+          <p class="chapter-meta"><span>{escape(project["type"])}</span><span>{escape(project["period"])}</span></p>
+          <p class="chapter-summary">{escape(project["summary"])}</p>
+          <dl class="chapter-facts">
+            <div><dt>맡은 일</dt><dd>{role}</dd></div>
+            <div><dt>검증 결과</dt><dd>{verification_summary(project)}</dd></div>
+          </dl>
         </div>
         <div class="chapter-media">{visual}</div>
       </header>
     """
 
 
-def render_chapter(project, number=None, *, base="", detail=False):
+def render_chapter(project, *, base="", detail=False):
     project_id = project["id"]
     prefix = "" if detail else f"{project_id}-"
     title_id = f"{prefix}chapter-title"
@@ -417,7 +420,7 @@ def render_chapter(project, number=None, *, base="", detail=False):
     case_actions = f'<div class="case-actions">{actions}</div>' if actions else ""
     return f"""
       <article class="folio-chapter tone-{project_id}"{article_id} aria-labelledby="{title_id}">
-        {chapter_opener(project, number, title_id, base=base, detail=detail)}
+        {chapter_opener(project, title_id, base=base, detail=detail)}
         <section class="folio-page chapter-spread" id="{prefix}problem" aria-labelledby="{prefix}problem-title">
           {spread_heading("문제", heading, f"{prefix}problem-title")}
           <div class="spread-grid">
@@ -458,7 +461,6 @@ def render_chapter(project, number=None, *, base="", detail=False):
 def case_page(project, following):
     base = "../../"
     project_id = project["id"]
-    number = FEATURED_IDS.index(project_id) + 1 if project_id in FEATURED_IDS else None
     sources = "".join(
         f'<li><a href="{escape(url)}">{escape(label)} {ARROW}</a></li>'
         for label, url in project.get("links", [])
@@ -473,10 +475,10 @@ def case_page(project, following):
     )
     return page(f'{project["title"]} · 유승원', project["summary"], f"""
       <nav class="folio-page case-jump" aria-label="사례 탐색">
-        <a href="{overview_href(f'preview-{project_id}', base=base)}">← 포트폴리오에서 보기</a>
+        <a href="{overview_href(f'preview-{project_id}', base=base)}">← 포트폴리오</a>
         <a href="#problem">문제</a><a href="#implementation">구현과 판단</a><a href="#verification">검증</a>
       </nav>
-      {render_chapter(project, number, base=base, detail=True)}
+      {render_chapter(project, base=base, detail=True)}
       {source_section}
       <nav class="folio-page case-nav" aria-label="프로젝트 탐색">
         <a href="{overview_href("projects", base=base)}">← 목차</a>{next_link}
