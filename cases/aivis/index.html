@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/aivis/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=693bf41665">
+  <link rel="stylesheet" href="../../styles.css?v=d9e92a85ba">
   <script src="../../portfolio.js?v=87b91a4a2c" defer></script>
 </head>
-<body class="detail-page" data-page-version="d1d1eaf1cb">
+<body class="detail-page" data-page-version="376914ba9a">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -63,8 +63,8 @@
         </header>
           <p class="case-prose">몸을 잠깐 숙이는 동작을 낙상으로 확정하면 관제 담당자가 불필요한 경보를 확인하게 됩니다. 자세와 박스 비율로 낙상 후보를 뽑고, 후보 자세가 일정 시간 이어진 뒤에만 위험으로 확정했습니다. 작업자 식별 결과를 위험 이벤트와 함께 표시해 관제 화면에서 바로 대상을 확인하게 했습니다.</p>
           <figure class="case-flow">
-        <figcaption>카메라에서 관제 이벤트까지</figcaption>
-        <ol role="list"><li><strong>영상 입력</strong><span>카메라 프레임을 분석에 전달</span></li><li><strong>AI 분석</strong><span>작업자 식별·보호구·낙상 후보를 각각 처리</span></li><li><strong>이벤트 통합</strong><span>작업자 정보와 위험 판정을 합쳐 WebSocket으로 전송</span></li><li><strong>관제 화면</strong><span>팀 대시보드에서 MJPEG 영상과 이벤트 확인</span></li></ol>
+        <figcaption>팀 전체 관제 흐름</figcaption>
+        <ol role="list"><li><strong>영상 입력</strong><span>카메라 프레임을 분석에 전달</span></li><li><strong>AI 분석</strong><span>작업자 식별·보호구·낙상 후보를 각각 처리</span></li><li><strong>팀 이벤트 통합</strong><span>작업자 정보와 위험 판정을 합쳐 WebSocket으로 전송</span></li><li><strong>팀 관제 화면</strong><span>MJPEG 영상과 위험 이벤트 확인</span></li></ol>
       </figure>
           <div class="case-stack"><h3>사용 기술</h3><ul class="tags" aria-label="사용 기술"><li>Python</li><li>AdaFace</li><li>FAISS</li><li>YOLO</li><li>YOLO Pose</li></ul></div>
           <ol class="spread-steps" role="list"><li><h3>등록 작업자 정보 검색</h3><p>얼굴 데이터를 수집·증강하고 정렬했습니다. AdaFace로 얻은 512차원 특징 벡터를 FAISS로 검색해 등록 작업자 정보에 연결했습니다.</p></li><li><h3>겹치는 보호구 검출 정리</h3><p>YOLO로 안전모와 안전조끼를 검출했습니다. 같은 종류의 검출이 겹치면 신뢰도를 비교해 대표 결과를 남겼습니다.</p></li><li><h3>일정 시간 지속된 자세를 낙상으로 판단</h3><p>YOLO Pose의 관절 위치로 몸통 기울기를 계산하고 검출 박스의 가로세로 비율을 함께 봤습니다. 기울기 45° 초과 또는 박스 비율 1.5 초과를 후보 조건으로 사용하고, 후보 자세가 일정 시간 이어졌을 때 위험으로 확정했습니다.</p></li></ol>

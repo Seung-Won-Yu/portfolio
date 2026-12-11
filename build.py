@@ -399,9 +399,8 @@ def comparison_table(comparison):
         f"""<tr>
           <th scope="row">{escape(label)}<span>{escape(settings)}</span></th>
           <td><strong>{candidates}개</strong><span class="comparison-bar" style="--bar-width: {candidates / maximum:.1%}" aria-hidden="true"></span></td>
-          <td>{escape(score)}</td>
         </tr>"""
-        for label, settings, candidates, score in comparison["rows"]
+        for label, settings, candidates in comparison["rows"]
     )
     return f"""<figure class="case-comparison" aria-labelledby="comparison-title">
         <figcaption>
@@ -409,7 +408,7 @@ def comparison_table(comparison):
           <p>{escape(comparison["context"])}</p>
         </figcaption>
         <table aria-labelledby="comparison-title">
-          <thead><tr><th scope="col">설정</th><th scope="col">검수 후보</th><th scope="col">mAP@0.50</th></tr></thead>
+          <thead><tr><th scope="col">설정</th><th scope="col">검수 후보</th></tr></thead>
           <tbody>{rows}</tbody>
         </table>
         <p>{escape(comparison["note"])}</p>

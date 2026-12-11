@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/autolabel/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=693bf41665">
+  <link rel="stylesheet" href="../../styles.css?v=d9e92a85ba">
   <script src="../../portfolio.js?v=87b91a4a2c" defer></script>
 </head>
-<body class="detail-page" data-page-version="d1d1eaf1cb">
+<body class="detail-page" data-page-version="376914ba9a">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -89,19 +89,17 @@
     </div><dl class="samples"><div><dt>학습 데이터</dt><dd>승인 300장</dd></div><div><dt>검증 방식</dt><dd>고정 홀드아웃</dd></div><div><dt>측정 환경</dt><dd>M4 Pro · MPS</dd></div></dl><p class="evidence-note">42장 학습 실험과 300장 학습 실험은 별도의 검증 데이터에서 측정했습니다. 모델 교체 실험은 운영 모델과 후보에 같은 검증 분할을 적용했습니다.</p></div>
           <figure class="case-comparison" aria-labelledby="comparison-title">
         <figcaption>
-          <h3 id="comparison-title">같은 모델에서 추론 설정을 바꿔 비교</h3>
+          <h3 id="comparison-title">추론 설정에 따라 달라진 검수 후보 수</h3>
           <p>승인 42장 학습 모델 · 별도 평가 10장 · 정답 객체 81개</p>
         </figcaption>
         <table aria-labelledby="comparison-title">
-          <thead><tr><th scope="col">설정</th><th scope="col">검수 후보</th><th scope="col">mAP@0.50</th></tr></thead>
+          <thead><tr><th scope="col">설정</th><th scope="col">검수 후보</th></tr></thead>
           <tbody><tr>
           <th scope="row">기본 설정<span>신뢰도 0.30</span></th>
           <td><strong>43개</strong><span class="comparison-bar" style="--bar-width: 34.7%" aria-hidden="true"></span></td>
-          <td>0.333</td>
         </tr><tr>
           <th scope="row">누락 최소화<span>신뢰도 0.10 + 테스트 시 증강</span></th>
           <td><strong>124개</strong><span class="comparison-bar" style="--bar-width: 100.0%" aria-hidden="true"></span></td>
-          <td>0.482</td>
         </tr></tbody>
         </table>
         <p>낮은 임계값과 테스트 시 증강을 함께 적용했을 때 더 많은 후보가 표시됐습니다. 검수자가 확인할 후보도 함께 늘었습니다.</p>
