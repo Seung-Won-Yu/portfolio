@@ -204,7 +204,7 @@ def profile():
             <img src="assets/profile-character.webp" alt=""
                  width="768" height="768" fetchpriority="high" decoding="async">
           </figure>
-          <p class="cover-intro">PCB 결함을 검수하는 이미지 라벨링 도구를 만들었습니다. 이스트소프트에서는 캐릭터 대화의 프롬프트와 음성을 설계하고, 같은 질문으로 수정 전후의 응답을 확인했습니다.</p>
+          <p class="cover-intro">PCB 결함을 검수하는 라벨링 도구를 만들고, 캐릭터 대화 서비스의 응답과 음성을 다듬었습니다.</p>
           <a class="cover-projects" href="#projects">대표 프로젝트 보기 <span aria-hidden="true">↓</span></a>
         </section>
         {profile_index()}
