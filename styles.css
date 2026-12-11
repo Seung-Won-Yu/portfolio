@@ -579,9 +579,6 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 @media (max-width: 930px) {
-  .featured-list .project-row a {
-    grid-template-columns: minmax(0, 32%) minmax(0, 1fr) 2.1rem;
-  }
   .project-facts { grid-template-columns: 1fr; gap: .7rem; }
   .project-facts .project-proof { padding: .65rem 0 0; border: 0; border-top: 1px solid #dbe0e8; }
 }
@@ -640,7 +637,7 @@ img { display: block; max-width: 100%; height: auto; }
     grid-template-areas: "art art" "overview arrow" "copy copy";
     grid-template-rows: auto;
     gap: .85rem;
-    padding: .85rem;
+    padding: .85rem 0;
   }
   .featured-list .project-art { max-height: 12rem; }
   .featured-list .project-row-arrow { margin-top: .2rem; }
