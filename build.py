@@ -65,7 +65,7 @@ def page(title, description, content, *, path="", base=""):
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="{base or "./"}">유승원</a>
+      <a class="brand" href="{base or "./"}" aria-label="SW 포트폴리오 홈">SW</a>
       <nav aria-label="주 메뉴">
         {' '.join(menu)}
       </nav>
@@ -209,7 +209,7 @@ def profile():
       <div id="profile">
         <section class="folio-page folio-hello" aria-labelledby="hello-title">
           <h2 id="hello-title">안녕하세요.</h2>
-          <p>AI 서비스와 컴퓨터비전을 개발하는 유승원입니다. 필요한 도구는 직접 만들어 써보고, 쓰면서 발견한 불편을 하나씩 고칩니다.</p>
+          <p>AI 서비스와 컴퓨터비전 도구를 개발합니다. 필요한 도구는 직접 만들어 써보고, 쓰면서 발견한 불편을 하나씩 고칩니다.</p>
         </section>
         <section class="folio-page folio-about" aria-labelledby="about-title">
           <figure class="about-art">
