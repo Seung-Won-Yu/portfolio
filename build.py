@@ -111,9 +111,9 @@ def profile_link(label, value, href):
     </a>"""
 
 
-def img(base, name, alt, width, height, *, eager=False):
+def img(base, filename, alt, width, height, *, eager=False):
     return (
-        f'<img src="{base}assets/{name}.jpg" alt="{escape(alt)}" '
+        f'<img src="{base}assets/{filename}" alt="{escape(alt)}" '
         f'width="{width}" height="{height}" loading="{"eager" if eager else "lazy"}" decoding="async">'
     )
 
@@ -160,6 +160,7 @@ def sample_list(project):
 
 def evidence(project, *, base, eager=False):
     name = project["id"]
+    zoom = ""
     if name == "education":
         media = """<div class="concept-table">
           <div class="concept-title"><strong>게시물 목록</strong><span>예시 데이터</span></div>
@@ -174,24 +175,32 @@ def evidence(project, *, base, eager=False):
           <p>조건 변경 감지 <span aria-hidden="true">→</span> 담당자 알림 <span aria-hidden="true">→</span> 검토 완료</p>
         </div>"""
     elif name == "character":
-        aespa = img(base, "aespa", "에스파 캐릭터 대화 서비스 공개 시작 화면", 301, 550, eager=eager)
-        riize = img(base, "riize", "라이즈 캐릭터 대화 서비스 공개 시작 화면", 494, 712, eager=eager)
-        media = f'<div class="paired">{aespa}{riize}</div>'
+        screens = []
+        for filename, label in (("aespa-start.webp", "에스파"), ("riize-start.webp", "라이즈")):
+            shot = img(base, filename, f"{label} 캐릭터 대화 공식 시작 화면", 780, 1424, eager=eager)
+            screens.append(f'<div class="character-shot">{shot}<span>{label}</span></div>')
+        media = '<div class="paired">' + "".join(screens) + "</div>"
     else:
         images = {
-            "autolabel": ("autolabel", "AutoLabel 라벨 검수 공개 데모", 646, 447),
-            "blog": ("tistory", "기술 블로그 발행 글의 대표 이미지와 본문 일부", 705, 558),
-            "aivis": ("aivis-dashboard", "AIVIS 발표 데모의 위험 이벤트 및 안전 점수 대시보드", 544, 481),
+            "autolabel": ("autolabel-review.webp", "AutoLabel 공개 데모의 검수 목록과 PCB 결함 후보 표시", 2120, 1382),
+            "blog": ("tistory.jpg", "기술 블로그 발행 글의 대표 이미지와 본문 일부", 705, 558),
+            "aivis": ("aivis-demo.webp", "AIVIS 팀 발표의 안전 점수, 주간 통계와 위험 이벤트 대시보드", 804, 486),
         }
-        media = img(base, *images[name], eager=eager)
-    return f'<figure class="evidence evidence-{name}"><div class="evidence-media">{media}</div><figcaption>{escape(project["caption"])}</figcaption></figure>'
+        filename, alt, width, height = images[name]
+        media = img(base, filename, alt, width, height, eager=eager)
+        if name in {"autolabel", "aivis"}:
+            zoom = f'<a class="evidence-zoom" href="{base}assets/{filename}">이미지 크게 보기 {ARROW}</a>'
+    return f"""<figure class="evidence evidence-{name}">
+      <div class="evidence-media">{media}</div>
+      <figcaption><span>{escape(project["caption"])}</span>{zoom}</figcaption>
+    </figure>"""
 
 
 def pcb_preview(base, *, eager=False):
-    image = img(base, "autolabel", "기판 회로 위의 결함 후보와 검수 표시", 646, 447, eager=eager)
+    image = img(base, "autolabel-pcb.webp", "PCB 회로 위에 색상별 검수 상태와 이름이 표시된 결함 후보", 1266, 1058, eager=eager)
     return f"""<figure class="evidence evidence-pcb">
       <div class="pcb-crop">{image}</div>
-      <figcaption>AutoLabel 공개 데모의 PCB 결함 후보 확대</figcaption>
+      <figcaption>공개 데모에서 확대해 본 PCB 결함 후보와 검수 표시</figcaption>
     </figure>"""
 
 
