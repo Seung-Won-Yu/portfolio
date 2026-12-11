@@ -195,11 +195,7 @@ def pcb_preview(base, *, eager=False):
 def cover():
     return """
       <section class="folio-page folio-cover" id="cover" aria-labelledby="cover-title">
-        <div class="cover-block">
-          <p class="cover-byline">유승원</p>
-          <h1 id="cover-title" lang="en">PORTFOLIO</h1>
-          <p class="cover-role">AI 서비스·컴퓨터비전 개발자</p>
-        </div>
+        <h1 id="cover-title" lang="en">PORTFOLIO</h1>
         <a class="cover-scroll" href="#profile" aria-label="소개로 이동"><span aria-hidden="true">↓</span></a>
       </section>
     """
@@ -210,7 +206,8 @@ def profile():
       <div id="profile">
         <section class="folio-page folio-about" aria-labelledby="about-title">
           <div class="about-copy">
-            <h2 id="about-title">소개</h2>
+            <h2 id="about-title">유승원</h2>
+            <p class="about-role">AI 서비스·컴퓨터비전 개발자</p>
             <p>이미지 라벨링 도구를 만들고, 캐릭터 대화 서비스의 응답과 음성을 다듬었습니다.</p>
             <p>태양광 설비를 시공하고 보수하면서 문제가 생긴 조건을 먼저 살피고, 조치한 뒤 다시 확인하는 습관을 익혔습니다. 개발할 때도 같은 방식으로 문제를 살핍니다.</p>
           </div>
