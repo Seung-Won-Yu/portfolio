@@ -199,8 +199,8 @@ def cover():
           <p class="cover-byline">유승원</p>
           <h1 id="cover-title" lang="en">PORTFOLIO</h1>
           <p class="cover-role">AI 서비스·컴퓨터비전 개발자</p>
-          <a class="cover-projects" href="#projects">대표 프로젝트 보기 <span aria-hidden="true">↓</span></a>
         </div>
+        <a class="cover-scroll" href="#profile" aria-label="소개로 이동"><span aria-hidden="true">↓</span></a>
       </section>
     """
 

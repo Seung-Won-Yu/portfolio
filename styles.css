@@ -140,6 +140,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* Cover and introduction */
 
 .folio-cover {
+  position: relative;
   display: grid;
   place-items: center;
   min-block-size: clamp(27rem, 70svh, 42rem);
@@ -171,19 +172,19 @@ img { display: block; max-width: 100%; height: auto; }
   line-height: 1.42;
 }
 
-.cover-projects {
-  display: inline-flex;
-  gap: .55rem;
-  align-items: center;
-  min-height: 2.75rem;
-  margin-top: 1.25rem;
-  font-size: var(--small);
-  font-weight: 670;
-  text-decoration: underline;
-  text-decoration-color: #a0a9bc;
-  text-underline-offset: .27em;
+.cover-scroll {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: clamp(1rem, 4vh, 2rem);
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin-inline: auto;
+  color: var(--muted);
+  font: 1.4rem/1 system-ui, sans-serif;
 }
-.cover-projects:hover { text-decoration-color: currentColor; }
+.cover-scroll:hover { color: var(--navy); }
 
 .folio-about {
   display: grid;
@@ -737,7 +738,6 @@ img { display: block; max-width: 100%; height: auto; }
 
   .folio-cover { min-block-size: clamp(24rem, 72svh, 34rem); padding-block: 2.5rem; }
   .folio-cover h1 { margin-inline-end: -.12em; font-size: clamp(1.8rem, 9vw, 3.45rem); letter-spacing: .12em; }
-  .cover-projects { margin-top: .85rem; }
   .folio-about { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .about-art { justify-self: start; width: min(100%, 9rem); }
   .work-link { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
