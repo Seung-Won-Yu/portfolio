@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/autolabel/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=d9e92a85ba">
+  <link rel="stylesheet" href="../../styles.css?v=5d84186851">
   <script src="../../portfolio.js?v=87b91a4a2c" defer></script>
 </head>
-<body class="detail-page" data-page-version="376914ba9a">
+<body class="detail-page" data-page-version="968f993e56">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -37,25 +37,26 @@
         <h1 class="chapter-title" id="chapter-title">AutoLabel 이미지 라벨링</h1>
         <p class="chapter-meta"><span>개인 프로젝트</span><span>2026.07 – 2026.08</span></p>
         <p class="chapter-summary">PCB 사진에서 결함 후보를 제안하고, 사람이 검수해 승인한 라벨로 다음 탐지 모델을 학습하는 도구입니다.</p>
-        <dl class="chapter-facts">
-          <div><dt>맡은 일</dt><dd>결함 후보 생성, 검수 화면, 라벨 내보내기, YOLO 학습과 운영 모델 교체 기준을 구현했습니다.</dd></div>
-          <div><dt>핵심 판단</dt><dd>검수 화면에서 후보가 표시되는 조건을 기준으로 모델을 비교했습니다.</dd></div>
-          <div><dt>검증 결과</dt><dd><strong>0.963 mAP@0.50</strong> <span class="proof-context">승인 300장 학습 · DeepPCB 고정 홀드아웃 자체 평가</span></dd></div>
-        </dl>
-        <nav class="case-evidence-links" aria-label="대표 공개 자료"><a href="https://seung-won-yu.github.io/autolabel/">공개 데모 <span class="arrow" aria-hidden="true">↗</span></a><a href="https://github.com/Seung-Won-Yu/autolabel#얼마나-잘-되나">자체 평가와 재현 자료 <span class="arrow" aria-hidden="true">↗</span></a></nav>
-        <div class="chapter-media">
-          <figure class="evidence evidence-pcb">
-      <div class="pcb-crop"><img src="../../assets/autolabel-pcb.webp" alt="PCB 회로 위에 색상별 검수 상태와 이름이 표시된 결함 후보" width="1266" height="1058" loading="eager" decoding="async"></div>
+        <div class="chapter-preview">
+          <div class="chapter-media"><figure class="evidence evidence-autolabel">
+      <div class="evidence-media"><img src="../../assets/autolabel-review.webp" alt="AutoLabel 공개 데모의 검수 목록과 PCB 결함 후보 표시" width="2120" height="1382" loading="eager" decoding="async"></div>
+      <figcaption><span>공개 데모 검수 화면 · DeepPCB 검출 결과</span><a class="evidence-zoom" href="../../assets/autolabel-review.webp">이미지 크게 보기 <span class="arrow" aria-hidden="true">↗</span></a></figcaption>
+    </figure></div>
+          <dl class="chapter-facts">
+            <div><dt>맡은 일</dt><dd>결함 후보 생성, 검수 화면, YOLO 학습과 모델 교체 기준을 구현했습니다.</dd></div>
+            <div><dt>검증 결과</dt><dd><strong>0.963 mAP@0.50</strong> <span class="proof-context">승인 300장 학습 · DeepPCB 고정 홀드아웃 자체 평가</span></dd></div>
+          </dl>
+        </div>
+
+          <details class="case-zoom">
+            <summary>PCB 결함 표시 확대 보기</summary>
+            <figure class="evidence evidence-pcb">
+      <div class="pcb-crop"><img src="../../assets/autolabel-pcb.webp" alt="PCB 회로 위에 색상별 검수 상태와 이름이 표시된 결함 후보" width="1266" height="1058" loading="lazy" decoding="async"></div>
       <figcaption>공개 데모에서 확대해 본 PCB 결함 후보와 검수 표시</figcaption>
     </figure>
-          <details class="case-zoom">
-            <summary>전체 검수 화면 보기</summary>
-            <figure class="evidence evidence-autolabel">
-      <div class="evidence-media"><img src="../../assets/autolabel-review.webp" alt="AutoLabel 공개 데모의 검수 목록과 PCB 결함 후보 표시" width="2120" height="1382" loading="lazy" decoding="async"></div>
-      <figcaption><span>DeepPCB 검출 결과를 표시한 공개 데모의 검수 화면 구성</span><a class="evidence-zoom" href="../../assets/autolabel-review.webp">이미지 크게 보기 <span class="arrow" aria-hidden="true">↗</span></a></figcaption>
-    </figure>
           </details>
-        </div>
+
+        <nav class="case-evidence-links" aria-label="대표 공개 자료"><a href="https://seung-won-yu.github.io/autolabel/">공개 데모 <span class="arrow" aria-hidden="true">↗</span></a><a href="https://github.com/Seung-Won-Yu/autolabel#얼마나-잘-되나">자체 평가와 재현 자료 <span class="arrow" aria-hidden="true">↗</span></a></nav>
       </header>
 
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">

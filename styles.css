@@ -447,30 +447,37 @@ img { display: block; max-width: 100%; height: auto; }
   line-height: 1.55;
 }
 
-.chapter-facts {
+.chapter-preview {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 1.5rem;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: 1.35rem;
+}
+.chapter-media, .chapter-facts { min-width: 0; }
+.chapter-facts {
   border-block: 1px solid var(--rule);
   line-height: 1.55;
 }
-.chapter-facts > div { min-width: 0; padding: .95rem 1rem; }
-.chapter-facts > :first-child { padding-inline-start: 0; }
-.chapter-facts > :last-child { padding-inline-end: 0; }
-.chapter-facts > div + div { border-inline-start: 1px solid var(--rule); }
+.chapter-facts > div { padding-block: .9rem; }
+.chapter-facts > div + div { border-top: 1px solid var(--rule); }
 .chapter-facts dt {
   margin-bottom: .35rem;
   color: var(--muted);
   font-size: var(--small);
-  font-weight: 660;
+  font-weight: 670;
 }
-.chapter-facts strong { color: var(--navy); font-weight: 730; }
+.chapter-facts strong {
+  color: var(--navy);
+  font-size: 1.06rem;
+  font-weight: 730;
+  text-wrap: pretty;
+}
 .chapter-facts .proof-context { margin-top: .25rem; }
 
-.chapter-media { margin-top: 1.75rem; }
 .evidence-pcb .pcb-crop { background: #edf1f8; }
 .evidence-pcb .pcb-crop img { width: min(100%, 42rem); }
-.chapter-media .paired { width: min(100%, 29rem); }
+.chapter-media .paired { width: min(100%, 21rem); }
 
 .chapter-spread {
   padding-block: clamp(2rem, 4.3vw, 3.85rem);
@@ -583,6 +590,7 @@ img { display: block; max-width: 100%; height: auto; }
   font-variant-numeric: tabular-nums;
 }
 .spread-steps p, .spread-checks dd { color: var(--muted); text-wrap: pretty; }
+.spread-checks > li { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
 .spread-checks dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem 1.1rem; }
 .spread-checks dt { margin-bottom: .25rem; color: var(--navy); font-size: var(--small); font-weight: 670; }
 .spread-checks dd { line-height: 1.55; }
@@ -749,9 +757,8 @@ img { display: block; max-width: 100%; height: auto; }
 .case-return:hover, .case-nav a:hover, .case-sources a:hover, .case-evidence-links a:hover { text-decoration-color: currentColor; }
 
 .case-evidence-links { margin-top: .55rem; }
-.case-evidence-links + .chapter-media { margin-top: .75rem; }
 
-.case-zoom { margin-top: .85rem; border-top: 1px solid var(--rule); }
+.case-zoom { margin-top: .6rem; }
 .case-zoom summary { min-height: 2.75rem; padding-block: .55rem; cursor: pointer; font-size: .93rem; font-weight: 660; color: var(--navy); }
 .case-zoom[open] summary { margin-bottom: .45rem; }
 
@@ -802,6 +809,19 @@ img { display: block; max-width: 100%; height: auto; }
 .archive-list p, .archive-meta { color: var(--muted); font-size: var(--small); }
 .archive-list .arrow { color: var(--navy); }
 
+@media (max-width: 920px) {
+  .chapter-preview { grid-template-columns: minmax(0, 1fr); gap: .95rem; margin-top: 1rem; }
+  .chapter-media .paired { width: min(100%, 17.5rem); }
+  .chapter-facts > div {
+    display: grid;
+    grid-template-columns: minmax(4.4rem, auto) minmax(0, 1fr);
+    gap: .6rem;
+    padding-block: .65rem;
+  }
+  .chapter-facts dt { margin-bottom: 0; }
+  .chapter-facts strong { font-size: 1rem; }
+}
+
 @media (max-width: 740px) {
   :root {
     --header-height: 3.4rem;
@@ -836,16 +856,6 @@ img { display: block; max-width: 100%; height: auto; }
   }
   .case-content :is(.chapter-opener, .chapter-spread, .case-section-heading h2) { scroll-margin-top: 2.9rem; }
   .chapter-opener { padding-top: .55rem; }
-  .chapter-facts { grid-template-columns: minmax(0, 1fr); margin-top: 1rem; }
-  .chapter-facts > div {
-    display: grid;
-    grid-template-columns: 4.4rem minmax(0, 1fr);
-    gap: .5rem;
-    padding: .65rem 0;
-  }
-  .chapter-facts > div + div { border-inline-start: 0; border-top: 1px solid var(--rule); }
-  .chapter-facts dt { margin-bottom: 0; }
-  .chapter-media { margin-top: 1rem; }
   .case-flow ol { grid-auto-flow: row; grid-auto-columns: auto; gap: 0; }
   .case-flow li { padding: .55rem 0 .55rem .75rem; border-top: 0; border-inline-start: 2px solid #b9c7de; }
   .case-flow li:not(:last-child)::after { content: none; }

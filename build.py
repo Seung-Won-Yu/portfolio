@@ -354,13 +354,13 @@ def chapter_opener(project, *, base):
         if label in lead_links
     )
     source_actions = f'<nav class="case-evidence-links" aria-label="대표 공개 자료">{actions}</nav>' if actions else ""
-    visual = evidence(project, base=base, eager=project_id != "autolabel")
+    visual = evidence(project, base=base, eager=True)
+    media_detail = ""
     if project_id == "autolabel":
-        visual = f"""
-          {pcb_preview(base, eager=True)}
+        media_detail = f"""
           <details class="case-zoom">
-            <summary>전체 검수 화면 보기</summary>
-            {visual}
+            <summary>PCB 결함 표시 확대 보기</summary>
+            {pcb_preview(base)}
           </details>
         """
     return f"""
@@ -369,13 +369,15 @@ def chapter_opener(project, *, base):
         <h1 class="chapter-title" id="chapter-title">{escape(project["title"])}</h1>
         <p class="chapter-meta"><span>{escape(project["type"])}</span><span>{escape(project["period"])}</span></p>
         <p class="chapter-summary">{escape(project["summary"])}</p>
-        <dl class="chapter-facts">
-          <div><dt>맡은 일</dt><dd>{escape(project["role"])}</dd></div>
-          <div><dt>핵심 판단</dt><dd>{escape(project["decision"])}.</dd></div>
-          <div><dt>검증 결과</dt><dd>{verification_summary(project)}</dd></div>
-        </dl>
+        <div class="chapter-preview">
+          <div class="chapter-media">{visual}</div>
+          <dl class="chapter-facts">
+            <div><dt>맡은 일</dt><dd>{escape(project["listing_role"])}</dd></div>
+            <div><dt>검증 결과</dt><dd>{verification_summary(project)}</dd></div>
+          </dl>
+        </div>
+        {media_detail}
         {source_actions}
-        <div class="chapter-media">{visual}</div>
       </header>
     """
 
