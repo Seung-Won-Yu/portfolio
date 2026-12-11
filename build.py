@@ -297,11 +297,11 @@ def technical_skills():
         for slug, task, label, names in examples:
             applications.append(f"""
               <div class="skill-example">
-                <ul class="skill-tools" aria-label="사용 기술 및 작업 방식">{''.join(map(skill_tool, names))}</ul>
                 <a class="skill-case-link" href="cases/{slug}/">
                   <span class="skill-project-name">{escape(label)} <span aria-hidden="true">→</span></span>
                   <span class="skill-task">{escape(task)}</span>
                 </a>
+                <ul class="skill-tools" aria-label="사용 기술 및 작업 방식">{''.join(map(skill_tool, names))}</ul>
               </div>""")
         rows.append(f"""
           <section class="skill-area skill-{kind}">
@@ -313,7 +313,7 @@ def technical_skills():
         <div class="wrap skills-content">
           <header class="overview-heading"><h2 id="skills-title">기술 스택</h2></header>
           <div class="skill-index">
-            <div class="skill-columns" aria-hidden="true"><span>분야</span><span>사용 기술과 작업 방식</span><span>적용한 프로젝트</span></div>
+            <div class="skill-columns" aria-hidden="true"><span>분야</span><span>적용한 프로젝트</span><span>사용 기술과 작업 방식</span></div>
             {''.join(rows)}
           </div>
         </div>
