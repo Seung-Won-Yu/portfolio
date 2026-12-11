@@ -26,14 +26,14 @@ if (document.body.classList.contains("overview-page")) {
   function updateCurrentSection() {
     pending = false;
     const readingLine = Math.max(header.offsetHeight + 24, window.innerHeight * 0.3);
-    let nextLink = sections[0].link;
+    let nextLink;
     for (const {link, section} of sections) {
       if (section.getBoundingClientRect().top > readingLine) break;
       nextLink = link;
     }
     if (currentLink === nextLink) return;
     currentLink?.removeAttribute("aria-current");
-    nextLink.setAttribute("aria-current", "location");
+    nextLink?.setAttribute("aria-current", "location");
     currentLink = nextLink;
   }
 
