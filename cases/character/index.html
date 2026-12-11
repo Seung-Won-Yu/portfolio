@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/character/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=5d84186851">
+  <link rel="stylesheet" href="../../styles.css?v=666b9c0d67">
   <script src="../../portfolio.js?v=87b91a4a2c" defer></script>
 </head>
-<body class="detail-page" data-page-version="968f993e56">
+<body class="detail-page case-character" data-page-version="ba4fab503d">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -40,11 +40,14 @@
         <div class="chapter-preview">
           <div class="chapter-media"><figure class="evidence evidence-character">
       <div class="evidence-media"><div class="paired"><div class="character-shot"><img src="../../assets/aespa-start.webp" alt="에스파 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="eager" decoding="async"><span>에스파</span></div><div class="character-shot"><img src="../../assets/riize-start.webp" alt="라이즈 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="eager" decoding="async"><span>라이즈</span></div></div></div>
-      <figcaption><span>에스파·라이즈 공식 대화 시작 화면</span></figcaption>
+      <figcaption><span>에스파·라이즈 공식 서비스 시작 화면</span></figcaption>
     </figure></div>
           <dl class="chapter-facts">
             <div><dt>맡은 일</dt><dd>캐릭터별 대화 프롬프트, ElevenLabs 음성 합성·조정, 출시 전 응답 QA를 맡았습니다.</dd></div>
-            <div><dt>검증 결과</dt><dd><strong>같은 질문으로 수정 전후 답변 비교</strong> <span class="proof-context">질문 의도, 캐릭터 말투, 음성 출력을 검증</span></dd></div>
+            <div>
+              <dt>검증</dt>
+              <dd><strong>같은 질문으로 수정 전후 답변 비교</strong> <span class="proof-context">질문 의도, 캐릭터 말투, 음성 출력을 검증</span><a class="chapter-proof-link" href="#verification">검증 근거 보기 <span aria-hidden="true">↓</span></a></dd>
+            </div>
           </dl>
         </div>
 
@@ -61,9 +64,10 @@
         <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
           <header class="case-section-heading">
           <p>구현과 판단</p>
-          <h2 id="implementation-title">캐릭터별 말투를 설계하고 같은 질문으로 수정 전후를 확인했습니다</h2>
+          <h2 id="implementation-title">대화 프롬프트와 음성 프롬프트를 나눠 조정했습니다</h2>
         </header>
-          <p class="case-prose">답변이 질문에 맞는지, 캐릭터에 어울리는 말투와 음성인지 따로 확인했습니다. 음성 프롬프트를 조정해 합성 결과를 비교했고, 대화 프롬프트를 수정했을 때는 기록해 둔 질문을 다시 사용했습니다.</p>
+          <p class="case-prose">대화 프롬프트는 질문에 맞는 답변과 캐릭터별 말투를 다듬는 데 사용했습니다. 음성은 ElevenLabs에서 합성 결과를 들어보며 음성 프롬프트와 설정을 조정했습니다.</p>
+
           <figure class="case-flow">
         <figcaption>캐릭터 음성 제작과 응답 QA</figcaption>
         <ol role="list"><li><strong>캐릭터 설정 정리</strong><span>대화 프롬프트와 음성의 방향 설정</span></li><li><strong>음성 합성·조정</strong><span>ElevenLabs에 음성 프롬프트 입력</span></li><li><strong>같은 질문으로 검증</strong><span>답변 내용과 합성 음성을 각각 확인</span></li></ol>
@@ -74,20 +78,20 @@
         <section class="folio-page chapter-spread" id="verification" aria-labelledby="verification-title">
           <header class="case-section-heading">
           <p>검증</p>
-          <h2 id="verification-title">같은 질문으로 수정 전후의 답변과 보이스를 확인했습니다</h2>
+          <h2 id="verification-title">답변 내용과 음성 출력을 각각 확인했습니다</h2>
         </header>
 
 
           <ul class="spread-checks" role="list"><li>
           <h3>응답 내용과 말투</h3>
           <dl>
-            <div><dt>어떻게 확인했나</dt><dd>수정 전에 기록했던 질문을 프롬프트 수정 후 다시 입력했습니다.</dd></div>
+            <div><dt>어떻게 확인했나</dt><dd>개발 중 기록해 두었던 질문을 대화 프롬프트 수정 후 다시 입력했습니다.</dd></div>
             <div><dt>확인한 내용</dt><dd>질문 의도나 캐릭터 설정에서 벗어나는 응답이 반복되는지 확인했습니다.</dd></div>
           </dl>
         </li><li>
           <h3>합성 음성</h3>
           <dl>
-            <div><dt>어떻게 확인했나</dt><dd>ElevenLabs에서 음성 프롬프트를 조정하며 합성 결과를 들어봤습니다.</dd></div>
+            <div><dt>어떻게 확인했나</dt><dd>합성한 음성으로 답변을 들어봤습니다.</dd></div>
             <div><dt>확인한 내용</dt><dd>텍스트로 확인한 응답을 읽었을 때 의도와 말투가 음성으로도 자연스럽게 전달되는지 살폈습니다.</dd></div>
           </dl>
         </li></ul>

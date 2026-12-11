@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/aivis/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=5d84186851">
+  <link rel="stylesheet" href="../../styles.css?v=666b9c0d67">
   <script src="../../portfolio.js?v=87b91a4a2c" defer></script>
 </head>
-<body class="detail-page" data-page-version="968f993e56">
+<body class="detail-page case-aivis" data-page-version="ba4fab503d">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -44,7 +44,10 @@
     </figure></div>
           <dl class="chapter-facts">
             <div><dt>맡은 일</dt><dd>작업자 식별·보호구 탐지·낙상 판단을 맡고 팀 통합 테스트에 참여했습니다.</dd></div>
-            <div><dt>검증 결과</dt><dd><strong>카메라 입력부터 관제 이벤트까지 팀과 확인</strong> <span class="proof-context">팀 최종 발표 데모에서 30 FPS 기록</span></dd></div>
+            <div>
+              <dt>검증</dt>
+              <dd><strong>카메라 입력부터 관제 이벤트까지 팀과 확인</strong> <span class="proof-context">팀 최종 발표 데모에서 30 FPS 기록</span><a class="chapter-proof-link" href="#verification">검증 근거 보기 <span aria-hidden="true">↓</span></a></dd>
+            </div>
           </dl>
         </div>
 
@@ -64,6 +67,7 @@
           <h2 id="implementation-title">작업자 정보와 위험 이벤트를 관제 화면에 함께 표시했습니다</h2>
         </header>
           <p class="case-prose">몸을 잠깐 숙이는 동작을 낙상으로 확정하면 관제 담당자가 불필요한 경보를 확인하게 됩니다. 자세와 박스 비율로 낙상 후보를 뽑고, 후보 자세가 일정 시간 이어진 뒤에만 위험으로 확정했습니다. 작업자 식별 결과를 위험 이벤트와 함께 표시해 관제 화면에서 바로 대상을 확인하게 했습니다.</p>
+          <dl class="case-scope"><div><dt>직접 구현</dt><dd>작업자 식별, 보호구 탐지 개선, 자세 기반 낙상 판단</dd></div><div><dt>팀과 통합</dt><dd>AI 판정 결과를 위험 이벤트로 연결하고 관제 화면에서 통합 테스트</dd></div></dl>
           <figure class="case-flow">
         <figcaption>팀 전체 관제 흐름</figcaption>
         <ol role="list"><li><strong>영상 입력</strong><span>카메라 프레임을 분석에 전달</span></li><li><strong>AI 분석</strong><span>작업자 식별·보호구·낙상 후보를 각각 처리</span></li><li><strong>팀 이벤트 통합</strong><span>작업자 정보와 위험 판정을 합쳐 WebSocket으로 전송</span></li><li><strong>팀 관제 화면</strong><span>MJPEG 영상과 위험 이벤트 확인</span></li></ol>
@@ -77,8 +81,9 @@
           <h2 id="verification-title">카메라 입력부터 관제 이벤트까지 팀과 확인했습니다</h2>
         </header>
           <div class="result-panel"><div class="metric-summary">
+      <p class="metric-label">팀 최종 발표 데모</p>
       <p class="metric-number"><strong>30 FPS</strong> <span>팀 시연 기록</span></p>
-      <p class="metric-context">2025년 최종 발표 데모 환경 기준</p>
+      <p class="metric-context">2025년 최종 발표 환경에서 카메라 입력부터 관제 화면까지 팀이 통합 시연</p>
     </div></div>
 
           <ul class="spread-checks" role="list"><li>

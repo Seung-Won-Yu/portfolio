@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/blog/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=5d84186851">
+  <link rel="stylesheet" href="../../styles.css?v=666b9c0d67">
   <script src="../../portfolio.js?v=87b91a4a2c" defer></script>
 </head>
-<body class="detail-page" data-page-version="968f993e56">
+<body class="detail-page case-blog" data-page-version="ba4fab503d">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -44,7 +44,10 @@
     </figure></div>
           <dl class="chapter-facts">
             <div><dt>맡은 일</dt><dd>오래된 글감의 재수집과 발행 전 원고·화면 검수를 구현했습니다.</dd></div>
-            <div><dt>검증 결과</dt><dd><strong>599 개 테스트 통과</strong> <span class="proof-context">2026.11.23 편집 실행 1건 · Chromium 검증 2개 포함</span></dd></div>
+            <div>
+              <dt>검증</dt>
+              <dd><strong>편집 실행의 자동 테스트 통과</strong> <span class="proof-context">2026.11.23 실행 1건 · Chromium 검증 포함</span><a class="chapter-proof-link" href="#verification">검증 근거 보기 <span aria-hidden="true">↓</span></a></dd>
+            </div>
           </dl>
         </div>
 
@@ -64,6 +67,7 @@
           <h2 id="implementation-title">글감 날짜를 검사하고 필요한 경우 다시 수집하도록 바꿨습니다</h2>
         </header>
           <p class="case-prose">이전 실행에서 남은 글감이 당일 수집 결과처럼 초안에 들어가는 것을 막기 위해 작성 전에 후보의 날짜와 수집 상태를 확인했습니다. 원고 자체의 오류와 렌더링 문제를 따로 기록해, 편집자가 발행 전에 각각 확인할 수 있게 했습니다.</p>
+
           <figure class="case-flow">
         <figcaption>글감 수집에서 발행 결정까지</figcaption>
         <ol role="list"><li><strong>오늘 글감 확인</strong><span>후보 날짜와 수집 상태 검사</span></li><li><strong>초안 생성</strong><span>글감이 부족하거나 오래됐으면 재수집</span></li><li><strong>원고·화면 검수</strong><span>Chromium에서 PC·모바일 화면 확인</span></li><li><strong>편집자 확인</strong><span>검수 기록을 보고 최종 발행 결정</span></li></ol>
@@ -77,6 +81,7 @@
           <h2 id="verification-title">자동 테스트와 실제 브라우저로 발행 전 화면을 검증했습니다</h2>
         </header>
           <div class="result-panel"><div class="metric-summary">
+
       <p class="metric-number"><strong>599</strong> <span>개 테스트 통과</span></p>
       <p class="metric-context">2026.11.23 편집 실행 1건 · Chromium 검증 2개 포함</p>
     </div></div>
