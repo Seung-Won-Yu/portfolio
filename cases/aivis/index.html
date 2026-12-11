@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/aivis/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=3ed8a16219">
+  <link rel="stylesheet" href="../../styles.css?v=693bf41665">
   <script src="../../portfolio.js?v=87b91a4a2c" defer></script>
 </head>
-<body class="detail-page" data-page-version="7cffa7c519">
+<body class="detail-page" data-page-version="d1d1eaf1cb">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -38,10 +38,11 @@
         <p class="chapter-meta"><span>인공지능사관학교 6기 · 4인 팀</span><span>2025.10 – 2025.12</span></p>
         <p class="chapter-summary">CCTV에서 작업자를 식별하고, 보호구 미착용이나 낙상을 감지하면 관제 화면에 알리는 산업안전 프로토타입입니다.</p>
         <dl class="chapter-facts">
-          <div><dt>맡은 일</dt><dd>4인 팀에서 작업자 식별, 보호구 탐지 개선, 자세 기반 낙상 판단을 맡고 통합 테스트에 참여했습니다.</dd></div>
+          <div><dt>맡은 일</dt><dd>4인 팀의 AI 기능을 맡아 작업자 식별, 보호구 탐지 개선, 자세 기반 낙상 판단을 구현했습니다. 결과를 팀 대시보드에 연결하는 통합 테스트에도 참여했습니다.</dd></div>
           <div><dt>핵심 판단</dt><dd>작업자 정보와 위험 이벤트를 관제 화면에 함께 표시했습니다.</dd></div>
           <div><dt>검증 결과</dt><dd><strong>카메라 입력부터 관제 이벤트까지 팀과 확인</strong> <span class="proof-context">팀 최종 발표 데모에서 30 FPS 기록</span></dd></div>
         </dl>
+        <nav class="case-evidence-links" aria-label="대표 공개 자료"><a href="https://github.com/Ihan0316/AIVIS">팀 저장소 <span class="arrow" aria-hidden="true">↗</span></a></nav>
         <div class="chapter-media"><figure class="evidence evidence-aivis">
       <div class="evidence-media"><img src="../../assets/aivis-demo.webp" alt="AIVIS 팀 발표의 안전 점수, 주간 통계와 위험 이벤트 대시보드" width="804" height="486" loading="eager" decoding="async"></div>
       <figcaption><span>팀 발표 자료의 통합 관제 화면 · 이름 가림</span><a class="evidence-zoom" href="../../assets/aivis-demo.webp">이미지 크게 보기 <span class="arrow" aria-hidden="true">↗</span></a></figcaption>
@@ -61,6 +62,10 @@
           <h2 id="implementation-title">작업자 정보와 위험 이벤트를 관제 화면에 함께 표시했습니다</h2>
         </header>
           <p class="case-prose">몸을 잠깐 숙이는 동작을 낙상으로 확정하면 관제 담당자가 불필요한 경보를 확인하게 됩니다. 자세와 박스 비율로 낙상 후보를 뽑고, 후보 자세가 일정 시간 이어진 뒤에만 위험으로 확정했습니다. 작업자 식별 결과를 위험 이벤트와 함께 표시해 관제 화면에서 바로 대상을 확인하게 했습니다.</p>
+          <figure class="case-flow">
+        <figcaption>카메라에서 관제 이벤트까지</figcaption>
+        <ol role="list"><li><strong>영상 입력</strong><span>카메라 프레임을 분석에 전달</span></li><li><strong>AI 분석</strong><span>작업자 식별·보호구·낙상 후보를 각각 처리</span></li><li><strong>이벤트 통합</strong><span>작업자 정보와 위험 판정을 합쳐 WebSocket으로 전송</span></li><li><strong>관제 화면</strong><span>팀 대시보드에서 MJPEG 영상과 이벤트 확인</span></li></ol>
+      </figure>
           <div class="case-stack"><h3>사용 기술</h3><ul class="tags" aria-label="사용 기술"><li>Python</li><li>AdaFace</li><li>FAISS</li><li>YOLO</li><li>YOLO Pose</li></ul></div>
           <ol class="spread-steps" role="list"><li><h3>등록 작업자 정보 검색</h3><p>얼굴 데이터를 수집·증강하고 정렬했습니다. AdaFace로 얻은 512차원 특징 벡터를 FAISS로 검색해 등록 작업자 정보에 연결했습니다.</p></li><li><h3>겹치는 보호구 검출 정리</h3><p>YOLO로 안전모와 안전조끼를 검출했습니다. 같은 종류의 검출이 겹치면 신뢰도를 비교해 대표 결과를 남겼습니다.</p></li><li><h3>일정 시간 지속된 자세를 낙상으로 판단</h3><p>YOLO Pose의 관절 위치로 몸통 기울기를 계산하고 검출 박스의 가로세로 비율을 함께 봤습니다. 기울기 45° 초과 또는 박스 비율 1.5 초과를 후보 조건으로 사용하고, 후보 자세가 일정 시간 이어졌을 때 위험으로 확정했습니다.</p></li></ol>
         </section>
@@ -73,7 +78,20 @@
       <p class="metric-number"><strong>30 FPS</strong> <span>팀 시연 기록</span></p>
       <p class="metric-context">2025년 최종 발표 데모 환경 기준</p>
     </div></div>
-          <ul class="spread-checks" role="list"><li><h3>팀 통합 테스트</h3><p>카메라 영상을 넣어 등록 작업자 식별과 보호구 미착용·낙상 판정이 관제 화면의 이벤트로 이어지는지 확인했습니다.</p></li><li><h3>팀 발표 데모 기록</h3><p>팀 최종 발표 환경에서 30 FPS를 기록했습니다. 관제 구조와 시연 자료는 팀 저장소에서 확인할 수 있습니다.</p></li></ul>
+
+          <ul class="spread-checks" role="list"><li>
+          <h3>영상부터 관제 화면까지 통합 테스트</h3>
+          <dl>
+            <div><dt>어떻게 확인했나</dt><dd>카메라 영상으로 등록 작업자 식별, 보호구 미착용과 낙상 판정 흐름을 팀과 점검했습니다.</dd></div>
+            <div><dt>확인한 내용</dt><dd>식별과 위험 판정이 관제 화면의 이벤트로 전달되는지 확인했습니다.</dd></div>
+          </dl>
+        </li><li>
+          <h3>최종 발표 시연</h3>
+          <dl>
+            <div><dt>어떻게 확인했나</dt><dd>팀 최종 발표 환경에서 카메라 입력과 관제 화면을 연결해 시연했습니다.</dd></div>
+            <div><dt>확인한 내용</dt><dd>당시 데모 환경의 처리 속도는 30 FPS로 기록됐습니다.</dd></div>
+          </dl>
+        </li></ul>
         </section>
       </article>
 

@@ -347,6 +347,13 @@ def section_heading(label, title, heading_id):
 
 def chapter_opener(project, *, base):
     project_id = project["id"]
+    lead_links = set(project.get("lead_links", []))
+    actions = "".join(
+        f'<a href="{escape(url)}">{escape(label)} {ARROW}</a>'
+        for label, url in project.get("links", [])
+        if label in lead_links
+    )
+    source_actions = f'<nav class="case-evidence-links" aria-label="대표 공개 자료">{actions}</nav>' if actions else ""
     visual = evidence(project, base=base, eager=project_id != "autolabel")
     if project_id == "autolabel":
         visual = f"""
@@ -367,9 +374,46 @@ def chapter_opener(project, *, base):
           <div><dt>핵심 판단</dt><dd>{escape(project["decision"])}.</dd></div>
           <div><dt>검증 결과</dt><dd>{verification_summary(project)}</dd></div>
         </dl>
+        {source_actions}
         <div class="chapter-media">{visual}</div>
       </header>
     """
+
+
+def case_flow(project):
+    items = "".join(
+        f'<li><strong>{escape(title)}</strong><span>{escape(description)}</span></li>'
+        for title, description in project["flow"]
+    )
+    return f"""<figure class="case-flow">
+        <figcaption>{escape(project["flow_title"])}</figcaption>
+        <ol role="list">{items}</ol>
+      </figure>"""
+
+
+def comparison_table(comparison):
+    if not comparison:
+        return ""
+    maximum = max(row[2] for row in comparison["rows"])
+    rows = "".join(
+        f"""<tr>
+          <th scope="row">{escape(label)}<span>{escape(settings)}</span></th>
+          <td><strong>{candidates}개</strong><span class="comparison-bar" style="--bar-width: {candidates / maximum:.1%}" aria-hidden="true"></span></td>
+          <td>{escape(score)}</td>
+        </tr>"""
+        for label, settings, candidates, score in comparison["rows"]
+    )
+    return f"""<figure class="case-comparison" aria-labelledby="comparison-title">
+        <figcaption>
+          <h3 id="comparison-title">{escape(comparison["title"])}</h3>
+          <p>{escape(comparison["context"])}</p>
+        </figcaption>
+        <table aria-labelledby="comparison-title">
+          <thead><tr><th scope="col">설정</th><th scope="col">검수 후보</th><th scope="col">mAP@0.50</th></tr></thead>
+          <tbody>{rows}</tbody>
+        </table>
+        <p>{escape(comparison["note"])}</p>
+      </figure>"""
 
 
 def render_chapter(project, *, base):
@@ -378,8 +422,14 @@ def render_chapter(project, *, base):
         for title, body in project["steps"]
     )
     checks = "".join(
-        f'<li><h3>{escape(title)}</h3><p>{escape(body)}</p></li>'
-        for title, body in project["checks"]
+        f"""<li>
+          <h3>{escape(title)}</h3>
+          <dl>
+            <div><dt>어떻게 확인했나</dt><dd>{escape(method)}</dd></div>
+            <div><dt>확인한 내용</dt><dd>{escape(observation)}</dd></div>
+          </dl>
+        </li>"""
+        for title, method, observation in project["checks"]
     )
     result = ""
     if "metric" in project:
@@ -399,12 +449,14 @@ def render_chapter(project, *, base):
         <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
           {section_heading("구현과 판단", project["decision"], "implementation-title")}
           <p class="case-prose">{escape(project["design_reason"])}</p>
+          {case_flow(project)}
           <div class="case-stack"><h3>{stack_label}</h3>{tags(project["stack"], stack_label)}</div>
           <ol class="spread-steps" role="list">{implementation}</ol>
         </section>
         <section class="folio-page chapter-spread" id="verification" aria-labelledby="verification-title">
           {section_heading("검증", project["verification_title"], "verification-title")}
           {figure}
+          {comparison_table(project.get("comparison"))}
           <ul class="spread-checks" role="list">{checks}</ul>
         </section>
       </article>

@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=3ed8a16219">
+  <link rel="stylesheet" href="../../styles.css?v=693bf41665">
   <script src="../../portfolio.js?v=87b91a4a2c" defer></script>
 </head>
-<body class="detail-page" data-page-version="7cffa7c519">
+<body class="detail-page" data-page-version="d1d1eaf1cb">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -42,6 +42,7 @@
           <div><dt>핵심 판단</dt><dd>검색 조건을 유지하고 계정 상태에 맞춰 복구 방법을 안내했습니다.</dd></div>
           <div><dt>검증 결과</dt><dd><strong>검색 범위 유지와 로그인 제한 해제 후 복귀를 점검했습니다</strong> </dd></div>
         </dl>
+
         <div class="chapter-media"><figure class="evidence evidence-education">
       <div class="evidence-media"><div class="concept-table">
           <div class="concept-title"><strong>게시물 목록</strong><span>예시 데이터</span></div>
@@ -66,6 +67,10 @@
           <h2 id="implementation-title">검색 조건을 유지하고 계정 상태에 맞춰 복구 방법을 안내했습니다</h2>
         </header>
           <p class="case-prose">게시물 검색은 페이지나 표시 건수가 달라져도 운영자가 같은 범위에서 이어서 찾아야 했습니다. 조회 요청에 검색 조건을 함께 넘겼고, 계정 안내는 자동으로 풀리는 일시 제한과 관리자가 처리해야 하는 잠김을 구분했습니다.</p>
+          <figure class="case-flow">
+        <figcaption>관리자의 게시물 조회 흐름</figcaption>
+        <ol role="list"><li><strong>검색 조건 입력</strong><span>운영자가 조회할 게시물 범위를 지정</span></li><li><strong>페이지·건수 변경</strong><span>기존 조건을 다음 조회 요청에 전달</span></li><li><strong>같은 범위에서 계속 조회</strong><span>필요한 게시물을 찾을 때까지 탐색</span></li></ol>
+      </figure>
           <div class="case-stack"><h3>사용 기술</h3><ul class="tags" aria-label="사용 기술"><li>Java</li><li>Spring</li><li>MyBatis</li><li>PostgreSQL</li></ul></div>
           <ol class="spread-steps" role="list"><li><h3>페이지와 표시 건수를 바꿔도 검색 조건 유지</h3><p>첫 페이지나 마지막 페이지로 이동하고 표시 건수를 10·20·50건으로 바꿀 때에도 검색 조건을 함께 전달했습니다. 운영자가 같은 범위에서 게시물을 계속 살펴볼 수 있게 했습니다.</p></li><li><h3>일시 제한과 관리자 조치가 필요한 잠김을 구분</h3><p>계정 상태에 따라 자동 해제 여부를 알리고, 관리자 조치가 필요한 경우에는 임시 비밀번호 재발급 방법을 안내했습니다.</p></li></ol>
         </section>
@@ -75,7 +80,20 @@
           <h2 id="verification-title">검색 범위 유지와 로그인 제한 해제 후 복귀를 점검했습니다</h2>
         </header>
 
-          <ul class="spread-checks" role="list"><li><h3>게시물 조회</h3><p>검색어를 넣고 페이지와 표시 건수를 각각 바꿔 조회 범위가 유지되는지 점검했습니다.</p></li><li><h3>계정 상태</h3><p>반복 로그인 실패 후 제한 안내가 표시되는 흐름과 제한 종료 후 다시 접근하는 흐름을 웹 테스트에 추가했습니다.</p></li></ul>
+
+          <ul class="spread-checks" role="list"><li>
+          <h3>검색 범위 유지</h3>
+          <dl>
+            <div><dt>어떻게 확인했나</dt><dd>검색어 입력 후 첫·마지막 페이지로 이동하고 표시 건수를 10·20·50건으로 바꿨습니다.</dd></div>
+            <div><dt>확인한 내용</dt><dd>페이지와 건수 변경 뒤에도 기존 검색 범위가 유지되는지 점검했습니다.</dd></div>
+          </dl>
+        </li><li>
+          <h3>일시 제한과 복귀</h3>
+          <dl>
+            <div><dt>어떻게 확인했나</dt><dd>로그인 실패를 반복해 제한 상태에 들어간 뒤 제한이 끝났을 때 다시 접근했습니다.</dd></div>
+            <div><dt>확인한 내용</dt><dd>제한 안내가 표시되는 상황과 제한 종료 후 복귀하는 상황을 웹 테스트에 추가했습니다.</dd></div>
+          </dl>
+        </li></ul>
         </section>
       </article>
 

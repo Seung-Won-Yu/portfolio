@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/blog/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=3ed8a16219">
+  <link rel="stylesheet" href="../../styles.css?v=693bf41665">
   <script src="../../portfolio.js?v=87b91a4a2c" defer></script>
 </head>
-<body class="detail-page" data-page-version="7cffa7c519">
+<body class="detail-page" data-page-version="d1d1eaf1cb">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -42,6 +42,7 @@
           <div><dt>핵심 판단</dt><dd>글감 날짜를 검사하고 필요한 경우 다시 수집하도록 바꿨습니다.</dd></div>
           <div><dt>검증 결과</dt><dd><strong>599 개 테스트 통과</strong> <span class="proof-context">2026.11.23 편집 실행 1건 · Chromium 검증 2개 포함</span></dd></div>
         </dl>
+        <nav class="case-evidence-links" aria-label="대표 공개 자료"><a href="https://seung-won-yu.github.io/blog-writing/">발행 준비 도구 <span class="arrow" aria-hidden="true">↗</span></a><a href="https://github.com/Seung-Won-Yu/blog-writing/blob/main/reports/editorial-runs/2026-11-23.md">2026.11.23 검수 기록 <span class="arrow" aria-hidden="true">↗</span></a></nav>
         <div class="chapter-media"><figure class="evidence evidence-blog">
       <div class="evidence-media"><img src="../../assets/tistory.jpg" alt="기술 블로그 발행 글의 대표 이미지와 본문 일부" width="705" height="558" loading="eager" decoding="async"></div>
       <figcaption><span>티스토리 공개 발행 사례</span></figcaption>
@@ -61,6 +62,10 @@
           <h2 id="implementation-title">글감 날짜를 검사하고 필요한 경우 다시 수집하도록 바꿨습니다</h2>
         </header>
           <p class="case-prose">이전 실행에서 남은 글감이 당일 수집 결과처럼 초안에 들어가는 것을 막기 위해 작성 전에 후보의 날짜와 수집 상태를 확인했습니다. 원고 자체의 오류와 렌더링 문제를 따로 기록해, 편집자가 발행 전에 각각 확인할 수 있게 했습니다.</p>
+          <figure class="case-flow">
+        <figcaption>글감 수집에서 발행 결정까지</figcaption>
+        <ol role="list"><li><strong>오늘 글감 확인</strong><span>후보 날짜와 수집 상태 검사</span></li><li><strong>초안 생성</strong><span>글감이 부족하거나 오래됐으면 재수집</span></li><li><strong>원고·화면 검수</strong><span>Chromium에서 PC·모바일 화면 확인</span></li><li><strong>편집자 확인</strong><span>검수 기록을 보고 최종 발행 결정</span></li></ol>
+      </figure>
           <div class="case-stack"><h3>사용 기술</h3><ul class="tags" aria-label="사용 기술"><li>Python</li><li>GitHub Actions</li><li>Playwright</li></ul></div>
           <ol class="spread-steps" role="list"><li><h3>초안을 쓰기 전에 후보 날짜 확인</h3><p>후보의 날짜와 당일 수집 상태를 함께 확인했습니다. 후보가 오래됐거나 부족하면 새 자료를 다시 수집해 초안에 사용하도록 했습니다.</p></li><li><h3>원고와 게시 화면을 따로 검수</h3><p>원고 검토 결과와 실제 브라우저에서 확인한 결과를 검수 기록에 남겼습니다. PC와 모바일에서 표 너비, 코드 블록 스크롤, 이미지와 캡션 배치를 점검했습니다.</p></li><li><h3>최종 발행은 편집자가 결정</h3><p>검수를 마친 뒤에도 편집자가 마지막으로 원고를 읽고 발행 여부를 정하도록 구성했습니다.</p></li></ol>
         </section>
@@ -73,7 +78,20 @@
       <p class="metric-number"><strong>599</strong> <span>개 테스트 통과</span></p>
       <p class="metric-context">2026.11.23 편집 실행 1건 · Chromium 검증 2개 포함</p>
     </div></div>
-          <ul class="spread-checks" role="list"><li><h3>2026.11.23 편집 실행</h3><p>이 실행에서 저장소 테스트 599개가 통과했습니다. 실제 Chromium 화면을 확인하는 테스트 2개가 포함됩니다.</p></li><li><h3>공개 발행 근거</h3><p>공개 자료에서 이 검수 기록에 연결된 글과 별도로 선정한 대표 발행 사례를 확인할 수 있습니다.</p></li></ul>
+
+          <ul class="spread-checks" role="list"><li>
+          <h3>자동 검증 실행</h3>
+          <dl>
+            <div><dt>어떻게 확인했나</dt><dd>2026.11.23 편집 실행에서 저장소 테스트와 브라우저 검증을 실행했습니다.</dd></div>
+            <div><dt>확인한 내용</dt><dd>테스트 599개가 통과했습니다. 이 중 2개는 Chromium에서 검증했습니다.</dd></div>
+          </dl>
+        </li><li>
+          <h3>발행 전 화면 점검</h3>
+          <dl>
+            <div><dt>어떻게 확인했나</dt><dd>PC와 모바일에서 표, 코드 블록, 이미지·캡션을 확인했습니다.</dd></div>
+            <div><dt>확인한 내용</dt><dd>점검한 실행의 기록과 연결된 발행 글을 공개 자료에서 확인할 수 있습니다.</dd></div>
+          </dl>
+        </li></ul>
         </section>
       </article>
 
