@@ -9,16 +9,16 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/">
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="preload" href="assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=5f31a5a755">
-  <script src="portfolio.js?v=bfbc0c69d2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=21b05475fc">
+  <script src="portfolio.js?v=87b91a4a2c" defer></script>
 </head>
-<body class="overview-page" data-page-version="77e04af2ef">
+<body class="overview-page" data-page-version="9c3fca5eb0">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="./">유승원</a>
       <nav aria-label="주 메뉴">
-        <a href="#profile">프로필</a> <a href="#skills">기술 스택</a> <a href="#projects">목차</a>
+        <a href="#profile">프로필</a> <a href="#skills">기술 스택</a> <a href="#projects">프로젝트</a>
       </nav>
     </div>
   </header>
@@ -92,223 +92,49 @@
 
       </div>
     <div id="all-projects">
-      <section class="folio-page folio-contents" id="projects" aria-labelledby="projects-title">
-        <div class="contents-heading"><h2 id="projects-title">목차</h2></div>
-        <div>
-          <ol class="contents-list" id="featured-title">
-          <li>
-            <a class="contents-link" href="#preview-autolabel">
-              <span class="contents-number">01</span>
-              <div>
-                <span class="contents-title">AutoLabel 이미지 라벨링</span>
-                <span class="contents-period">2026.07 – 2026.08</span>
-                <p class="contents-service">PCB 결함 후보를 검수하고 승인한 라벨을 학습에 쓰는 도구</p>
+      <section class="folio-page project-gallery" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">대표 프로젝트</h2>
+        <ul class="work-list" id="featured-title">
+          <li class="work-item" id="preview-autolabel">
+            <a class="work-link" href="cases/autolabel/" aria-labelledby="autolabel-work-title" aria-describedby="autolabel-work-service">
+              <div class="work-copy">
+                <p class="work-meta">개인 프로젝트 <span>2026.07 – 2026.08</span></p>
+                <h3 id="autolabel-work-title">AutoLabel 이미지 라벨링</h3>
+                <p class="work-service" id="autolabel-work-service">PCB 결함 후보를 검수하고 승인한 라벨을 학습에 쓰는 도구</p>
+                <p class="work-proof"><strong>0.963 mAP@0.50</strong> <span class="proof-context">승인 300장 학습 · DeepPCB 고정 홀드아웃 자체 평가</span></p>
+                <span class="work-action">프로젝트 자세히 보기 <span class="arrow" aria-hidden="true">↗</span></span>
               </div>
-              <span class="arrow" aria-hidden="true">↓</span>
+              <div class="work-visual work-visual-autolabel" aria-hidden="true"><img src="assets/autolabel-pcb.webp" alt="PCB 회로 위에 색상별 검수 상태와 이름이 표시된 결함 후보" width="1266" height="1058" loading="lazy" decoding="async"></div>
             </a>
           </li>
-          <li>
-            <a class="contents-link" href="#preview-character">
-              <span class="contents-number">02</span>
-              <div>
-                <span class="contents-title">에스파·라이즈 캐릭터 대화</span>
-                <span class="contents-period">2026.01 – 2026.03</span>
-                <p class="contents-service">시즌그리팅 구매자와 3D 캐릭터를 연결하는 대화 서비스</p>
+          <li class="work-item" id="preview-character">
+            <a class="work-link" href="cases/character/" aria-labelledby="character-work-title" aria-describedby="character-work-service">
+              <div class="work-copy">
+                <p class="work-meta">이스트소프트 실무 <span>2026.01 – 2026.03</span></p>
+                <h3 id="character-work-title">에스파·라이즈 캐릭터 대화</h3>
+                <p class="work-service" id="character-work-service">시즌그리팅 구매자와 3D 캐릭터를 연결하는 대화 서비스</p>
+                <p class="work-proof"><strong>같은 질문으로 수정 전후 답변 비교</strong> <span class="proof-context">질문 의도, 캐릭터 말투, 음성 출력을 검증</span></p>
+                <span class="work-action">프로젝트 자세히 보기 <span class="arrow" aria-hidden="true">↗</span></span>
               </div>
-              <span class="arrow" aria-hidden="true">↓</span>
+              <div class="work-visual work-visual-character" aria-hidden="true"><div class="paired"><div class="character-shot"><img src="assets/aespa-start.webp" alt="에스파 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="lazy" decoding="async"><span>에스파</span></div><div class="character-shot"><img src="assets/riize-start.webp" alt="라이즈 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="lazy" decoding="async"><span>라이즈</span></div></div></div>
             </a>
           </li>
-          <li>
-            <a class="contents-link" href="#preview-aivis">
-              <span class="contents-number">03</span>
-              <div>
-                <span class="contents-title">AIVIS 산업안전 통합 관제</span>
-                <span class="contents-period">2025.10 – 2025.12</span>
-                <p class="contents-service">작업자와 현장 위험을 CCTV 영상에서 확인하는 관제 도구</p>
+          <li class="work-item" id="preview-aivis">
+            <a class="work-link" href="cases/aivis/" aria-labelledby="aivis-work-title" aria-describedby="aivis-work-service">
+              <div class="work-copy">
+                <p class="work-meta">인공지능사관학교 6기 · 4인 팀 <span>2025.10 – 2025.12</span></p>
+                <h3 id="aivis-work-title">AIVIS 산업안전 통합 관제</h3>
+                <p class="work-service" id="aivis-work-service">작업자와 현장 위험을 CCTV 영상에서 확인하는 관제 도구</p>
+                <p class="work-proof"><strong>카메라 입력부터 관제 이벤트까지 팀과 확인</strong> <span class="proof-context">팀 최종 발표 데모에서 30 FPS 기록</span></p>
+                <span class="work-action">프로젝트 자세히 보기 <span class="arrow" aria-hidden="true">↗</span></span>
               </div>
-              <span class="arrow" aria-hidden="true">↓</span>
+              <div class="work-visual work-visual-aivis" aria-hidden="true"><img src="assets/aivis-demo.webp" alt="AIVIS 팀 발표의 안전 점수, 주간 통계와 위험 이벤트 대시보드" width="804" height="486" loading="lazy" decoding="async"></div>
             </a>
-          </li></ol>
-          <a class="case-jump" href="#other-projects-title">다른 프로젝트 <span aria-hidden="true">↓</span></a>
-        </div>
+          </li></ul>
       </section>
 
-      <article class="folio-chapter tone-autolabel" id="preview-autolabel" aria-labelledby="autolabel-chapter-title">
-
-      <header class="folio-page chapter-opener">
-        <div class="chapter-intro">
-          <h2 class="chapter-title" id="autolabel-chapter-title">AutoLabel 이미지 라벨링</h2>
-          <p class="chapter-meta"><span>개인 프로젝트</span><span>2026.07 – 2026.08</span></p>
-          <p class="chapter-summary">PCB 사진에서 결함 후보를 제안하고, 사람이 검수해 승인한 라벨로 다음 탐지 모델을 학습하는 도구입니다.</p>
-          <dl class="chapter-facts">
-            <div><dt>맡은 일</dt><dd>후보 생성부터 라벨 검수, YOLO 학습과 교체 기준까지 구현했습니다.</dd></div>
-            <div><dt>검증 결과</dt><dd><strong>0.963 mAP@0.50</strong> <span class="proof-context">승인 300장 학습 · DeepPCB 고정 홀드아웃 자체 평가</span></dd></div>
-          </dl>
-        </div>
-        <div class="chapter-media">
-          <figure class="evidence evidence-pcb">
-      <div class="pcb-crop"><img src="assets/autolabel-pcb.webp" alt="PCB 회로 위에 색상별 검수 상태와 이름이 표시된 결함 후보" width="1266" height="1058" loading="lazy" decoding="async"></div>
-      <figcaption>공개 데모에서 확대해 본 PCB 결함 후보와 검수 표시</figcaption>
-    </figure>
-          <details class="case-zoom">
-            <summary>전체 검수 화면 보기</summary>
-            <figure class="evidence evidence-autolabel">
-      <div class="evidence-media"><img src="assets/autolabel-review.webp" alt="AutoLabel 공개 데모의 검수 목록과 PCB 결함 후보 표시" width="2120" height="1382" loading="lazy" decoding="async"></div>
-      <figcaption><span>DeepPCB 검출 결과를 표시한 공개 데모의 검수 화면 구성</span><a class="evidence-zoom" href="assets/autolabel-review.webp">이미지 크게 보기 <span class="arrow" aria-hidden="true">↗</span></a></figcaption>
-    </figure>
-          </details>
-        </div>
-      </header>
-
-        <section class="folio-page chapter-spread" id="autolabel-problem" aria-labelledby="autolabel-problem-title">
-          <header class="spread-heading"><h3 id="autolabel-problem-title">문제</h3></header>
-          <div class="spread-grid">
-            <div class="spread-copy">
-              <h4>평가 점수가 높아도 검수 화면에 검출 결과가 0건일 수 있었습니다</h4>
-              <p>검수 화면에 후보가 표시되지 않으면 사람이 PCB 사진에서 결함을 처음부터 찾아야 합니다. 후보 모델 하나는 평가에서 mAP@0.50 0.865를 기록했지만, 검수 화면의 기본 신뢰도 설정에서는 검출 결과가 0건이었습니다. 모델 평가와 함께 실제 사용 조건에서 무엇이 보이는지 확인해야 했습니다.</p>
-            </div>
-            <div class="spread-facts">
-              <h4>맡은 일</h4>
-              <p>결함 후보 생성, 검수 화면, 라벨 내보내기, YOLO 학습과 운영 모델 교체 기준을 구현했습니다.</p>
-              <h4>사용 기술</h4>
-              <ul class="tags" aria-label="사용 기술"><li>Python</li><li>FastAPI</li><li>React</li><li>SQLite</li><li>Grounding DINO</li><li>SAM</li><li>YOLO</li></ul>
-            </div>
-          </div>
-        </section>
-        <section class="folio-page chapter-spread" id="autolabel-implementation" aria-labelledby="autolabel-implementation-title">
-          <header class="spread-heading"><h3 id="autolabel-implementation-title">구현과 판단</h3></header>
-          <div class="spread-grid">
-            <div class="spread-copy"><h4>검수 화면에서 후보가 표시되는 조건을 기준으로 모델을 비교했습니다</h4></div>
-            <ol class="spread-steps"><li><h4>모델의 제안을 사람이 확정</h4><p>Grounding DINO와 SAM으로 객체 후보를 생성했습니다. 검수자가 제안을 수정하거나 거절할 수 있게 하고, 승인한 라벨을 COCO·YOLO 형식으로 내보내 학습에 사용할 수 있게 했습니다.</p></li><li><h4>실제 검수 조건에서 체크포인트 비교</h4><p>같은 검증셋에서 두 체크포인트의 운영 F1을 비교하고, 결함 유형별 신뢰도 임계값을 저장했습니다. 범용 모델이나 신뢰도를 보정하지 않은 모델의 예측은 자동 승인을 막아 사람이 검수하도록 했습니다.</p></li><li><h4>동일한 분할에서 교체 여부 판단</h4><p>현재 운영 모델과 새로 학습한 후보를 같은 데이터 분할에서 비교했습니다. 교체 후 특정 결함 유형을 놓치는지 판단할 수 있도록 전체 점수와 클래스별 성능을 함께 확인했습니다.</p></li></ol>
-          </div>
-        </section>
-        <section class="folio-page chapter-spread chapter-results" id="autolabel-verification" aria-labelledby="autolabel-verification-title">
-          <header class="spread-heading"><h3 id="autolabel-verification-title">검증</h3></header>
-          <div class="spread-grid">
-            <div class="spread-copy">
-              <h4>승인 이미지로 학습하고 별도로 떼어둔 데이터에서 검증했습니다</h4>
-              <div class="metric-summary">
-      <p class="metric-number"><strong>0.963</strong> <span>mAP@0.50</span></p>
-      <p class="metric-context">승인 300장 학습 · DeepPCB 고정 홀드아웃 자체 평가</p>
-    </div>
-            </div>
-            <ul class="spread-checks"><li><h4>승인 이미지 300장 학습</h4><p>승인 이미지 300장으로 학습한 모델은 DeepPCB 고정 홀드아웃에서 mAP@0.50 0.963을 기록했습니다. M4 Pro·MPS 단일 머신에서 자체 측정한 결과입니다.</p></li><li><h4>별도 42장 학습 실험</h4><p>승인 이미지 42장으로 학습하고 보류 이미지 10장과 정답 객체 81개로 평가했을 때는 mAP@0.50 0.571을 기록했습니다.</p></li><li><h4>성능이 낮은 후보의 교체 차단</h4><p>이미지 60장으로 학습한 교체 후보를 운영 모델과 동일한 검증 분할에서 평가했습니다. 후보 성능이 낮을 때 기존 운영 모델이 유지되는 것을 확인했습니다.</p></li></ul>
-          </div>
-          <div class="case-actions"><a class="public-link" href="cases/autolabel/">상세 사례 보기 <span class="arrow" aria-hidden="true">↗</span></a><a class="public-link" href="https://seung-won-yu.github.io/autolabel/" aria-label="AutoLabel 이미지 라벨링 공개 데모">공개 데모 <span class="arrow" aria-hidden="true">↗</span></a><a class="public-link" href="https://github.com/Seung-Won-Yu/autolabel" aria-label="AutoLabel 이미지 라벨링 GitHub 코드">GitHub 코드 <span class="arrow" aria-hidden="true">↗</span></a></div>
-        </section>
-      </article>
-
-      <article class="folio-chapter tone-character" id="preview-character" aria-labelledby="character-chapter-title">
-
-      <header class="folio-page chapter-opener">
-        <div class="chapter-intro">
-          <h2 class="chapter-title" id="character-chapter-title">에스파·라이즈 캐릭터 대화</h2>
-          <p class="chapter-meta"><span>이스트소프트 실무</span><span>2026.01 – 2026.03</span></p>
-          <p class="chapter-summary">시즌그리팅 구매자가 에스파·라이즈 3D 캐릭터와 대화할 수 있는 서비스입니다.</p>
-          <dl class="chapter-facts">
-            <div><dt>맡은 일</dt><dd>캐릭터별 프롬프트·보이스 설계와 출시 전 응답 QA를 맡았습니다.</dd></div>
-            <div><dt>검증 결과</dt><dd><strong>같은 질문으로 수정 전후 답변 비교</strong> <span class="proof-context">질문 의도, 캐릭터 말투, 음성 출력을 검증</span></dd></div>
-          </dl>
-        </div>
-        <div class="chapter-media"><figure class="evidence evidence-character">
-      <div class="evidence-media"><div class="paired"><div class="character-shot"><img src="assets/aespa-start.webp" alt="에스파 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="lazy" decoding="async"><span>에스파</span></div><div class="character-shot"><img src="assets/riize-start.webp" alt="라이즈 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="lazy" decoding="async"><span>라이즈</span></div></div></div>
-      <figcaption><span>시즌 그리팅 캐릭터 대화 서비스의 공식 시작 화면</span></figcaption>
-    </figure></div>
-      </header>
-
-        <section class="folio-page chapter-spread" id="character-problem" aria-labelledby="character-problem-title">
-          <header class="spread-heading"><h3 id="character-problem-title">문제</h3></header>
-          <div class="spread-grid">
-            <div class="spread-copy">
-              <h4>질문에 맞는 답변도 캐릭터의 말투와 어긋날 수 있었습니다</h4>
-              <p>팬이 자유롭게 질문하면 응답이 질문의 의도에 맞는지, 캐릭터의 설정과 말투에 어울리는지 함께 살펴야 했습니다. 텍스트로 읽을 때 자연스러운 답변도 음성으로 들었을 때 다시 확인해야 했습니다.</p>
-            </div>
-            <div class="spread-facts">
-              <h4>맡은 일</h4>
-              <p>캐릭터별 프롬프트와 보이스를 설계·제작하고, 출시 전 응답 QA와 MWC26 현장 시연을 맡았습니다.</p>
-              <h4>작업 방식</h4>
-              <ul class="tags" aria-label="작업 방식"><li>캐릭터 프롬프팅</li><li>보이스 설계</li><li>응답 회귀 검증</li></ul>
-            </div>
-          </div>
-        </section>
-        <section class="folio-page chapter-spread" id="character-implementation" aria-labelledby="character-implementation-title">
-          <header class="spread-heading"><h3 id="character-implementation-title">구현과 판단</h3></header>
-          <div class="spread-grid">
-            <div class="spread-copy"><h4>캐릭터별 말투를 설계하고 같은 질문으로 수정 전후를 확인했습니다</h4></div>
-            <ol class="spread-steps"><li><h4>프롬프트와 보이스 설계</h4><p>캐릭터의 설정과 말투를 바탕으로 프롬프트와 보이스를 설계·제작했습니다. 답변을 읽고 음성으로 들어보며 두 출력이 같은 캐릭터의 대화로 느껴지는지 확인했습니다.</p></li><li><h4>수정할 응답을 유형별로 기록</h4><p>기대와 다른 응답은 질문과 함께 기록했습니다. 질문의 의도를 놓친 사례와 설정·말투가 어긋난 사례를 구분해 프롬프트 수정에 반영했습니다.</p></li><li><h4>시연 중 받은 질문을 팀에 공유</h4><p>MWC26 현장에서 서비스를 시연하며 반복해서 나온 질문을 모아 팀에 공유했습니다.</p></li></ol>
-          </div>
-        </section>
-        <section class="folio-page chapter-spread chapter-results" id="character-verification" aria-labelledby="character-verification-title">
-          <header class="spread-heading"><h3 id="character-verification-title">검증</h3></header>
-          <div class="spread-grid">
-            <div class="spread-copy">
-              <h4>같은 질문으로 수정 전후의 답변과 보이스를 확인했습니다</h4>
-              <p class="spread-proof"><strong>같은 질문으로 수정 전후 답변 비교</strong> <span class="proof-context">질문 의도, 캐릭터 말투, 음성 출력을 검증</span></p>
-            </div>
-            <ul class="spread-checks"><li><h4>응답 재검증</h4><p>수정 전 기록한 질문을 다시 넣어 문제 유형이 반복되는지 확인했습니다. 질문 의도, 캐릭터 말투, 음성 출력을 각각 살폈습니다.</p></li><li><h4>공개 서비스 화면</h4><p>공개 자료에서 에스파와 라이즈의 공식 대화 시작 화면을 열어볼 수 있습니다.</p></li></ul>
-          </div>
-          <div class="case-actions"><a class="public-link" href="cases/character/">상세 사례 보기 <span class="arrow" aria-hidden="true">↗</span></a><a class="public-link" href="https://2026seasonsgreetings.com/aespa/" aria-label="에스파·라이즈 캐릭터 대화 에스파 공개 화면">에스파 공개 화면 <span class="arrow" aria-hidden="true">↗</span></a><a class="public-link" href="https://2026seasonsgreetings.com/riize/" aria-label="에스파·라이즈 캐릭터 대화 라이즈 공개 화면">라이즈 공개 화면 <span class="arrow" aria-hidden="true">↗</span></a></div>
-        </section>
-      </article>
-
-      <article class="folio-chapter tone-aivis" id="preview-aivis" aria-labelledby="aivis-chapter-title">
-
-      <header class="folio-page chapter-opener">
-        <div class="chapter-intro">
-          <h2 class="chapter-title" id="aivis-chapter-title">AIVIS 산업안전 통합 관제</h2>
-          <p class="chapter-meta"><span>인공지능사관학교 6기 · 4인 팀</span><span>2025.10 – 2025.12</span></p>
-          <p class="chapter-summary">CCTV에서 작업자를 식별하고, 보호구 미착용이나 낙상을 감지하면 관제 화면에 알리는 산업안전 프로토타입입니다.</p>
-          <dl class="chapter-facts">
-            <div><dt>맡은 일</dt><dd>작업자 식별과 보호구 미착용·낙상 탐지를 담당했습니다.</dd></div>
-            <div><dt>검증 결과</dt><dd><strong>카메라 입력부터 관제 이벤트까지 팀과 확인</strong> <span class="proof-context">팀 최종 발표 데모에서 30 FPS 기록</span></dd></div>
-          </dl>
-        </div>
-        <div class="chapter-media"><figure class="evidence evidence-aivis">
-      <div class="evidence-media"><img src="assets/aivis-demo.webp" alt="AIVIS 팀 발표의 안전 점수, 주간 통계와 위험 이벤트 대시보드" width="804" height="486" loading="lazy" decoding="async"></div>
-      <figcaption><span>팀 발표 자료의 통합 관제 화면 · 이름 가림</span><a class="evidence-zoom" href="assets/aivis-demo.webp">이미지 크게 보기 <span class="arrow" aria-hidden="true">↗</span></a></figcaption>
-    </figure></div>
-      </header>
-
-        <section class="folio-page chapter-spread" id="aivis-problem" aria-labelledby="aivis-problem-title">
-          <header class="spread-heading"><h3 id="aivis-problem-title">문제</h3></header>
-          <div class="spread-grid">
-            <div class="spread-copy">
-              <h4>감지한 위험을 어느 작업자의 상황인지 연결해야 했습니다</h4>
-              <p>안전모나 조끼의 미착용만 표시되면 관제 담당자는 어느 작업자의 상황인지 영상을 다시 찾아야 했습니다. 작업자가 잠시 몸을 숙인 동작도 낙상으로 잡히면 확인해야 할 경보가 늘어납니다.</p>
-            </div>
-            <div class="spread-facts">
-              <h4>맡은 일</h4>
-              <p>4인 팀에서 작업자 식별, 보호구 탐지 개선, 자세 기반 낙상 판단을 맡고 통합 테스트에 참여했습니다.</p>
-              <h4>사용 기술</h4>
-              <ul class="tags" aria-label="사용 기술"><li>Python</li><li>AdaFace</li><li>FAISS</li><li>YOLO</li><li>YOLO Pose</li></ul>
-            </div>
-          </div>
-        </section>
-        <section class="folio-page chapter-spread" id="aivis-implementation" aria-labelledby="aivis-implementation-title">
-          <header class="spread-heading"><h3 id="aivis-implementation-title">구현과 판단</h3></header>
-          <div class="spread-grid">
-            <div class="spread-copy"><h4>작업자 정보와 위험 이벤트를 관제 화면에 함께 표시했습니다</h4></div>
-            <ol class="spread-steps"><li><h4>등록 작업자 정보 검색</h4><p>얼굴 데이터를 수집·증강하고 정렬했습니다. AdaFace로 얻은 512차원 특징 벡터를 FAISS로 검색해 등록 작업자 정보에 연결했습니다.</p></li><li><h4>겹치는 보호구 검출 정리</h4><p>YOLO로 안전모와 안전조끼를 검출했습니다. 같은 종류의 검출이 겹치면 신뢰도를 비교해 대표 결과를 남겼습니다.</p></li><li><h4>일정 시간 지속된 자세를 낙상으로 판단</h4><p>YOLO Pose의 관절 위치에서 계산한 몸통 기울기와 검출 상자의 가로세로 비율로 후보를 찾았습니다. 후보 자세가 일정 시간 이어졌을 때 위험으로 확정하도록 처리했습니다.</p></li></ol>
-          </div>
-        </section>
-        <section class="folio-page chapter-spread chapter-results" id="aivis-verification" aria-labelledby="aivis-verification-title">
-          <header class="spread-heading"><h3 id="aivis-verification-title">검증</h3></header>
-          <div class="spread-grid">
-            <div class="spread-copy">
-              <h4>카메라 입력부터 관제 이벤트까지 팀과 확인했습니다</h4>
-              <div class="metric-summary">
-      <p class="metric-number"><strong>30 FPS</strong> <span>팀 시연 기록</span></p>
-      <p class="metric-context">2025년 최종 발표 데모 환경 기준</p>
-    </div>
-            </div>
-            <ul class="spread-checks"><li><h4>팀 통합 테스트</h4><p>카메라 영상을 넣어 등록 작업자 식별과 보호구 미착용·낙상 판정이 관제 화면의 이벤트로 이어지는지 확인했습니다.</p></li><li><h4>팀 발표 데모 기록</h4><p>팀 최종 발표 환경에서 30 FPS를 기록했습니다. 관제 구조와 시연 자료는 팀 저장소에서 확인할 수 있습니다.</p></li></ul>
-          </div>
-          <div class="case-actions"><a class="public-link" href="cases/aivis/">상세 사례 보기 <span class="arrow" aria-hidden="true">↗</span></a><a class="public-link" href="https://github.com/Ihan0316/AIVIS" aria-label="AIVIS 산업안전 통합 관제 팀 GitHub">팀 GitHub <span class="arrow" aria-hidden="true">↗</span></a></div>
-        </section>
-      </article>
-
       <section class="folio-page folio-archive" aria-labelledby="other-projects-title">
-        <header class="spread-heading"><h2 id="other-projects-title">다른 프로젝트</h2></header>
+        <h2 id="other-projects-title">다른 프로젝트</h2>
         <ul class="archive-list">
           <li id="preview-handoff">
             <a href="cases/handoff/">

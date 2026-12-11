@@ -9,37 +9,39 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/blog/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=5f31a5a755">
-  <script src="../../portfolio.js?v=bfbc0c69d2" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=21b05475fc">
+  <script src="../../portfolio.js?v=87b91a4a2c" defer></script>
 </head>
-<body class="detail-page" data-page-version="77e04af2ef">
+<body class="detail-page" data-page-version="9c3fca5eb0">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="../../">유승원</a>
       <nav aria-label="주 메뉴">
-        <a href="../../#profile">프로필</a> <a href="../../#skills">기술 스택</a> <a href="../../#projects">목차</a>
+        <a href="../../#profile">프로필</a> <a href="../../#skills">기술 스택</a> <a href="../../#projects">프로젝트</a>
       </nav>
     </div>
   </header>
   <main id="main">
-      <nav class="folio-page case-jump" aria-label="사례 탐색">
-        <a href="../../#preview-blog">← 포트폴리오</a>
-        <a href="#problem">문제</a><a href="#implementation">구현과 판단</a><a href="#verification">검증</a>
-      </nav>
+      <div class="folio-page case-layout">
+        <nav class="case-jump" aria-label="사례 탐색">
+          <a href="#overview">개요</a><a href="#problem">문제</a>
+          <a href="#implementation">구현과 판단</a><a href="#verification">검증</a>
+        </nav>
+        <div class="case-content">
 
-      <article class="folio-chapter tone-blog" aria-labelledby="chapter-title">
+      <article class="folio-chapter" aria-labelledby="chapter-title">
 
-      <header class="folio-page chapter-opener">
-        <div class="chapter-intro">
-          <h1 class="chapter-title" id="chapter-title">블로그 초안 제작 자동화</h1>
-          <p class="chapter-meta"><span>개인 프로젝트</span><span>2026.07 시작 · 진행 중</span></p>
-          <p class="chapter-summary">기술 블로그의 글감 수집부터 초안 작성과 발행 전 검수까지 연결하는 도구입니다.</p>
-          <dl class="chapter-facts">
-            <div><dt>맡은 일</dt><dd>오래된 글감의 재수집과 발행 전 원고·화면 검수를 구현했습니다.</dd></div>
-            <div><dt>검증 결과</dt><dd><strong>599 개 테스트 통과</strong> <span class="proof-context">2026.11.23 편집 실행 1건 · Chromium 검증 2개 포함</span></dd></div>
-          </dl>
-        </div>
+      <header class="folio-page chapter-opener" id="overview">
+        <a class="case-return" href="../../#preview-blog">← 프로젝트 목록</a>
+        <h1 class="chapter-title" id="chapter-title">블로그 초안 제작 자동화</h1>
+        <p class="chapter-meta"><span>개인 프로젝트</span><span>2026.07 시작 · 진행 중</span></p>
+        <p class="chapter-summary">기술 블로그의 글감 수집부터 초안 작성과 발행 전 검수까지 연결하는 도구입니다.</p>
+        <dl class="chapter-facts">
+          <div><dt>맡은 일</dt><dd>글감 수집과 재수집 조건을 구현하고, 초안과 발행 화면을 검수하는 흐름을 만들었습니다.</dd></div>
+          <div><dt>핵심 판단</dt><dd>글감 날짜를 검사하고 필요한 경우 다시 수집하도록 바꿨습니다.</dd></div>
+          <div><dt>검증 결과</dt><dd><strong>599 개 테스트 통과</strong> <span class="proof-context">2026.11.23 편집 실행 1건 · Chromium 검증 2개 포함</span></dd></div>
+        </dl>
         <div class="chapter-media"><figure class="evidence evidence-blog">
       <div class="evidence-media"><img src="../../assets/tistory.jpg" alt="기술 블로그 발행 글의 대표 이미지와 본문 일부" width="705" height="558" loading="eager" decoding="async"></div>
       <figcaption><span>티스토리 공개 발행 사례</span></figcaption>
@@ -47,47 +49,40 @@
       </header>
 
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
-          <header class="spread-heading"><h2 id="problem-title">문제</h2></header>
-          <div class="spread-grid">
-            <div class="spread-copy">
-              <h3>수집에 실패했을 때 이전 글감이 새 초안에 들어갔습니다</h3>
-              <p>당일 글감 수집에 실패하면 이전 실행에서 남은 후보가 새 초안에 들어갈 수 있었습니다. 초안을 검수할 때는 원고의 내용과 실제 게시 화면을 각각 확인해야 했습니다.</p>
-            </div>
-            <div class="spread-facts">
-              <h3>맡은 일</h3>
-              <p>글감 수집과 재수집 조건을 구현하고, 초안과 발행 화면을 검수하는 흐름을 만들었습니다.</p>
-              <h3>사용 기술</h3>
-              <ul class="tags" aria-label="사용 기술"><li>Python</li><li>GitHub Actions</li><li>Playwright</li></ul>
-            </div>
-          </div>
+          <header class="case-section-heading">
+          <p>문제</p>
+          <h2 id="problem-title">수집에 실패했을 때 이전 글감이 새 초안에 들어갔습니다</h2>
+        </header>
+          <p class="case-prose">당일 글감 수집에 실패하면 이전 실행에서 남은 후보가 새 초안에 들어갈 수 있었습니다. 초안을 검수할 때는 원고의 내용과 실제 게시 화면을 각각 확인해야 했습니다.</p>
         </section>
         <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
-          <header class="spread-heading"><h2 id="implementation-title">구현과 판단</h2></header>
-          <div class="spread-grid">
-            <div class="spread-copy"><h3>글감 날짜를 검사하고 필요한 경우 다시 수집하도록 바꿨습니다</h3></div>
-            <ol class="spread-steps"><li><h3>초안을 쓰기 전에 후보 날짜 확인</h3><p>후보의 날짜와 당일 수집 상태를 함께 확인했습니다. 후보가 오래됐거나 부족하면 새 자료를 다시 수집해 초안에 사용하도록 했습니다.</p></li><li><h3>원고와 게시 화면을 따로 검수</h3><p>원고 검토 결과와 실제 브라우저에서 확인한 결과를 검수 기록에 남겼습니다. PC와 모바일에서 표 너비, 코드 블록 스크롤, 이미지와 캡션 배치를 점검했습니다.</p></li><li><h3>최종 발행은 편집자가 결정</h3><p>검수를 마친 뒤에도 편집자가 마지막으로 원고를 읽고 발행 여부를 정하도록 구성했습니다.</p></li></ol>
-          </div>
+          <header class="case-section-heading">
+          <p>구현과 판단</p>
+          <h2 id="implementation-title">글감 날짜를 검사하고 필요한 경우 다시 수집하도록 바꿨습니다</h2>
+        </header>
+          <p class="case-prose">이전 실행에서 남은 글감이 당일 수집 결과처럼 초안에 들어가는 것을 막기 위해 작성 전에 후보의 날짜와 수집 상태를 확인했습니다. 원고 자체의 오류와 렌더링 문제를 따로 기록해, 편집자가 발행 전에 각각 확인할 수 있게 했습니다.</p>
+          <div class="case-stack"><h3>사용 기술</h3><ul class="tags" aria-label="사용 기술"><li>Python</li><li>GitHub Actions</li><li>Playwright</li></ul></div>
+          <ol class="spread-steps" role="list"><li><h3>초안을 쓰기 전에 후보 날짜 확인</h3><p>후보의 날짜와 당일 수집 상태를 함께 확인했습니다. 후보가 오래됐거나 부족하면 새 자료를 다시 수집해 초안에 사용하도록 했습니다.</p></li><li><h3>원고와 게시 화면을 따로 검수</h3><p>원고 검토 결과와 실제 브라우저에서 확인한 결과를 검수 기록에 남겼습니다. PC와 모바일에서 표 너비, 코드 블록 스크롤, 이미지와 캡션 배치를 점검했습니다.</p></li><li><h3>최종 발행은 편집자가 결정</h3><p>검수를 마친 뒤에도 편집자가 마지막으로 원고를 읽고 발행 여부를 정하도록 구성했습니다.</p></li></ol>
         </section>
-        <section class="folio-page chapter-spread chapter-results" id="verification" aria-labelledby="verification-title">
-          <header class="spread-heading"><h2 id="verification-title">검증</h2></header>
-          <div class="spread-grid">
-            <div class="spread-copy">
-              <h3>자동 테스트와 실제 브라우저로 발행 전 화면을 검증했습니다</h3>
-              <div class="metric-summary">
+        <section class="folio-page chapter-spread" id="verification" aria-labelledby="verification-title">
+          <header class="case-section-heading">
+          <p>검증</p>
+          <h2 id="verification-title">자동 테스트와 실제 브라우저로 발행 전 화면을 검증했습니다</h2>
+        </header>
+          <div class="result-panel"><div class="metric-summary">
       <p class="metric-number"><strong>599</strong> <span>개 테스트 통과</span></p>
       <p class="metric-context">2026.11.23 편집 실행 1건 · Chromium 검증 2개 포함</p>
-    </div>
-            </div>
-            <ul class="spread-checks"><li><h3>2026.11.23 편집 실행</h3><p>이 실행에서 저장소 테스트 599개가 통과했습니다. 실제 Chromium 화면을 확인하는 테스트 2개가 포함됩니다.</p></li><li><h3>공개 발행 근거</h3><p>공개 자료에서 이 검수 기록에 연결된 글과 별도로 선정한 대표 발행 사례를 확인할 수 있습니다.</p></li></ul>
-          </div>
-          <div class="case-actions"><a class="public-link" href="https://seung-won-yu.github.io/blog-writing/" aria-label="블로그 초안 제작 자동화 발행 준비 도구">발행 준비 도구 <span class="arrow" aria-hidden="true">↗</span></a><a class="public-link" href="https://won0322.tistory.com/259" aria-label="블로그 초안 제작 자동화 발행 글">발행 글 <span class="arrow" aria-hidden="true">↗</span></a><a class="public-link" href="https://github.com/Seung-Won-Yu/blog-writing" aria-label="블로그 초안 제작 자동화 GitHub 코드">GitHub 코드 <span class="arrow" aria-hidden="true">↗</span></a></div>
+    </div></div>
+          <ul class="spread-checks" role="list"><li><h3>2026.11.23 편집 실행</h3><p>이 실행에서 저장소 테스트 599개가 통과했습니다. 실제 Chromium 화면을 확인하는 테스트 2개가 포함됩니다.</p></li><li><h3>공개 발행 근거</h3><p>공개 자료에서 이 검수 기록에 연결된 글과 별도로 선정한 대표 발행 사례를 확인할 수 있습니다.</p></li></ul>
         </section>
       </article>
 
-      <section class="folio-page case-sources"><h2>공개 자료</h2><ul><li><a href="https://won0322.tistory.com/">티스토리 블로그 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://seung-won-yu.github.io/blog-writing/">발행 준비 도구 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://won0322.tistory.com/259">대표 발행 사례 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://won0322.tistory.com/209">검수 기록에 연결된 발행 글 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/blog-writing/blob/main/reports/editorial-runs/2026-11-23.md">2026.11.23 검수 기록 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/blog-writing">저장소 <span class="arrow" aria-hidden="true">↗</span></a></li></ul></section>
-      <nav class="folio-page case-nav" aria-label="프로젝트 탐색">
-        <a href="../../#projects">← 목차</a>
-      </nav>
+          <section class="folio-page case-sources"><h2>공개 자료</h2><ul><li><a href="https://won0322.tistory.com/">티스토리 블로그 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://seung-won-yu.github.io/blog-writing/">발행 준비 도구 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://won0322.tistory.com/259">대표 발행 사례 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://won0322.tistory.com/209">검수 기록에 연결된 발행 글 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/blog-writing/blob/main/reports/editorial-runs/2026-11-23.md">2026.11.23 검수 기록 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/blog-writing">저장소 <span class="arrow" aria-hidden="true">↗</span></a></li></ul></section>
+          <nav class="folio-page case-nav" aria-label="프로젝트 탐색">
+            <a href="../../#projects">← 프로젝트 목록</a>
+          </nav>
+        </div>
+      </div>
     </main>
   <footer class="site-footer">
     <div class="wrap footer-row">
