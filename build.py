@@ -40,6 +40,8 @@ SKILL_SYMBOLS = {
 }
 PUBLIC_ACTIONS = {
     "공개 데모": "공개 데모",
+    "에스파 공개 화면": "에스파 공개 화면",
+    "라이즈 공개 화면": "라이즈 공개 화면",
     "발행 준비 도구": "발행 준비 도구",
     "저장소": "GitHub 코드",
     "팀 저장소": "팀 GitHub",
@@ -68,7 +70,7 @@ def page(title, description, content, *, path="", base=""):
   <title>{escape(title)}</title>
   <link rel="canonical" href="{SITE_URL}{path}">
   <link rel="icon" href="{base}assets/icon.png" type="image/png">
-  <link rel="preload" href="{base}assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{base}assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{base}styles.css?v={STYLE_VERSION}">
   <script src="{base}portfolio.js?v={SCRIPT_VERSION}" defer></script>
 </head>
@@ -219,11 +221,11 @@ def project_rows(projects):
     for project in projects:
         project_id = project["id"]
         is_featured = project_id in FEATURED_IDS
-        row_class = " project-row-featured" if is_featured else ""
+        heading = "h3" if is_featured else "h4"
         role_id = f"project-role-{project_id}"
         descriptions = role_id
         role_text = escape(project["listing_role"])
-        proof = ""
+        copy = f'<p class="project-row-copy" id="{role_id}">{role_text}</p>'
         art = ""
         service = ""
         if is_featured:
@@ -232,26 +234,29 @@ def project_rows(projects):
             service = f'<p class="project-service" id="{service_id}">{escape(project["listing_service"])}</p>'
             proof_id = f"project-proof-{project_id}"
             descriptions = f"{service_id} {role_id} {proof_id}"
-            role_text = f'<span class="project-row-label">맡은 일</span><span>{role_text}</span>'
-            proof = f"""
-                <p class="project-proof" id="{proof_id}">
-                  <span class="project-row-label">검증</span><span>{verification_summary(project)}</span>
-                </p>"""
+            copy = f"""
+              <dl class="project-row-copy project-facts">
+                <div id="{role_id}">
+                  <dt>맡은 일</dt><dd>{role_text}</dd>
+                </div>
+                <div class="project-proof" id="{proof_id}">
+                  <dt>검증</dt><dd>{verification_summary(project)}</dd>
+                </div>
+              </dl>"""
         rows.append(f"""
-          <li class="project-row tone-{project_id}{row_class}" id="preview-{project_id}">
+          <li class="project-row tone-{project_id}" id="preview-{project_id}">
             <a href="cases/{project_id}/"
                aria-labelledby="project-name-{project_id}" aria-describedby="{descriptions}">
               {art}
-              <h4 class="project-title" id="project-name-{project_id}">{escape(project["title"])}</h4>
-              <div class="project-row-meta">
-                <span>{escape(project.get("listing_type", project["type"]))}</span>
-                <span>{escape(project["period"])}</span>
+              <div class="project-overview">
+                <{heading} class="project-title" id="project-name-{project_id}">{escape(project["title"])}</{heading}>
+                <div class="project-row-meta">
+                  <span>{escape(project.get("listing_type", project["type"]))}</span>
+                  <span>{escape(project["period"])}</span>
+                </div>
+                {service}
               </div>
-              {service}
-              <div class="project-row-copy">
-                <p id="{role_id}">{role_text}</p>
-                {proof}
-              </div>
+              {copy}
               <span class="project-row-arrow" aria-hidden="true">→</span>
             </a>
           </li>""")
@@ -308,6 +313,7 @@ def technical_skills():
         <div class="wrap skills-content">
           <header class="overview-heading"><h2 id="skills-title">기술 스택</h2></header>
           <div class="skill-index">
+            <div class="skill-columns" aria-hidden="true"><span>분야</span><span>사용 기술과 작업 방식</span><span>적용한 프로젝트</span></div>
             {''.join(rows)}
           </div>
         </div>
@@ -318,34 +324,36 @@ def technical_skills():
 def profile():
     return f"""
       <section id="profile" aria-labelledby="profile-title" tabindex="-1">
-        <div class="wrap profile-cover">
-          <div class="profile-identity">
-            <h1 id="profile-title">유승원</h1>
-            <p class="profile-role">AI 서비스 · 컴퓨터비전 개발자</p>
+        <div class="wrap profile-content">
+          <div class="profile-cover">
+            <div class="profile-identity">
+              <h1 id="profile-title">유승원</h1>
+              <p class="profile-role">AI 서비스·컴퓨터비전 개발자</p>
+            </div>
+            <figure class="profile-character">
+              <img src="assets/profile-character.webp" alt="검은 뿔테 안경을 쓴 유승원 프로필 캐릭터" width="768" height="768" loading="eager" decoding="async">
+            </figure>
+            <div class="profile-intro">
+              <div class="profile-story">
+                <p class="profile-lead">직접 써보고, 불편한 곳을 고칩니다.</p>
+                <p>기판의 결함을 검수하는 도구를 만들고, 캐릭터 챗봇의 답변을 다듬었습니다. 지금은 교육기관 웹사이트와 관리자 CMS를 개발하고 있습니다.</p>
+              </div>
+              <div class="profile-actions">
+                <a class="next-page" href="#projects">대표 프로젝트 보기 <span aria-hidden="true">↓</span></a>
+                <div class="profile-links">
+                  {profile_link("이메일", EMAIL, f"mailto:{EMAIL}")}
+                  {profile_link("GitHub", GITHUB.removeprefix("https://github.com/"), GITHUB)}
+                </div>
+              </div>
+            </div>
           </div>
-          <figure class="profile-character">
-            <img src="assets/profile-character.webp" alt="검은 뿔테 안경을 쓴 유승원 프로필 캐릭터" width="768" height="768" loading="eager" decoding="async">
-          </figure>
-          <div class="profile-intro">
-            <div class="profile-story">
-              <p class="profile-lead">필요한 도구는 직접 만들어 씁니다.</p>
-              <p>PCB 결함을 검수하는 도구와, 업무를 넘긴 뒤 바뀐 요구사항을 알려주는 도구를 만들었습니다. 써보며 불편한 점을 하나씩 고칩니다.</p>
-            </div>
-            <div class="profile-actions">
-              <a class="next-page" href="#projects">대표 프로젝트 보기 <span aria-hidden="true">↓</span></a>
-            </div>
-            <div class="profile-links">
-              {profile_link("이메일", EMAIL, f"mailto:{EMAIL}")}
-              {profile_link("GitHub", GITHUB.removeprefix("https://github.com/"), GITHUB)}
-            </div>
-          </div>
+          <section class="profile-records" aria-labelledby="records-title">
+            <h2 class="sr-only" id="records-title">주요 경험</h2>
+            <div><p>실무</p><h3><a href="cases/character/">에스파·라이즈 캐릭터 대화 <span class="arrow" aria-hidden="true">→</span></a></h3><p>캐릭터별 말투와 음성 설계, 수정 전후 응답 검증</p></div>
+            <div><p>개인 개발</p><h3><a href="cases/autolabel/">AutoLabel PCB 결함 검수 <span class="arrow" aria-hidden="true">→</span></a></h3><p>기판 결함 후보를 찾고, 검수한 라벨로 모델 학습</p></div>
+            <div><p>수상 <time datetime="2025-12">2025.12</time></p><h3>광주광역시장상 대상</h3><p>인공지능사관학교 6기 성과발표회 및 수료식</p></div>
+          </section>
         </div>
-        <section class="wrap profile-records" aria-labelledby="records-title">
-          <h2 class="sr-only" id="records-title">주요 경험</h2>
-          <div><p>실무</p><h3><a href="cases/character/">에스파·라이즈 캐릭터 대화 <span class="arrow" aria-hidden="true">→</span></a></h3><p>캐릭터별 말투·음성 설계와 응답 검증</p></div>
-          <div><p>개인 개발</p><h3><a href="cases/autolabel/">AutoLabel PCB 결함 검수 <span class="arrow" aria-hidden="true">→</span></a></h3><p>결함 후보 생성과 승인 라벨을 활용한 모델 학습</p></div>
-          <div><p>수상 <time datetime="2025-12">2025.12</time></p><h3>광주광역시장상 대상</h3><p>인공지능사관학교 6기 성과발표회 및 수료식</p></div>
-        </section>
       </section>
     """
 
@@ -384,7 +392,7 @@ def case_facts(project):
     """
 
 
-def case_story(project):
+def case_story(project, source_section):
     steps = "".join(
         f'<li><h3>{escape(title)}</h3><p>{escape(body)}</p></li>'
         for title, body in project["steps"]
@@ -412,6 +420,7 @@ def case_story(project):
           {f'<div class="case-metric">{metric}</div>' if metric else ''}
           <ul class="checks">{checks}</ul>
         </section>
+        {source_section}
       </div>
     """
 
@@ -465,9 +474,8 @@ def case_page(project, following):
             <nav class="case-index" aria-label="사례 목차">
               <a href="#problem">문제</a><a href="#implementation">구현과 판단</a><a href="#verification">검증</a>
             </nav>
-            {case_story(project)}
+            {case_story(project, source_section)}
           </div>
-          {source_section}
           <nav class="case-nav" aria-label="프로젝트 탐색"><a href="{overview_href("projects", base=base)}"><span aria-hidden="true">←</span> 전체 프로젝트</a>{next_link}</nav>
         </div>
       </article>

@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbfaf8">
-  <meta name="description" content="교육기관의 사용자 웹사이트와 운영자가 게시물과 계정을 관리하는 CMS입니다.">
+  <meta name="description" content="교육기관의 사용자 웹사이트와 운영자가 게시물·계정을 관리하는 CMS를 개발하는 프로젝트입니다.">
   <title>교육기관 웹사이트·관리자 CMS · 유승원</title>
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
-  <link rel="preload" href="../../assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=62ee5a5e7f">
+  <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles.css?v=67d0db54a0">
   <script src="../../portfolio.js?v=824c5e6ed8" defer></script>
 </head>
-<body class="detail-page" data-page-version="508cdbed2c">
+<body class="detail-page" data-page-version="138165f610">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -33,7 +33,7 @@
                   <span>이스트소프트 프리랜서 · 공개 준비 중</span><span>2026.10 시작 · 진행 중</span>
                 </div>
                 <h1>교육기관 웹사이트·관리자 CMS</h1>
-                <p class="case-summary">교육기관의 사용자 웹사이트와 운영자가 게시물과 계정을 관리하는 CMS입니다.</p>
+                <p class="case-summary">교육기관의 사용자 웹사이트와 운영자가 게시물·계정을 관리하는 CMS를 개발하는 프로젝트입니다.</p>
               </div>
               <div class="case-evidence"><figure class="evidence evidence-education"><div class="evidence-media"><div class="concept-table">
           <div class="concept-title"><strong>게시물 목록</strong><span>예시 데이터</span></div>
@@ -44,8 +44,8 @@
               <div class="case-at-a-glance">
 
       <dl class="case-facts">
-        <div class="fact-role"><dt>맡은 일</dt><dd>검색 조건을 유지하는 게시물 탐색과 계정 제한·재발급 안내를 개발했습니다.</dd></div>
-        <div class="case-proof"><dt>검증</dt><dd>검색을 이어서 하고, 제한이 끝나면 계정에 다시 접근할 수 있는지 확인했습니다</dd></div>
+        <div class="fact-role"><dt>맡은 일</dt><dd>운영자가 검색 조건을 유지하며 게시물을 찾고, 사용자가 계정 제한 상태와 복구 방법을 확인하도록 개발했습니다.</dd></div>
+        <div class="case-proof"><dt>검증</dt><dd>검색 범위 유지와 로그인 제한 해제 후 복귀를 점검했습니다</dd></div>
       </dl>
       <div class="case-stack"><p>사용 기술</p><ul class="tags" aria-label="사용 기술"><li>Java</li><li>Spring</li><li>MyBatis</li><li>PostgreSQL</li></ul></div>
 
@@ -63,24 +63,24 @@
       <div class="case-writing">
         <section id="problem" aria-labelledby="problem-title">
           <p class="story-kicker">문제</p>
-          <h2 id="problem-title">찾던 게시물로 돌아가거나 계정 제한 이유를 확인하기 어려웠습니다</h2>
-          <p>게시물을 찾아 여러 페이지를 오갈 때 담당자가 설정한 검색 범위를 유지해야 했습니다. 계정이 제한된 경우에는 대기하면 풀리는 상태와 관리자 조치가 필요한 상태에 따라 이후 행동도 달라집니다.</p>
+          <h2 id="problem-title">페이지를 바꿔도 원래 검색을 이어갈 수 있어야 했습니다</h2>
+          <p>운영자가 검색 결과를 여러 페이지에 걸쳐 살펴볼 때 검색 범위가 유지되어야 했습니다. 로그인에 실패한 사용자는 잠시 기다리면 되는지, 관리자 조치가 필요한지도 알 수 있어야 했습니다.</p>
         </section>
         <section id="implementation" aria-labelledby="implementation-title">
           <p class="story-kicker">구현과 판단</p>
-          <h2 id="implementation-title">검색 조건을 기억하고, 계정이 제한되면 다음 방법을 안내했습니다</h2>
-          <ol class="steps"><li><h3>페이지 이동과 표시 건수를 한 조회 흐름으로 처리</h3><p>첫·끝 페이지 이동과 10·20·50건 보기에서도 기존 검색 조건을 함께 전달해 같은 범위 안에서 결과를 탐색할 수 있게 했습니다.</p></li><li><h3>계정 상태에 맞는 안내</h3><p>일시 제한 상태와 관리자 조치가 필요한 잠김을 구분해 자동 해제 여부와 임시 비밀번호 재발급 안내를 표시했습니다.</p></li></ol>
+          <h2 id="implementation-title">검색 조건을 유지하고 계정 상태에 맞춰 복구 방법을 안내했습니다</h2>
+          <ol class="steps"><li><h3>페이지와 표시 건수를 바꿔도 검색 조건 유지</h3><p>첫 페이지나 마지막 페이지로 이동하고 표시 건수를 10·20·50건으로 바꿀 때에도 검색 조건을 함께 전달했습니다. 운영자가 같은 범위에서 게시물을 계속 살펴볼 수 있게 했습니다.</p></li><li><h3>일시 제한과 관리자 조치가 필요한 잠김을 구분</h3><p>계정 상태에 따라 자동 해제 여부를 알리고, 관리자 조치가 필요한 경우에는 임시 비밀번호 재발급 방법을 안내했습니다.</p></li></ol>
         </section>
         <section id="verification" aria-labelledby="verification-title">
           <p class="story-kicker">검증</p>
-          <h2 id="verification-title">검색을 이어서 하고, 제한이 끝나면 계정에 다시 접근할 수 있는지 확인했습니다</h2>
+          <h2 id="verification-title">검색 범위 유지와 로그인 제한 해제 후 복귀를 점검했습니다</h2>
 
-          <ul class="checks"><li><h3>게시물 조회</h3><p>검색 조건을 설정한 상태에서 페이지와 표시 건수를 바꿔 조회 범위가 유지되는지 점검했습니다.</p></li><li><h3>계정 상태</h3><p>반복 로그인 실패 후 제한 안내가 보이는 흐름과 제한 종료 후 복귀하는 흐름을 웹 테스트에 추가했습니다.</p></li></ul>
+          <ul class="checks"><li><h3>게시물 조회</h3><p>검색어를 넣고 페이지와 표시 건수를 각각 바꿔 조회 범위가 유지되는지 점검했습니다.</p></li><li><h3>계정 상태</h3><p>반복 로그인 실패 후 제한 안내가 표시되는 흐름과 제한 종료 후 다시 접근하는 흐름을 웹 테스트에 추가했습니다.</p></li></ul>
         </section>
+
       </div>
 
           </div>
-
           <nav class="case-nav" aria-label="프로젝트 탐색"><a href="../../#projects"><span aria-hidden="true">←</span> 전체 프로젝트</a><a href="../blog/"><span>다음 프로젝트</span><strong>블로그 초안 제작 자동화 <span class="arrow" aria-hidden="true">↗</span></strong></a></nav>
         </div>
       </article>
