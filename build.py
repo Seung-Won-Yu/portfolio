@@ -74,7 +74,7 @@ def page(title, description, content, *, path="", base=""):
   <main id="main">{content}</main>
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <a class="footer-name" href="{base}#cover">{'포트폴리오 표지' if detail else '맨 위로 <span aria-hidden="true">↑</span>'}</a>
+      <a class="footer-name" href="{base}#cover">{'포트폴리오 홈' if detail else '맨 위로 <span aria-hidden="true">↑</span>'}</a>
     </div>
   </footer>
 </body>
@@ -192,36 +192,20 @@ def pcb_preview(base, *, eager=False):
     </figure>"""
 
 
-def cover():
-    return """
-      <section class="folio-page folio-cover" id="cover" aria-labelledby="cover-title">
-        <div class="cover-block">
-          <p class="cover-byline">유승원</p>
-          <h1 id="cover-title" lang="en">PORTFOLIO</h1>
-          <div class="cover-foot"><span>2026</span><span>AI 서비스·컴퓨터비전</span></div>
-        </div>
-      </section>
-    """
-
-
 def profile():
     return f"""
       <div id="profile">
-        <section class="folio-page folio-hello" aria-labelledby="hello-title">
-          <h2 id="hello-title">안녕하세요.</h2>
-          <p>AI 서비스와 컴퓨터비전 도구를 개발합니다. 필요한 도구는 직접 만들어 써보고, 쓰면서 발견한 불편을 하나씩 고칩니다.</p>
-        </section>
-        <section class="folio-page folio-about" aria-labelledby="about-title">
-          <figure class="about-art">
-            <img src="assets/profile-character.webp" alt="검은 뿔테 안경을 쓴 유승원 프로필 캐릭터"
-                 width="768" height="768" loading="lazy" decoding="async">
-          </figure>
-          <div class="about-copy">
-            <h2 id="about-title">소개</h2>
-            <p>태양광 설비를 시공하고 보수하면서, 문제가 생긴 조건을 먼저 살피고 조치한 뒤 다시 확인하는 습관을 익혔습니다. 웹과 컴퓨터비전을 배우면서 그 방식을 개발에도 가져왔습니다.</p>
-            <p>이스트소프트에서 에스파·라이즈 캐릭터의 프롬프트와 음성을 설계했습니다. 수정 전후에 같은 질문을 넣어 답변을 비교했고, 지금은 교육기관 웹사이트와 관리자 CMS를 개발하고 있습니다.</p>
-            <p>개인 작업으로는 기판의 결함 후보를 표시하고, 사람이 승인한 라벨로 다음 모델을 학습하는 AutoLabel을 만들었습니다.</p>
+        <section class="folio-page folio-cover" id="cover" aria-labelledby="cover-title">
+          <div class="cover-identity">
+            <h1 id="cover-title">유승원</h1>
+            <p class="cover-role">AI 서비스·컴퓨터비전 개발자</p>
           </div>
+          <figure class="cover-portrait">
+            <img src="assets/profile-character.webp" alt=""
+                 width="768" height="768" fetchpriority="high" decoding="async">
+          </figure>
+          <p class="cover-intro">PCB 결함을 검수하는 이미지 라벨링 도구를 만들었습니다. 이스트소프트에서는 캐릭터 대화의 프롬프트와 음성을 설계하고, 같은 질문으로 수정 전후의 응답을 확인했습니다.</p>
+          <a class="cover-projects" href="#projects">대표 프로젝트 보기 <span aria-hidden="true">↓</span></a>
         </section>
         {profile_index()}
       </div>
@@ -242,8 +226,8 @@ def profile_index():
         <section class="folio-page folio-profile" id="skills" aria-labelledby="skills-title">
           <div class="profile-columns">
             <div class="profile-column">
-              <h2>유승원</h2>
-              <p>AI 서비스·컴퓨터비전 개발자</p>
+              <h2>프로필</h2>
+              <p>태양광 설비를 시공하고 보수하면서 문제가 생긴 조건을 먼저 살피고, 조치한 뒤 다시 확인하는 습관을 익혔습니다. 개발할 때도 같은 방식으로 문제를 살핍니다.</p>
               <div class="contact-links">
                 {profile_link("이메일", EMAIL, f"mailto:{EMAIL}")}
                 {profile_link("GitHub", GITHUB.removeprefix("https://github.com/"), GITHUB)}
@@ -258,7 +242,7 @@ def profile_index():
             <div class="profile-column">
               <h2>경험</h2>
               <ul class="profile-record">
-                <li><strong>이스트소프트</strong><span>AI 서비스 개발·교육 멘토링 프리랜서</span><span>2026.03 – 현재</span></li>
+                <li><strong>이스트소프트</strong><span>AI 서비스 개발·교육 멘토링 프리랜서</span><span>교육기관 웹사이트·관리자 CMS 개발</span><span>2026.03 – 현재</span></li>
                 <li><strong>이스트소프트</strong><span>프롬프트 엔지니어</span><span>2026.01 – 2026.03</span></li>
               </ul>
               <h3>교육</h3>
@@ -326,7 +310,7 @@ def archive():
 def homepage():
     description = "AI 서비스와 컴퓨터비전 개발자 유승원의 소개와 프로젝트 포트폴리오."
     work = f'<div id="all-projects">{project_gallery()}{archive()}</div>'
-    return page("유승원 · AI 서비스와 컴퓨터비전 개발", description, cover() + profile() + work)
+    return page("유승원 · AI 서비스와 컴퓨터비전 개발", description, profile() + work)
 
 
 def page_redirect(destination, title, *, path="", base=""):

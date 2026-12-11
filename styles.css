@@ -137,100 +137,79 @@ img { display: block; max-width: 100%; height: auto; }
   min-height: 2.75rem;
 }
 
-/* Opening pages */
+/* Profile introduction */
 
 .folio-cover {
   display: grid;
-  place-items: center;
-  min-height: clamp(34rem, 76svh, 47rem);
-  padding-block: 4.25rem;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto 1fr;
+  grid-template-areas:
+    "identity portrait"
+    "intro portrait"
+    "projects portrait";
+  gap: 1.15rem clamp(1.75rem, 5vw, 4.5rem);
+  padding-block: clamp(2rem, 4.45vw, 4rem);
+}
+
+.cover-identity { grid-area: identity; align-self: end; }
+.cover-identity h1 {
   color: var(--navy);
+  font-size: clamp(2.85rem, 5.8vw, 4.65rem);
+  font-weight: 780;
+  letter-spacing: -.05em;
+  line-height: 1.04;
 }
-
-.cover-block { width: fit-content; max-width: 100%; }
-
-.cover-byline {
-  margin-bottom: .15rem;
-  font-size: clamp(.83rem, 1.35vw, 1.1rem);
-  font-weight: 560;
-}
-
-.folio-cover h1 {
-  margin-inline-end: -.22em;
-  font-size: clamp(2.85rem, 6.4vw, 5.5rem);
-  letter-spacing: .22em;
-  font-weight: 850;
-  line-height: 1.12;
-  text-transform: uppercase;
-}
-
-.cover-foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: .2rem 1rem;
-  margin-top: .55rem;
-  color: var(--ink);
-  font-size: clamp(.8rem, 1.2vw, .98rem);
-  font-weight: 530;
-}
-
-.folio-hello {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  min-height: clamp(23rem, 53svh, 36rem);
-  padding-block: clamp(3.5rem, 8vw, 7.5rem);
-  text-align: center;
-}
-
-.folio-hello h2, .about-copy h2 {
+.cover-role {
+  margin-top: .58rem;
   color: var(--navy);
-  font-size: clamp(2rem, 4.1vw, 3.7rem);
+  font-size: clamp(1.22rem, 2.5vw, 1.8rem);
   font-weight: 690;
-  letter-spacing: -.035em;
-  line-height: 1.15;
+  letter-spacing: -.025em;
+  line-height: 1.32;
+  text-wrap: balance;
 }
-
-.folio-hello p {
-  width: min(100%, 42rem);
-  margin-top: 1.05rem;
+.cover-intro {
+  grid-area: intro;
+  max-width: 34em;
   color: var(--muted);
+  font-size: clamp(1rem, 1.5vw, 1.13rem);
+  line-height: 1.7;
   text-wrap: pretty;
-  font-size: clamp(.98rem, 1.32vw, 1.12rem);
 }
 
-.folio-about {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+.cover-projects {
+  grid-area: projects;
+  display: inline-flex;
   align-items: center;
-  gap: clamp(1.5rem, 5vw, 4rem);
-  padding-block: clamp(3rem, 6.8vw, 6.75rem);
+  justify-self: start;
+  align-self: start;
+  gap: .7rem;
+  min-height: 2.75rem;
+  padding-inline: .9rem;
+  border-radius: .35rem;
+  color: var(--paper);
+  background: var(--navy);
+  font-size: var(--small);
+  font-weight: 670;
 }
+.cover-projects:hover { background: #213a65; }
 
-.about-art {
-  display: grid;
-  place-items: center;
+.cover-portrait {
+  grid-area: portrait;
+  justify-self: end;
+  align-self: center;
+  width: min(100%, 22rem);
   overflow: hidden;
-  background: var(--surface);
+  padding: 7% 6% 0;
+  border: 1px solid var(--rule);
+  border-radius: .6rem;
+  background: #eef2f8;
 }
 
-.about-art img {
-  width: 100%;
-  max-height: 29rem;
-  aspect-ratio: 1.08;
-  object-fit: contain;
+.folio-profile {
+  padding-block: clamp(1.75rem, 4.5vw, 3.5rem) var(--page-inset);
+  border-top: 1px solid var(--rule);
 }
-
-.about-copy p {
-  margin-top: .85rem;
-  color: var(--muted);
-  text-wrap: pretty;
-  font-size: clamp(.98rem, 1.32vw, 1.1rem);
-}
-
-.folio-profile { padding-block: clamp(2.75rem, 6vw, 5.75rem) var(--page-inset); }
 
 .profile-columns {
   display: grid;
@@ -744,14 +723,18 @@ img { display: block; max-width: 100%; height: auto; }
     --page-inset: 3.75rem;
   }
 
-  .folio-cover { min-height: clamp(25rem, 65svh, 34rem); padding-block: 2.5rem; }
-  .folio-cover h1 { margin-inline-end: -.16em; font-size: clamp(1.72rem, 7.6vw, 3.55rem); letter-spacing: .16em; }
-  .cover-foot { column-gap: .45rem; margin-top: .4rem; }
-  .folio-hello { min-height: 19rem; }
-  .folio-about { grid-template-columns: minmax(0, 1fr); }
-  .folio-about { align-items: start; }
-  .about-art { width: min(100%, 29rem); }
-  .about-art img { aspect-ratio: 1.12; }
+  .folio-cover {
+    grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 24vw, 7.25rem);
+    grid-template-rows: auto;
+    grid-template-areas: "identity portrait" "intro intro" "projects projects";
+    gap: .9rem .8rem;
+    padding-block: 2rem 1.75rem;
+  }
+  .cover-identity { align-self: center; }
+  .cover-identity h1 { font-size: clamp(2.5rem, 9vw, 3.5rem); }
+  .cover-role { margin-top: .42rem; font-size: clamp(1.07rem, 3.5vw, 1.42rem); text-wrap: pretty; }
+  .cover-intro { max-width: 42em; }
+  .cover-portrait { padding: .4rem .3rem 0; }
   .work-link { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .work-visual { height: clamp(13.5rem, 60vw, 18rem); }
   .work-visual .paired { width: min(100%, 12rem); }
