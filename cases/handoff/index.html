@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf8">
+  <meta name="description" content="업무 인계 전후의 요구사항을 한 화면에서 비교하는 협업 도구입니다.">
+  <title>기획·개발 협업 작업공간 · 유승원</title>
+  <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/handoff/">
+  <link rel="icon" href="../../assets/icon.png" type="image/png">
+  <link rel="preload" href="../../assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles.css?v=62ee5a5e7f">
+  <script src="../../portfolio.js?v=824c5e6ed8" defer></script>
+</head>
+<body class="detail-page" data-page-version="508cdbed2c">
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">유승원</a>
+      <nav aria-label="주 메뉴">
+        <a href="../../#profile">프로필</a> <a href="../../#skills">기술 스택</a> <a href="../../#projects">프로젝트</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+      <article class="case case-handoff tone-handoff">
+        <header class="case-head">
+          <div class="wrap">
+            <a class="back-link" href="../../#preview-handoff"><span aria-hidden="true">←</span> 프로젝트 목록</a>
+            <div class="case-heading">
+              <div class="case-intro">
+                <div class="case-meta">
+                  <span>개인 개발 · 사내 사용</span><span>최근 작업 · 2026.12</span>
+                </div>
+                <h1>기획·개발 협업 작업공간</h1>
+                <p class="case-summary">업무 인계 전후의 요구사항을 한 화면에서 비교하는 협업 도구입니다.</p>
+              </div>
+              <div class="case-evidence"><figure class="evidence evidence-handoff"><div class="evidence-media"><div class="concept-comparison">
+          <div><strong>인계 당시</strong><p>원래 연결 문서</p><p>기존 완료 조건</p></div>
+          <div><strong>변경 후</strong><p>최신 연결 문서</p><p>수정된 완료 조건</p></div>
+          <p>조건 변경 감지 <span aria-hidden="true">→</span> 담당자 알림 <span aria-hidden="true">→</span> 검토 완료</p>
+        </div></div><figcaption>인계 시점과 현재 요구사항을 비교하는 기능 개념도</figcaption></figure></div>
+              <div class="case-at-a-glance">
+
+      <dl class="case-facts">
+        <div class="fact-role"><dt>맡은 일</dt><dd>요구사항 인계 기록, 변경 비교, 담당자 알림을 설계하고 구현했습니다.</dd></div>
+        <div class="case-proof"><dt>검증</dt><dd>변경점을 열고 검토를 마치는 순서로 직접 확인했습니다</dd></div>
+      </dl>
+      <div class="case-stack"><p>사용 기술</p><ul class="tags" aria-label="사용 기술"><li>React</li><li>TypeScript</li><li>Express</li><li>SQLite</li></ul></div>
+
+
+              </div>
+            </div>
+          </div>
+        </header>
+        <div class="wrap case-content">
+          <div class="case-body">
+            <nav class="case-index" aria-label="사례 목차">
+              <a href="#problem">문제</a><a href="#implementation">구현과 판단</a><a href="#verification">검증</a>
+            </nav>
+
+      <div class="case-writing">
+        <section id="problem" aria-labelledby="problem-title">
+          <p class="story-kicker">문제</p>
+          <h2 id="problem-title">업무를 넘긴 뒤 어떤 조건이 바뀌었는지 찾기 어려웠습니다</h2>
+          <p>기획에서 개발로 업무를 넘긴 뒤 문서 링크나 완료 조건이 바뀌면, 작업자는 처음 받은 내용과 현재 기준을 여러 곳에서 찾아 대조해야 했습니다. 개인적으로 만든 도구를 사내 업무 인계에 사용했습니다.</p>
+        </section>
+        <section id="implementation" aria-labelledby="implementation-title">
+          <p class="story-kicker">구현과 판단</p>
+          <h2 id="implementation-title">인계할 때와 지금의 요구사항을 한 화면에서 비교했습니다</h2>
+          <ol class="steps"><li><h3>인계 시점 기록</h3><p>최초 인계의 문서, 화면 위치, 완료 조건을 기록했습니다. 티켓에서 당시 내용과 현재 내용을 나란히 볼 수 있게 했습니다.</p></li><li><h3>변경된 항목만 검토</h3><p>조건이 달라진 티켓의 담당자에게 알리고, 변경을 확인해 해소하면 검토 목록에서 제외하도록 구성했습니다.</p></li><li><h3>목록으로 돌아갈 때 위치 복원</h3><p>티켓을 열어 변경점을 확인한 다음 목록으로 돌아가도 이전에 보던 위치에서 탐색을 이어갈 수 있게 했습니다.</p></li></ol>
+        </section>
+        <section id="verification" aria-labelledby="verification-title">
+          <p class="story-kicker">검증</p>
+          <h2 id="verification-title">변경점을 열고 검토를 마치는 순서로 직접 확인했습니다</h2>
+
+          <ul class="checks"><li><h3>변경 알림과 검토 완료</h3><p>인계 후 조건을 바꿨을 때 담당자에게 알림이 가고, 처리 후 검토 목록에서 제외되는지 확인했습니다.</p></li><li><h3>목록 위치 복원</h3><p>목록에서 티켓을 연 뒤 뒤로 돌아와 이전 탐색 위치가 복원되는지 확인했습니다.</p></li></ul>
+        </section>
+      </div>
+
+          </div>
+
+          <nav class="case-nav" aria-label="프로젝트 탐색"><a href="../../#projects"><span aria-hidden="true">←</span> 전체 프로젝트</a><a href="../education/"><span>다음 프로젝트</span><strong>교육기관 웹사이트·관리자 CMS <span class="arrow" aria-hidden="true">↗</span></strong></a></nav>
+        </div>
+      </article>
+    </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <a class="footer-name" href="../../#profile">유승원 프로필</a>
+    </div>
+  </footer>
+</body>
+</html>

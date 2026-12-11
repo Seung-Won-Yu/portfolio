@@ -1,10 +1,20 @@
-const sectionDestination = document.getElementById("section-destination");
+const pageDestination = document.getElementById("page-destination");
+const currentUrl = new URL(location.href);
+const hasVersion = currentUrl.searchParams.has("v");
 
-if (sectionDestination) {
-  const destination = new URL(sectionDestination.href);
-  if (location.hash) destination.hash = location.hash;
+if (hasVersion) currentUrl.searchParams.delete("v");
+
+if (pageDestination) {
+  const destination = new URL(pageDestination.href);
+  destination.search = currentUrl.search;
+  if (currentUrl.hash) destination.hash = currentUrl.hash;
   location.replace(destination.href);
-} else if (document.body.classList.contains("overview-page")) {
+} else if (hasVersion || currentUrl.pathname.endsWith("/index.html")) {
+  currentUrl.pathname = currentUrl.pathname.replace(/index\.html$/, "");
+  history.replaceState(history.state, "", currentUrl.href);
+}
+
+if (document.body.classList.contains("overview-page")) {
   const header = document.querySelector(".site-header");
   const sections = Array.from(header.querySelectorAll("nav a"), link => ({
     link,

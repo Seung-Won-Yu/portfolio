@@ -11,6 +11,7 @@ PROJECT_BY_ID = {project["id"]: project for project in PROJECTS}
 FEATURED_PROJECTS = [PROJECT_BY_ID[key] for key in FEATURED_IDS]
 OTHER_PROJECTS = [project for project in PROJECTS if project["id"] not in FEATURED_IDS]
 GITHUB = "https://github.com/Seung-Won-Yu"
+SITE_URL = "https://seung-won-yu.github.io/portfolio/"
 EMAIL = "a98857283@gmail.com"
 STYLE_VERSION = sha256((ROOT / "styles.css").read_bytes()).hexdigest()[:10]
 SCRIPT_VERSION = sha256((ROOT / "portfolio.js").read_bytes()).hexdigest()[:10]
@@ -46,17 +47,12 @@ PUBLIC_ACTIONS = {
 }
 
 
-def page_href(path, *, base="", fragment=""):
-    anchor = f"#{fragment}" if fragment else ""
-    return f"{base}{path}?v={PAGE_VERSION}{anchor}"
-
-
 def overview_href(section, *, base=""):
-    return page_href("index.html", base=base, fragment=section) if base else f"#{section}"
+    return f"{base}#{section}"
 
 
-def page(title, description, content, *, detail=False):
-    base = "../" if detail else ""
+def page(title, description, content, *, path="", base=""):
+    detail = bool(path)
     body_class = "detail-page" if detail else "overview-page"
     menu = [
         f'<a href="{overview_href(section, base=base)}">{label}</a>'
@@ -67,9 +63,10 @@ def page(title, description, content, *, detail=False):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf8f5">
+  <meta name="theme-color" content="#fbfaf8">
   <meta name="description" content="{escape(description)}">
   <title>{escape(title)}</title>
+  <link rel="canonical" href="{SITE_URL}{path}">
   <link rel="icon" href="{base}assets/icon.png" type="image/png">
   <link rel="preload" href="{base}assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{base}styles.css?v={STYLE_VERSION}">
@@ -79,7 +76,7 @@ def page(title, description, content, *, detail=False):
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="{overview_href("profile", base=base)}"><img class="brand-mark" src="{base}assets/icon.png" alt="" width="34" height="34">유승원</a>
+      <a class="brand" href="{base or "./"}">유승원</a>
       <nav aria-label="주 메뉴">
         {' '.join(menu)}
       </nav>
@@ -170,7 +167,7 @@ def sample_list(project):
     ) + "</dl>"
 
 
-def evidence(project, *, base="../", eager=False):
+def evidence(project, *, base, eager=False):
     name = project["id"]
     if name == "education":
         media = """<div class="concept-table">
@@ -242,7 +239,7 @@ def project_rows(projects):
                 </p>"""
         rows.append(f"""
           <li class="project-row tone-{project_id}{row_class}" id="preview-{project_id}">
-            <a href="{page_href(f'cases/{project_id}.html')}"
+            <a href="cases/{project_id}/"
                aria-labelledby="project-name-{project_id}" aria-describedby="{descriptions}">
               {art}
               <h4 class="project-title" id="project-name-{project_id}">{escape(project["title"])}</h4>
@@ -265,11 +262,8 @@ def project_directory():
     return f"""
       <section class="portfolio-section" id="projects" aria-labelledby="projects-title" tabindex="-1">
         <div class="wrap project-directory" id="all-projects">
-          <header class="overview-heading"><h2 id="projects-title">프로젝트</h2></header>
-          <section class="project-group" aria-labelledby="featured-title">
-            <h3 id="featured-title">대표 프로젝트</h3>
-            <ul class="project-list featured-list">{project_rows(FEATURED_PROJECTS)}</ul>
-          </section>
+          <header class="overview-heading"><h2 id="projects-title">대표 프로젝트</h2></header>
+          <ul class="project-list featured-list" id="featured-title">{project_rows(FEATURED_PROJECTS)}</ul>
           <section class="project-group" aria-labelledby="other-projects-title">
             <h3 id="other-projects-title">다른 프로젝트</h3>
             <ul class="project-list">{project_rows(OTHER_PROJECTS)}</ul>
@@ -299,7 +293,7 @@ def technical_skills():
             applications.append(f"""
               <div class="skill-example">
                 <ul class="skill-tools" aria-label="사용 기술 및 작업 방식">{''.join(map(skill_tool, names))}</ul>
-                <a class="skill-case-link" href="{page_href(f"cases/{slug}.html")}">
+                <a class="skill-case-link" href="cases/{slug}/">
                   <span class="skill-project-name">{escape(label)} <span aria-hidden="true">→</span></span>
                   <span class="skill-task">{escape(task)}</span>
                 </a>
@@ -314,7 +308,6 @@ def technical_skills():
         <div class="wrap skills-content">
           <header class="overview-heading"><h2 id="skills-title">기술 스택</h2></header>
           <div class="skill-index">
-            <div class="skill-columns" aria-hidden="true"><span>분야</span><span>사용 기술</span><span>적용 사례</span></div>
             {''.join(rows)}
           </div>
         </div>
@@ -335,12 +328,11 @@ def profile():
           </figure>
           <div class="profile-intro">
             <div class="profile-story">
-              <p class="profile-lead">같은 일이 반복되면,<br>더 편한 방법을 찾아봅니다.</p>
-              <p>작은 도구를 만들어 직접 써보는 걸 좋아합니다. 처음엔 미처 생각하지 못했던 불편은 써본 뒤 하나씩 고칩니다.</p>
+              <p class="profile-lead">필요한 도구는 직접 만들어 씁니다.</p>
+              <p>PCB 결함을 검수하는 도구와, 업무를 넘긴 뒤 바뀐 요구사항을 알려주는 도구를 만들었습니다. 써보며 불편한 점을 하나씩 고칩니다.</p>
             </div>
             <div class="profile-actions">
               <a class="next-page" href="#projects">대표 프로젝트 보기 <span aria-hidden="true">↓</span></a>
-              <a class="text-link" href="#skills">기술 스택 보기</a>
             </div>
             <div class="profile-links">
               {profile_link("이메일", EMAIL, f"mailto:{EMAIL}")}
@@ -350,9 +342,9 @@ def profile():
         </div>
         <section class="wrap profile-records" aria-labelledby="records-title">
           <h2 class="sr-only" id="records-title">주요 경험</h2>
-          <div><p>실무</p><h3>에스파·라이즈 캐릭터 대화</h3><p>캐릭터마다 말투와 목소리를 설계하고, 같은 질문을 다시 던져 답변이 어떻게 달라졌는지 확인했습니다.</p></div>
-          <div><p>컴퓨터비전</p><h3>라벨 검수와 위험 탐지</h3><p>AutoLabel에서는 검수한 라벨로 YOLO를 학습시켰고, AIVIS에서는 영상 속 작업자와 위험을 찾는 기능을 맡았습니다.</p></div>
-          <div><p>수상 <time datetime="2025-12">2025.12</time></p><h3>대상(광주광역시장상)</h3><p>인공지능사관학교 6기 성과발표회 및 수료식</p></div>
+          <div><p>실무</p><h3><a href="cases/character/">에스파·라이즈 캐릭터 대화 <span class="arrow" aria-hidden="true">→</span></a></h3><p>캐릭터별 말투·음성 설계와 응답 검증</p></div>
+          <div><p>개인 개발</p><h3><a href="cases/autolabel/">AutoLabel PCB 결함 검수 <span class="arrow" aria-hidden="true">→</span></a></h3><p>결함 후보 생성과 승인 라벨을 활용한 모델 학습</p></div>
+          <div><p>수상 <time datetime="2025-12">2025.12</time></p><h3>광주광역시장상 대상</h3><p>인공지능사관학교 6기 성과발표회 및 수료식</p></div>
         </section>
       </section>
     """
@@ -363,17 +355,18 @@ def homepage():
     return page("유승원 · AI 서비스와 컴퓨터비전 개발", description, profile() + technical_skills() + project_directory())
 
 
-def section_redirect(section, label):
+def page_redirect(destination, title, *, path="", base=""):
     return f"""<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{label} · 유승원</title>
-  <script src="portfolio.js?v={SCRIPT_VERSION}" defer></script>
+  <title>{escape(title)} · 유승원</title>
+  <link rel="canonical" href="{SITE_URL}{path}">
+  <script src="{base}portfolio.js?v={SCRIPT_VERSION}" defer></script>
 </head>
 <body>
-  <main><p><a id="section-destination" href="{page_href("index.html", fragment=section)}">{label} 보기</a></p></main>
+  <main><p><a id="page-destination" href="{destination}">{escape(title)} 보기</a></p></main>
 </body>
 </html>
 """
@@ -424,15 +417,16 @@ def case_story(project):
 
 
 def case_page(project, following):
+    base = "../../"
     title = escape(project["title"])
     top_actions = public_actions(project)
-    visual = evidence(project, eager=True)
+    visual = evidence(project, base=base, eager=True)
     if project["id"] == "autolabel":
         visual = f"""
-          {visual}
+          {pcb_preview(base)}
           <details class="case-zoom">
-            <summary>PCB 결함 표시 확대 보기</summary>
-            {pcb_preview("../")}
+            <summary>전체 검수 화면 보기</summary>
+            {visual}
           </details>
         """
     case_actions = f'<div class="case-actions">{top_actions}</div>' if top_actions else ""
@@ -442,14 +436,14 @@ def case_page(project, following):
     )
     source_section = f'<section class="case-sources"><h2>공개 자료</h2><ul>{sources}</ul></section>' if sources else ""
     next_link = (
-        f'<a href="{page_href(following["id"] + ".html")}"><span>다음 프로젝트</span><strong>{escape(following["title"])} {ARROW}</strong></a>'
+        f'<a href="../{following["id"]}/"><span>다음 프로젝트</span><strong>{escape(following["title"])} {ARROW}</strong></a>'
         if following else ""
     )
     return page(f'{project["title"]} · 유승원', project["summary"], f"""
       <article class="case case-{project['id']} tone-{project['id']}">
         <header class="case-head">
           <div class="wrap">
-            <a class="back-link" href="{overview_href(f'preview-{project["id"]}', base="../")}"><span aria-hidden="true">←</span> 프로젝트 목록</a>
+            <a class="back-link" href="{overview_href(f'preview-{project["id"]}', base=base)}"><span aria-hidden="true">←</span> 프로젝트 목록</a>
             <div class="case-heading">
               <div class="case-intro">
                 <div class="case-meta">
@@ -474,10 +468,10 @@ def case_page(project, following):
             {case_story(project)}
           </div>
           {source_section}
-          <nav class="case-nav" aria-label="프로젝트 탐색"><a href="{overview_href("projects", base="../")}"><span aria-hidden="true">←</span> 전체 프로젝트</a>{next_link}</nav>
+          <nav class="case-nav" aria-label="프로젝트 탐색"><a href="{overview_href("projects", base=base)}"><span aria-hidden="true">←</span> 전체 프로젝트</a>{next_link}</nav>
         </div>
       </article>
-    """, detail=True)
+    """, path=f'cases/{project["id"]}/', base=base)
 
 
 def write_page(path, markup):
@@ -488,12 +482,18 @@ def main():
     cases = ROOT / "cases"
     cases.mkdir(exist_ok=True)
     write_page(ROOT / "index.html", homepage())
-    write_page(ROOT / "skills.html", section_redirect("skills", "기술 스택"))
-    write_page(ROOT / "projects.html", section_redirect("projects", "프로젝트"))
+    write_page(ROOT / "skills.html", page_redirect("./#skills", "기술 스택"))
+    write_page(ROOT / "projects.html", page_redirect("./#projects", "프로젝트"))
     directory_order = FEATURED_PROJECTS + OTHER_PROJECTS
     for i, project in enumerate(directory_order):
         following = directory_order[i + 1] if i + 1 < len(directory_order) else None
-        write_page(cases / f'{project["id"]}.html', case_page(project, following))
+        project_id = project["id"]
+        case_dir = cases / project_id
+        case_dir.mkdir(exist_ok=True)
+        write_page(case_dir / "index.html", case_page(project, following))
+        write_page(cases / f"{project_id}.html", page_redirect(
+            f"{project_id}/", project["title"], path=f"cases/{project_id}/", base="../"
+        ))
 
 
 if __name__ == "__main__":
