@@ -27,12 +27,19 @@ if (pageNav) {
     link,
     section: document.getElementById(link.hash.slice(1)),
   }));
+  // Keep the reading marker inside the active link so it follows font and layout changes.
+  const marker = document.createElement("span");
+  marker.className = "reading-mark";
+  marker.setAttribute("aria-hidden", "true");
+  const narrow = matchMedia("(max-width: 760px)");
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
   let currentLink;
   let pending = false;
 
   function updateCurrentSection() {
     pending = false;
-    const navigationBottom = (caseNav || header).getBoundingClientRect().bottom;
+    const horizontalCaseNav = caseNav && narrow.matches;
+    const navigationBottom = (horizontalCaseNav ? caseNav : header).getBoundingClientRect().bottom;
     const readingLine = Math.max(navigationBottom + 24, window.innerHeight * 0.3);
     let nextLink;
     for (const {link, section} of sections) {
@@ -40,9 +47,25 @@ if (pageNav) {
       nextLink = link;
     }
     if (currentLink === nextLink) return;
+    const from = currentLink && motion.matches && marker.getBoundingClientRect();
     currentLink?.removeAttribute("aria-current");
-    nextLink?.setAttribute("aria-current", "location");
     currentLink = nextLink;
+    if (!currentLink) {
+      marker.remove();
+      return;
+    }
+    currentLink.setAttribute("aria-current", "location");
+    currentLink.append(marker);
+    if (from && marker.animate) {
+      marker.getAnimations().forEach(animation => animation.cancel());
+      const to = marker.getBoundingClientRect();
+      const start = caseNav && !horizontalCaseNav
+        ? `translateY(${from.top - to.top}px)`
+        : `translateX(${from.left - to.left}px) scaleX(${from.width / to.width})`;
+      marker.animate([{ transform: start }, { transform: "none" }], {
+        duration: 180, easing: "cubic-bezier(.22,.72,.22,1)",
+      });
+    }
   }
 
   function scheduleUpdate() {

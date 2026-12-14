@@ -212,9 +212,9 @@ def evidence(project, *, base, eager=False, preview=False):
         </div>"""
     elif name == "character":
         screens = []
-        for filename, label in (("aespa-start.webp", "에스파"), ("riize-start.webp", "라이즈")):
+        for filename, label, group in (("aespa-start.webp", "에스파", "aespa"), ("riize-start.webp", "라이즈", "RIIZE")):
             shot = img(base, filename, f"{label} 캐릭터 대화 공식 시작 화면", 780, 1424, eager=eager)
-            screens.append(f'<div class="character-shot">{shot}<span>{label}</span></div>')
+            screens.append(f'<div class="character-shot">{shot}<span>{group if preview else label}</span></div>')
         media = '<div class="paired">' + "".join(screens) + "</div>"
     else:
         images = {
@@ -296,10 +296,9 @@ def profile():
             <img src="assets/profile-character.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
           </figure>
           <div class="about-copy">
-            <p>이스트소프트에서 프리랜서로 일하고 있습니다.</p>
-            <p>Java와 Spring으로 <a href="cases/education/">교육기관 웹사이트와 CMS</a>의 백엔드를 개발하고 팀원의 코드를 리뷰합니다.</p>
-            <p><a href="cases/character/">에스파·라이즈 AI 캐릭터</a> 프로젝트에서는 멤버별 말투를 설계하고 목소리를 만들었습니다.</p>
             <p>같은 일을 반복하다 보면, 어디까지 도구에 맡길 수 있을지 궁리하는 편입니다.</p>
+            <p>이스트소프트에서 프리랜서로 <a href="cases/education/">교육기관 웹사이트와 CMS</a>를 만들고 있습니다. Java와 Spring으로 백엔드를 개발하고 팀원의 코드를 리뷰합니다.</p>
+            <p><a href="cases/character/">에스파·라이즈 AI 캐릭터</a> 프로젝트에서는 멤버별 말투를 설계하고 목소리를 만들었습니다.</p>
             <div class="contact-links">
               {profile_link("이메일", EMAIL, f"mailto:{EMAIL}")}
               {profile_link("GitHub", GITHUB.removeprefix("https://github.com/"), GITHUB)}
