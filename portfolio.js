@@ -96,7 +96,7 @@ for (const demo of document.querySelectorAll(".demo, .stack-group")) {
   demo.addEventListener("change", update);
   window.addEventListener("pageshow", update);
   update();
-  demo.querySelectorAll(".choice, .skill-uses, input[hidden]").forEach(el => { el.hidden = false; });
+  demo.querySelectorAll(".choice, .skill-uses, .visit-hint, input[hidden]").forEach(el => { el.hidden = false; });
 }
 
 const skillHint = document.querySelector(".skill-hint");

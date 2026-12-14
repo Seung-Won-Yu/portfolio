@@ -123,7 +123,7 @@ def verification_summary(project):
     if project["id"] == "education":
         initial, optimized, cached = (ms for _, ms in project["benchmark"])
         return f"""<span class="proof-label">홈 응답 · 로컬 45만 건 · 30회 중앙값</span>
-                <span class="timing"><strong><span>쿼리 개선</span> {initial}ms → {optimized}ms</strong>
+                <span class="timing"><strong><span>쿼리 2개 개선</span> {initial}ms → {optimized}ms</strong>
                 <span>캐시 적중 <b>{cached}ms</b></span></span>"""
     if project["id"] == "character":
         result, context = project["listing_proof"]
@@ -358,10 +358,10 @@ def skill_art(key):
 SKILL_CASES = {
     "java": ("education/#review", "CMS에서 초안에 변경이 반영됐을 때만 기준 버전을 갱신하도록 고쳤습니다."),
     "spring": ("education/#cache", "관리자 홈에만 5분 캐시를 적용하고 상세 통계는 요청마다 다시 집계했습니다."),
-    "mapper": ("education/#implementation", "기기별 순방문자 수를 기간마다 따로 조회하던 로직을 한 번의 조회로 묶었습니다."),
-    "postgresql": ("education/#query", "방문자별 마지막 방문일을 구해 7·14·30·90일 통계를 한 쿼리로 집계했습니다."),
+    "mapper": ("education/#mapper", "시작일 네 개를 목록으로 넘겨 기간별 집계 열을 한 번의 조회로 받았습니다."),
+    "postgresql": ("education/#query", "종료일이 같은 네 기간을 마지막 방문일로 한꺼번에 집계해 조회를 4회에서 1회로 줄였습니다."),
     "voice": ("character/#voice", "두 그룹의 캐릭터마다 동물 소리와 캐릭터 음색을 조합해 목소리를 만들었습니다."),
-    "dialog": ("character/#dialogue", "멤버의 성격이 드러나도록 상황별 반응과 문장 끝맺음을 예시 문답으로 정했습니다."),
+    "dialog": ("character/#dialogue", "금지 규칙만으로 말투가 유지되지 않아 멤버별 반응과 말끝을 예시 문답으로 정했습니다."),
     "wave": ("character/#voice", "에스파 캐릭터는 여러 언어의 발음을 섞어 말뜻 없이 감정이 전해지도록 했습니다."),
     "check": ("character/#verification", "예시 문답을 고친 뒤 문제가 있던 질문과 원래 잘 답하던 질문을 함께 다시 확인했습니다."),
     "python": ("autolabel/#implementation", "AutoLabel에서 모델의 원본 예측과 사람이 수정한 라벨을 분리해 저장했습니다."),
@@ -375,9 +375,12 @@ SKILL_CASES = {
 }
 
 
+SKILL_DEFAULTS = {"backend": "postgresql", "voice": "dialog", "vision": "detect", "tools": "playwright"}
+
+
 def skill_marks(key, items):
     marks = "".join(
-        f'<li><label><input type="radio" name="skill-{key}" value="{icon}" hidden>'
+        f'<li><label><input type="radio" name="skill-{key}" value="{icon}"{" checked" if icon == SKILL_DEFAULTS[key] else ""} hidden>'
         f'{tech_icon(icon)}<span>{escape(name)}</span></label></li>'
         for icon, name in items
     )
@@ -485,7 +488,7 @@ def experience():
 
 def project_card(project):
     key = project["id"]
-    image = evidence(project, base="", preview=True)
+    image = evidence(project, base="", eager=key == "character", preview=True)
     role = escape(project["listing_role"])
     if decision := project.get("listing_decision"):
         role = f'<b>{role}</b> {escape(decision)}'
@@ -611,7 +614,7 @@ def chapter_opener(project, *, base):
     )
     jumps = [("해결 과정", "problem")]
     if project.get("review"):
-        jumps = [("집계 쿼리", "implementation"), ("충돌 해결", "review")]
+        jumps = [("병목과 쿼리", "problem"), ("충돌 해결", "review")]
     elif project_id == "character":
         jumps = [("설계 과정", "implementation"), ("대화 예시", "dialogue")]
     jumps.append(("검증 근거", "verification"))
@@ -684,7 +687,7 @@ def character_design(project):
     return f"""
         <figure class="dialogue demo" id="dialogue">
           <figcaption>상황이 바뀌어도 남는 말투 <span>{escape(example["note"])}</span></figcaption>
-          <p class="dialogue-intro">말투가 흔들리지 않도록 한쪽은 함께할 행동을 제안하고, 다른 쪽은 부담을 덜어 주는 말로 끝맺게 했습니다.</p>
+          <p class="dialogue-intro">금지 규칙만으로는 말투를 유지하기 어려워 예시 문답을 넣었습니다. 같은 질문에서 캐릭터를 바꿔 반응과 말끝을 비교해 보세요.</p>
           <div class="dialogue-controls">
             {switcher("scene", "상황 선택", [scene["label"] for scene in scenes])}
             {switcher("persona", "캐릭터 선택", personas)}
@@ -730,6 +733,7 @@ def visit_demo():
     return f"""
         <figure class="study demo visit-demo" id="query">
           <figcaption>한 번의 조회로 얻은 네 기간의 결과 <span>가상 데이터 · 기기별 순방문자</span></figcaption>
+          <p class="visit-hint" hidden>기간이나 숫자를 눌러 집계 대상을 확인하세요.</p>
           <table class="visit-table">
             <caption class="sr-only">조회 기간별 순방문자 수와 집계 대상 선택</caption>
             <thead><tr><th scope="col">기기</th>{headings}</tr></thead>
@@ -763,7 +767,7 @@ SELECT device,
   COUNT(*) AS d90
 FROM recent
 GROUP BY device;</code></pre>
-            <p>가상 테이블을 사용한 PostgreSQL 예시입니다. 먼저 90일로 범위를 좁혀서 마지막 열은 전체 행을 셉니다.</p>
+            <p>가상 테이블을 사용한 PostgreSQL 예시입니다. 먼저 90일로 범위를 좁혀서 마지막 열은 그룹별 전체 행을 셉니다.</p>
           </details>
         </figure>"""
 
@@ -794,7 +798,11 @@ def case_flow(project):
             f'<li><span>{escape(label)}</span><strong>{escape(title)}</strong><p>{escape(body)}</p></li>'
             for label, title, body in project["route"]
         )
-        return f'<ol class="query-route" aria-label="관리자 홈의 조회 방식 변경">{stages}</ol>' + visit_demo()
+        return f"""<ol class="query-route" id="mapper" aria-label="기기별 순방문자 집계 과정">{stages}</ol>
+          {visit_demo()}
+          <aside class="overall-count"><h3>전체 순방문자 집계도 바꾼 이유</h3>
+            <p class="case-prose">{escape(project["overall_query"])}</p>
+          </aside>"""
     items = "".join(
         f'<li><strong>{escape(title)}</strong><span>{escape(description)}</span></li>'
         for title, description in project["flow"]
@@ -845,9 +853,9 @@ def case_figure(project):
             for label, ms in project["benchmark"]
         )
         return f"""<figure class="study edu-speed">
-          <figcaption>관리자 홈 응답 시간 <span>로컬 · 방문 기록 45만 건 · 30회 중앙값</span></figcaption>
+          <figcaption>관리자 홈 응답 시간 재측정 <span>로컬 · 방문 기록 45만 건 · 30회 중앙값</span></figcaption>
           <ul role="list">{bars}</ul>
-          <p>PostgreSQL 테스트 데이터로 조건별 5회 예열 후 측정했습니다. 캐시를 갱신하는 요청에는 약 220ms가 걸렸습니다.</p>
+          <p>초기 점검과 별도로 같은 PostgreSQL 테스트 데이터에서 조건별로 5회 예열했습니다. 기기별·전체 집계를 함께 개선한 결과이며, 캐시 갱신 요청은 약 220ms였습니다.</p>
         </figure>"""
     return branch_figure(project)
 
@@ -960,6 +968,41 @@ def review_example(review):
         </section>"""
 
 
+def diagnostic_chart(diagnosis):
+    total = diagnosis["total"]
+    bars = "".join(
+        f'<li><span>{escape(label)}</span><i aria-hidden="true" style="--ratio:{ms / total:.2%}"></i><b>약 {ms}ms</b></li>'
+        for label, ms in diagnosis["queries"]
+    )
+    return f"""<figure class="study edu-speed query-cost">
+          <figcaption>초기 점검 · 홈 응답 {total}ms <span>로컬 테스트 · 90일간 방문 기록 45만 건</span></figcaption>
+          <ul role="list">{bars}</ul>
+          <p>홈 응답 시간의 약 4분의 3을 차지한 기기별 집계부터 줄이고, 전체 순방문자 집계도 따로 살펴봤습니다.</p>
+        </figure>"""
+
+
+def verification_checks(project):
+    if project["id"] == "character":
+        rows = "".join(
+            f'<div><dt><span>{escape(label)}</span>{escape(question)}</dt><dd>{escape(action)}</dd></div>'
+            for label, question, action in project["checks"]
+        )
+        return f"""<dl class="voice-criteria">{rows}</dl>
+          <div class="recheck"><h3>수정 후 재검사</h3><p>{escape(project["retest"])}</p></div>"""
+    result_label = "확인 결과" if project["id"] == "education" else "확인 사항"
+    checks = "".join(
+        f"""<li>
+          <h3>{escape(title)}</h3>
+          <dl>
+            <div><dt>{escape(project.get("check_labels", {}).get(title, "검증 방법"))}</dt><dd>{escape(method)}</dd></div>
+            <div><dt>{escape(result_label)}</dt><dd>{escape(observation)}</dd></div>
+          </dl>
+        </li>"""
+        for title, method, observation in project["checks"]
+    )
+    return f'<ul class="spread-checks" role="list">{checks}</ul>'
+
+
 def render_chapter(project, *, base):
     example = labeling_example(project, base) if project["id"] == "autolabel" else ""
     implementation = "".join(
@@ -969,17 +1012,6 @@ def render_chapter(project, *, base):
     if implementation:
         anchor = ' id="cache"' if project["id"] == "education" else ""
         implementation = f'<ol class="spread-steps" role="list"{anchor}>{implementation}</ol>'
-    result_label = "확인 결과" if project["id"] == "education" else "확인 사항"
-    checks = "".join(
-        f"""<li>
-          <h3>{escape(title)}</h3>
-          <dl>
-            <div><dt>{escape(project.get("check_labels", {}).get(title, "검증 방법"))}</dt><dd>{escape(method)}</dd></div>
-            <div><dt>{escape(project.get("check_criteria", {}).get(title, result_label))}</dt><dd>{escape(observation)}</dd></div>
-          </dl>
-        </li>"""
-        for title, method, observation in project["checks"]
-    )
     result = ""
     if "metric" in project or "comparison" in project:
         result += metric_summary(project)
@@ -1000,6 +1032,7 @@ def render_chapter(project, *, base):
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
           {section_heading("문제", project["challenge"], "problem-title")}
           <p class="case-prose">{escape(project["problem"])}</p>
+          {diagnostic_chart(project["diagnosis"]) if "diagnosis" in project else ""}
           {evidence if figure_section == "problem" else ""}
         </section>
         <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
@@ -1014,7 +1047,7 @@ def render_chapter(project, *, base):
           {section_heading("검증", project["verification_title"], "verification-title")}
           {evidence if figure_section == "verification" else ""}{figure}
           {comparison_table(project.get("comparison"))}
-          <ul class="spread-checks" role="list">{checks}</ul>
+          {verification_checks(project)}
           {search_demo() if project["id"] == "education" else ""}
         </section>
       </article>

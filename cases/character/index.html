@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/character/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=074f678a14">
-  <script src="../../portfolio.js?v=2b1442f146" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=08e6f38f85">
+  <script src="../../portfolio.js?v=4c34c3937e" defer></script>
 </head>
-<body class="detail-page case-character" data-page-version="db430a9631">
+<body class="detail-page case-character" data-page-version="4ea2b298d1">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -46,7 +46,7 @@
       <figcaption><span>에스파·라이즈 공식 서비스 시작 화면</span></figcaption>
     </figure></div>
           <dl class="chapter-facts">
-            <div><dt>맡은 일</dt><dd>멤버별 대화 프롬프트를 설계하고 두 그룹의 캐릭터 음성을 만들었습니다. 질문이 바뀌어도 말투가 유지되도록 답변 범위를 정하고 상황별 예시 문답을 작성했습니다.</dd></div>
+            <div><dt>맡은 일</dt><dd>질문이 달라져도 멤버의 성격이 드러나도록 프롬프트에 답변 범위와 상황별 예시 문답을 넣었습니다. 두 그룹의 캐릭터 음성도 직접 만들었습니다.</dd></div>
             <div><dt>현장 시연</dt><dd>MWC26에서 서비스를 직접 시연하고 방문객의 질문을 모아 팀에 공유했습니다.</dd></div>
             <div>
               <dt>검증</dt>
@@ -66,17 +66,18 @@
         </header>
           <p class="case-prose">금지 표현을 하나씩 추가해도 질문이 달라지면 말투가 흔들렸습니다. 피할 표현만 정해 두면 어떤 반응이 이 캐릭터다운지 알 수 없었습니다.</p>
 
+
         </section>
         <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
           <header class="case-section-heading">
           <p>구현과 판단</p>
           <h2 id="implementation-title">멤버의 성격을 반응과 말끝으로 나눠 설계했습니다</h2>
         </header>
-          <p class="case-prose">금지 표현만으로는 질문이 바뀔 때 말투를 유지하기 어려웠습니다. 답변 범위를 정한 뒤 멤버별 반응과 말끝을 담은 예시 문답을 프롬프트에 넣었습니다.</p>
+          <p class="case-prose">먼저 캐릭터가 답할 수 있는 범위를 정했습니다. 예를 들어 긴장한 팬을 응원할 때도 함께 연습하자고 제안할지, 혼자서도 할 수 있는 작은 행동을 알려 줄지에 따라 성격이 달라 보입니다.</p>
 
         <figure class="dialogue demo" id="dialogue">
           <figcaption>상황이 바뀌어도 남는 말투 <span>가상 캐릭터 · 설명용 창작 예시</span></figcaption>
-          <p class="dialogue-intro">말투가 흔들리지 않도록 한쪽은 함께할 행동을 제안하고, 다른 쪽은 부담을 덜어 주는 말로 끝맺게 했습니다.</p>
+          <p class="dialogue-intro">금지 규칙만으로는 말투를 유지하기 어려워 예시 문답을 넣었습니다. 같은 질문에서 캐릭터를 바꿔 반응과 말끝을 비교해 보세요.</p>
           <div class="dialogue-controls">
             <fieldset class="choice" hidden><legend>상황 선택</legend><label><input type="radio" name="scene" value="0" checked><span>발표 전</span></label><label><input type="radio" name="scene" value="1"><span>아쉬운 날</span></label><label><input type="radio" name="scene" value="2"><span>좋은 소식</span></label></fieldset>
             <fieldset class="choice" hidden><legend>캐릭터 선택</legend><label><input type="radio" name="persona" value="0" checked><span>함께하는 친구</span></label><label><input type="radio" name="persona" value="1"><span>차분한 친구</span></label></fieldset>
@@ -147,11 +148,11 @@
             <dl class="responses">
               <div><dt>수정 전</dt><dd>정말 축하해! 열심히 준비한 보람이 있네.</dd></div>
               <div><dt>수정 후 · 차분한 친구</dt>
-                <dd>축하해. 떨려도 <mark>끝까지 해낸 너</mark>를 오늘은 마음껏 자랑해도 <mark>괜찮아.</mark></dd></div>
+                <dd>축하해. 오늘은 <mark>네가 해낸 일</mark>을 마음껏 자랑해도 <mark>괜찮아.</mark></dd></div>
             </dl>
             <dl class="dialogue-reason">
               <div><dt>질문 의도</dt><dd>좋은 소식을 함께 기뻐해 달라는 요청에 두 답변 모두 축하를 건넵니다.</dd></div>
-              <div><dt>말투 조정</dt><dd>순위보다 긴장을 이겨 낸 과정을 짚고, 차분한 말끝으로 스스로를 칭찬하도록 격려했습니다.</dd></div>
+              <div><dt>말투 조정</dt><dd>축하를 먼저 건넨 뒤, 스스로를 자랑스러워해도 좋다는 말로 차분하게 기쁨을 나눴습니다.</dd></div>
             </dl>
           </div></div>
         </figure>
@@ -164,23 +165,12 @@
         <section class="folio-page chapter-spread" id="verification" aria-labelledby="verification-title">
           <header class="case-section-heading">
           <p>검증</p>
-          <h2 id="verification-title">대화와 음성을 네 가지 기준으로 검수했습니다</h2>
+          <h2 id="verification-title">대화와 음성을 고칠 때 쓴 네 가지 기준</h2>
         </header>
 
 
-          <ul class="spread-checks" role="list"><li>
-          <h3>대화 프롬프트</h3>
-          <dl>
-            <div><dt>질문 의도 · 묻는 말에 답했는가</dt><dd>답변이 팬의 질문에 맞는지 먼저 봤습니다. 프롬프트를 수정한 뒤에는 문제가 있던 질문과 원래 잘 답하던 질문을 모두 다시 입력했습니다.</dd></div>
-            <div><dt>말끝 · 캐릭터의 말투가 이어지는가</dt><dd>같은 질문의 수정 전후 답변을 나란히 놓고 봤습니다. 내용은 맞아도 멤버 특유의 반응이나 말끝이 흔들리면 그 상황의 예시 문답을 고쳤습니다.</dd></div>
-          </dl>
-        </li><li>
-          <h3>캐릭터 음성</h3>
-          <dl>
-            <div><dt>발음 · 특정 단어로 들리는가</dt><dd>에스파는 특정 단어로 들리지 않는 목소리가 필요했습니다. 여러 언어의 발음을 섞은 뒤, 뜻이 있는 말처럼 들리는 부분을 확인했습니다.</dd></div>
-            <div><dt>감정 · 말뜻 없이도 전해지는가</dt><dd>같은 상황의 후보를 번갈아 들었습니다. 말뜻에 기대지 않아도 감정이 전해지고 멤버의 성격이 느껴지는 음색을 골랐습니다.</dd></div>
-          </dl>
-        </li></ul>
+          <dl class="voice-criteria"><div><dt><span>질문 의도</span>팬이 원한 반응인가?</dt><dd>질문과 답변을 나란히 놓고 의도에 맞는지 먼저 확인했습니다.</dd></div><div><dt><span>말끝</span>내용은 맞지만 캐릭터가 바뀐 듯한가?</dt><dd>멤버 특유의 반응이나 말끝이 사라지면 해당 상황의 예시 문답을 고쳤습니다.</dd></div><div><dt><span>발음</span>특정 단어처럼 들리는가?</dt><dd>에스파는 말뜻이 없는 소리가 필요해 여러 언어의 발음을 조합하며 단어처럼 들리는 부분을 걸러냈습니다.</dd></div><div><dt><span>감정</span>말뜻 없이도 감정이 전해지는가?</dt><dd>같은 상황의 음성을 번갈아 듣고 감정과 멤버의 성격이 함께 드러나는 음색을 골랐습니다.</dd></div></dl>
+          <div class="recheck"><h3>수정 후 재검사</h3><p>프롬프트를 수정한 뒤에는 문제가 있던 질문과 원래 잘 답하던 질문을 모두 다시 입력하고, 같은 질문의 수정 전후 답변을 비교했습니다.</p></div>
 
         </section>
       </article>

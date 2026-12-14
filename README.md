@@ -8,7 +8,7 @@ Java와 Spring으로 교육기관 웹사이트와 CMS를 개발합니다. 에스
 
 ### 교육기관 웹사이트·CMS
 
-- [네 기간의 집계 결과와 SQL](https://seung-won-yu.github.io/portfolio/cases/education/#query) · 기기별 방문 통계 조회를 4회에서 1회로 줄이고, 관리자 홈에만 캐시를 적용했습니다. [로컬 측정 결과](https://seung-won-yu.github.io/portfolio/cases/education/#verification)
+- [병목 진단](https://seung-won-yu.github.io/portfolio/cases/education/#problem) · [네 기간의 집계 결과와 SQL](https://seung-won-yu.github.io/portfolio/cases/education/#query) · 기기별 방문 통계 조회를 4회에서 1회로 줄이고 전체 순방문자 집계도 개선했습니다. 캐시는 관리자 홈에만 적용했습니다. [로컬 측정 결과](https://seung-won-yu.github.io/portfolio/cases/education/#verification)
 - [코드 리뷰와 회귀 테스트](https://seung-won-yu.github.io/portfolio/cases/education/#review) · 팀원 PR에서 오래된 초안이 최신 글을 덮어쓰는 오류와 백업 목록 누락을 찾아 고쳤습니다.
 
 ### 에스파·라이즈 AI 캐릭터

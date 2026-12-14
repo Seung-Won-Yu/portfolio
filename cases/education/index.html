@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=074f678a14">
-  <script src="../../portfolio.js?v=2b1442f146" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=08e6f38f85">
+  <script src="../../portfolio.js?v=4c34c3937e" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="db430a9631">
+<body class="detail-page case-education" data-page-version="4ea2b298d1">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -83,14 +83,14 @@
       <p>공개 준비 중인 두 화면을 가상 데이터로 재구성했습니다.</p>
     </fieldset></div>
           <dl class="chapter-facts">
-            <div><dt>직접 구현</dt><dd>기기별 방문자 수 조회를 4회에서 1회로 줄였습니다. 관리자 홈은 5분간 결과를 재사용하고, 상세 화면은 매번 새로 집계합니다.</dd></div>
+            <div><dt>직접 구현</dt><dd>홈 응답에서 가장 오래 걸린 기기별 방문 통계 조회를 4회에서 1회로 줄였습니다. 전체 순방문자 집계도 고치고 홈에만 5분 캐시를 적용했습니다.</dd></div>
             <div><dt>PR 검토</dt><dd>팀원 PR에서 초안이 최신 글을 덮어쓰는 오류와 백업 누락을 찾아 직접 수정했습니다. 두 사례 모두 회귀 테스트를 추가했습니다.</dd></div>
             <div>
               <dt>검증</dt>
               <dd><span class="proof-label">홈 응답 · 로컬 45만 건 · 30회 중앙값</span>
-                <span class="timing"><strong><span>쿼리 개선</span> 600ms → 217ms</strong>
+                <span class="timing"><strong><span>쿼리 2개 개선</span> 600ms → 217ms</strong>
                 <span>캐시 적중 <b>14ms</b></span></span>
-                <span class="reader-links"><a class="chapter-proof-link" href="#implementation">집계 쿼리 <span aria-hidden="true">↓</span></a><a class="chapter-proof-link" href="#review">충돌 해결 <span aria-hidden="true">↓</span></a><a class="chapter-proof-link" href="#verification">검증 근거 <span aria-hidden="true">↓</span></a></span></dd>
+                <span class="reader-links"><a class="chapter-proof-link" href="#problem">병목과 쿼리 <span aria-hidden="true">↓</span></a><a class="chapter-proof-link" href="#review">충돌 해결 <span aria-hidden="true">↓</span></a><a class="chapter-proof-link" href="#verification">검증 근거 <span aria-hidden="true">↓</span></a></span></dd>
             </div>
           </dl>
         </div>
@@ -103,7 +103,12 @@
           <p>문제</p>
           <h2 id="problem-title">기기별 방문자 수를 집계하는 동안 할 일 목록도 늦게 떴습니다</h2>
         </header>
-          <p class="case-prose">운영자는 미게시 글을 확인하려고 홈을 자주 엽니다. 그때마다 같은 방문 기록을 최근 7일, 14일, 30일, 90일로 나눠 네 번 조회했습니다.</p>
+          <p class="case-prose">운영자가 미게시 글을 확인하려고 홈을 열 때마다 통계도 함께 불러왔습니다. 초기 API 점검에서 집계별 소요 시간을 비교해 보니, 같은 기록을 네 번 읽는 기기별 조회가 가장 오래 걸렸습니다.</p>
+          <figure class="study edu-speed query-cost">
+          <figcaption>초기 점검 · 홈 응답 699ms <span>로컬 테스트 · 90일간 방문 기록 45만 건</span></figcaption>
+          <ul role="list"><li><span>기기별 순방문자 · 4회</span><i aria-hidden="true" style="--ratio:74.39%"></i><b>약 520ms</b></li><li><span>전체 순방문자 · 90일</span><i aria-hidden="true" style="--ratio:15.74%"></i><b>약 110ms</b></li></ul>
+          <p>홈 응답 시간의 약 4분의 3을 차지한 기기별 집계부터 줄이고, 전체 순방문자 집계도 따로 살펴봤습니다.</p>
+        </figure>
 
         </section>
         <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
@@ -111,10 +116,12 @@
           <p>구현과 판단</p>
           <h2 id="implementation-title">마지막 방문일로 네 기간을 한 번에 집계했습니다</h2>
         </header>
-          <p class="case-prose">최근 7일, 14일, 30일, 90일은 모두 오늘 끝납니다. 그래서 기기별로 각 방문자의 마지막 방문일만 구한 뒤, 네 시작일과 비교했습니다.</p>
-          <ol class="query-route" aria-label="관리자 홈의 조회 방식 변경"><li><span>기존 방식</span><strong>기간마다 중복 제거</strong><p>같은 방문 기록을 기간별로 네 번 조회했습니다.</p></li><li><span>쿼리 통합</span><strong>기기와 방문자별로 묶기</strong><p>최근 90일 중 마지막 방문일을 한 번만 구했습니다.</p></li><li><span>결과</span><strong>한 쿼리로 네 기간 집계</strong><p>시작일 당일에 방문한 사람도 포함해 셌습니다.</p></li></ol>
+          <p class="case-prose">최근 7일, 14일, 30일, 90일은 종료일이 모두 오늘입니다. 방문자가 각 기간에 한 번이라도 왔는지는 마지막 방문일과 시작일만 비교해도 알 수 있습니다.</p>
+          <ol class="query-route" id="mapper" aria-label="기기별 순방문자 집계 과정"><li><span>MyBatis</span><strong>시작일을 한 번에 전달</strong><p>네 시작일을 목록으로 넘기고, 시작일마다 집계 열을 하나씩 만들었습니다.</p></li><li><span>PostgreSQL</span><strong>마지막 방문일로 집계</strong><p>기기와 방문자별로 마지막 방문일을 구해 각 시작일 이후의 방문자를 셌습니다.</p></li><li><span>Java</span><strong>기간별 결과로 변환</strong><p>시작일을 넘긴 순서대로 결과 열을 읽어 기간별 PC·모바일 방문자 수로 나눴습니다.</p></li></ol>
+
         <figure class="study demo visit-demo" id="query">
           <figcaption>한 번의 조회로 얻은 네 기간의 결과 <span>가상 데이터 · 기기별 순방문자</span></figcaption>
+          <p class="visit-hint" hidden>기간이나 숫자를 눌러 집계 대상을 확인하세요.</p>
           <table class="visit-table">
             <caption class="sr-only">조회 기간별 순방문자 수와 집계 대상 선택</caption>
             <thead><tr><th scope="col">기기</th><th scope="col"><label><input id="period-7" aria-label="7일" type="radio" name="period" value="0" hidden><span>7일</span></label></th><th scope="col"><label><input id="period-14" aria-label="14일" type="radio" name="period" value="1" checked hidden><span>14일</span></label></th><th scope="col"><label><input id="period-30" aria-label="30일" type="radio" name="period" value="2" hidden><span>30일</span></label></th><th scope="col"><label><input id="period-90" aria-label="90일" type="radio" name="period" value="3" hidden><span>90일</span></label></th></tr></thead>
@@ -156,9 +163,12 @@ SELECT device,
   COUNT(*) AS d90
 FROM recent
 GROUP BY device;</code></pre>
-            <p>가상 테이블을 사용한 PostgreSQL 예시입니다. 먼저 90일로 범위를 좁혀서 마지막 열은 전체 행을 셉니다.</p>
+            <p>가상 테이블을 사용한 PostgreSQL 예시입니다. 먼저 90일로 범위를 좁혀서 마지막 열은 그룹별 전체 행을 셉니다.</p>
           </details>
         </figure>
+          <aside class="overall-count"><h3>전체 순방문자 집계도 바꾼 이유</h3>
+            <p class="case-prose">전체 순방문자 수는 기기를 구분하지 않습니다. 이 쿼리에서는 방문자 ID의 중복을 먼저 제거한 뒤 행 수를 세도록 바꿔, PostgreSQL이 정렬 대신 해시 집계도 선택할 수 있게 했습니다.</p>
+          </aside>
 
           <ol class="spread-steps" role="list" id="cache"><li><h3>홈에만 캐시를 둔 이유</h3><p>홈에서는 운영자가 할 일부터 빨리 볼 수 있게 통계와 집계 시각을 함께 저장했습니다. 최신 수치가 필요한 상세 화면은 캐시를 거치지 않습니다.</p></li><li><h3>갱신 시점과 범위</h3><p>서버 메모리에 결과 한 건을 두고, 같은 인스턴스에서는 한 번에 한 요청만 갱신하도록 했습니다. 5분이 지나거나 날짜가 바뀌면 다음 요청에서 다시 집계합니다.</p></li></ol>
           <section id="review" class="review-example" aria-labelledby="review-title">
@@ -194,18 +204,18 @@ GROUP BY device;</code></pre>
         <section class="folio-page chapter-spread" id="verification" aria-labelledby="verification-title">
           <header class="case-section-heading">
           <p>검증</p>
-          <h2 id="verification-title">응답 시간과 함께 집계 값도 대조했습니다</h2>
+          <h2 id="verification-title">두 쿼리를 고친 뒤 응답 시간과 집계값을 비교했습니다</h2>
         </header>
           <figure class="study edu-speed">
-          <figcaption>관리자 홈 응답 시간 <span>로컬 · 방문 기록 45만 건 · 30회 중앙값</span></figcaption>
+          <figcaption>관리자 홈 응답 시간 재측정 <span>로컬 · 방문 기록 45만 건 · 30회 중앙값</span></figcaption>
           <ul role="list"><li><span>기존 집계</span><i aria-hidden="true" style="--ratio:100.00%"></i><b>600ms</b></li><li><span>쿼리 개선</span><i aria-hidden="true" style="--ratio:36.17%"></i><b>217ms</b></li><li><span>캐시 적중</span><i aria-hidden="true" style="--ratio:2.33%"></i><b>14ms</b></li></ul>
-          <p>PostgreSQL 테스트 데이터로 조건별 5회 예열 후 측정했습니다. 캐시를 갱신하는 요청에는 약 220ms가 걸렸습니다.</p>
+          <p>초기 점검과 별도로 같은 PostgreSQL 테스트 데이터에서 조건별로 5회 예열했습니다. 기기별·전체 집계를 함께 개선한 결과이며, 캐시 갱신 요청은 약 220ms였습니다.</p>
         </figure>
 
           <ul class="spread-checks" role="list"><li>
-          <h3>집계 값 비교</h3>
+          <h3>집계값 비교</h3>
           <dl>
-            <div><dt>쿼리 결과 대조</dt><dd>기존 쿼리와 통합 쿼리에 같은 데이터를 넣고, 집계 시작일과 그 전날을 경계로 기간별·기기별 방문자 수를 비교했습니다.</dd></div>
+            <div><dt>쿼리 결과 대조</dt><dd>기존 쿼리와 통합 쿼리에 같은 데이터를 넣고 시작일 당일과 전날을 비교했습니다. 시작일 순서를 바꾼 경우와 방문 기록이 없는 경우도 확인했습니다.</dd></div>
             <div><dt>확인 결과</dt><dd>비교한 모든 기간에서 두 쿼리의 방문자 수가 일치했습니다.</dd></div>
           </dl>
         </li><li>
