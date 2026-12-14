@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="업무를 넘길 때 합의한 요구사항과 현재 요구사항을 비교하고, 바뀐 내용이 있으면 담당자에게 알리는 협업 도구입니다.">
+  <title>기획·개발 협업 작업공간 · 유승원</title>
+  <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/handoff/">
+  <link rel="icon" href="../../assets/icon.png" type="image/png">
+  <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles.css?v=8d4d227bf0">
+  <script src="../../portfolio.js?v=bb1d0d8e64" defer></script>
+</head>
+<body class="detail-page case-handoff" data-page-version="be6046e5ee">
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../" aria-label="유승원 포트폴리오 홈">
+        <strong>SW</strong><span>웹 백엔드 · AI<span class="brand-long"> 서비스</span></span>
+      </a>
+      <nav aria-label="주 메뉴">
+        <a href="../../#profile">프로필</a> <a href="../../#projects">실무 프로젝트</a> <a href="../../#skills">기술 스택</a> <a href="../../#personal">개인·팀</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+      <div class="folio-page case-layout">
+        <nav class="case-jump" aria-label="사례 탐색">
+          <strong class="case-name">협업 도구</strong>
+          <a href="#overview">개요</a><a href="#problem">문제</a>
+          <a href="#implementation">구현과 판단</a><a href="#verification">검증</a>
+        </nav>
+        <div class="case-content">
+
+      <article class="folio-chapter" aria-labelledby="chapter-title">
+
+      <header class="folio-page chapter-opener" id="overview">
+        <a class="case-return" href="../../#preview-handoff">← 프로젝트 목록</a>
+        <h1 class="chapter-title" id="chapter-title">기획·개발 협업 작업공간</h1>
+        <p class="chapter-meta"><span>개인 개발 · 사내 시범 도구</span><span>최근 작업 · 2026.12</span></p>
+        <p class="chapter-summary">업무를 넘길 때 합의한 요구사항과 현재 요구사항을 비교하고, 바뀐 내용이 있으면 담당자에게 알리는 협업 도구입니다.</p>
+        <div class="chapter-preview">
+          <div class="chapter-media"><figure class="evidence evidence-handoff">
+      <div class="evidence-media"><div class="concept-comparison">
+          <p class="concept-label">기능 개념도 · 예시 데이터</p>
+          <div><strong>인계 당시</strong><p>안내 문구 수정</p><p>PC 확인</p></div>
+          <div><strong>변경 후</strong><p>안내 문구 수정</p><p>PC와 모바일 확인</p></div>
+          <p>조건 변경 감지 <span aria-hidden="true">→</span> 담당자 알림 <span aria-hidden="true">→</span> 검토 완료</p>
+        </div></div>
+      <figcaption><span>인계 전후 요구사항 비교 · 개념도</span></figcaption>
+    </figure></div>
+          <dl class="chapter-facts">
+            <div><dt>맡은 일</dt><dd>기획 문서가 바뀌면 인계 당시의 완료 조건과 비교해 담당자에게 알리는 도구를 만들었습니다.</dd></div>
+
+            <div>
+              <dt>검증</dt>
+              <dd><strong>인계 후 조건 변경 알림 확인</strong> <span class="proof-context">직접 만든 티켓으로 검토 완료와 목록 제외까지 점검</span>
+                <span class="reader-links"><a class="chapter-proof-link" href="#problem">해결 과정 <span aria-hidden="true">↓</span></a><a class="chapter-proof-link" href="#verification">검증 근거 <span aria-hidden="true">↓</span></a></span></dd>
+            </div>
+          </dl>
+        </div>
+        <div class="case-stack"><h3>사용 기술</h3><ul class="tags" aria-label="사용 기술"><li>React</li><li>TypeScript</li><li>Express</li><li>SQLite</li></ul></div>
+
+      </header>
+
+        <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
+          <header class="case-section-heading">
+          <p>문제</p>
+          <h2 id="problem-title">업무를 넘긴 뒤에도 완료 조건은 바뀌었습니다</h2>
+        </header>
+          <p class="case-prose">기획 문서가 바뀌면 개발자는 인계받았던 조건을 다시 찾아 최신 문서와 비교해야 했습니다.</p>
+          <figure class="study decision-tree"><figcaption>검토가 필요한 티켓을 가르는 기준</figcaption><div class="branch"><strong>기준이 그대로인 티켓</strong><span>비교 결과 동일</span><b>목록에서 제외</b></div><div class="branch"><strong>완료 조건이 바뀐 티켓</strong><span>담당자에게 알림</span><b>검토 후 목록에서 제외</b></div></figure>
+        </section>
+        <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
+          <header class="case-section-heading">
+          <p>구현과 판단</p>
+          <h2 id="implementation-title">인계 당시의 조건을 티켓에 남겼습니다</h2>
+        </header>
+          <p class="case-prose">링크, 화면 위치, 완료 조건을 인계할 때 저장했습니다. 현재 내용과 비교해 달라진 항목이 있는 티켓만 검토 목록에 표시했습니다.</p>
+
+
+
+          <ol class="spread-steps" role="list"><li><h3>목록에서 이어 보기</h3><p>여러 티켓을 차례로 볼 때마다 목록을 처음부터 찾지 않도록, 상세 화면에서 돌아오면 직전 탐색 위치를 복원했습니다.</p></li></ol>
+
+        </section>
+        <section class="folio-page chapter-spread" id="verification" aria-labelledby="verification-title">
+          <header class="case-section-heading">
+          <p>검증</p>
+          <h2 id="verification-title">직접 만든 티켓으로 알림부터 검토 완료까지 확인했습니다</h2>
+        </header>
+
+
+          <ul class="spread-checks" role="list"><li>
+          <h3>변경과 확인</h3>
+          <dl>
+            <div><dt>검증 방법</dt><dd>인계한 티켓의 완료 조건을 수정했습니다.</dd></div>
+            <div><dt>확인 사항</dt><dd>담당자에게 알림이 가고, 검토를 마친 티켓이 목록에서 빠졌습니다.</dd></div>
+          </dl>
+        </li><li>
+          <h3>탐색 위치</h3>
+          <dl>
+            <div><dt>검증 방법</dt><dd>목록 중간에서 티켓을 열고 다시 돌아갔습니다.</dd></div>
+            <div><dt>확인 사항</dt><dd>직전에 보던 위치에서 이어서 확인할 수 있는지 점검했습니다.</dd></div>
+          </dl>
+        </li></ul>
+
+        </section>
+      </article>
+
+
+          <nav class="folio-page case-nav" aria-label="프로젝트 탐색">
+            <a href="../../#preview-handoff">← 프로젝트 목록</a><a href="../blog/"><span>다음 프로젝트</span><strong>블로그 초안 제작 자동화 <span class="arrow" aria-hidden="true">↗</span></strong></a>
+          </nav>
+        </div>
+      </div>
+    </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <a class="footer-name" href="../../#cover">포트폴리오 표지</a>
+    </div>
+  </footer>
+</body>
+</html>

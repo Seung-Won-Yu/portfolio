@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="기술 블로그의 글감 수집부터 초안 작성과 발행 전 검수까지 연결하는 도구입니다.">
+  <title>블로그 초안 제작 자동화 · 유승원</title>
+  <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/blog/">
+  <link rel="icon" href="../../assets/icon.png" type="image/png">
+  <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles.css?v=8d4d227bf0">
+  <script src="../../portfolio.js?v=bb1d0d8e64" defer></script>
+</head>
+<body class="detail-page case-blog" data-page-version="be6046e5ee">
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../" aria-label="유승원 포트폴리오 홈">
+        <strong>SW</strong><span>웹 백엔드 · AI<span class="brand-long"> 서비스</span></span>
+      </a>
+      <nav aria-label="주 메뉴">
+        <a href="../../#profile">프로필</a> <a href="../../#projects">실무 프로젝트</a> <a href="../../#skills">기술 스택</a> <a href="../../#personal">개인·팀</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+      <div class="folio-page case-layout">
+        <nav class="case-jump" aria-label="사례 탐색">
+          <strong class="case-name">블로그 자동화</strong>
+          <a href="#overview">개요</a><a href="#problem">문제</a>
+          <a href="#implementation">구현과 판단</a><a href="#verification">검증</a>
+        </nav>
+        <div class="case-content">
+
+      <article class="folio-chapter" aria-labelledby="chapter-title">
+
+      <header class="folio-page chapter-opener" id="overview">
+        <a class="case-return" href="../../#preview-blog">← 프로젝트 목록</a>
+        <h1 class="chapter-title" id="chapter-title">블로그 초안 제작 자동화</h1>
+        <p class="chapter-meta"><span>개인 프로젝트</span><span>2026.07 시작 · 진행 중</span></p>
+        <p class="chapter-summary">기술 블로그의 글감 수집부터 초안 작성과 발행 전 검수까지 연결하는 도구입니다.</p>
+        <div class="chapter-preview">
+          <div class="chapter-media"><figure class="evidence evidence-blog">
+      <div class="evidence-media"><img src="../../assets/tistory.jpg" alt="기술 블로그 발행 글의 대표 이미지와 본문 일부" width="705" height="558" loading="eager" decoding="async"></div>
+      <figcaption><span>티스토리에 공개된 대표 발행 사례</span></figcaption>
+    </figure></div>
+          <dl class="chapter-facts">
+            <div><dt>맡은 일</dt><dd>이전 글감이 새 원고에 섞이지 않도록 날짜를 검사하고 발행 전 PC·모바일 화면을 자동 점검했습니다.</dd></div>
+
+            <div>
+              <dt>검증</dt>
+              <dd><strong>글감 수집 실패 시 이전 후보 차단</strong> <span class="proof-context">발행 전 PC·모바일에서 표와 코드 블록 검수</span>
+                <span class="reader-links"><a class="chapter-proof-link" href="#problem">해결 과정 <span aria-hidden="true">↓</span></a><a class="chapter-proof-link" href="#verification">검증 근거 <span aria-hidden="true">↓</span></a></span></dd>
+            </div>
+          </dl>
+        </div>
+        <div class="case-stack"><h3>사용 기술</h3><ul class="tags" aria-label="사용 기술"><li>Python</li><li>GitHub Actions</li><li>Playwright</li></ul></div>
+        <nav class="case-evidence-links" aria-label="대표 공개 자료"><a href="https://seung-won-yu.github.io/blog-writing/">발행 준비 도구 <span class="arrow" aria-hidden="true">↗</span></a><a href="https://github.com/Seung-Won-Yu/blog-writing/blob/main/reports/editorial-runs/2026-11-23.md">2026.11.23 검수 기록 <span class="arrow" aria-hidden="true">↗</span></a></nav>
+      </header>
+
+        <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
+          <header class="case-section-heading">
+          <p>문제</p>
+          <h2 id="problem-title">수집에 실패했을 때 이전 글감이 새 초안에 들어갔습니다</h2>
+        </header>
+          <p class="case-prose">당일 글감 수집에 실패하면 이전 실행에서 남은 후보가 새 초안에 들어갈 수 있었습니다. 초안을 검수할 때는 원고의 내용과 실제 게시 화면을 각각 확인해야 했습니다.</p>
+          <figure class="study decision-tree"><figcaption>초안에 사용할 글감 선별</figcaption><div class="branch"><strong>오늘 수집 성공</strong><span>날짜와 수량 확인</span><b>초안 작성</b></div><div class="branch"><strong>이전 날짜 또는 수량 부족</strong><span>기존 후보 사용 보류</span><b>글감 재수집</b></div></figure>
+        </section>
+        <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
+          <header class="case-section-heading">
+          <p>구현과 판단</p>
+          <h2 id="implementation-title">초안 작성과 화면 검수에 각각 기준을 뒀습니다</h2>
+        </header>
+          <p class="case-prose">당일 수집이 실패하면 이전 자료가 그대로 남아 있어도 새 글감으로 쓰지 않도록 했습니다.</p>
+
+
+
+          <ol class="spread-steps" role="list"><li><h3>원고와 화면을 따로 기록</h3><p>본문의 오류와 브라우저 렌더링 결과를 각각 기록해 수정할 곳을 구분했습니다.</p></li><li><h3>발행 전 편집자 확인</h3><p>자동 검수 뒤에도 사람이 글을 확인하고 발행 여부를 정하도록 했습니다.</p></li></ol>
+
+        </section>
+        <section class="folio-page chapter-spread" id="verification" aria-labelledby="verification-title">
+          <header class="case-section-heading">
+          <p>검증</p>
+          <h2 id="verification-title">원고와 실제 게시 화면을 따로 검사했습니다</h2>
+        </header>
+          <div class="result-panel"><div class="metric-summary">
+
+      <p class="metric-number"><strong>599</strong> <span>개 자동 테스트 통과</span></p>
+      <p class="metric-context">2026.11.23 편집 실행 1건 · Chromium 검증 2개 포함</p>
+    </div><dl class="samples"><div><dt>브라우저 검사</dt><dd>Chromium 2개 포함</dd></div><div><dt>이미지 검사</dt><dd>94묶음 · 실패 없음</dd></div><div><dt>최종 발행</dt><dd>편집자 확인 후 결정</dd></div></dl></div>
+
+          <ul class="spread-checks" role="list"><li>
+          <h3>이전 글감 유입 방지</h3>
+          <dl>
+            <div><dt>검증 방법</dt><dd>글감 수집에 실패했을 때 남아 있는 후보의 날짜를 검사합니다.</dd></div>
+            <div><dt>확인 사항</dt><dd>이전 날짜의 글감을 새 초안에 사용하지 않도록 처리했습니다.</dd></div>
+          </dl>
+        </li><li>
+          <h3>PC·모바일 비교</h3>
+          <dl>
+            <div><dt>검증 방법</dt><dd>Chromium에서 PC와 모바일 너비로 글을 열었습니다.</dd></div>
+            <div><dt>확인 사항</dt><dd>표가 본문을 벗어나는지, 코드 블록을 가로로 스크롤할 수 있는지, 이미지와 캡션이 함께 보이는지 점검했습니다.</dd></div>
+          </dl>
+        </li></ul>
+
+        </section>
+      </article>
+
+          <section class="folio-page case-sources"><h2>공개 자료</h2><ul><li><a href="https://won0322.tistory.com/">티스토리 블로그 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://seung-won-yu.github.io/blog-writing/">발행 준비 도구 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://won0322.tistory.com/259">대표 발행 사례 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://won0322.tistory.com/209">검수 기록에 연결된 발행 글 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/blog-writing/blob/main/reports/editorial-runs/2026-11-23.md">2026.11.23 검수 기록 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/blog-writing">저장소 <span class="arrow" aria-hidden="true">↗</span></a></li></ul></section>
+          <nav class="folio-page case-nav" aria-label="프로젝트 탐색">
+            <a href="../../#preview-blog">← 프로젝트 목록</a>
+          </nav>
+        </div>
+      </div>
+    </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <a class="footer-name" href="../../#cover">포트폴리오 표지</a>
+    </div>
+  </footer>
+</body>
+</html>

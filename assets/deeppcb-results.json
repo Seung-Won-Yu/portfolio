@@ -1,0 +1,138 @@
+{
+  "model": "pcb_defect_yolo11n_map50_0.738.pt",
+  "split": "test",
+  "images": 500,
+  "ground_truth": 3140,
+  "device": "cpu",
+  "iou": 0.5,
+  "dataset": "DeepPCB",
+  "train_test_overlap": "unknown",
+  "runs": [
+    {
+      "tta": false,
+      "conf": 0.3,
+      "matched": 944,
+      "detections": 1501,
+      "missing": 2196,
+      "extra": 557,
+      "precision": 0.6289,
+      "recall": 0.3006,
+      "classes": {
+        "open": {
+          "matched": 31,
+          "detections": 68,
+          "ground_truth": 659
+        },
+        "short": {
+          "matched": 35,
+          "detections": 86,
+          "ground_truth": 478
+        },
+        "mousebite": {
+          "matched": 147,
+          "detections": 320,
+          "ground_truth": 586
+        },
+        "spur": {
+          "matched": 79,
+          "detections": 182,
+          "ground_truth": 483
+        },
+        "copper": {
+          "matched": 366,
+          "detections": 415,
+          "ground_truth": 464
+        },
+        "pinhole": {
+          "matched": 286,
+          "detections": 430,
+          "ground_truth": 470
+        }
+      }
+    },
+    {
+      "tta": false,
+      "conf": 0.1,
+      "matched": 1467,
+      "detections": 3495,
+      "missing": 1673,
+      "extra": 2028,
+      "precision": 0.4197,
+      "recall": 0.4672,
+      "classes": {
+        "open": {
+          "matched": 117,
+          "detections": 374,
+          "ground_truth": 659
+        },
+        "short": {
+          "matched": 69,
+          "detections": 314,
+          "ground_truth": 478
+        },
+        "mousebite": {
+          "matched": 318,
+          "detections": 1010,
+          "ground_truth": 586
+        },
+        "spur": {
+          "matched": 198,
+          "detections": 557,
+          "ground_truth": 483
+        },
+        "copper": {
+          "matched": 413,
+          "detections": 551,
+          "ground_truth": 464
+        },
+        "pinhole": {
+          "matched": 352,
+          "detections": 689,
+          "ground_truth": 470
+        }
+      }
+    },
+    {
+      "tta": true,
+      "conf": 0.1,
+      "matched": 1608,
+      "detections": 4539,
+      "missing": 1532,
+      "extra": 2931,
+      "precision": 0.3543,
+      "recall": 0.5121,
+      "classes": {
+        "open": {
+          "matched": 124,
+          "detections": 424,
+          "ground_truth": 659
+        },
+        "short": {
+          "matched": 86,
+          "detections": 451,
+          "ground_truth": 478
+        },
+        "mousebite": {
+          "matched": 360,
+          "detections": 1352,
+          "ground_truth": 586
+        },
+        "spur": {
+          "matched": 243,
+          "detections": 782,
+          "ground_truth": 483
+        },
+        "copper": {
+          "matched": 419,
+          "detections": 635,
+          "ground_truth": 464
+        },
+        "pinhole": {
+          "matched": 376,
+          "detections": 895,
+          "ground_truth": 470
+        }
+      }
+    }
+  ]
+}

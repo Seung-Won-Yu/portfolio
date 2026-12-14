@@ -1,0 +1,38 @@
+# 유승원 · 웹 백엔드와 AI 서비스
+
+[포트폴리오 보기](https://seung-won-yu.github.io/portfolio/) · [실무 프로젝트](https://seung-won-yu.github.io/portfolio/#projects) · [기술 스택](https://seung-won-yu.github.io/portfolio/#skills)
+
+Java와 Spring으로 교육기관 웹사이트와 CMS를 개발합니다. 에스파·라이즈 AI 캐릭터 프로젝트에서는 멤버별 대화와 음성을 설계했습니다.
+
+## 실무 프로젝트
+
+### 교육기관 웹사이트·CMS
+
+- [방문 통계 최적화](https://seung-won-yu.github.io/portfolio/cases/education/#verification) · 기기별 방문 통계 조회를 4회에서 1회로 줄이고, 관리자 홈에만 캐시를 적용했습니다.
+- [코드 리뷰와 회귀 테스트](https://seung-won-yu.github.io/portfolio/cases/education/#review) · 팀원 PR에서 오래된 초안이 최신 글을 덮어쓰는 오류와 백업 목록 누락을 찾아 고쳤습니다.
+
+### 에스파·라이즈 AI 캐릭터
+
+- [대화 프롬프트 설계](https://seung-won-yu.github.io/portfolio/cases/character/#implementation) · 금지 규칙만으로 말투를 유지하기 어려워 캐릭터마다 말끝을 정하고 상황별 예시 문답을 만들었습니다.
+- [대화와 음성 검수](https://seung-won-yu.github.io/portfolio/cases/character/#verification) · 질문 의도와 말투를 따로 평가하고, 같은 상황에서 발음과 음색이 다른 후보를 비교했습니다.
+
+## 개인·팀 프로젝트
+
+- [AutoLabel](https://seung-won-yu.github.io/portfolio/cases/autolabel/) · 이미지 검수부터 승인한 라벨을 이용한 모델 재학습까지 연결한 로컬 웹 앱
+- [AIVIS](https://seung-won-yu.github.io/portfolio/cases/aivis/) · 작업자 식별과 보호구 미착용, 낙상 탐지를 담당한 산업안전 관제 팀 프로젝트
+
+<details>
+<summary>사이트 구성과 로컬 실행</summary>
+
+프로젝트 내용은 [projects.json](projects.json), HTML 생성 코드는 [build.py](build.py)에 있습니다. Python 3.9 이상에서 별도 패키지 없이 실행할 수 있습니다.
+
+```sh
+python3 build.py
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+브라우저에서 `http://127.0.0.1:8000/`을 엽니다. GitHub Pages는 `main`의 루트에서 정적 페이지를 제공합니다.
+
+[Wanted Sans](assets/fonts/WantedSans-OFL.txt) · [Devicon](assets/devicon/LICENSE)
+
+</details>
