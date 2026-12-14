@@ -99,6 +99,23 @@ if (queryDemo) {
   updateRange();
 }
 
+// Carry the chosen voice through the example link, including when opened in a new tab.
+const previewVoice = document.querySelector('#preview-character .work-study');
+if (previewVoice) {
+  const link = document.querySelector('#preview-character .work-shortcut');
+  const syncExample = () => {
+    link.hash = previewVoice.querySelector("input:checked").value === "1" ? "dialogue-calm" : "dialogue";
+  };
+  previewVoice.addEventListener("change", syncExample);
+  window.addEventListener("pageshow", syncExample);
+  syncExample();
+}
+
+const dialogue = document.getElementById("dialogue");
+if (dialogue && location.hash === "#dialogue-calm") {
+  dialogue.querySelector('input[name="persona"][value="1"]').checked = true;
+}
+
 // Align one hairline with the selected label, including after font swaps and rotation.
 for (const rail of document.querySelectorAll(".skill-picker, .choice-options")) {
   const align = () => {
@@ -134,6 +151,7 @@ for (const demo of document.querySelectorAll(".demo, .stack-group")) {
     panels.forEach(panel => { panel.hidden = panel.dataset.selection !== key; });
     if (table) {
       const column = selected[0].closest("th").cellIndex;
+      demo.querySelector(".visit-range").style.setProperty("--range", selected[0].dataset.days / 90);
       for (const row of table.tBodies[0].rows) {
         for (const cell of row.cells) cell.classList.toggle("current-period", cell.cellIndex === column);
       }

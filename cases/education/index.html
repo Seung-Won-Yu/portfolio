@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=a1f3912e5e">
-  <script src="../../portfolio.js?v=beda294c32" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=f40e62a9dc">
+  <script src="../../portfolio.js?v=22a105ef59" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="a23bc4e567">
+<body class="detail-page case-education" data-page-version="c0546b433b">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -94,7 +94,7 @@
             </div>
           </dl>
         </div>
-        <div class="case-stack"><h3>사용 기술</h3><ul class="tags" aria-label="사용 기술"><li>Java</li><li>Spring</li><li>MyBatis</li><li>PostgreSQL</li><li>JavaScript</li></ul></div>
+        <div class="case-stack"><h3>사용 기술</h3><ul class="tags" aria-label="사용 기술"><li><a href="#review">Java</a></li><li><a href="#cache">Spring</a></li><li><a href="#mapper">MyBatis</a></li><li><a href="#query">PostgreSQL</a></li><li>JavaScript</li></ul></div>
 
       </header>
 
@@ -124,9 +124,10 @@
           <p class="visit-hint" hidden>기간이나 숫자를 눌러 집계에 포함된 방문자를 확인하세요.</p>
           <table class="visit-table">
             <caption class="sr-only">조회 기간별 순방문자 수와 집계 대상 선택</caption>
-            <thead><tr><th scope="col">기기</th><th scope="col"><label><input id="period-7" aria-label="7일" type="radio" name="period" value="0" hidden><span>7일</span></label></th><th scope="col"><label><input id="period-14" aria-label="14일" type="radio" name="period" value="1" checked hidden><span>14일</span></label></th><th scope="col"><label><input id="period-30" aria-label="30일" type="radio" name="period" value="2" hidden><span>30일</span></label></th><th scope="col"><label><input id="period-90" aria-label="90일" type="radio" name="period" value="3" hidden><span>90일</span></label></th></tr></thead>
+            <thead><tr><th scope="col">기기</th><th scope="col"><label><input id="period-7" data-days="7" aria-label="7일" type="radio" name="period" value="0" hidden><span>7일</span></label></th><th scope="col"><label><input id="period-14" data-days="14" aria-label="14일" type="radio" name="period" value="1" checked hidden><span>14일</span></label></th><th scope="col"><label><input id="period-30" data-days="30" aria-label="30일" type="radio" name="period" value="2" hidden><span>30일</span></label></th><th scope="col"><label><input id="period-90" data-days="90" aria-label="90일" type="radio" name="period" value="3" hidden><span>90일</span></label></th></tr></thead>
             <tbody><tr><th scope="row">PC</th><td><label for="period-7">1명</label></td><td><label for="period-14">2명</label></td><td><label for="period-30">2명</label></td><td><label for="period-90">3명</label></td></tr><tr><th scope="row">모바일</th><td><label for="period-7">1명</label></td><td><label for="period-14">1명</label></td><td><label for="period-30">2명</label></td><td><label for="period-90">3명</label></td></tr></tbody>
           </table>
+          <div class="visit-range" aria-hidden="true" style="--range: 0.1556"><span>89일 전</span><span>오늘</span></div>
           <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0" hidden>
           <p>최근 7일 · 오늘부터 6일 전까지 포함</p>
           <div class="visit-groups"><div><h4>PC <strong>1명</strong></h4><ul role="list"><li class="included"><b>A</b> 오늘<span class="sr-only">포함</span></li><li class="excluded"><b>B</b> 7일 전<span class="sr-only">제외</span></li><li class="excluded"><b>C</b> 30일 전<span class="sr-only">제외</span></li></ul></div><div><h4>모바일 <strong>1명</strong></h4><ul role="list"><li class="included"><b>A</b> 6일 전<span class="sr-only">포함</span></li><li class="excluded"><b>D</b> 14일 전<span class="sr-only">제외</span></li><li class="excluded"><b>E</b> 45일 전<span class="sr-only">제외</span></li></ul></div></div></div><div class="demo-panel" data-selection="1">
