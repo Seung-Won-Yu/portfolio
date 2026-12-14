@@ -148,28 +148,54 @@ function projectDeck(stage, inputs, panels) {
   let blockClick = false;
   const width = () => stage.getBoundingClientRect().width;
   const shift = x => `translateX(${x}px)`;
+  const comparison = panels.map(panel => panel.querySelector(".quote-answer, .query-result tfoot"));
+  const comparing = (a, b) => comparison[a] && comparison[b];
+
   function clear() {
-    for (const panel of panels) {
-      panel.getAnimations().forEach(a => a.cancel());
+    for (const [i, panel] of panels.entries()) {
+      panel.getAnimations({subtree: true}).forEach(a => a.cancel());
       panel.classList.remove("in-transit");
       panel.style.transform = "";
+      if (comparison[i]) comparison[i].style.transform = "";
+      inputs[i].closest("label").classList.remove("drag-candidate");
     }
   }
-  function slide(from, to, dx = 0) {
+
+  function slide(from, to) {
+    const size = width();
+    // Capture the live positions first, including a partially visible previous panel.
+    const start = stage.getBoundingClientRect().left;
+    const positions = new Map();
+    for (const [i, panel] of panels.entries()) {
+      if (i === from || panel.classList.contains("in-transit")) {
+        positions.set(i, panel.getBoundingClientRect().left - start);
+      }
+    }
     clear();
     if (!allowMotion.matches || !stage.animate) return;
-    // The two query results share the same rows. Keep them still for comparison.
-    if (!dx && [from, to].every(i => panels[i].querySelector(".query-result"))) {
-      panels[to].querySelector("tfoot").animate({opacity: [.25, 1]}, {duration: 230});
+    if (comparing(from, to) && positions.size === 1) {
+      comparison[to].animate({opacity: [.24, 1]}, {duration: 220, easing: settle});
       return;
     }
-    const step = Math.sign(to - from) * width();
-    const options = {duration: dx ? 300 : 380, easing: settle};
-    const outgoing = panels[from];
-    outgoing.classList.add("in-transit");
-    const exit = outgoing.animate({transform: [shift(dx), shift(-step)]}, options);
-    exit.onfinish = () => outgoing.classList.remove("in-transit");
-    panels[to].animate({transform: [shift(step + dx), "none"]}, options);
+
+    // On reversal return to the panel already in view. Otherwise append just beyond the visible strip.
+    if (!positions.has(to)) {
+      const offsets = [...positions.values()];
+      positions.set(to, to > from ? Math.max(...offsets) + size : Math.min(...offsets) - size);
+    }
+    const delta = positions.get(to);
+    const duration = Math.min(390, 185 + 175 * Math.abs(delta) / size);
+    for (const [i, x] of positions) {
+      const panel = panels[i];
+      if (i !== to) panel.classList.add("in-transit");
+      const movement = panel.animate({transform: [shift(x), shift(x - delta)]}, {
+        duration, easing: settle, fill: "forwards",
+      });
+      movement.onfinish = () => {
+        panel.classList.remove("in-transit");
+        movement.cancel();
+      };
+    }
   }
   stage.addEventListener("pointerdown", e => {
     if (!e.isPrimary || e.button !== 0) return;
@@ -199,11 +225,16 @@ function projectDeck(stage, inputs, panels) {
     const direction = dx < 0 ? 1 : -1;
     const next = drag.current + direction;
     if (next !== drag.next) {
-      panels[drag.next]?.classList.remove("in-transit");
+      clear();
       drag.next = next;
     }
     const limit = drag.size;
     drag.dx = panels[next] ? Math.max(-limit, Math.min(dx, limit)) : dx / (4 + Math.abs(dx) / 32);
+    if (panels[next] && (!allowMotion.matches || comparing(drag.current, next))) {
+      inputs[next].closest("label").classList.toggle("drag-candidate", Math.abs(dx) > 12);
+      if (allowMotion.matches) comparison[drag.current].style.transform = shift(drag.dx * .035);
+      return;
+    }
     if (!allowMotion.matches) return;
     panels[drag.current].style.transform = shift(drag.dx);
     if (panels[next]) {
@@ -224,7 +255,9 @@ function projectDeck(stage, inputs, panels) {
         inputs[next].click();
       } else {
         clear();
-        if (allowMotion.matches && stage.animate) {
+        if (allowMotion.matches && stage.animate && comparing(current, next)) {
+          comparison[current].animate({transform: [shift(dx * .035), "none"]}, {duration: 180, easing: settle});
+        } else if (allowMotion.matches && stage.animate) {
           const options = {duration: 240, easing: settle};
           panels[current].animate({transform: [shift(dx), "none"]}, options);
           if (panels[next]) {
@@ -249,25 +282,16 @@ function projectDeck(stage, inputs, panels) {
       e.stopPropagation();
     }
   }, true);
-  return (from, to) => slide(from, to, drag?.dx);
+  return slide;
 }
 
-// Keep the example frame in place while replacing its contents and caption.
-function showSkill(previous, current) {
+// One opaque example at a time. Animate only the incoming content, never two superimposed samples.
+function showSkill(current) {
   if (!current.animate || !allowMotion.matches) return;
-  const field = current.parentElement;
-  field.getAnimations({subtree: true}).forEach(a => a.cancel());
-  field.querySelector(".in-transit")?.classList.remove("in-transit");
-  const image = current.querySelector(".skill-figure");
-  previous.classList.add("in-transit");
-  const reveal = image.animate({opacity: [0, 1]}, {duration: 280, easing: "ease-out"});
-  image.firstElementChild.animate({transform: ["translateY(7px)", "none"]}, {
-    duration: 390, easing: settle,
-  });
-  reveal.onfinish = () => previous.classList.remove("in-transit");
-  for (const caption of current.querySelectorAll(":scope > :not(.skill-figure)")) {
-    caption.animate({opacity: [0, 1], transform: ["translateY(5px)", "none"]}, {
-      duration: 300, easing: settle,
+  current.parentElement.getAnimations({subtree: true}).forEach(a => a.cancel());
+  for (const part of current.querySelectorAll(".skill-figure > *, :scope > :not(.skill-figure)")) {
+    part.animate({opacity: [.15, 1], transform: ["translateY(4px)", "none"]}, {
+      duration: 240, easing: settle,
     });
   }
 }
@@ -291,7 +315,7 @@ for (const demo of document.querySelectorAll(".demo, .stack-group")) {
     });
     if (event?.type === "change" && from >= 0 && to >= 0 && from !== to) {
       if (switchPreview) switchPreview(from, to);
-      else if (demo.matches(".stack-group")) showSkill(panels[from], panels[to]);
+      else if (demo.matches(".stack-group")) showSkill(panels[to]);
     }
     if (table) {
       const column = selected[0].closest("th").cellIndex;
@@ -405,23 +429,21 @@ if (viewer?.showModal) {
   });
 }
 
-// On small screens keep the selected technology and its example together.
+// Remember one selection per field, including keyboard changes and history restoration.
 const types = document.querySelector(".skill-types");
 if (types) {
+  const select = types.querySelector("select");
   const picker = document.querySelector(".skill-picker");
   const fields = [...picker.querySelectorAll("section")];
-  const buttons = [...types.querySelectorAll("button")];
+  const selected = fields.map((field, i) =>
+    field.querySelector(`[value="${select.options[i].dataset.default}"]`));
   const syncField = () => {
-    const current = picker.querySelector(":checked").closest("section");
-    buttons.forEach((button, i) => {
-      button.setAttribute("aria-pressed", String(fields[i] === current));
-    });
+    const input = picker.querySelector(":checked");
+    const i = fields.indexOf(input.closest("section"));
+    selected[i] = input;
+    select.selectedIndex = i;
   };
-  buttons.forEach((button, i) => {
-    let last = fields[i].querySelector(`[value="${button.dataset.default}"]`);
-    fields[i].addEventListener("change", event => { last = event.target; });
-    button.addEventListener("click", () => last.click());
-  });
+  select.addEventListener("change", () => selected[select.selectedIndex].click());
   picker.addEventListener("change", syncField);
   window.addEventListener("pageshow", syncField);
   syncField();

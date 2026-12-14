@@ -35,7 +35,7 @@ def page(title, description, content, *, path="", base=""):
     body_class = f"detail-page case-{Path(path).name}" if detail else "overview-page"
     menu = [
         f'<a href="{overview_href(section, base=base)}">{label}</a>'
-        for section, label in (("profile", "프로필"), ("projects", "실무 프로젝트"), ("skills", "기술 스택"), ("personal", "개인·팀"))
+        for section, label in (("profile", "프로필"), ("projects", "실무 프로젝트"), ("personal", "개인·팀"), ("skills", "기술 스택"))
     ]
     contacts = "" if detail else f'''<div class="footer-contact">
         <a href="mailto:{EMAIL}">{EMAIL} {ARROW}</a>
@@ -314,9 +314,9 @@ def profile():
             <img src="assets/profile-character.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
           </figure>
           <div class="about-copy">
-            <p>같은 일을 반복하다 보면, 어디까지 도구에 맡길 수 있을지 궁리하는 편입니다.</p>
-            <p>이스트소프트에서 프리랜서로 교육기관 웹사이트와 CMS의 백엔드를 개발하고 팀원의 코드를 리뷰합니다. CMS 홈이 느려 원인을 찾고 <a href="cases/education/#query">기기별 방문 통계</a> 조회를 4회에서 1회로 줄였습니다.</p>
-            <p>에스파·라이즈 프로젝트에서는 멤버의 성격을 살려 <a href="cases/character/#dialogue">캐릭터별 말투</a>와 목소리를 설계했습니다. 같은 질문에도 각자의 반응과 말끝이 드러나도록 예시 문답을 만들었습니다.</p>
+            <p>CMS 홈의 기기별 방문 통계 조회를 4회에서 1회로 줄였습니다.</p>
+            <p>이스트소프트에서 프리랜서로 교육기관 웹사이트와 CMS의 백엔드를 개발합니다. <a href="cases/education/#problem">홈이 느린 원인</a>을 찾아 집계 쿼리 두 개를 고쳤고, 로컬 테스트에서 응답 시간 중앙값이 600ms에서 217ms로 줄었습니다.</p>
+            <p>에스파·라이즈 프로젝트에서는 멤버의 성격을 <a href="cases/character/#dialogue">캐릭터별 말투</a>와 음성에 담았습니다. 개인 프로젝트 <a href="#preview-autolabel">AutoLabel</a>에서는 사람이 검수한 라벨로 모델을 다시 학습하고 교체하는 과정을 구현했습니다.</p>
             <div class="contact-links">
               {profile_link("이메일", EMAIL, f"mailto:{EMAIL}")}
               {profile_link("GitHub", GITHUB.removeprefix("https://github.com/"), GITHUB)}
@@ -432,7 +432,7 @@ def skills_section():
     categories = []
     defaults = {"backend": "postgresql", "voice": "dialog", "vision": "detect", "tools": "playwright"}
     for key, label, tools in technologies:
-        categories.append(f'<button type="button" data-default="{defaults[key]}" aria-pressed="{"true" if not categories else "false"}">{label}</button>')
+        categories.append(f'<option value="{key}" data-default="{defaults[key]}">{label}</option>')
         marks = "".join(
             f'<li><label><input type="radio" name="skill" value="{icon}"{" checked" if icon == "postgresql" else ""} hidden>'
             f'<span>{escape(name)}</span></label></li>'
@@ -446,9 +446,12 @@ def skills_section():
           <header class="section-title">
             <h2 id="skills-title">기술 스택</h2>
             <p class="skill-hint" hidden>기술을 선택하면 적용 사례가 바뀝니다.</p>
+            <label class="skill-types" hidden>
+              <span class="sr-only">기술 분야</span>
+              <select>{"".join(categories)}</select>
+            </label>
           </header>
           <div class="stack-group">
-            <div class="skill-types" role="group" aria-label="기술 분야" hidden>{"".join(categories)}</div>
             <div class="skill-picker" role="radiogroup" aria-label="기술별 적용 사례">{"".join(groups)}</div>
             <div class="skill-uses" aria-live="polite" aria-atomic="true" hidden>{"".join(examples)}</div>
           </div>
@@ -553,8 +556,8 @@ def work_visual(project):
         labels = ["시작 화면", *example["personas"]]
         views.extend(
             f'<div class="quote-sketch"><span>{escape(example["note"])}</span><p>{escape(scene["question"])}</p>'
-            f'<blockquote>{sample_reply(answer)}</blockquote>'
-            f'<small>{escape(answer["reason"])}</small></div>'
+            f'<div class="quote-answer"><blockquote>{sample_reply(answer)}</blockquote>'
+            f'<small>{escape(answer["reason"])}</small></div></div>'
             for answer in scene["answers"]
         )
         legend = "공식 시작 화면과 가상 캐릭터별 답변 예시"
@@ -587,11 +590,11 @@ def project_card(project):
               <span>쿼리 개선 <b>{optimized}<small>ms</small></b></span>
               <span>캐시 적중 <b>{cached}<small>ms</small></b></span>
             </div>
-            <p class="work-conditions">홈 응답 시간 · 로컬 45만 건 · 5회 예열 후 30회 중앙값</p>
+            <p class="work-conditions"><span>홈 응답 시간 · 로컬 45만 건</span> <span>5회 예열 후 30회 측정한 중앙값</span></p>
           </div>"""
     elif key == "character":
         proof = f"""<div class="work-proof">
-            <strong>같은 질문으로 의도와 말투를 따로 검수</strong>
+            <strong>{escape(project["listing_proof"][0])}</strong>
             <p>{escape(project["listing_proof"][1])}</p>
           </div>"""
     else:
@@ -629,8 +632,6 @@ def project_gallery():
         <header class="section-title"><h2 id="projects-title">실무 프로젝트</h2><p>이스트소프트</p></header>
         <ul class="work-list" id="featured-title">{work}</ul>
       </section>
-      {experience()}
-      {skills_section()}
       <section class="folio-page project-gallery" id="personal" aria-labelledby="personal-title">
         <h2 id="personal-title">대표 개인 프로젝트</h2>
         <ul class="work-list">{project_card(PROJECT_BY_ID["autolabel"])}</ul>
@@ -661,7 +662,7 @@ def archive():
 
 def homepage():
     description = f"{ROLE} 유승원의 포트폴리오. 교육기관 웹사이트와 CMS, 에스파·라이즈 AI 캐릭터, 컴퓨터비전 프로젝트를 소개합니다."
-    work = f'<div id="all-projects">{project_gallery()}{archive()}</div>'
+    work = f'<div id="all-projects">{project_gallery()}{archive()}{skills_section()}{experience()}</div>'
     viewer = """<dialog class="screen-viewer" aria-labelledby="screen-name">
       <div>
         <header><strong id="screen-name"></strong><button type="button" autofocus>닫기</button></header>
@@ -788,7 +789,7 @@ def character_design(project):
     return f"""
         <figure class="dialogue demo" id="dialogue">
           <figcaption id="dialogue-calm">상황이 바뀌어도 남는 말투 <span>{escape(example["note"])}</span></figcaption>
-          <p class="dialogue-intro">같은 질문에 대한 두 캐릭터의 반응을 비교해 보세요. 멤버의 성격을 반영해 바꾼 행동과 말끝을 강조했습니다.</p>
+          <p class="dialogue-intro">상황을 고른 뒤 말투를 바꿔 보세요. 같은 질문에 어떤 행동을 제안하고 어떻게 말을 맺는지 비교할 수 있습니다.</p>
           <div class="dialogue-controls">
             {switcher("scene", "상황", [scene["label"] for scene in scenes])}
             {switcher("persona", "말투", personas)}

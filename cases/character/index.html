@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/character/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=407294fc11">
-  <script src="../../portfolio.js?v=f5e612d985" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=5850af74e5">
+  <script src="../../portfolio.js?v=7d7a73e9c0" defer></script>
 </head>
-<body class="detail-page case-character" data-page-version="7119888242">
+<body class="detail-page case-character" data-page-version="6284821ba1">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -20,7 +20,7 @@
         <strong>SW</strong><span>웹 백엔드 · AI<span class="brand-long"> 서비스</span></span>
       </a>
       <nav aria-label="주 메뉴">
-        <a href="../../#profile">프로필</a> <a href="../../#projects">실무 프로젝트</a> <a href="../../#skills">기술 스택</a> <a href="../../#personal">개인·팀</a>
+        <a href="../../#profile">프로필</a> <a href="../../#projects">실무 프로젝트</a> <a href="../../#personal">개인·팀</a> <a href="../../#skills">기술 스택</a>
       </nav>
     </div>
   </header>
@@ -50,7 +50,7 @@
             <div><dt>현장 시연</dt><dd>MWC26에서 서비스를 직접 시연하고 방문객의 질문을 모아 팀에 공유했습니다.</dd></div>
             <div>
               <dt>검증</dt>
-              <dd><span class="proof-label">프롬프트를 고친 뒤 문제가 된 질문과 기존에 잘 답하던 질문을 함께 다시 확인했습니다.</span><strong>질문 의도와 말투를 따로 검수</strong>
+              <dd><span class="proof-label">예시 문답을 고칠 때마다 문제가 된 질문과 기존에 잘 답하던 질문을 함께 다시 입력했습니다.</span><strong>질문 의도와 말투를 따로 검수</strong>
                 <span class="reader-links"><a class="chapter-proof-link" href="#implementation">설계 과정 <span aria-hidden="true">↓</span></a><a class="chapter-proof-link" href="#dialogue">대화 예시 <span aria-hidden="true">↓</span></a><a class="chapter-proof-link" href="#verification">검증 근거 <span aria-hidden="true">↓</span></a></span></dd>
             </div>
           </dl>
@@ -73,11 +73,11 @@
           <p>구현과 판단</p>
           <h2 id="implementation-title">멤버의 성격을 반응과 말끝으로 나눠 설계했습니다</h2>
         </header>
-          <p class="case-prose">먼저 캐릭터가 답할 수 있는 범위를 정했습니다. 예를 들어 긴장한 팬을 응원할 때도 함께 연습하자고 제안할지, 혼자서도 할 수 있는 작은 행동을 알려 줄지에 따라 성격이 달라 보입니다.</p>
+          <p class="case-prose">금지 표현을 추가하는 방식에서 허용할 반응을 먼저 정하는 방식으로 바꿨습니다. 같은 상황에서도 멤버의 성격에 따라 제안할 행동과 문장 끝 표현을 정하고, 그 조합을 예시 문답으로 만들어 프롬프트에 넣었습니다.</p>
 
         <figure class="dialogue demo" id="dialogue">
           <figcaption id="dialogue-calm">상황이 바뀌어도 남는 말투 <span>가상 캐릭터 · 설명용 창작 예시</span></figcaption>
-          <p class="dialogue-intro">같은 질문에 대한 두 캐릭터의 반응을 비교해 보세요. 멤버의 성격을 반영해 바꾼 행동과 말끝을 강조했습니다.</p>
+          <p class="dialogue-intro">상황을 고른 뒤 말투를 바꿔 보세요. 같은 질문에 어떤 행동을 제안하고 어떻게 말을 맺는지 비교할 수 있습니다.</p>
           <div class="dialogue-controls">
             <fieldset class="choice" hidden><legend>상황</legend><span class="axis-name" aria-hidden="true">상황</span><div class="choice-options"><label><input type="radio" name="scene" value="0" checked><span>발표 전</span></label><label><input type="radio" name="scene" value="1"><span>아쉬운 날</span></label><label><input type="radio" name="scene" value="2"><span>좋은 소식</span></label></div></fieldset>
             <fieldset class="choice" hidden><legend>말투</legend><span class="axis-name" aria-hidden="true">말투</span><div class="choice-options"><label><input type="radio" name="persona" value="0" checked><span>함께하는 친구</span></label><label><input type="radio" name="persona" value="1"><span>차분한 친구</span></label></div></fieldset>
@@ -170,7 +170,7 @@
 
 
           <dl class="voice-criteria"><div><dt><span>질문 의도</span>팬이 원한 반응인가?</dt><dd>질문과 답변을 나란히 놓고 의도에 맞는지 먼저 확인했습니다.</dd></div><div><dt><span>말끝</span>내용은 맞지만 캐릭터가 바뀐 듯한가?</dt><dd>멤버 특유의 반응이나 말끝이 사라지면 해당 상황의 예시 문답을 고쳤습니다.</dd></div><div><dt><span>발음</span>특정 단어처럼 들리는가?</dt><dd>에스파는 말뜻이 없는 소리가 필요해 여러 언어의 발음을 조합하며 단어처럼 들리는 부분을 걸러냈습니다.</dd></div><div><dt><span>감정</span>말뜻 없이도 감정이 전해지는가?</dt><dd>같은 상황의 음성을 번갈아 듣고 감정과 멤버의 성격이 함께 드러나는 음색을 골랐습니다.</dd></div></dl>
-          <div class="recheck"><h3>수정 후 재검사</h3><p>프롬프트를 수정한 뒤에는 문제가 있던 질문과 원래 잘 답하던 질문을 모두 다시 입력하고, 같은 질문의 수정 전후 답변을 비교했습니다.</p></div>
+          <div class="recheck"><h3>수정 후 재검사</h3><p>수정한 질문과 기존에 잘 답하던 질문을 다시 입력했습니다. 같은 질문의 수정 전후 답변을 비교해 팬이 원한 반응을 유지하는지, 다른 상황에서도 캐릭터의 말끝이 사라지지 않는지 확인했습니다.</p></div>
 
         </section>
       </article>

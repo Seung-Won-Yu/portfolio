@@ -354,7 +354,6 @@ img { display: block; max-width: 100%; height: auto; }
 .skill-types { display: none; }
 .skill-uses { container-type: inline-size; align-self: start; }
 .skill-figure {
-  position: relative;
   display: grid;
   grid-template-rows: minmax(0, 1fr);
   place-items: center;
@@ -485,7 +484,14 @@ img { display: block; max-width: 100%; height: auto; }
 .work-body { grid-area: body; align-self: start; margin-top: 1.15rem; }
 .work-body .work-proof { margin-top: 1.4rem; }
 .work-proof p { margin-top: .3rem; font-size: 1rem; }
-.work-proof .work-conditions { font-size: clamp(.81rem, 1vw, .92rem); font-variant-numeric: tabular-nums; }
+.work-proof .work-conditions {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .75rem;
+  margin-top: .65rem;
+  font-size: clamp(.875rem, 1vw, .94rem);
+  font-variant-numeric: tabular-nums;
+}
 .time-proof {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1370,10 +1376,44 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
   .work-study { width: 100%; }
   .folio-profile section { grid-template-columns: 22% 1fr; }
   .stack-group { grid-template-columns: minmax(0,1fr); gap: .6rem; }
-  .skill-types { display: flex; align-items: stretch; justify-content: space-between; border-bottom: 1px solid var(--rule); }
-  .skill-types button { background: none; border: none; font: inherit; padding: 0; color: var(--muted); font-weight: 570; font-size: clamp(.76rem,3.5vw,1.08rem); letter-spacing: -.03em; min-height: 2.75rem; cursor: pointer; }
-  .skill-types button[aria-pressed=true] { color: var(--navy); box-shadow: inset 0 -2px currentColor; font-weight: 720; }
-  .skill-types:not([hidden]) + .skill-picker :is(h3,section:not(:has(:checked))) { display: none; }
+  .folio-stack .section-title { margin-bottom: .6rem; align-items: center; }
+  .skill-hint { display: none; }
+  .skill-types {
+    display: inline-flex;
+    align-items: center;
+    color: var(--navy);
+    position: relative;
+  }
+  .skill-types select {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    min-height: 2.75rem;
+    padding: 0 1.4rem 0 .25rem;
+    text-align: right;
+    text-align-last: right;
+    font: inherit;
+    font-weight: 650;
+    font-size: 1rem;
+    letter-spacing: -.02em;
+    cursor: pointer;
+  }
+  .skill-types::after {
+    position: absolute;
+    content: "";
+    right: .25rem;
+    width: .48rem;
+    height: .48rem;
+    border: solid currentColor;
+    border-width: 0 1.6px 1.6px 0;
+    transform: translateY(-.12rem) rotate(45deg);
+    pointer-events: none;
+  }
+  .folio-stack:has(.skill-types:not([hidden])) .skill-picker :is(h3,section:not(:has(:checked))) { display: none; }
+  .stack-list { justify-content: space-between; gap: 0 .6rem; }
+  .stack-list label::after { bottom: 0; height: 2px; }
+  .skill-picker { border-bottom: 1px solid var(--rule); }
   .skill-picker section + section { border: none; padding: 0; }
   .skill-picker { min-height: 2.75rem; }
   .skill-figure { width: 100%; aspect-ratio: auto; height: clamp(13rem, 60cqw, 19rem); }
@@ -1395,15 +1435,14 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
   .work-action { column-gap: .95rem; }
   #all-projects > .folio-page { padding-block: 2.35rem; }
   .work-item { margin-top: 1.4rem; }
+  .work-body p, #skills .skill-uses p { line-height: 1.7; }
   .work-head h3 { font-size: clamp(1.35rem,6.65vw,1.68rem); }
   .work-action a { font-size: .925rem; }
   .work-shortcut { font-size: .875rem; }
   .work-meta { font-size: .86rem; }
-  .folio-stack .section-title { margin-bottom: 1rem; }
-  .stack-list { gap: 0 1rem; }
+  .stack-group { gap: 1rem; }
   .stack-list label { font-size: .95rem; }
-  .stack-tools .stack-list { gap: 0 .55rem; justify-content: space-between; }
-  .stack-tools .stack-list label { font-size: clamp(.78rem,3.55vw,.95rem); }
+  .stack-tools .stack-list label { font-size: clamp(.875rem,3.75vw,.95rem); }
   .section-title p { font-size: .88rem; }
   .footer-contact { gap: .1rem 1rem; font-size: .9rem; }
 }
@@ -1497,9 +1536,11 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
 }
 
 @media (max-width: 360px) {
-  .work-proof .work-conditions { font-size: .76rem; }
+  .skill-types select { font-size: .94rem; }
   .stack-list { justify-content: space-between; gap: .4rem; }
-  .stack-list label { font-size: .86rem; }
+  .stack-list label { font-size: .9rem; }
+  .stack-tools .stack-list { gap: 0; }
+  .stack-tools .stack-list label { letter-spacing: -.03em; }
   .skill-figure { height: 13.25rem; font-size: .91rem; }
   .work-action { column-gap: .7rem; }
   .work-action a { gap: .25rem; font-size: .86rem; }
@@ -1965,9 +2006,12 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
 @media (hover:hover) and (pointer:fine) {
   .work-stage { cursor: grab; }
 }
-.skill-uses .demo-panel:not([hidden]) .skill-figure { z-index: 1; }
-.work-stage .demo-panel.in-transit[hidden],
-.skill-uses .demo-panel.in-transit[hidden] .skill-figure {
+.work-study .choice label.drag-candidate {
+  color: var(--accent);
+  text-decoration: underline dotted;
+  text-underline-offset: .42em;
+}
+.work-stage .demo-panel.in-transit[hidden] {
   visibility: visible;
   pointer-events: none;
 }
@@ -2010,13 +2054,13 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
 .quote-sketch {
   height: 100%;
   display: grid;
-  align-content: center;
-  padding-inline: 7%;
+  align-content: start;
+  padding: 7cqw 7% 0;
   background: #f6eff8;
   color: var(--navy);
 }
 [data-selection="2"] .quote-sketch { background: #eef2fb; }
-.quote-sketch > span { font-size: clamp(.72rem, 2.95cqw, .95rem); color: var(--muted); }
+.quote-sketch > span { font-size: clamp(.8rem, 2.95cqw, .95rem); color: var(--muted); }
 .quote-sketch > p { font-size: clamp(.88rem, 3.9cqw, 1.28rem); margin-top: .4rem; line-height: 1.45; }
 .quote-sketch blockquote {
   margin: .63em 0;
@@ -2028,7 +2072,15 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
 }
 .quote-sketch mark { background: none; color: #873d78; }
 [data-selection="2"] .quote-sketch mark { color: #365183; }
-.quote-sketch small { font-size: clamp(.77rem, 3.55cqw, 1.04rem); color: var(--muted); line-height: 1.5; text-wrap: pretty; }
+.quote-sketch small { display: block; font-size: clamp(.83rem, 3.8cqw, 1.04rem); color: var(--muted); line-height: 1.5; text-wrap: pretty; }
+@container (min-width: 550px) {
+  .quote-sketch { padding-top: calc(32cqw - 8.5rem); }
+  .quote-answer { max-width: 29rem; }
+}
+@container (max-width: 335px) {
+  .quote-sketch { padding: 4cqw 5% 0; }
+  .quote-sketch blockquote { margin-block: .44em; }
+}
 .visit-range {
   --side: 5.4em;
   margin: 1.35rem 0 1rem;

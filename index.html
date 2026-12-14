@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/">
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="preload" href="assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=407294fc11">
-  <script src="portfolio.js?v=f5e612d985" defer></script>
+  <link rel="stylesheet" href="styles.css?v=5850af74e5">
+  <script src="portfolio.js?v=7d7a73e9c0" defer></script>
 </head>
-<body class="overview-page" data-page-version="7119888242">
+<body class="overview-page" data-page-version="6284821ba1">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -20,7 +20,7 @@
         <strong>SW</strong><span>웹 백엔드 · AI<span class="brand-long"> 서비스</span></span>
       </a>
       <nav aria-label="주 메뉴">
-        <a href="#profile">프로필</a> <a href="#projects">실무 프로젝트</a> <a href="#skills">기술 스택</a> <a href="#personal">개인·팀</a>
+        <a href="#profile">프로필</a> <a href="#projects">실무 프로젝트</a> <a href="#personal">개인·팀</a> <a href="#skills">기술 스택</a>
       </nav>
     </div>
   </header>
@@ -47,9 +47,9 @@
             <img src="assets/profile-character.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
           </figure>
           <div class="about-copy">
-            <p>같은 일을 반복하다 보면, 어디까지 도구에 맡길 수 있을지 궁리하는 편입니다.</p>
-            <p>이스트소프트에서 프리랜서로 교육기관 웹사이트와 CMS의 백엔드를 개발하고 팀원의 코드를 리뷰합니다. CMS 홈이 느려 원인을 찾고 <a href="cases/education/#query">기기별 방문 통계</a> 조회를 4회에서 1회로 줄였습니다.</p>
-            <p>에스파·라이즈 프로젝트에서는 멤버의 성격을 살려 <a href="cases/character/#dialogue">캐릭터별 말투</a>와 목소리를 설계했습니다. 같은 질문에도 각자의 반응과 말끝이 드러나도록 예시 문답을 만들었습니다.</p>
+            <p>CMS 홈의 기기별 방문 통계 조회를 4회에서 1회로 줄였습니다.</p>
+            <p>이스트소프트에서 프리랜서로 교육기관 웹사이트와 CMS의 백엔드를 개발합니다. <a href="cases/education/#problem">홈이 느린 원인</a>을 찾아 집계 쿼리 두 개를 고쳤고, 로컬 테스트에서 응답 시간 중앙값이 600ms에서 217ms로 줄었습니다.</p>
+            <p>에스파·라이즈 프로젝트에서는 멤버의 성격을 <a href="cases/character/#dialogue">캐릭터별 말투</a>와 음성에 담았습니다. 개인 프로젝트 <a href="#preview-autolabel">AutoLabel</a>에서는 사람이 검수한 라벨로 모델을 다시 학습하고 교체하는 과정을 구현했습니다.</p>
             <div class="contact-links">
               <a class="profile-link" href="mailto:a98857283@gmail.com">
       <strong>이메일</strong><span>a98857283@gmail.com</span>
@@ -131,14 +131,14 @@
     </div></div></div>
       </div>
         <div class="work-body">
-          <p class="work-account">홈이 느린 원인을 추적해 기기별 통계 조회를 4회에서 1회로 줄였습니다. PR 검토 중에는 초안이 최신 글을 덮어쓰는 오류를 찾아 고쳤습니다.</p>
+          <p class="work-account">네 기간 모두 오늘을 기준으로 집계한다는 점에 착안해, 기기별 마지막 방문일로 통계 조회를 4회에서 1회로 줄였습니다. PR 검토 중에는 오래된 초안이 최신 글을 덮어쓰는 오류를 찾아 고쳤습니다.</p>
           <div class="work-proof">
             <div class="time-proof" aria-label="홈 응답 시간 비교">
               <span>기존 <b>600<small>ms</small></b></span>
               <span>쿼리 개선 <b>217<small>ms</small></b></span>
               <span>캐시 적중 <b>14<small>ms</small></b></span>
             </div>
-            <p class="work-conditions">홈 응답 시간 · 로컬 45만 건 · 5회 예열 후 30회 중앙값</p>
+            <p class="work-conditions"><span>홈 응답 시간 · 로컬 45만 건</span> <span>5회 예열 후 30회 측정한 중앙값</span></p>
           </div>
         </div>
         <div class="work-action">
@@ -156,13 +156,13 @@
         </div>
         <div class="demo work-study">
         <fieldset class="choice" hidden><legend>공식 시작 화면과 가상 캐릭터별 답변 예시</legend><span class="axis-name" aria-hidden="true">공식 시작 화면과 가상 캐릭터별 답변 예시</span><div class="choice-options"><label><input type="radio" name="sample-character" value="0" checked><span>시작 화면</span></label><label><input type="radio" name="sample-character" value="1"><span>함께하는 친구</span></label><label><input type="radio" name="sample-character" value="2"><span>차분한 친구</span></label></div></fieldset>
-        <div class="work-stage" aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><div class="work-visual work-visual-character"><div class="paired"><div class="character-shot" data-screen="에스파 화면"><img src="assets/aespa-start.webp" alt="에스파 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="lazy" decoding="async"></div><div class="character-shot" data-screen="라이즈 화면"><img src="assets/riize-start.webp" alt="라이즈 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="lazy" decoding="async"></div></div></div></div><div class="demo-panel" data-selection="1" hidden><div class="quote-sketch"><span>가상 캐릭터 · 설명용 창작 예시</span><p>내일 발표인데, 또 떨리면 어떡하지?</p><blockquote>떨리면 <mark>나랑 같이</mark> 숨을 쉬자. 하나, 둘! 내가 <mark>응원한다구!</mark></blockquote><small>혼자 해 보라는 조언을 함께 호흡하는 제안으로 바꾸고, 장난스러운 말끝으로 응원했습니다.</small></div></div><div class="demo-panel" data-selection="2" hidden><div class="quote-sketch"><span>가상 캐릭터 · 설명용 창작 예시</span><p>내일 발표인데, 또 떨리면 어떡하지?</p><blockquote>먼저 <mark>첫 문장만</mark> 천천히 읽어 봐. 잠깐 쉬어 가도 <mark>괜찮아.</mark></blockquote><small>막연한 격려 대신 작은 행동 하나를 짚고, 쉬어도 된다는 말로 부담을 덜었습니다.</small></div></div></div>
+        <div class="work-stage" aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><div class="work-visual work-visual-character"><div class="paired"><div class="character-shot" data-screen="에스파 화면"><img src="assets/aespa-start.webp" alt="에스파 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="lazy" decoding="async"></div><div class="character-shot" data-screen="라이즈 화면"><img src="assets/riize-start.webp" alt="라이즈 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="lazy" decoding="async"></div></div></div></div><div class="demo-panel" data-selection="1" hidden><div class="quote-sketch"><span>가상 캐릭터 · 설명용 창작 예시</span><p>내일 발표인데, 또 떨리면 어떡하지?</p><div class="quote-answer"><blockquote>떨리면 <mark>나랑 같이</mark> 숨을 쉬자. 하나, 둘! 내가 <mark>응원한다구!</mark></blockquote><small>혼자 해 보라는 조언을 함께 호흡하는 제안으로 바꾸고, 장난스러운 말끝으로 응원했습니다.</small></div></div></div><div class="demo-panel" data-selection="2" hidden><div class="quote-sketch"><span>가상 캐릭터 · 설명용 창작 예시</span><p>내일 발표인데, 또 떨리면 어떡하지?</p><div class="quote-answer"><blockquote>먼저 <mark>첫 문장만</mark> 천천히 읽어 봐. 잠깐 쉬어 가도 <mark>괜찮아.</mark></blockquote><small>막연한 격려 대신 작은 행동 하나를 짚고, 쉬어도 된다는 말로 부담을 덜었습니다.</small></div></div></div></div>
       </div>
         <div class="work-body">
-          <p class="work-account">금지 표현을 늘려도 말투가 흔들려, 멤버별로 답변 범위와 말끝을 정하고 예시 문답을 만들었습니다. 두 그룹의 캐릭터 음성은 ElevenLabs로 합성했습니다.</p>
+          <p class="work-account">금지 표현만으로는 말투를 유지하기 어려워, 멤버별로 허용할 반응과 말끝을 예시 문답으로 정의했습니다. 두 그룹의 캐릭터 음성은 ElevenLabs로 합성했습니다.</p>
           <div class="work-proof">
-            <strong>같은 질문으로 의도와 말투를 따로 검수</strong>
-            <p>프롬프트를 고친 뒤 문제가 된 질문과 기존에 잘 답하던 질문을 함께 다시 확인했습니다.</p>
+            <strong>질문 의도와 말투를 따로 검수</strong>
+            <p>예시 문답을 고칠 때마다 문제가 된 질문과 기존에 잘 답하던 질문을 함께 다시 입력했습니다.</p>
           </div>
         </div>
         <div class="work-action">
@@ -173,15 +173,71 @@
         </div>
       </li></ul>
       </section>
-      <div class="folio-page folio-profile"><section><h2>실무 경험</h2><ul><li><span>2026.03 – 현재</span><div><strong>이스트소프트 · 프리랜서</strong><p>교육기관 웹페이지 개발, 인턴 온보딩과 개발팀 멘토링</p><a href="cases/education/">2026.10부터 웹 백엔드·통합 CMS 개발 <span class="arrow" aria-hidden="true">↗</span></a></div></li><li><span>2026.01 – 2026.03</span><div><strong>이스트소프트 · 프롬프트 엔지니어</strong><a href="cases/character/">에스파·라이즈 대화 설계, 음성 제작과 QA <span class="arrow" aria-hidden="true">↗</span></a></div></li></ul></section><section><h2>수상</h2><ul><li><span>2025.12</span><div><strong>광주광역시장상 대상</strong><p>인공지능사관학교 6기 수료식</p></div></li><li><span>2025</span><div><strong>생성형 AI 온라인 해커톤 대상</strong><p>인공지능사관학교</p></div></li><li><span>2024</span><div><strong>최종 프로젝트 최우수상</strong><p>스마트인재개발원</p></div></li></ul></section><section><h2>교육</h2><ul><li><span>2025.06 – 2025.12</span><div><strong>인공지능사관학교 6기</strong><p>컴퓨터비전 과정</p></div></li><li><span>2024.07 – 2024.12</span><div><strong>스마트인재개발원</strong><p>데이터디자인 엔지니어 과정</p></div></li></ul></section></div>
+      <section class="folio-page project-gallery" id="personal" aria-labelledby="personal-title">
+        <h2 id="personal-title">대표 개인 프로젝트</h2>
+        <ul class="work-list">
+      <li class="work-item work-item-autolabel" id="preview-autolabel">
+        <div class="work-head">
+          <p class="work-meta">개인 프로젝트<span>2026.07 – 2026.08 · 2026.12 재평가</span></p>
+          <h3 id="autolabel-work-title"><a href="cases/autolabel/">AutoLabel 이미지 라벨링</a></h3>
+          <p class="work-service">반복 작업을 줄이려고 만든 Mac용 라벨 검수 도구</p>
+        </div>
+        <div class="demo work-study">
+        <fieldset class="choice" hidden><legend>AutoLabel 검수 화면과 PCB 상세</legend><span class="axis-name" aria-hidden="true">AutoLabel 검수 화면과 PCB 상세</span><div class="choice-options"><label><input type="radio" name="sample-autolabel" value="0" checked><span>검수 화면</span></label><label><input type="radio" name="sample-autolabel" value="1"><span>결함 후보 확대</span></label></div></fieldset>
+        <div class="work-stage" aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><div class="work-visual work-visual-autolabel"><div class="review-screen" data-screen="검수 화면"><img src="assets/autolabel-review.webp" alt="AutoLabel 공개 데모의 검수 목록과 PCB 결함 후보 표시" width="2120" height="1382" loading="lazy" decoding="async"></div></div></div><div class="demo-panel" data-selection="1" hidden><div class="work-visual work-crop" data-screen="결함 후보"><img src="assets/autolabel-pcb.webp" alt="PCB 결함 후보와 승인 및 거절 표시" width="1266" height="1058" loading="lazy" decoding="async"></div></div></div>
+      </div>
+        <div class="work-body">
+          <p class="work-account">React와 FastAPI로 검수 화면과 학습 과정을 연결했습니다. 사람이 승인한 라벨로 YOLO11을 다시 학습하고 기존 모델과 비교합니다.</p>
+          <div class="work-proof"><strong>검증 결과에 따라 기존 모델 유지</strong><p>60장으로 학습한 후보를 같은 검증 사진에서 비교한 결과, 기존 모델의 성능이 더 높았습니다.</p></div>
+        </div>
+        <div class="work-action">
+          <a class="work-open" href="cases/autolabel/" aria-labelledby="autolabel-work-title autolabel-open">
+            <span id="autolabel-open">프로젝트 보기</span> <span aria-hidden="true">→</span>
+          </a>
+
+        </div>
+      </li></ul>
+      </section>
+
+      <section class="folio-page folio-archive" aria-labelledby="other-projects-title">
+        <h2 id="other-projects-title">팀 프로젝트와 업무 도구</h2>
+        <ul class="archive-list">
+          <li id="preview-aivis">
+            <a href="cases/aivis/">
+              <strong>AIVIS 산업안전 통합 관제</strong>
+              <span class="archive-meta">2025.10 – 2025.12</span>
+              <span class="archive-description">작업자 식별과 보호구 미착용 탐지를 구현하고, 자세가 유지된 시간을 반영해 낙상을 판정했습니다.</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li id="preview-handoff">
+            <a href="cases/handoff/">
+              <strong>기획·개발 협업 작업공간</strong>
+              <span class="archive-meta">최근 작업 · 2026.12</span>
+              <span class="archive-description">기획 문서가 바뀌면 인계 당시의 완료 조건과 비교해 담당자에게 알리는 도구를 만들었습니다.</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li id="preview-blog">
+            <a href="cases/blog/">
+              <strong>블로그 초안 제작 자동화</strong>
+              <span class="archive-meta">2026.07 시작 · 진행 중</span>
+              <span class="archive-description">이전 글감이 새 원고에 섞이지 않도록 날짜를 검사하고 발행 전 PC·모바일 화면을 자동 점검했습니다.</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </li></ul>
+      </section>
 
         <section class="folio-page folio-stack" id="skills" aria-labelledby="skills-title">
           <header class="section-title">
             <h2 id="skills-title">기술 스택</h2>
             <p class="skill-hint" hidden>기술을 선택하면 적용 사례가 바뀝니다.</p>
+            <label class="skill-types" hidden>
+              <span class="sr-only">기술 분야</span>
+              <select><option value="backend" data-default="postgresql">웹 백엔드</option><option value="voice" data-default="dialog">AI 대화·음성</option><option value="vision" data-default="detect">컴퓨터비전</option><option value="tools" data-default="playwright">웹 UI·자동화</option></select>
+            </label>
           </header>
           <div class="stack-group">
-            <div class="skill-types" role="group" aria-label="기술 분야" hidden><button type="button" data-default="postgresql" aria-pressed="true">웹 백엔드</button><button type="button" data-default="dialog" aria-pressed="false">AI 대화·음성</button><button type="button" data-default="detect" aria-pressed="false">컴퓨터비전</button><button type="button" data-default="playwright" aria-pressed="false">웹 UI·자동화</button></div>
             <div class="skill-picker" role="radiogroup" aria-label="기술별 적용 사례"><section class="stack-backend"><h3>웹 백엔드</h3>
             <ul class="stack-list" role="list"><li><label><input type="radio" name="skill" value="java" hidden><span>Java</span></label></li><li><label><input type="radio" name="skill" value="spring" hidden><span>Spring</span></label></li><li><label><input type="radio" name="skill" value="mapper" hidden><span>MyBatis</span></label></li><li><label><input type="radio" name="skill" value="postgresql" checked hidden><span>PostgreSQL</span></label></li></ul></section><section class="stack-voice"><h3>AI 대화·음성</h3>
             <ul class="stack-list" role="list"><li><label><input type="radio" name="skill" value="voice" hidden><span>ElevenLabs</span></label></li><li><label><input type="radio" name="skill" value="dialog" hidden><span>말투 설계</span></label></li><li><label><input type="radio" name="skill" value="wave" hidden><span>발음 조합</span></label></li><li><label><input type="radio" name="skill" value="check" hidden><span>응답 검수</span></label></li></ul></section><section class="stack-vision"><h3>컴퓨터비전</h3>
@@ -280,62 +336,7 @@
             </div></div>
           </div>
         </section>
-
-      <section class="folio-page project-gallery" id="personal" aria-labelledby="personal-title">
-        <h2 id="personal-title">대표 개인 프로젝트</h2>
-        <ul class="work-list">
-      <li class="work-item work-item-autolabel" id="preview-autolabel">
-        <div class="work-head">
-          <p class="work-meta">개인 프로젝트<span>2026.07 – 2026.08 · 2026.12 재평가</span></p>
-          <h3 id="autolabel-work-title"><a href="cases/autolabel/">AutoLabel 이미지 라벨링</a></h3>
-          <p class="work-service">반복 작업을 줄이려고 만든 Mac용 라벨 검수 도구</p>
-        </div>
-        <div class="demo work-study">
-        <fieldset class="choice" hidden><legend>AutoLabel 검수 화면과 PCB 상세</legend><span class="axis-name" aria-hidden="true">AutoLabel 검수 화면과 PCB 상세</span><div class="choice-options"><label><input type="radio" name="sample-autolabel" value="0" checked><span>검수 화면</span></label><label><input type="radio" name="sample-autolabel" value="1"><span>결함 후보 확대</span></label></div></fieldset>
-        <div class="work-stage" aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><div class="work-visual work-visual-autolabel"><div class="review-screen" data-screen="검수 화면"><img src="assets/autolabel-review.webp" alt="AutoLabel 공개 데모의 검수 목록과 PCB 결함 후보 표시" width="2120" height="1382" loading="lazy" decoding="async"></div></div></div><div class="demo-panel" data-selection="1" hidden><div class="work-visual work-crop" data-screen="결함 후보"><img src="assets/autolabel-pcb.webp" alt="PCB 결함 후보와 승인 및 거절 표시" width="1266" height="1058" loading="lazy" decoding="async"></div></div></div>
-      </div>
-        <div class="work-body">
-          <p class="work-account">검수 화면을 만들고, 승인한 라벨로 YOLO11을 재학습해 다음 사진에 적용하도록 구현했습니다.</p>
-          <div class="work-proof"><strong>교체 기준에 못 미친 새 모델 제외</strong><p>60장으로 학습한 후보와 기존 모델을 같은 사진으로 검증했습니다.</p></div>
-        </div>
-        <div class="work-action">
-          <a class="work-open" href="cases/autolabel/" aria-labelledby="autolabel-work-title autolabel-open">
-            <span id="autolabel-open">프로젝트 보기</span> <span aria-hidden="true">→</span>
-          </a>
-
-        </div>
-      </li></ul>
-      </section>
-
-      <section class="folio-page folio-archive" aria-labelledby="other-projects-title">
-        <h2 id="other-projects-title">팀 프로젝트와 업무 도구</h2>
-        <ul class="archive-list">
-          <li id="preview-aivis">
-            <a href="cases/aivis/">
-              <strong>AIVIS 산업안전 통합 관제</strong>
-              <span class="archive-meta">2025.10 – 2025.12</span>
-              <span class="archive-description">작업자 식별과 보호구 미착용 탐지를 구현하고, 자세가 유지된 시간을 반영해 낙상을 판정했습니다.</span>
-              <span class="arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li id="preview-handoff">
-            <a href="cases/handoff/">
-              <strong>기획·개발 협업 작업공간</strong>
-              <span class="archive-meta">최근 작업 · 2026.12</span>
-              <span class="archive-description">기획 문서가 바뀌면 인계 당시의 완료 조건과 비교해 담당자에게 알리는 도구를 만들었습니다.</span>
-              <span class="arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li id="preview-blog">
-            <a href="cases/blog/">
-              <strong>블로그 초안 제작 자동화</strong>
-              <span class="archive-meta">2026.07 시작 · 진행 중</span>
-              <span class="archive-description">이전 글감이 새 원고에 섞이지 않도록 날짜를 검사하고 발행 전 PC·모바일 화면을 자동 점검했습니다.</span>
-              <span class="arrow" aria-hidden="true">↗</span>
-            </a>
-          </li></ul>
-      </section>
-    </div><dialog class="screen-viewer" aria-labelledby="screen-name">
+    <div class="folio-page folio-profile"><section><h2>실무 경험</h2><ul><li><span>2026.03 – 현재</span><div><strong>이스트소프트 · 프리랜서</strong><p>교육기관 웹페이지 개발, 인턴 온보딩과 개발팀 멘토링</p><a href="cases/education/">2026.10부터 웹 백엔드·통합 CMS 개발 <span class="arrow" aria-hidden="true">↗</span></a></div></li><li><span>2026.01 – 2026.03</span><div><strong>이스트소프트 · 프롬프트 엔지니어</strong><a href="cases/character/">에스파·라이즈 대화 설계, 음성 제작과 QA <span class="arrow" aria-hidden="true">↗</span></a></div></li></ul></section><section><h2>수상</h2><ul><li><span>2025.12</span><div><strong>광주광역시장상 대상</strong><p>인공지능사관학교 6기 수료식</p></div></li><li><span>2025</span><div><strong>생성형 AI 온라인 해커톤 대상</strong><p>인공지능사관학교</p></div></li><li><span>2024</span><div><strong>최종 프로젝트 최우수상</strong><p>스마트인재개발원</p></div></li></ul></section><section><h2>교육</h2><ul><li><span>2025.06 – 2025.12</span><div><strong>인공지능사관학교 6기</strong><p>컴퓨터비전 과정</p></div></li><li><span>2024.07 – 2024.12</span><div><strong>스마트인재개발원</strong><p>데이터디자인 엔지니어 과정</p></div></li></ul></section></div></div><dialog class="screen-viewer" aria-labelledby="screen-name">
       <div>
         <header><strong id="screen-name"></strong><button type="button" autofocus>닫기</button></header>
         <img alt="">
