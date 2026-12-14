@@ -575,7 +575,7 @@ def chapter_opener(project, *, base):
     if project.get("review"):
         jumps.append(("PR 검토", "review"))
     elif project_id == "character":
-        jumps = [("설계 과정", "implementation"), ("문답 예시", "dialogue")]
+        jumps = [("설계 과정", "implementation"), ("답변 비교", "dialogue")]
     jumps.append(("검증 근거", "verification"))
     jump_links = "".join(
         f'<a class="chapter-proof-link" href="#{target}">{label} <span aria-hidden="true">↓</span></a>'
@@ -607,14 +607,39 @@ def chapter_opener(project, *, base):
     """
 
 
+def character_design(project):
+    example = project["example"]
+    ending = example["ending"]
+    if not ending or not example["after"].endswith(ending):
+        raise ValueError("Revised response must use the character's ending")
+    start, invitation, rest = example["after"].removesuffix(ending).partition(example["invitation"])
+    if not invitation:
+        raise ValueError("Revised response must include the example invitation")
+    stages = "".join(
+        f'<li><span class="stage-icon" aria-hidden="true">{tech_icon(icon)}</span>'
+        f'<h4>{escape(title)}</h4><p>{escape(description)}</p></li>'
+        for icon, (title, description) in zip(("wave", "voice"), project["voice_steps"])
+    )
+    return f"""
+        <figure class="dialogue" id="dialogue">
+          <figcaption>같은 질문에 대한 답변 비교 <span>{escape(example["note"])}</span></figcaption>
+          <p class="dialogue-question">{tech_icon("dialog")}{escape(example["question"])}</p>
+          <dl class="responses">
+            <div><dt>수정 전</dt><dd>{escape(example["before"])}</dd></div>
+            <div><dt>수정 후</dt><dd>{escape(start)}<mark>{escape(invitation)}</mark>{escape(rest)}<mark>{escape(ending)}</mark></dd></div>
+          </dl>
+          <div class="dialogue-reason">
+            <h3>이렇게 바꾼 이유</h3>
+            <p>{escape(example["reason"])}</p>
+          </div>
+        </figure>
+        <h3 class="voice-title">캐릭터의 목소리 만들기</h3>
+        <ul class="voice-design" role="list">{stages}</ul>"""
+
+
 def case_flow(project):
     if project["id"] == "character":
-        stages = "".join(
-            f'<li><span class="stage-icon" aria-hidden="true">{tech_icon(icon)}</span>'
-            f'<h3>{escape(title)}</h3><p>{escape(description)}</p></li>'
-            for icon, (title, description) in zip(("dialog", "mapper", "wave", "voice"), project["flow"])
-        )
-        return f'<ol class="voice-design" aria-label="{escape(project["flow_title"])}">{stages}</ol>'
+        return character_design(project)
     if project["id"] == "education":
         stages = "".join(
             f'<li><span>{escape(label)}</span><strong>{escape(title)}</strong><p>{escape(body)}</p></li>'
@@ -643,21 +668,6 @@ def case_figure(project):
           <figcaption>표시 후보가 0건이 된 과정 <span>후보 모델 · 2번째 에포크</span></figcaption>
           <ol role="list">{cells}</ol>
           <p>mAP50은 여러 신뢰도 기준에서 계산합니다. 특정 기준을 넘겨 화면에 남을 후보 수는 따로 확인해야 했습니다.</p>
-        </figure>"""
-    if key == "character":
-        example = project["example"]
-        ending = example["ending"]
-        if not all(answer.endswith(ending) for _, answer in example["pairs"]):
-            raise ValueError("Example responses must use the specified ending")
-        pairs = "".join(
-            f'<div><dt>{escape(question)}</dt><dd>{escape(answer.removesuffix(ending))}<mark>{escape(ending)}</mark></dd></div>'
-            for question, answer in example["pairs"]
-        )
-        return f"""<figure class="study dialogue" id="dialogue">
-          <figcaption>질문이 달라도 같은 말끝으로 <span>설명용 창작 예시</span></figcaption>
-          <p>{escape(example["rule"])}</p>
-          <dl class="responses">{pairs}</dl>
-          <p>{escape(example["note"])}</p>
         </figure>"""
     if key == "aivis":
         return """<figure class="study pose-study">
@@ -826,8 +836,8 @@ def render_chapter(project, *, base):
     if note := project.get("verification_note"):
         result += f'<p class="evidence-note">{escape(note)}</p>'
     figure = f'<div class="result-panel">{result}</div>' if result else ""
-    evidence = case_figure(project)
-    figure_section = {"education": "verification", "character": "implementation"}.get(project["id"], "problem")
+    evidence = "" if project["id"] == "character" else case_figure(project)
+    figure_section = "verification" if project["id"] == "education" else "problem"
     scope_rows = "".join(
         f'<div><dt>{escape(label)}</dt><dd>{escape(detail)}</dd></div>'
         for label, detail in project.get("scope", [])
@@ -845,7 +855,6 @@ def render_chapter(project, *, base):
           {section_heading("구현과 판단", project["decision"], "implementation-title")}
           <p class="case-prose">{escape(project["design_reason"])}</p>
           {case_flow(project) if project["id"] not in ("handoff", "blog") else ""}
-          {evidence if figure_section == "implementation" else ""}
           {scope}
           {example}{implementation}
           {review_example(project.get("review"))}

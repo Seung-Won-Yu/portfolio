@@ -13,7 +13,7 @@ Java와 Spring으로 교육기관 웹사이트와 CMS를 개발합니다. 에스
 
 ### 에스파·라이즈 AI 캐릭터
 
-- [대화 프롬프트 설계](https://seung-won-yu.github.io/portfolio/cases/character/#implementation) · 금지 규칙만으로 말투를 유지하기 어려워 캐릭터마다 말끝을 정하고 상황별 예시 문답을 만들었습니다.
+- [프롬프트 수정 전후 비교](https://seung-won-yu.github.io/portfolio/cases/character/#dialogue) · 금지 규칙만으로 말투를 유지하기 어려워 답변 범위와 캐릭터별 말끝을 정하고 상황별 예시 문답을 만들었습니다.
 - [대화와 음성 검수](https://seung-won-yu.github.io/portfolio/cases/character/#verification) · 질문 의도와 말투를 따로 평가하고, 같은 상황에서 발음과 음색이 다른 후보를 비교했습니다.
 
 ## 개인·팀 프로젝트

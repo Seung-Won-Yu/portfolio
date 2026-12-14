@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=8d4d227bf0">
+  <link rel="stylesheet" href="../../styles.css?v=dc0261ca9c">
   <script src="../../portfolio.js?v=bb1d0d8e64" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="be6046e5ee">
+<body class="detail-page case-education" data-page-version="e6d3538e7c">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -113,7 +113,6 @@
         </header>
           <p class="case-prose">각 방문자가 마지막으로 방문한 날짜만 알면 어느 기간에 포함되는지 판단할 수 있습니다. 이 조건을 이용해 기기 유형별 방문자 수를 한 번에 계산했습니다.</p>
           <ol class="query-route" aria-label="관리자 홈의 조회 방식 변경"><li><span>기존 방식</span><strong>기간별로 4회 조회</strong><p>같은 방문 기록에서 기간마다 중복 방문을 걸러냈습니다.</p></li><li><span>쿼리 통합</span><strong>한 번에 4개 기간 집계</strong><p>기기 유형과 방문자 ID별로 마지막 방문일을 구해 각 기간의 시작일과 비교했습니다.</p></li><li><span>화면별 갱신</span><strong>홈에만 5분 캐시</strong><p>할 일 확인이 우선인 홈에는 집계 시각을 표시하고, 상세는 새 방문까지 반영합니다.</p></li></ol>
-
 
           <ol class="spread-steps" role="list"><li><h3>중복 방문 처리</h3><p>같은 방문자 ID로 PC에서 여러 번 접속해도 기간별로 한 번만 셉니다. 모바일 방문은 별도로 집계합니다.</p></li><li><h3>날짜가 바뀔 때</h3><p>자정에는 네 기간의 시작일이 모두 바뀝니다. 5분이 지나지 않았어도 날짜가 바뀐 뒤 첫 요청에서 다시 계산합니다.</p></li></ol>
           <section id="review" class="review-example" aria-labelledby="review-title">
