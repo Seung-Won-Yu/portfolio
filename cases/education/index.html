@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=90b42d6539">
-  <script src="../../portfolio.js?v=846184be09" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=a970c8a6d9">
+  <script src="../../portfolio.js?v=64d54c8d98" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="7b1eb2d45f">
+<body class="detail-page case-education" data-page-version="a6e27ff7c1">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -50,13 +50,18 @@
       <div class="edu-bar"><b>Campus CMS</b><span>운영 현황　　 게시물　　 계정 관리</span></div>
       <div class="edu-dash">
         <div class="edu-tasks"><b>확인할 일</b><span>임시저장</span><span>미게시 글</span><span>반영 대기</span></div>
-        <div class="edu-graph"><b>방문 추이</b><small>예시 데이터</small>
+        <div class="edu-graph"><b>방문 추이</b><small>최근 7일 · 예시 데이터</small>
           <svg viewBox="0 0 220 90" fill="none">
             <path d="M2 14h216M2 48h216M2 82h216" stroke="#dde6fa"/>
             <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24V82H3Z" fill="#edf3ff"/>
             <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24" stroke="#265df3" stroke-width="3"/>
-            <circle cx="216" cy="24" r="4" fill="#265df3"/>
+            <g stroke="#265df3" stroke-width="2" fill="white">
+              <circle cx="3" cy="70" r="3"/><circle cx="39" cy="45" r="3"/><circle cx="75" cy="54" r="3"/>
+              <circle cx="110" cy="20" r="3"/><circle cx="146" cy="31" r="3"/><circle cx="181" cy="12" r="3"/>
+              <circle cx="216" cy="24" r="3" fill="#265df3"/>
+            </g>
           </svg>
+          <div class="edu-days"><span>6일 전</span><span>3일 전</span><span>오늘</span></div>
         </div>
       </div>
     </div>
@@ -87,7 +92,7 @@
             <div><dt>PR 검토</dt><dd>팀원 PR에서 초안이 최신 글을 덮어쓰는 오류와 백업 누락을 찾아 직접 수정했습니다. 두 사례 모두 회귀 테스트를 추가했습니다.</dd></div>
             <div>
               <dt>검증</dt>
-              <dd><span class="proof-label">홈 응답 · 로컬 45만 건 · 30회 중앙값</span>
+              <dd><span class="proof-label">홈 응답 · 로컬 45만 건 · 5회 예열 후 30회 중앙값</span>
                 <span class="timing"><strong><span>쿼리 2개 개선</span> 600ms → 217ms</strong>
                 <span>캐시 적중 <b>14ms</b></span></span>
                 <span class="reader-links"><a class="chapter-proof-link" href="#problem">병목과 쿼리 <span aria-hidden="true">↓</span></a><a class="chapter-proof-link" href="#review">충돌 해결 <span aria-hidden="true">↓</span></a><a class="chapter-proof-link" href="#verification">검증 근거 <span aria-hidden="true">↓</span></a></span></dd>
@@ -107,7 +112,7 @@
           <figure class="study edu-speed query-cost">
           <figcaption>초기 점검 · 홈 응답 699ms <span>로컬 테스트 · 90일간 방문 기록 45만 건</span></figcaption>
           <ul role="list"><li><span>기기별 순방문자 · 4회</span><i aria-hidden="true" style="--ratio:74.39%"></i><b>약 520ms</b></li><li><span>전체 순방문자 · 90일</span><i aria-hidden="true" style="--ratio:15.74%"></i><b>약 110ms</b></li></ul>
-          <p>홈 응답 시간의 약 4분의 3을 차지한 기기별 집계부터 줄이고, 전체 순방문자 집계도 따로 살펴봤습니다.</p>
+          <p>초기 점검에서 약 4분의 3을 차지한 기기별 집계부터 살펴봤습니다. <a href="#verification">개선 전후 비교</a>는 같은 데이터로 5회씩 예열한 뒤 30회 측정했습니다. 이때 홈 응답 시간의 중앙값은 600ms에서 217ms로 줄었습니다.</p>
         </figure>
 
         </section>
@@ -205,7 +210,7 @@ GROUP BY device;</code></pre>
         <section class="folio-page chapter-spread" id="verification" aria-labelledby="verification-title">
           <header class="case-section-heading">
           <p>검증</p>
-          <h2 id="verification-title">두 쿼리를 고친 뒤 응답 시간과 집계값을 비교했습니다</h2>
+          <h2 id="verification-title">쿼리 개선 전후의 응답 시간과 집계값을 비교했습니다</h2>
         </header>
           <figure class="study edu-speed">
           <figcaption>관리자 홈 응답 시간 재측정 <span>로컬 · 방문 기록 45만 건 · 30회 중앙값</span></figcaption>
@@ -225,7 +230,12 @@ GROUP BY device;</code></pre>
             <div><dt>테스트 시계로 만료 재현</dt><dd>새 방문을 추가한 뒤 홈과 상세를 비교하고, 테스트 시계를 캐시 만료 시점까지 이동했습니다.</dd></div>
             <div><dt>확인 결과</dt><dd>상세에는 새 방문이 즉시 반영됐습니다. 홈은 만료 전까지 수치와 기준 시각을 유지한 뒤 다시 집계했습니다.</dd></div>
           </dl>
-        </li><li>
+        </li></ul>
+          <div class="pr-check"><a href="#review">PR 검토와 회귀 테스트 <span class="arrow" aria-hidden="true">↗</span></a>
+            <p>덮어쓰기와 백업 누락을 재현한 테스트 2건 모두 수정 전에는 실패했고, 수정 후에는 통과했습니다.</p></div>
+          <details class="service-checks">
+            <summary>추가 검증 · 방문자 화면, 게시물 검색, 계정 제한</summary>
+            <ul class="spread-checks" role="list"><li>
           <h3>방문자 화면 검증</h3>
           <dl>
             <div><dt>PC·모바일 화면 확인</dt><dd>다음 글을 열 때 방문 기록이 쌓이지 않게 현재 기록을 교체했습니다. 인터뷰·프로젝트·후기에서 각각 글을 세 번 넘긴 뒤 뒤로 가기를 눌렀습니다.</dd></div>
@@ -244,6 +254,7 @@ GROUP BY device;</code></pre>
             <div><dt>확인 결과</dt><dd>제한 중에는 일시 제한 안내가 표시됐고, 해제 후에는 다시 접속할 수 있었습니다.</dd></div>
           </dl>
         </li></ul>
+          </details>
           <details class="case-zoom"><summary>게시물 검색 조건 유지 예시 보기</summary>
         <figure class="study query-study">
           <figcaption>검색 범위 유지 <span>기능 예시 · 가상 게시물 86건</span></figcaption>

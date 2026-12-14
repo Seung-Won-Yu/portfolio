@@ -165,3 +165,40 @@ for (const demo of document.querySelectorAll(".demo, .stack-group")) {
 
 const skillHint = document.querySelector(".skill-hint");
 if (skillHint) skillHint.hidden = false;
+
+// Enlarge the selected image without losing the reader's position in the case list.
+const viewer = document.querySelector(".screen-viewer");
+if (viewer?.showModal) {
+  const title = viewer.querySelector("strong");
+  const photo = viewer.querySelector("img");
+  const swap = viewer.querySelector(".swap-screen");
+  const source = viewer.querySelector("a");
+  const close = viewer.querySelector("header button");
+  const show = (current, other) => {
+    title.textContent = current.alt;
+    source.href = photo.src = current.src;
+    photo.alt = current.alt;
+    swap.textContent = other.parentElement.dataset.screen + " 보기";
+    swap.onclick = () => show(other, current);
+  };
+  for (const study of document.querySelectorAll(".work-study")) {
+    const shots = [...study.querySelectorAll("[data-screen] > img")];
+    if (shots.length !== 2) continue;
+    shots.forEach((shot, index) => {
+      const trigger = document.createElement("button");
+      trigger.className = "screen-expand";
+      trigger.type = "button";
+      trigger.setAttribute("aria-haspopup", "dialog");
+      trigger.setAttribute("aria-label", shot.alt + " 크게 보기");
+      trigger.addEventListener("click", () => {
+        show(shot, shots[1 - index]);
+        viewer.showModal();
+      });
+      shot.after(trigger);
+    });
+  }
+  close.addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) viewer.close();
+  });
+}

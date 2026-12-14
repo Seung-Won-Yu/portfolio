@@ -134,7 +134,7 @@ def metric_summary(project):
 def verification_summary(project):
     if project["id"] == "education":
         initial, optimized, cached = (ms for _, ms in project["benchmark"])
-        return f"""<span class="proof-label">홈 응답 · 로컬 45만 건 · 30회 중앙값</span>
+        return f"""<span class="proof-label">홈 응답 · 로컬 45만 건 · 5회 예열 후 30회 중앙값</span>
                 <span class="timing"><strong><span>쿼리 2개 개선</span> {initial}ms → {optimized}ms</strong>
                 <span>캐시 적중 <b>{cached}ms</b></span></span>"""
     if project["id"] == "character":
@@ -161,7 +161,7 @@ def sample_list(project):
     ) + "</dl>"
 
 
-def education_screens(preview):
+def education_screens(preview=False):
     """Anonymous illustrations. Never embed live site content or operational data."""
     visitor = """<div class="edu-screen edu-visitor" aria-hidden="true">
       <div class="edu-bar"><b>Campus</b><span>교육 소개　 수료생 이야기　 지원 안내</span></div>
@@ -183,18 +183,23 @@ def education_screens(preview):
       <div class="edu-bar"><b>Campus CMS</b><span>운영 현황　　 게시물　　 계정 관리</span></div>
       <div class="edu-dash">
         <div class="edu-tasks"><b>확인할 일</b><span>임시저장</span><span>미게시 글</span><span>반영 대기</span></div>
-        <div class="edu-graph"><b>방문 추이</b><small>예시 데이터</small>
+        <div class="edu-graph"><b>방문 추이</b><small>최근 7일 · 예시 데이터</small>
           <svg viewBox="0 0 220 90" fill="none">
             <path d="M2 14h216M2 48h216M2 82h216" stroke="#dde6fa"/>
             <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24V82H3Z" fill="#edf3ff"/>
             <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24" stroke="#265df3" stroke-width="3"/>
-            <circle cx="216" cy="24" r="4" fill="#265df3"/>
+            <g stroke="#265df3" stroke-width="2" fill="white">
+              <circle cx="3" cy="70" r="3"/><circle cx="39" cy="45" r="3"/><circle cx="75" cy="54" r="3"/>
+              <circle cx="110" cy="20" r="3"/><circle cx="146" cy="31" r="3"/><circle cx="181" cy="12" r="3"/>
+              <circle cx="216" cy="24" r="3" fill="#265df3"/>
+            </g>
           </svg>
+          <div class="edu-days"><span>6일 전</span><span>3일 전</span><span>오늘</span></div>
         </div>
       </div>
     </div>"""
     if preview:
-        return f'<div class="edu-pair">{visitor}{admin}<span>화면 재구성</span></div>'
+        return admin, visitor
     return f"""<fieldset class="review-switch edu-switch" aria-label="교육기관 서비스 화면">
       <input type="radio" name="screen" id="cms" checked>
       <label for="cms">운영자 CMS</label>
@@ -214,7 +219,7 @@ def evidence(project, *, base, eager=False, preview=False):
     name = project["id"]
     zoom = ""
     if name == "education":
-        return education_screens(preview)
+        return education_screens()
     elif name == "handoff":
         media = """<div class="concept-comparison">
           <p class="concept-label">기능 개념도 · 예시 데이터</p>
@@ -227,7 +232,7 @@ def evidence(project, *, base, eager=False, preview=False):
         for filename, label in (("aespa-start.webp", "에스파"), ("riize-start.webp", "라이즈")):
             shot = img(base, filename, f"{label} 캐릭터 대화 공식 시작 화면", 780, 1424, eager=eager)
             caption = "" if preview else f"<span>{label}</span>"
-            screens.append(f'<div class="character-shot">{shot}{caption}</div>')
+            screens.append(f'<div class="character-shot" data-screen="{label} 화면">{shot}{caption}</div>')
         media = '<div class="paired">' + "".join(screens) + "</div>"
     else:
         images = {
@@ -240,7 +245,7 @@ def evidence(project, *, base, eager=False, preview=False):
         if not preview and name in {"autolabel", "aivis"}:
             zoom = f'<a class="evidence-zoom" href="{base}assets/{filename}">이미지 크게 보기 {ARROW}</a>'
     if preview:
-        return media
+        return f'<div class="review-screen" data-screen="검수 화면">{media}</div>' if name == "autolabel" else media
     return f"""<figure class="evidence evidence-{name}">
       <div class="evidence-media">{media}</div>
       <figcaption><span>{escape(project["caption"])}</span>{zoom}</figcaption>
@@ -349,9 +354,9 @@ SKILL_CASES = {
     "java": ("education/#review", "오래된 초안이 최신 글을 덮어쓴 이유", "글은 예전 내용인데 기준 버전만 바뀌고 있었습니다. 게시본의 변경을 반영한 초안만 기준 버전을 갱신하도록 고쳤습니다."),
     "spring": ("education/#cache", "홈은 5분 캐시, 상세는 매번 조회", "홈에서는 할 일 목록을 빨리 보여주고, 상세에서는 운영자가 최신 통계를 확인할 수 있게 했습니다."),
     "mapper": ("education/#mapper", "시작일 네 개를 쿼리 하나에 전달", "시작일 네 개를 목록으로 넘겨 기간별 집계 열을 한 번의 조회로 받았습니다."),
-    "postgresql": ("education/#query", "기기별 방문자 조회 4회 → 1회", "7일, 14일, 30일, 90일 모두 오늘이 마지막 날입니다. 기기별 마지막 방문일만 알면 네 기간을 한 번에 집계할 수 있습니다."),
+    "postgresql": ("education/#query", "기기별 방문자 조회 4회 → 1회", "네 기간이 모두 오늘 끝난다는 점에 주목했습니다. 기기별 마지막 방문일과 각 시작일을 비교해 한 번에 집계했습니다."),
     "voice": ("character/#sound-voice", "멤버의 성격을 담은 캐릭터 음색", "두 그룹의 캐릭터마다 동물 소리와 캐릭터 음색을 조합해 목소리를 만들었습니다."),
-    "dialog": ("character/#dialogue", "금지어를 늘리다가 예시 문답으로 바꾼 이유", "피할 말만 정하면 캐릭터마다 어떻게 답할지 알기 어렵습니다. 같은 질문에 대한 반응과 말끝을 예시로 보여줬습니다."),
+    "dialog": ("character/#dialogue", "캐릭터별 반응과 말끝 설계", "금지 표현을 늘려도 말투가 일정하지 않았습니다. 멤버의 성격에 맞는 반응과 문장 끝 표현을 예시 문답에 담았습니다."),
     "wave": ("character/#sound-wave", "말뜻 없이도 감정을 전하는 발음", "에스파 캐릭터는 여러 언어의 발음을 섞어 말뜻 없이 감정이 전해지도록 했습니다."),
     "check": ("character/#verification", "수정 전후 같은 질문으로 재검사", "예시 문답을 고친 뒤 문제가 있던 질문과 원래 잘 답하던 질문을 함께 다시 확인했습니다."),
     "python": ("autolabel/#implementation", "모델 예측과 수정 라벨 분리", "AutoLabel에서 모델의 원본 예측과 사람이 수정한 라벨을 분리해 저장했습니다."),
@@ -379,7 +384,9 @@ def skill_marks(key, items):
 
 def skill_example(icon, name):
     path, title, description = SKILL_CASES[icon]
+    project = PROJECT_BY_ID[path.split("/")[0]]["nav_title"]
     return f"""<div class="demo-panel" data-selection="{icon}" hidden>
+              <span class="skill-project">{escape(project)}</span>
               <a href="cases/{path}"><span class="sr-only">{escape(name)} 적용 사례 · </span>
                 <strong>{escape(title)}</strong>{ARROW}
               </a>
@@ -407,7 +414,7 @@ def skills_section():
         <section class="folio-page folio-stack" id="skills" aria-labelledby="skills-title">
           <header class="section-title">
             <h2 id="skills-title">기술 스택</h2>
-            <p class="skill-hint" hidden>기술을 선택하면 적용 사례가 바뀝니다.</p>
+            <p class="skill-hint" hidden>기술을 누르면 적용 사례가 바뀝니다.</p>
           </header>
           {"".join(skills)}
         </section>
@@ -460,26 +467,13 @@ def query_paths():
 
 
 def query_sketch(combined):
-    label = "마지막 방문일로 한 번에 집계" if combined else "기간마다 같은 기록을 조회"
+    label = "기기별 마지막 방문일을 네 시작일과 비교" if combined else "기간마다 같은 방문 기록을 다시 조회"
     count = 1 if combined else 4
     return f"""<div class="query-sketch">
       <div><span>기기별 조회</span><strong>{count}<small>회</small></strong></div>
-      <span class="sr-only">7일, 14일, 30일, 90일. {label}</span>
+      <span class="sr-only">7일, 14일, 30일, 90일.</span>
+      <a href="cases/education/#query">{label} {ARROW}</a>
     </div>"""
-
-
-def expression(calm):
-    # Illustrative expressions for the two fictional voices.
-    if calm:
-        shape = "M14 72C-5 49 14 21 38 25C50-2 92 3 98 31C138 27 144 75 119 85C120 113 82 123 66 106C41 129 3 105 14 72Z"
-        face = "M41 56q6 8 13 0m24 0q7 8 13 0M58 78q9 7 18-1"
-    else:
-        shape = "M66 4L79 24L103 9L101 35L132 32L115 56L137 71L109 78L117 106L88 96L79 121L60 102L36 117L34 91L6 95L20 72L1 55L28 47L16 21L47 29Z"
-        face = "M43 58l6-6 6 6M78 56l6-6 6 6M53 73q16 24 31-2"
-    return f"""<svg class="expression" viewBox="0 0 140 126" aria-hidden="true">
-      <path d="{shape}" fill="currentColor"/>
-      <path d="{face}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>"""
 
 
 def sample_reply(answer):
@@ -489,26 +483,31 @@ def sample_reply(answer):
 
 def work_visual(project):
     key = project["id"]
-    image = evidence(project, base="", preview=True)
-    views = [f'<div class="work-visual work-visual-{key}">{image}</div>']
     if key == "education":
-        labels = ["웹사이트·CMS", "기존 조회", "통합 조회"]
+        labels = ["운영자 CMS", "웹사이트", "기존 조회", "통합 조회"]
+        views = [
+            f'<div class="work-visual work-visual-education">{screen}<span>{label} · 재구성</span></div>'
+            for label, screen in zip(labels, education_screens(preview=True))
+        ]
         views.extend([query_sketch(False), query_sketch(True)])
         legend = "교육기관 화면과 방문 통계 조회 방식"
-    elif key == "character":
+    else:
+        image = evidence(project, base="", preview=True)
+        views = [f'<div class="work-visual work-visual-{key}">{image}</div>']
+    if key == "character":
         example = project["example"]
         scene = example["scenes"][0]
         labels = ["시작 화면", *example["personas"]]
         views.extend(
-            f'<div class="quote-sketch"><span>가상 대화 예시</span><p>{escape(scene["question"])}</p>'
+            f'<div class="quote-sketch"><span>{escape(example["note"])}</span><p>{escape(scene["question"])}</p>'
             f'<blockquote>{sample_reply(answer)}</blockquote></div>'
             for answer in scene["answers"]
         )
         legend = "공식 시작 화면과 가상 캐릭터별 답변 예시"
-    else:
+    elif key == "autolabel":
         labels = ["검수 화면", "결함 후보 확대"]
         crop = img("", "autolabel-pcb.webp", "PCB 결함 후보와 승인 및 거절 표시", 1266, 1058)
-        views.append(f'<div class="work-visual work-crop">{crop}</div>')
+        views.append(f'<div class="work-visual work-crop" data-screen="결함 후보">{crop}</div>')
         legend = "AutoLabel 검수 화면과 PCB 상세"
     panels = "".join(
         f'<div class="demo-panel" data-selection="{i}"{" hidden" if i else ""}>{view}</div>'
@@ -523,13 +522,15 @@ def work_visual(project):
 def project_card(project):
     key = project["id"]
     position = project.get("listing_position", project.get("position", project["type"]))
+    conditions = ""
     work = project["listing_role"]
     if "highlight" in project:
         work += " " + project["highlight"][1]
     if key == "education":
         initial, optimized, cached = (ms for _, ms in project["benchmark"])
-        result = f"홈 응답 {initial}ms → {optimized}ms"
-        context = f"쿼리 2개 개선 전후 30회 중앙값(로컬 45만 건) · 5분 캐시 적중 시 {cached}ms"
+        result = f"홈 응답 시간 {initial}ms → {optimized}ms"
+        context = f"두 집계 쿼리 개선 전후 비교 · 캐시 적중 시 {cached}ms"
+        conditions = '<span class="work-conditions">로컬 방문 기록 45만 건 · 5회 예열 후 30회 중앙값</span>'
     else:
         result, context = project["listing_proof"]
     shortcut = ""
@@ -546,7 +547,7 @@ def project_card(project):
         {work_visual(project)}
         <div class="work-body">
           <p>{escape(work)}</p>
-          <p class="work-proof"><strong>{escape(result)}</strong>{escape(context)}</p>
+          <p class="work-proof"><strong>{escape(result)}</strong>{escape(context)}{conditions}</p>
         </div>
         <div class="work-action">
           <a class="work-open" href="cases/{key}/" aria-labelledby="{key}-work-title {key}-open">
@@ -577,19 +578,14 @@ def archive():
     entries = []
     for project in OTHER_PROJECTS:
         key = project["id"]
-        result, context = project["listing_proof"]
         entries.append(f"""
           <li id="preview-{key}">
-            <details>
-              <summary><span>{escape(project["title"])}</span>
-                <span class="archive-meta">{escape(project["period"])}</span>
-              </summary>
-              <div class="archive-content">
-                <p><strong>{escape(project["type"])}</strong>{escape(project["listing_role"])}</p>
-                <p><strong>{escape(result)}</strong>{escape(context)}</p>
-              </div>
-            </details>
-            <a href="cases/{key}/" aria-label="{escape(project["title"])} 상세 보기">{ARROW}</a>
+            <a href="cases/{key}/">
+              <strong>{escape(project["title"])}</strong>
+              <span class="archive-meta">{escape(project["period"])}</span>
+              <span class="archive-description">{escape(project["listing_role"])}</span>
+              {ARROW}
+            </a>
           </li>""")
     return f"""
       <section class="folio-page folio-archive" aria-labelledby="other-projects-title">
@@ -602,7 +598,14 @@ def archive():
 def homepage():
     description = f"{ROLE} 유승원의 포트폴리오. 교육기관 웹사이트와 CMS, 에스파·라이즈 AI 캐릭터, 컴퓨터비전 프로젝트를 소개합니다."
     work = f'<div id="all-projects">{project_gallery()}{archive()}</div>'
-    return page(f"유승원 · {ROLE}", description, cover() + profile() + work)
+    viewer = """<dialog class="screen-viewer" aria-labelledby="screen-name">
+      <div>
+        <header><strong id="screen-name"></strong><button type="button" autofocus>닫기</button></header>
+        <img alt="">
+        <footer><button class="swap-screen" type="button"></button><a>원본 보기 ↗</a></footer>
+      </div>
+    </dialog>"""
+    return page(f"유승원 · {ROLE}", description, cover() + profile() + work + viewer)
 
 
 def page_redirect(destination, title, *, path="", base=""):
@@ -706,7 +709,7 @@ def character_design(project):
             <dl class="responses">
               <div><dt>수정 전</dt><dd>{escape(scene["before"])}</dd></div>
               <div><dt>수정 후 · {escape(personas[i])}</dt>
-                <dd>{expression(i)}{sample_reply(answer)}</dd></div>
+                <dd>{sample_reply(answer)}</dd></div>
             </dl>
             <dl class="dialogue-reason">
               <div><dt>질문 의도</dt><dd>{escape(scene["intent"])}</dd></div>
@@ -1003,7 +1006,8 @@ def review_example(review):
         </section>"""
 
 
-def diagnostic_chart(diagnosis):
+def diagnostic_chart(diagnosis, benchmark):
+    initial, optimized, _ = (ms for _, ms in benchmark)
     total = diagnosis["total"]
     bars = "".join(
         f'<li><span>{escape(label)}</span><i aria-hidden="true" style="--ratio:{ms / total:.2%}"></i><b>약 {ms}ms</b></li>'
@@ -1012,7 +1016,7 @@ def diagnostic_chart(diagnosis):
     return f"""<figure class="study edu-speed query-cost">
           <figcaption>초기 점검 · 홈 응답 {total}ms <span>로컬 테스트 · 90일간 방문 기록 45만 건</span></figcaption>
           <ul role="list">{bars}</ul>
-          <p>홈 응답 시간의 약 4분의 3을 차지한 기기별 집계부터 줄이고, 전체 순방문자 집계도 따로 살펴봤습니다.</p>
+          <p>초기 점검에서 약 4분의 3을 차지한 기기별 집계부터 살펴봤습니다. <a href="#verification">개선 전후 비교</a>는 같은 데이터로 5회씩 예열한 뒤 30회 측정했습니다. 이때 홈 응답 시간의 중앙값은 {initial}ms에서 {optimized}ms로 줄었습니다.</p>
         </figure>"""
 
 
@@ -1025,7 +1029,7 @@ def verification_checks(project):
         return f"""<dl class="voice-criteria">{rows}</dl>
           <div class="recheck"><h3>수정 후 재검사</h3><p>{escape(project["retest"])}</p></div>"""
     result_label = "확인 결과" if project["id"] == "education" else "확인 사항"
-    checks = "".join(
+    checks = [
         f"""<li>
           <h3>{escape(title)}</h3>
           <dl>
@@ -1034,8 +1038,21 @@ def verification_checks(project):
           </dl>
         </li>"""
         for title, method, observation in project["checks"]
-    )
-    return f'<ul class="spread-checks" role="list">{checks}</ul>'
+    ]
+
+    def checklist(items):
+        return f'<ul class="spread-checks" role="list">{"".join(items)}</ul>'
+
+    if project["id"] == "education":
+        return f"""{checklist(checks[:2])}
+          <div class="pr-check"><a href="#review">PR 검토와 회귀 테스트 {ARROW}</a>
+            <p>{escape(project["review"]["result"])}</p></div>
+          <details class="service-checks">
+            <summary>추가 검증 · 방문자 화면, 게시물 검색, 계정 제한</summary>
+            {checklist(checks[2:])}
+          </details>"""
+    return checklist(checks)
+
 
 
 def render_chapter(project, *, base):
@@ -1067,7 +1084,7 @@ def render_chapter(project, *, base):
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
           {section_heading("문제", project["challenge"], "problem-title")}
           <p class="case-prose">{escape(project["problem"])}</p>
-          {diagnostic_chart(project["diagnosis"]) if "diagnosis" in project else ""}
+          {diagnostic_chart(project["diagnosis"], project["benchmark"]) if "diagnosis" in project else ""}
           {evidence if figure_section == "problem" else ""}
         </section>
         <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
