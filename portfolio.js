@@ -76,16 +76,28 @@ if (queryDemo) {
   updateRange();
 }
 
-// The build renders every example from sample data. Only reveal controls when usable.
-for (const demo of document.querySelectorAll(".demo")) {
-  const choices = demo.querySelector(".choice");
+// State keys follow the order of the selected radio groups, e.g. scene 2, persona 1.
+for (const demo of document.querySelectorAll(".demo, .stack-group")) {
+  const inputs = demo.querySelectorAll('input[type="radio"]');
+  if (!demo.querySelector(":checked")) inputs[0].checked = true;
   const panels = demo.querySelectorAll(".demo-panel");
-  const select = () => {
-    const index = Number(choices.querySelector(":checked").value);
-    panels.forEach((panel, i) => { panel.hidden = i !== index; });
+  const table = demo.querySelector(".visit-table");
+  const update = () => {
+    const selected = Array.from(inputs).filter(input => input.checked);
+    const key = selected.map(input => input.value).join("-");
+    panels.forEach(panel => { panel.hidden = panel.dataset.selection !== key; });
+    if (table) {
+      const column = selected[0].closest("th").cellIndex;
+      for (const row of table.tBodies[0].rows) {
+        for (const cell of row.cells) cell.classList.toggle("current-period", cell.cellIndex === column);
+      }
+    }
   };
-  choices.addEventListener("change", select);
-  window.addEventListener("pageshow", select);
-  select();
-  choices.hidden = false;
+  demo.addEventListener("change", update);
+  window.addEventListener("pageshow", update);
+  update();
+  demo.querySelectorAll(".choice, .skill-uses, input[hidden]").forEach(el => { el.hidden = false; });
 }
+
+const skillHint = document.querySelector(".skill-hint");
+if (skillHint) skillHint.hidden = false;

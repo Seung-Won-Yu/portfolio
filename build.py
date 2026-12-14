@@ -275,8 +275,8 @@ def cover():
           <h1 id="cover-title" lang="en" aria-label="Portfolio">PORTF<span class="lens" aria-hidden="true"><span>O</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V16m10 10V6m10 20V11" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>{tech_icon("dialog")}</span>LIO</h1>
           <p><strong>유승원</strong> {ROLE}</p>
           <nav class="cover-paths" aria-label="실무 사례 바로가기">
-            <a href="cases/education/#implementation">CMS 쿼리 최적화 {ARROW}</a>
-            <a href="cases/character/#dialogue">캐릭터 대화 설계 {ARROW}</a>
+            <a href="cases/education/#implementation">CMS 통계 조회 4회 → 1회 {ARROW}</a>
+            <a href="cases/character/#implementation">캐릭터별 말투 설계 {ARROW}</a>
           </nav>
         </div>
         <a class="cover-scroll" href="#profile" aria-label="소개로 이동"><span aria-hidden="true">↓</span></a>
@@ -354,13 +354,38 @@ def skill_art(key):
     return f'<svg class="skill-art" aria-hidden="true" viewBox="0 0 138 90">{art}</svg>'
 
 
-def skill_marks(items):
-    marks = "".join(f'<li>{tech_icon(icon)}<span>{escape(name)}</span></li>' for icon, name in items)
+# The skill list remains readable without JavaScript.
+SKILL_CASES = {
+    "java": ("education/#review", "CMS에서 초안에 변경이 반영됐을 때만 기준 버전을 갱신하도록 고쳤습니다."),
+    "spring": ("education/#cache", "관리자 홈에만 5분 캐시를 적용하고 상세 통계는 요청마다 다시 집계했습니다."),
+    "mapper": ("education/#implementation", "기기별 순방문자 수를 기간마다 따로 조회하던 로직을 한 번의 조회로 묶었습니다."),
+    "postgresql": ("education/#query", "방문자별 마지막 방문일을 구해 7·14·30·90일 통계를 한 쿼리로 집계했습니다."),
+    "voice": ("character/#voice", "두 그룹의 캐릭터마다 동물 소리와 캐릭터 음색을 조합해 목소리를 만들었습니다."),
+    "dialog": ("character/#dialogue", "멤버의 성격이 드러나도록 상황별 반응과 문장 끝맺음을 예시 문답으로 정했습니다."),
+    "wave": ("character/#voice", "에스파 캐릭터는 여러 언어의 발음을 섞어 말뜻 없이 감정이 전해지도록 했습니다."),
+    "check": ("character/#verification", "예시 문답을 고친 뒤 문제가 있던 질문과 원래 잘 답하던 질문을 함께 다시 확인했습니다."),
+    "python": ("autolabel/#implementation", "AutoLabel에서 모델의 원본 예측과 사람이 수정한 라벨을 분리해 저장했습니다."),
+    "detect": ("autolabel/#implementation", "승인한 라벨로 YOLO11을 다시 학습하고 같은 검증 사진에서 이전 모델과 비교했습니다."),
+    "segment": ("autolabel/#implementation", "AutoLabel에서 필요할 때 SAM 3를 함께 실행해 두 모델의 예측이 다른 후보부터 검수하도록 했습니다."),
+    "fastapi": ("autolabel/#implementation", "Mac에서 실행하는 라벨 검수 화면과 로컬 파일·SQLite 저장소를 API로 연결했습니다."),
+    "react": ("handoff/#implementation", "협업 도구에서 업무를 넘길 때 합의한 조건과 현재 조건을 나란히 비교하는 화면을 만들었습니다."),
+    "typescript": ("handoff/#implementation", "협업 도구에서 인계 후 완료 조건이 달라진 티켓만 검토 목록에 표시했습니다."),
+    "githubactions": ("blog/#implementation", "블로그 글감 수집과 초안 작성 과정을 자동화하고 당일 수집 결과가 없으면 이전 후보를 제외했습니다."),
+    "playwright": ("blog/#verification", "블로그 초안이 PC와 모바일 브라우저에서 어떻게 보이는지 발행 전에 점검했습니다."),
+}
+
+
+def skill_marks(key, items):
+    marks = "".join(
+        f'<li><label><input type="radio" name="skill-{key}" value="{icon}" hidden>'
+        f'{tech_icon(icon)}<span>{escape(name)}</span></label></li>'
+        for icon, name in items
+    )
     return f'<ul class="stack-list" role="list">{marks}</ul>'
 
 
-def skill_groups(*groups):
-    parts = "".join(f'<div><span>{escape(label)}</span>{skill_marks(items)}</div>' for label, items in groups)
+def skill_groups(key, *groups):
+    parts = "".join(f'<div><span>{escape(label)}</span>{skill_marks(key, items)}</div>' for label, items in groups)
     return f'<div class="skill-groups">{parts}</div>'
 
 
@@ -385,21 +410,29 @@ def skills_section():
         links = "".join(f'<a href="cases/{case}/{target}">{name} {ARROW}</a>' for name, case in examples)
         if key == "voice":
             methods = (("dialog", "말투 설계"), ("wave", "발음 조합"), ("check", "응답 검수"))
-            tool_list = skill_groups(("합성 도구", tools), ("직접 설계하고 검수한 부분", methods))
+            tool_list = skill_groups(key, ("합성 도구", tools), ("직접 설계하고 검수한 부분", methods))
+            tools += methods
         elif key == "backend":
-            tool_list = skill_groups(("서버 구현", tools[:2]), ("데이터 조회·집계", tools[2:]))
+            tool_list = skill_groups(key, ("서버 구현", tools[:2]), ("데이터 조회·집계", tools[2:]))
         else:
-            tool_list = skill_marks(tools)
+            tool_list = skill_marks(key, tools)
+        descriptions = "".join(
+            f'<div class="demo-panel" data-selection="{icon}" hidden>'
+            f'<a href="cases/{SKILL_CASES[icon][0]}"><span><strong>{escape(name)}</strong> '
+            f'{escape(SKILL_CASES[icon][1])}</span>{ARROW}</a></div>' for icon, name in tools
+        )
         skills.append(f"""<section class="stack-group stack-{key}">
           <header>{skill_art(key)}<span lang="en" aria-hidden="true">{escape(area)}</span><h4>{label}</h4></header>
           <p>{task}</p>
-          {tool_list}
+          <div class="skill-picker" role="radiogroup" aria-label="{label} 적용 사례">{tool_list}</div>
+          <div class="skill-uses" aria-live="polite" aria-atomic="true" hidden>{descriptions}</div>
           <div class="stack-examples">{links}</div>
         </section>""")
     return f"""
         <section class="folio-stack" id="skills" aria-labelledby="skills-title">
           <div class="folio-page">
             <h2 id="skills-title">기술 스택</h2>
+            <p class="skill-hint" hidden>아이콘을 눌러 기술별 적용 사례를 살펴보세요.</p>
             <h3 class="stack-label">실무에서 사용한 기술과 설계 경험</h3>
             <div class="stack-columns stack-primary">{"".join(skills[:2])}</div>
             <h3 class="stack-label">개인·팀 프로젝트에서 사용한 기술</h3>
@@ -624,17 +657,24 @@ def switcher(name, legend, options, selected=0):
 def character_design(project):
     example = project["example"]
     personas = example["personas"]
+    scenes = example["scenes"]
     replies = []
-    for i, persona in enumerate(personas):
-        intro, action, body, ending = map(escape, persona["reply"])
-        replies.append(f"""
-          <div class="demo-panel"{" hidden" if i else ""}>
+    for scene_index, scene in enumerate(scenes):
+        assert len(scene["answers"]) == len(personas)
+        for i, answer in enumerate(scene["answers"]):
+            intro, action, body, ending = map(escape, answer["reply"])
+            replies.append(f"""
+          <div class="demo-panel" data-selection="{scene_index}-{i}"{" hidden" if scene_index or i else ""}>
+            <p class="dialogue-question">{tech_icon("dialog")}{escape(scene["question"])}</p>
             <dl class="responses">
-              <div><dt>수정 전</dt><dd>{escape(example["before"])}</dd></div>
-              <div><dt>수정 후 · {escape(persona["name"])}</dt>
+              <div><dt>수정 전</dt><dd>{escape(scene["before"])}</dd></div>
+              <div><dt>수정 후 · {escape(personas[i])}</dt>
                 <dd>{intro}<mark>{action}</mark>{body}<mark>{ending}</mark></dd></div>
             </dl>
-            <div class="dialogue-reason"><h3>이렇게 바꾼 이유</h3><p>{escape(persona["reason"])}</p></div>
+            <dl class="dialogue-reason">
+              <div><dt>질문 의도</dt><dd>{escape(scene["intent"])}</dd></div>
+              <div><dt>말투 조정</dt><dd>{escape(answer["reason"])}</dd></div>
+            </dl>
           </div>""")
     stages = "".join(
         f'<li><span class="stage-icon" aria-hidden="true">{tech_icon(icon)}</span>'
@@ -643,12 +683,15 @@ def character_design(project):
     )
     return f"""
         <figure class="dialogue demo" id="dialogue">
-          <figcaption>같은 질문, 다른 반응 <span>{escape(example["note"])}</span></figcaption>
-          <p class="dialogue-question">{tech_icon("dialog")}{escape(example["question"])}</p>
-          {switcher("persona", "캐릭터 선택", [item["name"] for item in personas])}
+          <figcaption>상황이 바뀌어도 남는 말투 <span>{escape(example["note"])}</span></figcaption>
+          <p class="dialogue-intro">말투가 흔들리지 않도록 한쪽은 함께할 행동을 제안하고, 다른 쪽은 부담을 덜어 주는 말로 끝맺게 했습니다.</p>
+          <div class="dialogue-controls">
+            {switcher("scene", "상황 선택", [scene["label"] for scene in scenes])}
+            {switcher("persona", "캐릭터 선택", personas)}
+          </div>
           <div aria-live="polite" aria-atomic="true">{"".join(replies)}</div>
         </figure>
-        <h3 class="voice-title">캐릭터의 목소리 만들기</h3>
+        <h3 class="voice-title" id="voice">캐릭터의 목소리 만들기</h3>
         <ul class="voice-design" role="list">{stages}</ul>"""
 
 
@@ -657,12 +700,14 @@ def visit_demo():
     visits = {"PC": {"A": [0, 3], "B": [7], "C": [30]},
               "모바일": {"A": [6], "D": [14], "E": [45]}}
     windows = (7, 14, 30, 90)
+    totals = {device: [] for device in visits}
     panels = []
-    for days in windows:
+    for index, days in enumerate(windows):
         groups = []
         for device, people in visits.items():
             last_visit = {key: min(ages) for key, ages in people.items()}
             count = sum(age < days for age in last_visit.values())
+            totals[device].append(count)
             chips = "".join(
                 f'<li class="{"included" if age < days else "excluded"}">'
                 f'<b>{person}</b> {f"{age}일 전" if age else "오늘"}'
@@ -670,13 +715,26 @@ def visit_demo():
                 for person, age in last_visit.items()
             )
             groups.append(f'<div><h4>{device} <strong>{count}명</strong></h4><ul role="list">{chips}</ul></div>')
-        panels.append(f"""<div class="demo-panel"{" hidden" if days != 14 else ""}>
+        panels.append(f"""<div class="demo-panel" data-selection="{index}"{" hidden" if days != 14 else ""}>
           <p>최근 {days}일 · 오늘부터 {days - 1}일 전까지 포함</p>
           <div class="visit-groups">{"".join(groups)}</div></div>""")
+    headings = "".join(
+        f'<th scope="col"><label><input id="period-{days}" aria-label="{days}일" type="radio" name="period" value="{index}"'
+        f'{" checked" if days == 14 else ""} hidden><span>{days}일</span></label></th>'
+        for index, days in enumerate(windows)
+    )
+    rows = "".join(
+        f'<tr><th scope="row">{device}</th>' + "".join(f'<td><label for="period-{d}">{n}명</label></td>' for d, n in zip(windows, counts)) + '</tr>'
+        for device, counts in totals.items()
+    )
     return f"""
         <figure class="study demo visit-demo" id="query">
-          <figcaption>마지막 방문일로 집계하기 <span>가상 데이터 · 기기별 순방문자</span></figcaption>
-          {switcher("period", "조회 기간", [f"{n}일" for n in windows], 1)}
+          <figcaption>한 번의 조회로 얻은 네 기간의 결과 <span>가상 데이터 · 기기별 순방문자</span></figcaption>
+          <table class="visit-table">
+            <caption class="sr-only">조회 기간별 순방문자 수와 집계 대상 선택</caption>
+            <thead><tr><th scope="col">기기</th>{headings}</tr></thead>
+            <tbody>{rows}</tbody>
+          </table>
           <div aria-live="polite" aria-atomic="true">{"".join(panels)}</div>
           <p>A는 PC로 3일 전과 오늘 두 번 방문했지만 한 명으로 셉니다. 6일 전 모바일 방문은 별도로 셉니다.</p>
           <details class="case-zoom"><summary>통합 쿼리 보기 · 설명용 SQL</summary>
@@ -713,16 +771,16 @@ GROUP BY device;</code></pre>
 def conflict_demo():
     return f"""
         <figure class="study demo conflict-demo" id="conflict">
-          <figcaption>초안에 새 항목을 넣을 수 없다면? <span>게시 과정 재구성</span></figcaption>
+          <figcaption>게시본에만 새 항목이 추가된 경우 <span>버전 비교 예시</span></figcaption>
           {switcher("publish", "게시 로직", ["수정 전", "수정 후"], 1)}
           <div aria-live="polite" aria-atomic="true">
-            <div class="demo-panel" hidden>
-              <ol role="list"><li>게시본 <b>새 항목 추가</b></li><li>초안 <b>기준만 최신으로 갱신</b></li><li>일반 게시 <b>새 항목 유실</b></li></ol>
-              <p>초안의 기준이 최신 게시본과 같아져 충돌을 감지하지 못했습니다.</p>
+            <div class="demo-panel" data-selection="0" hidden>
+              <ol role="list"><li>게시본 <b>v2 · 새 항목 추가</b></li><li>초안 기준 <b>v2 · 내용은 미반영</b></li><li>일반 게시 <b>새 항목 유실</b></li></ol>
+              <p>초안에서 해당 영역을 지워 새 항목을 넣지 못했는데도 기준만 v2로 바뀌었습니다. 두 버전이 같아 덮어쓰기를 막지 못했습니다.</p>
             </div>
-            <div class="demo-panel">
-              <ol role="list"><li>게시본 <b>새 항목 추가</b></li><li>초안 <b>이전 기준 유지</b></li><li>일반 게시 <b>충돌 감지 · 게시 중단</b></li></ol>
-              <p>초안에 변경이 적용되지 않으면 기준을 그대로 둡니다. 게시할 때 최신 게시본과의 차이를 감지할 수 있습니다.</p>
+            <div class="demo-panel" data-selection="1">
+              <ol role="list"><li>게시본 <b>v2 · 새 항목 추가</b></li><li>초안 기준 <b>v1 · 이전 기준 유지</b></li><li>일반 게시 <b>충돌 감지 · 게시 중단</b></li></ol>
+              <p>초안에서 해당 영역을 지워 새 항목을 넣지 못하면 기준을 v1로 유지합니다. 게시본 v2와 다르므로 게시를 멈추고 새 항목을 보호합니다.</p>
             </div>
           </div>
         </figure>"""
@@ -895,9 +953,9 @@ def review_example(review):
             <h3 id="review-title">{escape(review["title"])}</h3>
           </header>
           <p class="case-prose">{escape(review["intro"])}</p>
+          <p class="review-result"><b>회귀 테스트</b> {escape(review["result"])}</p>
           {conflict_demo()}
           <div class="review-issues">{items}</div>
-          <p class="review-result"><b>회귀 테스트</b> {escape(review["result"])}</p>
           <p class="case-prose">{escape(review["team"])}</p>
         </section>"""
 
@@ -909,7 +967,8 @@ def render_chapter(project, *, base):
         for title, body in project["steps"]
     )
     if implementation:
-        implementation = f'<ol class="spread-steps" role="list">{implementation}</ol>'
+        anchor = ' id="cache"' if project["id"] == "education" else ""
+        implementation = f'<ol class="spread-steps" role="list"{anchor}>{implementation}</ol>'
     result_label = "확인 결과" if project["id"] == "education" else "확인 사항"
     checks = "".join(
         f"""<li>

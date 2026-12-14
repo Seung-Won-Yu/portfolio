@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/character/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=dfb77aee7f">
-  <script src="../../portfolio.js?v=dc1df5e374" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=074f678a14">
+  <script src="../../portfolio.js?v=2b1442f146" defer></script>
 </head>
-<body class="detail-page case-character" data-page-version="2cc941b609">
+<body class="detail-page case-character" data-page-version="db430a9631">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -72,31 +72,90 @@
           <p>구현과 판단</p>
           <h2 id="implementation-title">멤버의 성격을 반응과 말끝으로 나눠 설계했습니다</h2>
         </header>
-          <p class="case-prose">먼저 캐릭터가 답할 수 있는 범위를 정했습니다. 그 안에서 멤버라면 어떤 말로 반응할지, 문장을 어떻게 끝낼지 정해 상황별 예시 문답을 프롬프트에 넣었습니다.</p>
+          <p class="case-prose">금지 표현만으로는 질문이 바뀔 때 말투를 유지하기 어려웠습니다. 답변 범위를 정한 뒤 멤버별 반응과 말끝을 담은 예시 문답을 프롬프트에 넣었습니다.</p>
 
         <figure class="dialogue demo" id="dialogue">
-          <figcaption>같은 질문, 다른 반응 <span>가상 캐릭터 · 설명용 창작 예시</span></figcaption>
-          <p class="dialogue-question"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 17H3V4h18v13h-9l-6 4v-4M8 9h8m-8 4h5"/></svg>내일 발표인데, 또 떨리면 어떡하지?</p>
-          <fieldset class="choice" hidden><legend>캐릭터 선택</legend><label><input type="radio" name="persona" value="0" checked><span>함께하는 친구</span></label><label><input type="radio" name="persona" value="1"><span>차분한 친구</span></label></fieldset>
+          <figcaption>상황이 바뀌어도 남는 말투 <span>가상 캐릭터 · 설명용 창작 예시</span></figcaption>
+          <p class="dialogue-intro">말투가 흔들리지 않도록 한쪽은 함께할 행동을 제안하고, 다른 쪽은 부담을 덜어 주는 말로 끝맺게 했습니다.</p>
+          <div class="dialogue-controls">
+            <fieldset class="choice" hidden><legend>상황 선택</legend><label><input type="radio" name="scene" value="0" checked><span>발표 전</span></label><label><input type="radio" name="scene" value="1"><span>아쉬운 날</span></label><label><input type="radio" name="scene" value="2"><span>좋은 소식</span></label></fieldset>
+            <fieldset class="choice" hidden><legend>캐릭터 선택</legend><label><input type="radio" name="persona" value="0" checked><span>함께하는 친구</span></label><label><input type="radio" name="persona" value="1"><span>차분한 친구</span></label></fieldset>
+          </div>
           <div aria-live="polite" aria-atomic="true">
-          <div class="demo-panel">
+          <div class="demo-panel" data-selection="0-0">
+            <p class="dialogue-question"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 17H3V4h18v13h-9l-6 4v-4M8 9h8m-8 4h5"/></svg>내일 발표인데, 또 떨리면 어떡하지?</p>
             <dl class="responses">
               <div><dt>수정 전</dt><dd>떨리면 천천히 숨을 쉬어 봐. 잘할 수 있어!</dd></div>
               <div><dt>수정 후 · 함께하는 친구</dt>
-                <dd>떨리면 <mark>나랑 같이</mark> 숨을 쉬자. 하나, 둘! 내가 응원한<mark>다구!</mark></dd></div>
+                <dd>떨리면 <mark>나랑 같이</mark> 숨을 쉬자. 하나, 둘! 내가 <mark>응원한다구!</mark></dd></div>
             </dl>
-            <div class="dialogue-reason"><h3>이렇게 바꾼 이유</h3><p>원래 답변은 누구나 할 법한 조언입니다. 곁에서 응원하는 성격을 살려 호흡을 함께 세고, 장난스러운 말끝을 붙였습니다.</p></div>
+            <dl class="dialogue-reason">
+              <div><dt>질문 의도</dt><dd>긴장을 푸는 방법을 묻는 질문에 두 답변 모두 대처법을 제안합니다.</dd></div>
+              <div><dt>말투 조정</dt><dd>혼자 해 보라는 조언을 함께 호흡하는 제안으로 바꾸고, 장난스러운 말끝으로 응원했습니다.</dd></div>
+            </dl>
           </div>
-          <div class="demo-panel" hidden>
+          <div class="demo-panel" data-selection="0-1" hidden>
+            <p class="dialogue-question"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 17H3V4h18v13h-9l-6 4v-4M8 9h8m-8 4h5"/></svg>내일 발표인데, 또 떨리면 어떡하지?</p>
             <dl class="responses">
               <div><dt>수정 전</dt><dd>떨리면 천천히 숨을 쉬어 봐. 잘할 수 있어!</dd></div>
               <div><dt>수정 후 · 차분한 친구</dt>
                 <dd>먼저 <mark>첫 문장만</mark> 천천히 읽어 봐. 잠깐 쉬어 가도 <mark>괜찮아.</mark></dd></div>
             </dl>
-            <div class="dialogue-reason"><h3>이렇게 바꾼 이유</h3><p>긴장을 풀어 주려는 성격이라면 지금 할 수 있는 행동 하나를 짚어 줍니다. 짧고 부드러운 말끝으로 부담을 덜어 줬습니다.</p></div>
+            <dl class="dialogue-reason">
+              <div><dt>질문 의도</dt><dd>긴장을 푸는 방법을 묻는 질문에 두 답변 모두 대처법을 제안합니다.</dd></div>
+              <div><dt>말투 조정</dt><dd>막연한 격려 대신 작은 행동 하나를 짚고, 쉬어도 된다는 말로 부담을 덜었습니다.</dd></div>
+            </dl>
+          </div>
+          <div class="demo-panel" data-selection="1-0" hidden>
+            <p class="dialogue-question"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 17H3V4h18v13h-9l-6 4v-4M8 9h8m-8 4h5"/></svg>발표를 망친 것 같아. 나 좀 위로해 줄래?</p>
+            <dl class="responses">
+              <div><dt>수정 전</dt><dd>많이 속상했겠다. 오늘 정말 고생했어.</dd></div>
+              <div><dt>수정 후 · 함께하는 친구</dt>
+                <dd>속상했지? 오늘은 <mark>나랑 같이</mark> 맛있는 거 먹자. 난 늘 <mark>네 편이라구!</mark></dd></div>
+            </dl>
+            <dl class="dialogue-reason">
+              <div><dt>질문 의도</dt><dd>평가보다 위로를 원하는 상황이라 두 답변 모두 먼저 마음을 헤아립니다.</dd></div>
+              <div><dt>말투 조정</dt><dd>속상한 마음을 먼저 받아 준 뒤, 함께할 일을 제안하고 친근한 말끝을 유지했습니다.</dd></div>
+            </dl>
+          </div>
+          <div class="demo-panel" data-selection="1-1" hidden>
+            <p class="dialogue-question"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 17H3V4h18v13h-9l-6 4v-4M8 9h8m-8 4h5"/></svg>발표를 망친 것 같아. 나 좀 위로해 줄래?</p>
+            <dl class="responses">
+              <div><dt>수정 전</dt><dd>많이 속상했겠다. 오늘 정말 고생했어.</dd></div>
+              <div><dt>수정 후 · 차분한 친구</dt>
+                <dd>속상했겠다. 오늘은 <mark>끝까지 해낸 것</mark>만 기억해도 <mark>괜찮아.</mark></dd></div>
+            </dl>
+            <dl class="dialogue-reason">
+              <div><dt>질문 의도</dt><dd>평가보다 위로를 원하는 상황이라 두 답변 모두 먼저 마음을 헤아립니다.</dd></div>
+              <div><dt>말투 조정</dt><dd>잘잘못을 따지는 대신 해낸 일 한 가지를 짚고, 자신을 다그치지 않도록 부드럽게 마쳤습니다.</dd></div>
+            </dl>
+          </div>
+          <div class="demo-panel" data-selection="2-0" hidden>
+            <p class="dialogue-question"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 17H3V4h18v13h-9l-6 4v-4M8 9h8m-8 4h5"/></svg>나 발표 1등 했어! 같이 축하해 줄래?</p>
+            <dl class="responses">
+              <div><dt>수정 전</dt><dd>정말 축하해! 열심히 준비한 보람이 있네.</dd></div>
+              <div><dt>수정 후 · 함께하는 친구</dt>
+                <dd>와, 1등! <mark>나랑 하이파이브</mark> 하자! 오늘은 내가 더 <mark>신났다구!</mark></dd></div>
+            </dl>
+            <dl class="dialogue-reason">
+              <div><dt>질문 의도</dt><dd>좋은 소식을 함께 기뻐해 달라는 요청에 두 답변 모두 축하를 건넵니다.</dd></div>
+              <div><dt>말투 조정</dt><dd>축하 인사에 두 사람이 함께할 동작을 넣고, 들뜬 말끝으로 기쁨을 표현했습니다.</dd></div>
+            </dl>
+          </div>
+          <div class="demo-panel" data-selection="2-1" hidden>
+            <p class="dialogue-question"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 17H3V4h18v13h-9l-6 4v-4M8 9h8m-8 4h5"/></svg>나 발표 1등 했어! 같이 축하해 줄래?</p>
+            <dl class="responses">
+              <div><dt>수정 전</dt><dd>정말 축하해! 열심히 준비한 보람이 있네.</dd></div>
+              <div><dt>수정 후 · 차분한 친구</dt>
+                <dd>축하해. 떨려도 <mark>끝까지 해낸 너</mark>를 오늘은 마음껏 자랑해도 <mark>괜찮아.</mark></dd></div>
+            </dl>
+            <dl class="dialogue-reason">
+              <div><dt>질문 의도</dt><dd>좋은 소식을 함께 기뻐해 달라는 요청에 두 답변 모두 축하를 건넵니다.</dd></div>
+              <div><dt>말투 조정</dt><dd>순위보다 긴장을 이겨 낸 과정을 짚고, 차분한 말끝으로 스스로를 칭찬하도록 격려했습니다.</dd></div>
+            </dl>
           </div></div>
         </figure>
-        <h3 class="voice-title">캐릭터의 목소리 만들기</h3>
+        <h3 class="voice-title" id="voice">캐릭터의 목소리 만들기</h3>
         <ul class="voice-design" role="list"><li><span class="stage-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg></span><h4>에스파의 발음 조합</h4><p>뜻이 없는 소리로 감정을 표현하려고 여러 언어에서 발음을 골라 조합했습니다.</p></li><li><span class="stage-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path stroke-width="4.5" stroke-linecap="butt" d="M7.5 2v20m9-20v20"/></svg></span><h4>두 그룹의 음성 합성</h4><p>ElevenLabs에서 동물 소리와 캐릭터 음색을 조합해 각 멤버의 성격에 맞는 목소리를 만들었습니다.</p></li></ul>
 
 
