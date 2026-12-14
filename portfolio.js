@@ -104,7 +104,7 @@ const previewVoice = document.querySelector('#preview-character .work-study');
 if (previewVoice) {
   const link = document.querySelector('#preview-character .work-shortcut');
   const syncExample = () => {
-    link.hash = previewVoice.querySelector("input:checked").value === "1" ? "dialogue-calm" : "dialogue";
+    link.hash = previewVoice.querySelector("input:checked").value === "2" ? "dialogue-calm" : "dialogue";
   };
   previewVoice.addEventListener("change", syncExample);
   window.addEventListener("pageshow", syncExample);
@@ -117,7 +117,7 @@ if (dialogue && location.hash === "#dialogue-calm") {
 }
 
 // Align one hairline with the selected label, including after font swaps and rotation.
-for (const rail of document.querySelectorAll(".skill-picker, .choice-options")) {
+for (const rail of document.querySelectorAll(".choice-options")) {
   const align = () => {
     const text = rail.querySelector("input:checked")?.closest("label").querySelector("span");
     if (!text) return;
