@@ -75,3 +75,17 @@ if (queryDemo) {
   window.addEventListener("pageshow", updateRange);
   updateRange();
 }
+
+// The build renders every example from sample data. Only reveal controls when usable.
+for (const demo of document.querySelectorAll(".demo")) {
+  const choices = demo.querySelector(".choice");
+  const panels = demo.querySelectorAll(".demo-panel");
+  const select = () => {
+    const index = Number(choices.querySelector(":checked").value);
+    panels.forEach((panel, i) => { panel.hidden = i !== index; });
+  };
+  choices.addEventListener("change", select);
+  window.addEventListener("pageshow", select);
+  select();
+  choices.hidden = false;
+}

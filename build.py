@@ -272,8 +272,12 @@ def cover():
     return f"""
       <section class="folio-page folio-cover" id="cover" aria-labelledby="cover-title">
         <div class="cover-lockup">
-          <h1 id="cover-title" lang="en" aria-label="Portfolio">PORTF<span class="lens">O</span>LIO</h1>
+          <h1 id="cover-title" lang="en" aria-label="Portfolio">PORTF<span class="lens" aria-hidden="true"><span>O</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V16m10 10V6m10 20V11" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>{tech_icon("dialog")}</span>LIO</h1>
           <p><strong>유승원</strong> {ROLE}</p>
+          <nav class="cover-paths" aria-label="실무 사례 바로가기">
+            <a href="cases/education/#implementation">CMS 쿼리 최적화 {ARROW}</a>
+            <a href="cases/character/#dialogue">캐릭터 대화 설계 {ARROW}</a>
+          </nav>
         </div>
         <a class="cover-scroll" href="#profile" aria-label="소개로 이동"><span aria-hidden="true">↓</span></a>
       </section>
@@ -362,16 +366,16 @@ def skill_groups(*groups):
 
 def skills_section():
     technologies = (
-        ("backend", "Backend", "웹 백엔드", "기기별 방문 통계를 한 쿼리로 집계하고, 관리자 홈에만 캐시를 적용했습니다.",
+        ("backend", "Backend", "웹 백엔드", "방문 통계 집계와 게시물 충돌 처리",
          (("java", "Java"), ("spring", "Spring"), ("mapper", "MyBatis"), ("postgresql", "PostgreSQL")),
          (("교육기관 웹사이트·CMS", "education"),)),
-        ("voice", "Conversational AI", "AI 대화·음성", "캐릭터별 말끝을 예시 문답으로 정하고, 발음과 음색을 조합해 목소리를 만들었습니다.",
+        ("voice", "Conversational AI", "AI 대화·음성", "멤버별 프롬프트 설계와 음성 합성",
          (("voice", "ElevenLabs"),),
          (("에스파·라이즈", "character"),)),
-        ("vision", "Computer Vision", "컴퓨터비전", "Python·FastAPI로 라벨 검수와 YOLO11 재학습을 연결하고, 작업자 자세가 유지된 시간으로 낙상을 판별했습니다.",
+        ("vision", "Computer Vision", "컴퓨터비전", "이미지 라벨 검수와 모델 재학습, 작업자 낙상 탐지",
          (("python", "Python"), ("detect", "YOLO11"), ("segment", "SAM 3"), ("fastapi", "FastAPI")),
          (("AutoLabel", "autolabel"), ("AIVIS", "aivis"))),
-        ("tools", "UI & Automation", "웹 UI·자동화", "React로 인계 전후의 요구사항을 비교하는 화면을 만들고, Playwright로 블로그의 PC·모바일 화면을 검사했습니다.",
+        ("tools", "UI & Automation", "웹 UI·자동화", "인계 전후 요구사항 비교와 블로그 화면 점검 자동화",
          (("react", "React"), ("typescript", "TypeScript"), ("githubactions", "GitHub Actions"), ("playwright", "Playwright")),
          (("협업 도구", "handoff"), ("블로그 자동화", "blog"))),
     )
@@ -492,6 +496,7 @@ def project_gallery():
       <section class="folio-page project-gallery" id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">실무 프로젝트 <span>이스트소프트</span></h2>
         <ul class="work-list" id="featured-title">{work}</ul>
+        <a class="personal-jump" href="#personal">개인 프로젝트도 보기 <strong>AutoLabel</strong> <span aria-hidden="true">↓</span></a>
       </section>
       {experience()}
       {skills_section()}
@@ -573,9 +578,9 @@ def chapter_opener(project, *, base):
     )
     jumps = [("해결 과정", "problem")]
     if project.get("review"):
-        jumps.append(("PR 검토", "review"))
+        jumps = [("집계 쿼리", "implementation"), ("충돌 해결", "review")]
     elif project_id == "character":
-        jumps = [("설계 과정", "implementation"), ("답변 비교", "dialogue")]
+        jumps = [("설계 과정", "implementation"), ("대화 예시", "dialogue")]
     jumps.append(("검증 근거", "verification"))
     jump_links = "".join(
         f'<a class="chapter-proof-link" href="#{target}">{label} <span aria-hidden="true">↓</span></a>'
@@ -607,34 +612,120 @@ def chapter_opener(project, *, base):
     """
 
 
+def switcher(name, legend, options, selected=0):
+    controls = "".join(
+        f'<label><input type="radio" name="{name}" value="{index}"{" checked" if index == selected else ""}>'
+        f'<span>{escape(label)}</span></label>'
+        for index, label in enumerate(options)
+    )
+    return f'<fieldset class="choice" hidden><legend>{escape(legend)}</legend>{controls}</fieldset>'
+
+
 def character_design(project):
     example = project["example"]
-    ending = example["ending"]
-    if not ending or not example["after"].endswith(ending):
-        raise ValueError("Revised response must use the character's ending")
-    start, invitation, rest = example["after"].removesuffix(ending).partition(example["invitation"])
-    if not invitation:
-        raise ValueError("Revised response must include the example invitation")
+    personas = example["personas"]
+    replies = []
+    for i, persona in enumerate(personas):
+        intro, action, body, ending = map(escape, persona["reply"])
+        replies.append(f"""
+          <div class="demo-panel"{" hidden" if i else ""}>
+            <dl class="responses">
+              <div><dt>수정 전</dt><dd>{escape(example["before"])}</dd></div>
+              <div><dt>수정 후 · {escape(persona["name"])}</dt>
+                <dd>{intro}<mark>{action}</mark>{body}<mark>{ending}</mark></dd></div>
+            </dl>
+            <div class="dialogue-reason"><h3>이렇게 바꾼 이유</h3><p>{escape(persona["reason"])}</p></div>
+          </div>""")
     stages = "".join(
         f'<li><span class="stage-icon" aria-hidden="true">{tech_icon(icon)}</span>'
         f'<h4>{escape(title)}</h4><p>{escape(description)}</p></li>'
         for icon, (title, description) in zip(("wave", "voice"), project["voice_steps"])
     )
     return f"""
-        <figure class="dialogue" id="dialogue">
-          <figcaption>같은 질문에 대한 답변 비교 <span>{escape(example["note"])}</span></figcaption>
+        <figure class="dialogue demo" id="dialogue">
+          <figcaption>같은 질문, 다른 반응 <span>{escape(example["note"])}</span></figcaption>
           <p class="dialogue-question">{tech_icon("dialog")}{escape(example["question"])}</p>
-          <dl class="responses">
-            <div><dt>수정 전</dt><dd>{escape(example["before"])}</dd></div>
-            <div><dt>수정 후</dt><dd>{escape(start)}<mark>{escape(invitation)}</mark>{escape(rest)}<mark>{escape(ending)}</mark></dd></div>
-          </dl>
-          <div class="dialogue-reason">
-            <h3>이렇게 바꾼 이유</h3>
-            <p>{escape(example["reason"])}</p>
-          </div>
+          {switcher("persona", "캐릭터 선택", [item["name"] for item in personas])}
+          <div aria-live="polite" aria-atomic="true">{"".join(replies)}</div>
         </figure>
         <h3 class="voice-title">캐릭터의 목소리 만들기</h3>
         <ul class="voice-design" role="list">{stages}</ul>"""
+
+
+def visit_demo():
+    # Fictional records, including repeat visits and the same ID on two devices.
+    visits = {"PC": {"A": [0, 3], "B": [7], "C": [30]},
+              "모바일": {"A": [6], "D": [14], "E": [45]}}
+    windows = (7, 14, 30, 90)
+    panels = []
+    for days in windows:
+        groups = []
+        for device, people in visits.items():
+            last_visit = {key: min(ages) for key, ages in people.items()}
+            count = sum(age < days for age in last_visit.values())
+            chips = "".join(
+                f'<li class="{"included" if age < days else "excluded"}">'
+                f'<b>{person}</b> {f"{age}일 전" if age else "오늘"}'
+                f'<span class="sr-only">{"포함" if age < days else "제외"}</span></li>'
+                for person, age in last_visit.items()
+            )
+            groups.append(f'<div><h4>{device} <strong>{count}명</strong></h4><ul role="list">{chips}</ul></div>')
+        panels.append(f"""<div class="demo-panel"{" hidden" if days != 14 else ""}>
+          <p>최근 {days}일 · 오늘부터 {days - 1}일 전까지 포함</p>
+          <div class="visit-groups">{"".join(groups)}</div></div>""")
+    return f"""
+        <figure class="study demo visit-demo" id="query">
+          <figcaption>마지막 방문일로 집계하기 <span>가상 데이터 · 기기별 순방문자</span></figcaption>
+          {switcher("period", "조회 기간", [f"{n}일" for n in windows], 1)}
+          <div aria-live="polite" aria-atomic="true">{"".join(panels)}</div>
+          <p>A는 PC로 3일 전과 오늘 두 번 방문했지만 한 명으로 셉니다. 6일 전 모바일 방문은 별도로 셉니다.</p>
+          <details class="case-zoom"><summary>통합 쿼리 보기 · 설명용 SQL</summary>
+            <pre><code>WITH recent AS (
+  SELECT device, person,
+         MAX(day) AS last_day
+  FROM sample_visits
+  WHERE day BETWEEN
+    CURRENT_DATE - 89
+    AND CURRENT_DATE
+  GROUP BY device, person
+)
+SELECT device,
+  COUNT(*) FILTER (
+    WHERE last_day &gt;=
+      CURRENT_DATE - 6
+  ) AS d7,
+  COUNT(*) FILTER (
+    WHERE last_day &gt;=
+      CURRENT_DATE - 13
+  ) AS d14,
+  COUNT(*) FILTER (
+    WHERE last_day &gt;=
+      CURRENT_DATE - 29
+  ) AS d30,
+  COUNT(*) AS d90
+FROM recent
+GROUP BY device;</code></pre>
+            <p>가상 테이블을 사용한 PostgreSQL 예시입니다. 먼저 90일로 범위를 좁혀서 마지막 열은 전체 행을 셉니다.</p>
+          </details>
+        </figure>"""
+
+
+def conflict_demo():
+    return f"""
+        <figure class="study demo conflict-demo" id="conflict">
+          <figcaption>초안에 새 항목을 넣을 수 없다면? <span>게시 과정 재구성</span></figcaption>
+          {switcher("publish", "게시 로직", ["수정 전", "수정 후"], 1)}
+          <div aria-live="polite" aria-atomic="true">
+            <div class="demo-panel" hidden>
+              <ol role="list"><li>게시본 <b>새 항목 추가</b></li><li>초안 <b>기준만 최신으로 갱신</b></li><li>일반 게시 <b>새 항목 유실</b></li></ol>
+              <p>초안의 기준이 최신 게시본과 같아져 충돌을 감지하지 못했습니다.</p>
+            </div>
+            <div class="demo-panel">
+              <ol role="list"><li>게시본 <b>새 항목 추가</b></li><li>초안 <b>이전 기준 유지</b></li><li>일반 게시 <b>충돌 감지 · 게시 중단</b></li></ol>
+              <p>초안에 변경이 적용되지 않으면 기준을 그대로 둡니다. 게시할 때 최신 게시본과의 차이를 감지할 수 있습니다.</p>
+            </div>
+          </div>
+        </figure>"""
 
 
 def case_flow(project):
@@ -645,7 +736,7 @@ def case_flow(project):
             f'<li><span>{escape(label)}</span><strong>{escape(title)}</strong><p>{escape(body)}</p></li>'
             for label, title, body in project["route"]
         )
-        return f'<ol class="query-route" aria-label="관리자 홈의 조회 방식 변경">{stages}</ol>'
+        return f'<ol class="query-route" aria-label="관리자 홈의 조회 방식 변경">{stages}</ol>' + visit_demo()
     items = "".join(
         f'<li><strong>{escape(title)}</strong><span>{escape(description)}</span></li>'
         for title, description in project["flow"]
@@ -804,6 +895,7 @@ def review_example(review):
             <h3 id="review-title">{escape(review["title"])}</h3>
           </header>
           <p class="case-prose">{escape(review["intro"])}</p>
+          {conflict_demo()}
           <div class="review-issues">{items}</div>
           <p class="review-result"><b>회귀 테스트</b> {escape(review["result"])}</p>
           <p class="case-prose">{escape(review["team"])}</p>

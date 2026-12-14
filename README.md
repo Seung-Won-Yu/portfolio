@@ -8,12 +8,12 @@ Java와 Spring으로 교육기관 웹사이트와 CMS를 개발합니다. 에스
 
 ### 교육기관 웹사이트·CMS
 
-- [방문 통계 최적화](https://seung-won-yu.github.io/portfolio/cases/education/#verification) · 기기별 방문 통계 조회를 4회에서 1회로 줄이고, 관리자 홈에만 캐시를 적용했습니다.
+- [기간별 집계 예시와 SQL](https://seung-won-yu.github.io/portfolio/cases/education/#query) · 기기별 방문 통계 조회를 4회에서 1회로 줄이고, 관리자 홈에만 캐시를 적용했습니다. [로컬 측정 결과](https://seung-won-yu.github.io/portfolio/cases/education/#verification)
 - [코드 리뷰와 회귀 테스트](https://seung-won-yu.github.io/portfolio/cases/education/#review) · 팀원 PR에서 오래된 초안이 최신 글을 덮어쓰는 오류와 백업 목록 누락을 찾아 고쳤습니다.
 
 ### 에스파·라이즈 AI 캐릭터
 
-- [프롬프트 수정 전후 비교](https://seung-won-yu.github.io/portfolio/cases/character/#dialogue) · 금지 규칙만으로 말투를 유지하기 어려워 답변 범위와 캐릭터별 말끝을 정하고 상황별 예시 문답을 만들었습니다.
+- [두 가상 캐릭터의 답변 비교](https://seung-won-yu.github.io/portfolio/cases/character/#dialogue) · 금지 규칙만으로 말투를 유지하기 어려워 답변 범위와 캐릭터별 말끝을 정하고 상황별 예시 문답을 만들었습니다.
 - [대화와 음성 검수](https://seung-won-yu.github.io/portfolio/cases/character/#verification) · 질문 의도와 말투를 따로 평가하고, 같은 상황에서 발음과 음색이 다른 후보를 비교했습니다.
 
 ## 개인·팀 프로젝트
