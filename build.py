@@ -276,27 +276,20 @@ def label_review(base):
     </fieldset>"""
 
 
-def iris():
-    # A ring drawn with the same strokes at both portrait and display sizes.
-    lines = "".join(
-        f'<ellipse cx="50" cy="18" rx="9" ry="16" transform="rotate({angle} 50 50) rotate(38 50 18)"/>'
-        for angle in range(0, 360, 10)
-    )
-    return f'<svg class="iris" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">{lines}</svg>'
-
-
 def cover():
+    title = "PORTFOLIO"
+    letters = "".join(f'<span style="--i:{i}">{letter}</span>' for i, letter in enumerate(title))
     return f"""
       <section class="folio-page folio-cover" id="cover" aria-labelledby="cover-title">
         <div class="cover-lockup">
-          <h1 id="cover-title" lang="en" aria-label="Portfolio">PORTF<span class="lens" aria-hidden="true">{iris()}<svg class="cover-chart" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V16m10 10V6m10 20V11" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>{tech_icon("dialog")}</span>LIO</h1>
-          <p><strong>유승원</strong> {ROLE}</p>
-          <nav class="cover-paths" aria-label="실무 사례 바로가기">
-            <a href="cases/education/#implementation">CMS 통계 조회 4회 → 1회 {ARROW}</a>
-            <a href="cases/character/#implementation">캐릭터별 말투 설계 {ARROW}</a>
-          </nav>
+          <h1 id="cover-title" lang="en" aria-label="{title}"><span aria-hidden="true">{letters}</span></h1>
+          <p><strong>유승원</strong><span>{ROLE}</span></p>
         </div>
-        <a class="cover-scroll" href="#profile" aria-label="소개로 이동"><span aria-hidden="true">↓</span></a>
+        <a class="cover-scroll" href="#profile" aria-label="소개로 이동">
+          <svg aria-hidden="true" width="24" height="36" viewBox="0 0 24 36" stroke="currentColor" stroke-width="1.6" fill="none">
+            <path d="M12 3v28M4 23l8 8 8-8"/>
+          </svg>
+        </a>
       </section>
     """
 
@@ -309,13 +302,13 @@ def profile():
             <h2 id="about-title">유승원</h2>
             <p class="about-role">{ROLE}</p>
           </div>
-          <figure class="about-art">{iris()}
+          <figure class="about-art">
             <img src="assets/profile-character.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
           </figure>
           <div class="about-copy">
             <p>같은 일을 반복하다 보면, 어디까지 도구에 맡길 수 있을지 궁리하는 편입니다.</p>
-            <p>이스트소프트에서 프리랜서로 <a href="cases/education/">교육기관 웹사이트와 CMS</a>를 만들고 있습니다. Java와 Spring으로 백엔드를 개발하고 팀원의 코드를 리뷰합니다.</p>
-            <p><a href="cases/character/">에스파·라이즈 AI 캐릭터</a> 프로젝트에서는 멤버별 말투를 설계하고 목소리를 만들었습니다.</p>
+            <p>이스트소프트에서 프리랜서로 교육기관 웹사이트와 CMS의 백엔드를 개발하고 팀원의 코드를 리뷰합니다. CMS 홈이 느려 원인을 찾고 <a href="cases/education/#query">기기별 방문 통계</a> 조회를 4회에서 1회로 줄였습니다.</p>
+            <p>에스파·라이즈 프로젝트에서는 멤버의 성격을 살려 <a href="cases/character/#dialogue">캐릭터별 말투</a>와 목소리를 설계했습니다. 같은 질문에도 각자의 반응과 말끝이 드러나도록 예시 문답을 만들었습니다.</p>
             <div class="contact-links">
               {profile_link("이메일", EMAIL, f"mailto:{EMAIL}")}
               {profile_link("GitHub", GITHUB.removeprefix("https://github.com/"), GITHUB)}

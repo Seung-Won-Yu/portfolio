@@ -148,8 +148,8 @@ img { display: block; max-width: 100%; height: auto; }
 .arrow { font-family: system-ui, sans-serif; white-space: nowrap; }
 .site-footer { border-top: 1px solid var(--rule); }
 
-/* One ink rosette links the title and portrait. */
-.iris { display: block; width: 100%; height: auto; }
+/* The byline follows the visible edges of the first and last letters. */
+.overview-page .brand > span { display: none; }
 .folio-cover {
   position: relative;
   display: grid;
@@ -158,22 +158,32 @@ img { display: block; max-width: 100%; height: auto; }
   padding-block: 3.5rem;
   color: var(--navy);
 }
-.folio-cover h1 {
-  margin-inline-end: -.045em;
-  font-size: clamp(1.7rem, 12.25vw, 9.3rem);
-  letter-spacing: .045em;
-  font-weight: 790;
-  line-height: 1.08;
+.cover-lockup {
+  --tracking: .115em;
+  font-size: min(12.2vw, 7.65rem);
+  padding-bottom: min(5svh, 3rem);
 }
-.lens {
-  display: inline-block;
-  position: relative;
-  color: var(--accent);
-  width: .97em;
-  height: .97em;
-  margin-inline: -.04em .005em;
-  vertical-align: -.12em;
+.cover-lockup h1 {
+  font-size: inherit;
+  font-weight: 710;
+  line-height: 1.05;
+  letter-spacing: var(--tracking);
+  white-space: nowrap;
+  margin-inline: -.063em calc(-1 * var(--tracking) - .034em);
 }
+.cover-lockup h1 span span { display: inline-block; }
+.cover-lockup p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: clamp(.85rem, 1.8vw, 1.55rem);
+  font-size: clamp(.85rem, 1.42vw, 1.15rem);
+  letter-spacing: -.025em;
+  font-weight: 510;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.cover-lockup strong { color: var(--navy); font-weight: 700; }
 .cover-scroll {
   position: absolute;
   inset-inline: 0;
@@ -183,17 +193,34 @@ img { display: block; max-width: 100%; height: auto; }
   width: 3rem;
   height: 3rem;
   margin-inline: auto;
-  border: 1px solid var(--rule);
-  border-radius: 50%;
-  color: var(--navy);
-  font: 1.4rem/1 system-ui, sans-serif;
 }
-.cover-scroll:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-height: 430px) {
+  .folio-cover { padding-block: 1rem 4.75rem; }
+  .cover-lockup { padding-bottom: 0; font-size: min(12vw, 26svh); }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .lens .iris { animation: settle-ink .9s cubic-bezier(.2,.65,.24,1) backwards; }
-  @keyframes settle-ink { from { transform: rotate(-32deg); opacity: .35; } }
-  .cover-scroll span { transition: transform .25s; }
-  .cover-scroll:hover span { transform: translateY(3px); }
+  /* Keep the line box fixed while the type settles into its final tracking. */
+  .cover-lockup h1 span span {
+    animation: set-type .72s cubic-bezier(.22,.72,.2,1) calc(var(--i) * 22ms) backwards;
+  }
+  @keyframes set-type {
+    from { transform: translate(calc((4 - var(--i)) * .032em), .18em); opacity: 0; }
+  }
+  .cover-lockup p { animation: byline-in .58s ease-out .28s backwards; }
+  @keyframes byline-in { from { opacity: 0; transform: translateY(.32rem); } }
+  .cover-scroll svg { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+  .cover-scroll:is(:hover, :focus-visible) svg { transform: translateY(5px); }
+  @supports (animation-timeline: view()) {
+    .folio-cover { view-timeline: --cover block; view-timeline-inset: var(--header-height) 0; }
+    .cover-lockup {
+      animation: turn-cover linear both;
+      animation-timeline: --cover;
+      animation-range: exit 0% exit 52%;
+    }
+    @keyframes turn-cover {
+      to { transform: translateY(9svh) scale(.96); opacity: 0; }
+    }
+  }
 }
 
 .folio-about {
@@ -219,7 +246,7 @@ img { display: block; max-width: 100%; height: auto; }
   font-weight: 720;
 }
 .about-copy { grid-area: bio; }
-.about-copy p a { color: var(--navy); font-weight: 690; text-decoration: underline; text-decoration-color: #a8bdf0; text-underline-offset: .21em; }
+.about-copy p a { white-space: nowrap; color: var(--navy); font-weight: 690; text-decoration: underline; text-decoration-color: #a8bdf0; text-underline-offset: .21em; }
 .about-copy p a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .about-copy > p {
   max-width: 33em;
@@ -234,11 +261,8 @@ img { display: block; max-width: 100%; height: auto; }
   align-self: center;
   justify-self: end;
   width: min(100%, 20.5rem);
-  position: relative;
-  isolation: isolate;
 }
-.about-art .iris { position: absolute; width: 113%; left: -7%; top: -8%; z-index: -1; color: #b6ccf9; stroke-width: .64; }
-.about-art img { width: 100%; border-radius: 50%; }
+.about-art img { width: 100%; }
 .contact-links { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; margin-block: .95rem 1.2rem; }
 .profile-link, .profile-record a, .stack-examples a {
   display: inline-flex;
@@ -1464,20 +1488,6 @@ img { display: block; max-width: 100%; height: auto; }
   :root { scroll-behavior: smooth; }
 }
 
-/* Extend the cover's cobalt focus cue into the case studies. */
-.cover-lockup { text-align: center; }
-.cover-lockup p {
-  margin-top: clamp(.95rem, 2vw, 1.6rem);
-  font-size: clamp(.87rem, 1.35vw, 1.1rem);
-  color: var(--muted);
-  letter-spacing: -.015em;
-}
-.cover-lockup strong {
-  padding-right: .8em;
-  margin-right: .6em;
-  color: var(--navy);
-  border-right: 1px solid #adb8ca;
-}
 .intro-links, .reader-links {
   display: flex;
   align-items: center;
@@ -1691,47 +1701,19 @@ img { display: block; max-width: 100%; height: auto; }
   .metric-pair > div { display: flex; gap: .7rem; align-items: center; }
 }
 
-/* Project paths on the cover */
-.cover-paths {
+.personal-jump {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .25rem clamp(.8rem, 3vw, 2rem);
-  margin-top: clamp(1rem, 3vh, 1.75rem);
-}
-.cover-paths a, .personal-jump {
-  display: inline-flex;
+  width: fit-content;
+  margin: 1rem 0 0 auto;
+  color: var(--muted);
   align-items: center;
   min-height: 2.75rem;
   gap: .45rem;
   font-weight: 670;
   font-size: clamp(.85rem, 1.2vw, 1rem);
 }
-.cover-paths a { color: var(--accent); position: relative; }
-.cover-paths a:last-child { color: #853974; }
-.cover-paths a::after {
-  content: "";
-  position: absolute;
-  bottom: .32rem;
-  width: 100%;
-  height: 2px;
-  background: currentColor;
-  transform: scaleX(.22);
-  transform-origin: left;
-}
-.cover-paths a:is(:hover,:focus-visible)::after { transform: scaleX(1); }
-.cover-lockup:has(.cover-paths a:last-child:is(:hover,:focus-visible)) .lens { --accent: #963579; }
-.personal-jump { display: flex; width: fit-content; margin: 1rem 0 0 auto; color: var(--muted); }
 .personal-jump strong, .personal-jump span { color: var(--accent); }
 .personal-jump:hover strong { text-decoration: underline; text-underline-offset: .25em; }
-@media (max-height: 430px) {
-  .folio-cover { padding-block: 1.25rem 5rem; }
-  .cover-paths { margin-top: .35rem; }
-}
-@media (max-width: 365px) {
-  .cover-paths { gap: .5rem; }
-  .cover-paths a { font-size: .8rem; gap: .15rem; }
-}
 
 /* Cases share keyboard-accessible, single-choice examples. */
 .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
@@ -1855,28 +1837,8 @@ img { display: block; max-width: 100%; height: auto; }
   .visit-groups li b { display: block; }
 }
 @media(prefers-reduced-motion: no-preference) {
-  .cover-paths a::after, .cover-paths .arrow, .personal-jump span, .lens {
-    transition: transform .24s ease, color .2s, background-color .2s;
-  }
-  .cover-paths a:is(:hover,:focus-visible) .arrow { transform: translate(2px,-2px); }
+  .personal-jump span { transition: transform .24s ease; }
   .personal-jump:hover span { transform: translateY(3px); }
-
-}
-
-/* The cover links bring their subject into the centre of the ring. */
-.lens svg:not(.iris) {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: .42em;
-  height: .42em;
-  transform: translate(-50%, -50%);
-  opacity: 0;
-}
-.cover-lockup:has(.cover-paths a:is(:hover,:focus-visible)) .iris { scale: 1.08; rotate: 12deg; }
-.cover-lockup:has(.cover-paths a:first-child:is(:hover,:focus-visible)) .cover-chart,
-.cover-lockup:has(.cover-paths a:last-child:is(:hover,:focus-visible)) .lens svg:last-child { opacity: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .lens svg { transition: opacity .17s, scale .27s, rotate .4s, color .2s; }
 }
 
 /* Column headings and values share the same hit target. */
