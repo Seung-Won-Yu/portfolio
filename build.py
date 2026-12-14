@@ -386,7 +386,7 @@ SKILL_COMPARISONS = {
 
 def skill_figure(icon):
     if icon == "postgresql":
-        return f'<div class="skill-window"><span>기기별 마지막 방문일로 집계</span>{query_paths()}</div>'
+        return f'<div class="skill-window"><span>기기별 마지막 방문일로 집계</span>{query_result(True)}</div>'
     if icon == "dialog":
         example = PROJECT_BY_ID["character"]["example"]
         scene = example["scenes"][0]
@@ -498,30 +498,35 @@ def query_sketch(project, combined):
         target = "problem"
     return f"""<div class="query-sketch">
       <strong>{heading}</strong>
-      <span class="sr-only">7일, 14일, 30일, 90일 통계를 {"한 번에" if combined else "네 번에 나눠"} 조회합니다.</span>
+      {query_result(combined)}
       <a href="cases/education/#{target}">{note} {ARROW}</a>
     </div>"""
 
 
-def query_paths():
-    # Draw all four windows against the same right edge (today).
-    tracks = []
-    for row, days in enumerate((7, 14, 30, 90)):
-        start = 285 - days * 2.45
-        y = 24 + row * 36
-        tracks.append(f"""<g transform="translate(0 {y})">
-            <text x="44" y="5" text-anchor="end">{days}일</text>
-            <path d="M64 0H285" stroke="#405372"/>
-            <path class="time-slice" d="M{start} 0H285" stroke="#8ecbff" stroke-width="6"/>
-            <circle cx="{start}" r="3" fill="#e3f3ff"/>
-            <path class="collector" d="M285 0H304 Q326 0 339 {78-y} H356" stroke="#8ecbff"/>
-            <g class="reads"><path d="M285 0H356" stroke="#8ecbff"/><text x="369" y="5">1회</text></g>
-          </g>""")
-    return f"""<svg class="query-paths" viewBox="0 0 420 157" fill="none" aria-hidden="true">
-      {"".join(tracks)}
-      <path d="M285 9V147" stroke="#e1efff" stroke-dasharray="3 4"/>
-      <text class="collector" x="367" y="84">1회</text>
-    </svg>"""
+# Use the same fictional visits in the preview, skills and detailed SQL walkthrough.
+VISITS = {"PC": {"A": [0, 3], "B": [7], "C": [30]},
+          "모바일": {"A": [6], "D": [14], "E": [45]}}
+WINDOWS = (7, 14, 30, 90)
+
+
+def visit_counts():
+    return {device: [sum(min(ages) < days for ages in people.values()) for days in WINDOWS]
+            for device, people in VISITS.items()}
+
+
+def query_result(combined):
+    periods = "".join(f'<th scope="col">{days}일</th>' for days in WINDOWS)
+    rows = "".join(
+        f'<tr><th scope="row">{device}</th>' + "".join(f'<td>{n}명</td>' for n in counts) + '</tr>'
+        for device, counts in visit_counts().items()
+    )
+    calls = '<td colspan="4">한 번에 조회</td>' if combined else '<td>1회</td>' * len(WINDOWS)
+    return f"""<table class="query-result">
+        <caption class="sr-only">기기별 순방문자 예시와 조회 횟수</caption>
+        <thead><tr><th scope="col">예시</th>{periods}</tr></thead>
+        <tbody>{rows}</tbody>
+        <tfoot><tr><th scope="row">총 {1 if combined else 4}회</th>{calls}</tr></tfoot>
+      </table>"""
 
 
 def sample_reply(answer):
@@ -564,7 +569,7 @@ def work_visual(project):
     )
     return f"""<div class="demo work-study">
         {switcher("sample-" + key, legend, labels)}
-        <div class="work-stage" aria-live="polite" aria-atomic="true">{panels}{query_paths() if key == "education" else ""}</div>
+        <div class="work-stage" aria-live="polite" aria-atomic="true">{panels}</div>
       </div>"""
 
 
@@ -795,15 +800,11 @@ def character_design(project):
 
 
 def visit_demo():
-    # Fictional records, including repeat visits and the same ID on two devices.
-    visits = {"PC": {"A": [0, 3], "B": [7], "C": [30]},
-              "모바일": {"A": [6], "D": [14], "E": [45]}}
-    windows = (7, 14, 30, 90)
-    totals = {device: [] for device in visits}
+    visits, windows = VISITS, WINDOWS
+    totals = visit_counts()
     timeline = []
     for device, people in visits.items():
         latest = {name: min(ages) for name, ages in people.items()}
-        totals[device] = [sum(age < days for age in latest.values()) for days in windows]
         for person, age in latest.items():
             when = f"{age}일 전" if age else "오늘"
             timeline.append(f"""<li data-age="{age}" class="{"counted" if age < 14 else ""}">

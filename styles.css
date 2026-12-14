@@ -354,6 +354,7 @@ img { display: block; max-width: 100%; height: auto; }
 .skill-types { display: none; }
 .skill-uses { container-type: inline-size; align-self: start; }
 .skill-figure {
+  position: relative;
   display: grid;
   grid-template-rows: minmax(0, 1fr);
   place-items: center;
@@ -368,9 +369,6 @@ img { display: block; max-width: 100%; height: auto; }
 .skill-figure > div { width: 83%; }
 .skill-figure > div > span { display: block; font-size: clamp(.8rem,3.2cqw,1rem); font-weight: 540; }
 .skill-window { display: grid; gap: 1.85cqw; text-align: center; }
-.skill-window .query-paths { grid-area: auto; width: 100%; max-height: none; }
-.skill-window .query-paths .collector { opacity: 1; }
-.skill-window .reads { display: none; }
 .skill-dialog b { display: block; font-size: 1.08em; margin-block: .6em; }
 .skill-dialog div { margin-top: .5em; }
 .skill-dialog mark { background: none; font-weight: 680; color: #843976; }
@@ -676,6 +674,7 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
   width: fit-content;
   max-width: 96vw;
   max-height: 100dvh;
+  overflow: visible;
   margin: auto;
   padding: 0;
   border: 0;
@@ -692,7 +691,7 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
   font-size: .95rem;
 }
 .screen-viewer header strong { word-break: keep-all; }
-.screen-viewer img { margin: auto; max-height: calc(96dvh - 8rem); max-width: min(96vw, 84rem); object-fit: contain; }
+.screen-viewer img { width: auto; margin: auto; max-height: calc(96dvh - 8rem); max-width: min(96vw, 84rem); object-fit: contain; }
 .screen-viewer button, .screen-viewer a {
   display: grid;
   place-items: center;
@@ -709,7 +708,10 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
 .screen-viewer :focus-visible { outline-color: white; outline-offset: -2px; }
 @media (prefers-reduced-motion: no-preference) {
   .screen-expand::after { transition: opacity .18s; }
-  .screen-viewer[open] { animation: reveal-change .18s ease-out; }
+  .screen-viewer[open]::backdrop { animation: shade-in .32s ease-out; }
+  .screen-viewer[open].closing::backdrop { animation: shade-out .23s ease-in both; }
+  @keyframes shade-in { from { opacity: 0; } }
+  @keyframes shade-out { to { opacity: 0; } }
 }
 .work-visual .character-shot img { border: none; border-radius: 2.4cqw; }
 
@@ -1375,7 +1377,6 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
   .skill-picker section + section { border: none; padding: 0; }
   .skill-picker { min-height: 2.75rem; }
   .skill-figure { width: 100%; aspect-ratio: auto; height: clamp(13rem, 60cqw, 19rem); }
-  .skill-window .query-paths { max-height: 14rem; }
   .skill-figure > div { width: 88%; }
   .skill-project { margin-top: 1rem; }
 }
@@ -1926,7 +1927,6 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
   :is(.stack-list,.choice,.visit-table) label, .visit-table td, .review-switch label {
     transition: color .14s, background-color .14s;
   }
-  .skill-uses .demo-panel:not([hidden]),
   .dialogue .demo-panel:not([hidden]) :is(.responses > div:last-child, .dialogue-reason > div:last-child),
   .conflict-demo .demo-panel:not([hidden]) li + li {
     animation: reveal-change .15s ease-out;
@@ -1954,8 +1954,23 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
   height: 65.19cqw;
   grid-template-rows: 100%;
   container-type: size;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .work-stage .demo-panel { height: 100%; }
+.work-stage img { -webkit-user-drag: none; }
+.work-stage.dragging, .work-stage.dragging * { cursor: grabbing; }
+@media (hover:hover) and (pointer:fine) {
+  .work-stage { cursor: grab; }
+}
+.skill-uses .demo-panel:not([hidden]) .skill-figure { z-index: 1; }
+.work-stage .demo-panel.in-transit[hidden],
+.skill-uses .demo-panel.in-transit[hidden] .skill-figure {
+  visibility: visible;
+  pointer-events: none;
+}
 .query-sketch {
   height: 100%;
   display: flex;
@@ -1976,25 +1991,22 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
   color: #d2e3ff;
 }
 .query-sketch a:focus-visible { outline-color: white; }
-.query-paths {
-  grid-area: 1 / 1;
-  width: 92%;
-  place-self: center;
-  max-height: 51cqh;
-  pointer-events: none;
+.query-result {
+  width: 91%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(.78rem, 3.75cqw, 1.16rem);
+  line-height: 1.65;
 }
-.query-paths text { font-size: 17px; font-weight: 570; fill: #eef6ff; }
-.query-paths path { stroke-linecap: round; }
-.query-paths .collector, .query-paths .reads path { stroke-width: 1.6; }
-.query-paths .collector { opacity: 0; }
-.work-stage:has([data-selection="3"]:not([hidden])) .collector { opacity: 1; }
-.work-stage:has([data-selection="3"]:not([hidden])) .reads { opacity: 0; }
-.work-stage:not(:has(.demo-panel:not([hidden]) .query-sketch)) .query-paths { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .query-paths .collector, .query-paths .reads { transition: opacity .25s; }
-  .query-paths .time-slice { animation: draw-period .48s cubic-bezier(.22,.7,.2,1) both; transform-box: fill-box; transform-origin: right; }
-  @keyframes draw-period { from { transform: scaleX(.01); } }
-}
+.skill-window .query-result { width: 100%; }
+.query-result :is(td, th) { padding: .42cqw 0; font-weight: 520; }
+.query-result th { color: #c0d4f3; font-size: .93em; }
+.query-result tr + tr, .query-result tbody { border-top: 1px solid #ffffff28; }
+.query-result tfoot { color: #aadaff; border-top: 1px solid #ffffff42; }
+.query-result tfoot td { background: #ffffff0e; border-left: 1px solid #ffffff36; }
+.query-result tfoot :is(th, td) { color: inherit; font-weight: 680; }
 .quote-sketch {
   height: 100%;
   display: grid;
@@ -2054,7 +2066,6 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
 .visit-demo [aria-live] { margin-bottom: .75rem; }
 .visit-demo .demo-panel > p:first-child { color: var(--navy); font-weight: 630; }
 @media (prefers-reduced-motion: no-preference) {
-  .work-stage .demo-panel:not([hidden]) :is(.quote-sketch,.work-visual,.query-sketch strong) { animation: reveal-change .19s ease-out; }
   .visit-range ul::before {
     transition: transform .34s cubic-bezier(.22,.72,.22,1);
   }
