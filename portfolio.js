@@ -76,6 +76,29 @@ if (queryDemo) {
   updateRange();
 }
 
+// Align one hairline with the selected label, including after font swaps and rotation.
+for (const rail of document.querySelectorAll(".skill-picker, .choice-options")) {
+  const align = () => {
+    const text = rail.querySelector("input:checked")?.closest("label").querySelector("span");
+    if (!text) return;
+    const {left, width} = text.getBoundingClientRect();
+    rail.style.setProperty("--start", (left - rail.getBoundingClientRect().left) + "px");
+    rail.style.setProperty("--length", width);
+  };
+  const reset = () => {
+    rail.classList.remove("moving");
+    align();
+  };
+  rail.addEventListener("change", () => {
+    rail.classList.add("moving");
+    align();
+  });
+  window.addEventListener("pageshow", reset);
+  const observer = new ResizeObserver(reset);
+  observer.observe(rail);
+  rail.querySelectorAll("label span").forEach(text => observer.observe(text));
+}
+
 // State keys follow the order of the selected radio groups, e.g. scene 2, persona 1.
 for (const demo of document.querySelectorAll(".demo, .stack-group")) {
   const inputs = demo.querySelectorAll('input[type="radio"]');

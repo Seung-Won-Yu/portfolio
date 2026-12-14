@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=08e6f38f85">
-  <script src="../../portfolio.js?v=4c34c3937e" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=078fb3a561">
+  <script src="../../portfolio.js?v=fa9ac9aef6" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="4ea2b298d1">
+<body class="detail-page case-education" data-page-version="e64726762d">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -121,7 +121,7 @@
 
         <figure class="study demo visit-demo" id="query">
           <figcaption>한 번의 조회로 얻은 네 기간의 결과 <span>가상 데이터 · 기기별 순방문자</span></figcaption>
-          <p class="visit-hint" hidden>기간이나 숫자를 눌러 집계 대상을 확인하세요.</p>
+          <p class="visit-hint" hidden>기간이나 숫자를 눌러 집계에 포함된 방문자를 확인하세요.</p>
           <table class="visit-table">
             <caption class="sr-only">조회 기간별 순방문자 수와 집계 대상 선택</caption>
             <thead><tr><th scope="col">기기</th><th scope="col"><label><input id="period-7" aria-label="7일" type="radio" name="period" value="0" hidden><span>7일</span></label></th><th scope="col"><label><input id="period-14" aria-label="14일" type="radio" name="period" value="1" checked hidden><span>14일</span></label></th><th scope="col"><label><input id="period-30" aria-label="30일" type="radio" name="period" value="2" hidden><span>30일</span></label></th><th scope="col"><label><input id="period-90" aria-label="90일" type="radio" name="period" value="3" hidden><span>90일</span></label></th></tr></thead>
@@ -181,7 +181,7 @@ GROUP BY device;</code></pre>
 
         <figure class="study demo conflict-demo" id="conflict">
           <figcaption>게시본에만 새 항목이 추가된 경우 <span>버전 비교 예시</span></figcaption>
-          <fieldset class="choice" hidden><legend>게시 로직</legend><label><input type="radio" name="publish" value="0"><span>수정 전</span></label><label><input type="radio" name="publish" value="1" checked><span>수정 후</span></label></fieldset>
+          <fieldset class="choice" hidden><legend>게시 로직</legend><span class="axis-name" aria-hidden="true">게시 로직</span><div class="choice-options"><label><input type="radio" name="publish" value="0"><span>수정 전</span></label><label><input type="radio" name="publish" value="1" checked><span>수정 후</span></label></div></fieldset>
           <div aria-live="polite" aria-atomic="true">
             <div class="demo-panel" data-selection="0" hidden>
               <ol role="list"><li>게시본 <b>v2 · 새 항목 추가</b></li><li>초안 기준 <b>v2 · 내용은 미반영</b></li><li>일반 게시 <b>새 항목 유실</b></li></ol>

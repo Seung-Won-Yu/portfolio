@@ -330,48 +330,24 @@ def tech_icon(key):
     return f'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">{drawings[key]}</svg>'
 
 
-def skill_art(key):
-    if key == "backend":
-        art = """
-          <path fill="none" stroke="#7395e7" stroke-width="2" d="M8 22h21l20 23h15M8 45h50M8 68h21l20-23"/>
-          <g fill="#fff" stroke="#2d61d9" stroke-width="2">
-            <circle cx="8" cy="22" r="4"/><circle cx="8" cy="45" r="4"/><circle cx="8" cy="68" r="4"/>
-          </g>
-          <g stroke="white" stroke-width="2">
-            <path fill="#163c9f" d="M54 53v16a35 12 0 0 0 70 0V53Z"/>
-            <path fill="#2a59d8" d="M54 36v16a35 12 0 0 0 70 0V36Z"/>
-            <path fill="#5781f2" d="M54 19v16a35 12 0 0 0 70 0V19Z"/>
-            <ellipse cx="89" cy="19" rx="35" ry="12" fill="#a8c7ff"/>
-          </g>
-          <path stroke="#fff" stroke-width="4" stroke-linecap="round" d="M65 36h2m-2 17h2m-2 17h2"/>"""
-    elif key == "voice":
-        art = """
-          <path fill="#f4ab8d" d="M23 6h70a14 14 0 0 1 14 14v23a14 14 0 0 1-14 14H38L19 70V56Q8 53 8 43V20A14 14 0 0 1 23 6Z"/>
-          <path fill="#98478d" stroke="white" stroke-width="2" d="M45 25h71q14 0 14 14v21q0 14-14 14h-4v13L94 74H45q-14 0-14-14V39q0-14 14-14Z"/>
-          <path stroke="#fff" stroke-width="4" stroke-linecap="round" d="M48 48v4m8-9v14m8-19v24m8-18v12m8-22v32m8-26v20m8-15v10m8-15v20m8-12v4"/>"""
-    else:
-        return ""
-    return f'<svg class="skill-art" aria-hidden="true" viewBox="0 0 138 90">{art}</svg>'
-
-
 # The skill list remains readable without JavaScript.
 SKILL_CASES = {
-    "java": ("education/#review", "CMS에서 초안에 변경이 반영됐을 때만 기준 버전을 갱신하도록 고쳤습니다."),
-    "spring": ("education/#cache", "관리자 홈에만 5분 캐시를 적용하고 상세 통계는 요청마다 다시 집계했습니다."),
-    "mapper": ("education/#mapper", "시작일 네 개를 목록으로 넘겨 기간별 집계 열을 한 번의 조회로 받았습니다."),
-    "postgresql": ("education/#query", "종료일이 같은 네 기간을 마지막 방문일로 한꺼번에 집계해 조회를 4회에서 1회로 줄였습니다."),
-    "voice": ("character/#voice", "두 그룹의 캐릭터마다 동물 소리와 캐릭터 음색을 조합해 목소리를 만들었습니다."),
-    "dialog": ("character/#dialogue", "금지 규칙만으로 말투가 유지되지 않아 멤버별 반응과 말끝을 예시 문답으로 정했습니다."),
-    "wave": ("character/#voice", "에스파 캐릭터는 여러 언어의 발음을 섞어 말뜻 없이 감정이 전해지도록 했습니다."),
-    "check": ("character/#verification", "예시 문답을 고친 뒤 문제가 있던 질문과 원래 잘 답하던 질문을 함께 다시 확인했습니다."),
-    "python": ("autolabel/#implementation", "AutoLabel에서 모델의 원본 예측과 사람이 수정한 라벨을 분리해 저장했습니다."),
-    "detect": ("autolabel/#implementation", "승인한 라벨로 YOLO11을 다시 학습하고 같은 검증 사진에서 이전 모델과 비교했습니다."),
-    "segment": ("autolabel/#implementation", "AutoLabel에서 필요할 때 SAM 3를 함께 실행해 두 모델의 예측이 다른 후보부터 검수하도록 했습니다."),
-    "fastapi": ("autolabel/#implementation", "Mac에서 실행하는 라벨 검수 화면과 로컬 파일·SQLite 저장소를 API로 연결했습니다."),
-    "react": ("handoff/#implementation", "협업 도구에서 업무를 넘길 때 합의한 조건과 현재 조건을 나란히 비교하는 화면을 만들었습니다."),
-    "typescript": ("handoff/#implementation", "협업 도구에서 인계 후 완료 조건이 달라진 티켓만 검토 목록에 표시했습니다."),
-    "githubactions": ("blog/#implementation", "블로그 글감 수집과 초안 작성 과정을 자동화하고 당일 수집 결과가 없으면 이전 후보를 제외했습니다."),
-    "playwright": ("blog/#verification", "블로그 초안이 PC와 모바일 브라우저에서 어떻게 보이는지 발행 전에 점검했습니다."),
+    "java": ("education/#review", "초안이 최신 글을 덮어쓰지 않도록", "게시본의 변경이 초안에도 반영된 경우에만 기준 버전을 갱신하도록 고쳤습니다."),
+    "spring": ("education/#cache", "홈과 상세의 갱신 시점 분리", "관리자 홈에만 5분 캐시를 적용하고 상세 통계는 요청마다 다시 집계했습니다."),
+    "mapper": ("education/#mapper", "네 기간을 한 번의 조회로", "시작일 네 개를 목록으로 넘겨 기간별 집계 열을 한 번의 조회로 받았습니다."),
+    "postgresql": ("education/#query", "기기별 방문자 조회 4회 → 1회", "네 기간이 모두 오늘 끝나므로, 기기별 마지막 방문일을 각 기간의 시작일과 비교했습니다."),
+    "voice": ("character/#voice", "멤버의 성격을 담은 캐릭터 음색", "두 그룹의 캐릭터마다 동물 소리와 캐릭터 음색을 조합해 목소리를 만들었습니다."),
+    "dialog": ("character/#dialogue", "금지 규칙에서 예시 문답으로", "금지 규칙만으로 말투가 유지되지 않아 멤버별 반응과 말끝을 예시 문답으로 정했습니다."),
+    "wave": ("character/#voice", "말뜻 없이도 감정을 전하는 발음", "에스파 캐릭터는 여러 언어의 발음을 섞어 말뜻 없이 감정이 전해지도록 했습니다."),
+    "check": ("character/#verification", "수정 전후 같은 질문으로 재검사", "예시 문답을 고친 뒤 문제가 있던 질문과 원래 잘 답하던 질문을 함께 다시 확인했습니다."),
+    "python": ("autolabel/#implementation", "모델 예측과 수정 라벨 분리", "AutoLabel에서 모델의 원본 예측과 사람이 수정한 라벨을 분리해 저장했습니다."),
+    "detect": ("autolabel/#implementation", "승인한 라벨로 모델 재학습", "승인한 라벨로 YOLO11을 다시 학습하고 같은 검증 사진에서 이전 모델과 비교했습니다."),
+    "segment": ("autolabel/#implementation", "두 모델이 다르게 본 후보부터 검수", "AutoLabel에서 필요할 때 SAM 3를 함께 실행해 두 모델의 예측이 다른 후보부터 검수하도록 했습니다."),
+    "fastapi": ("autolabel/#implementation", "검수 화면과 로컬 저장소 연결", "Mac에서 실행하는 라벨 검수 화면과 로컬 파일·SQLite 저장소를 API로 연결했습니다."),
+    "react": ("handoff/#implementation", "인계 전후의 요구사항 비교", "협업 도구에서 업무를 넘길 때 합의한 조건과 현재 조건을 나란히 비교하는 화면을 만들었습니다."),
+    "typescript": ("handoff/#implementation", "완료 조건이 달라진 티켓 선별", "협업 도구에서 인계 후 완료 조건이 달라진 티켓만 검토 목록에 표시했습니다."),
+    "githubactions": ("blog/#implementation", "오래된 글감의 재사용 방지", "블로그 글감 수집과 초안 작성 과정을 자동화하고 당일 수집 결과가 없으면 이전 후보를 제외했습니다."),
+    "playwright": ("blog/#verification", "발행 전 PC·모바일 화면 점검", "블로그 초안이 PC와 모바일 브라우저에서 어떻게 보이는지 발행 전에 점검했습니다."),
 }
 
 
@@ -387,58 +363,50 @@ def skill_marks(key, items):
     return f'<ul class="stack-list" role="list">{marks}</ul>'
 
 
-def skill_groups(key, *groups):
-    parts = "".join(f'<div><span>{escape(label)}</span>{skill_marks(key, items)}</div>' for label, items in groups)
-    return f'<div class="skill-groups">{parts}</div>'
+def skill_example(icon, name):
+    path, title, description = SKILL_CASES[icon]
+    return f"""<div class="demo-panel" data-selection="{icon}" hidden>
+              <a href="cases/{path}"><span class="sr-only">{escape(name)} 적용 사례 · </span>
+                <strong>{escape(title)}</strong>{ARROW}
+              </a>
+              <p>{escape(description)}</p>
+            </div>"""
 
 
 def skills_section():
     technologies = (
-        ("backend", "Backend", "웹 백엔드", "방문 통계 집계와 게시물 충돌 처리",
+        ("backend", "웹 백엔드",
          (("java", "Java"), ("spring", "Spring"), ("mapper", "MyBatis"), ("postgresql", "PostgreSQL")),
          (("교육기관 웹사이트·CMS", "education"),)),
-        ("voice", "Conversational AI", "AI 대화·음성", "멤버별 프롬프트 설계와 음성 합성",
-         (("voice", "ElevenLabs"),),
+        ("voice", "AI 대화·음성",
+         (("voice", "ElevenLabs"), ("dialog", "말투 설계"), ("wave", "발음 조합"), ("check", "응답 검수")),
          (("에스파·라이즈", "character"),)),
-        ("vision", "Computer Vision", "컴퓨터비전", "이미지 라벨 검수와 모델 재학습, 작업자 낙상 탐지",
+        ("vision", "컴퓨터비전",
          (("python", "Python"), ("detect", "YOLO11"), ("segment", "SAM 3"), ("fastapi", "FastAPI")),
          (("AutoLabel", "autolabel"), ("AIVIS", "aivis"))),
-        ("tools", "UI & Automation", "웹 UI·자동화", "인계 전후 요구사항 비교와 블로그 화면 점검 자동화",
+        ("tools", "웹 UI·자동화",
          (("react", "React"), ("typescript", "TypeScript"), ("githubactions", "GitHub Actions"), ("playwright", "Playwright")),
          (("협업 도구", "handoff"), ("블로그 자동화", "blog"))),
     )
     skills = []
-    for key, area, label, task, tools, examples in technologies:
-        target = "#implementation" if key in ("backend", "voice") else ""
-        links = "".join(f'<a href="cases/{case}/{target}">{name} {ARROW}</a>' for name, case in examples)
-        if key == "voice":
-            methods = (("dialog", "말투 설계"), ("wave", "발음 조합"), ("check", "응답 검수"))
-            tool_list = skill_groups(key, ("합성 도구", tools), ("직접 설계하고 검수한 부분", methods))
-            tools += methods
-        elif key == "backend":
-            tool_list = skill_groups(key, ("서버 구현", tools[:2]), ("데이터 조회·집계", tools[2:]))
-        else:
-            tool_list = skill_marks(key, tools)
-        descriptions = "".join(
-            f'<div class="demo-panel" data-selection="{icon}" hidden>'
-            f'<a href="cases/{SKILL_CASES[icon][0]}"><span><strong>{escape(name)}</strong> '
-            f'{escape(SKILL_CASES[icon][1])}</span>{ARROW}</a></div>' for icon, name in tools
-        )
+    for key, label, tools, examples in technologies:
+        links = "".join(f'<a href="cases/{case}/">{name} {ARROW}</a>' for name, case in examples)
+        descriptions = "".join(skill_example(icon, name) for icon, name in tools)
         skills.append(f"""<section class="stack-group stack-{key}">
-          <header>{skill_art(key)}<span lang="en" aria-hidden="true">{escape(area)}</span><h4>{label}</h4></header>
-          <p>{task}</p>
-          <div class="skill-picker" role="radiogroup" aria-label="{label} 적용 사례">{tool_list}</div>
+          <header><h4>{label}</h4><div class="stack-examples">{links}</div></header>
+          <div class="skill-picker" role="radiogroup" aria-label="{label} 적용 사례">{skill_marks(key, tools)}</div>
           <div class="skill-uses" aria-live="polite" aria-atomic="true" hidden>{descriptions}</div>
-          <div class="stack-examples">{links}</div>
         </section>""")
     return f"""
         <section class="folio-stack" id="skills" aria-labelledby="skills-title">
           <div class="folio-page">
-            <h2 id="skills-title">기술 스택</h2>
-            <p class="skill-hint" hidden>아이콘을 눌러 기술별 적용 사례를 살펴보세요.</p>
-            <h3 class="stack-label">실무에서 사용한 기술과 설계 경험</h3>
+            <header class="stack-heading">
+              <h2 id="skills-title">기술 스택</h2>
+              <p class="skill-hint" hidden>기술을 선택해 실제 적용 사례를 살펴보세요.</p>
+            </header>
+            <h3 class="stack-label">실무 프로젝트</h3>
             <div class="stack-columns stack-primary">{"".join(skills[:2])}</div>
-            <h3 class="stack-label">개인·팀 프로젝트에서 사용한 기술</h3>
+            <h3 class="stack-label">개인·팀 프로젝트</h3>
             <div class="stack-columns stack-secondary">{"".join(skills[2:])}</div>
           </div>
         </section>
@@ -654,7 +622,7 @@ def switcher(name, legend, options, selected=0):
         f'<span>{escape(label)}</span></label>'
         for index, label in enumerate(options)
     )
-    return f'<fieldset class="choice" hidden><legend>{escape(legend)}</legend>{controls}</fieldset>'
+    return f'<fieldset class="choice" hidden><legend>{escape(legend)}</legend><span class="axis-name" aria-hidden="true">{escape(legend)}</span><div class="choice-options">{controls}</div></fieldset>'
 
 
 def character_design(project):
@@ -689,8 +657,8 @@ def character_design(project):
           <figcaption>상황이 바뀌어도 남는 말투 <span>{escape(example["note"])}</span></figcaption>
           <p class="dialogue-intro">금지 규칙만으로는 말투를 유지하기 어려워 예시 문답을 넣었습니다. 같은 질문에서 캐릭터를 바꿔 반응과 말끝을 비교해 보세요.</p>
           <div class="dialogue-controls">
-            {switcher("scene", "상황 선택", [scene["label"] for scene in scenes])}
-            {switcher("persona", "캐릭터 선택", personas)}
+            {switcher("scene", "상황", [scene["label"] for scene in scenes])}
+            {switcher("persona", "말투", personas)}
           </div>
           <div aria-live="polite" aria-atomic="true">{"".join(replies)}</div>
         </figure>
@@ -733,7 +701,7 @@ def visit_demo():
     return f"""
         <figure class="study demo visit-demo" id="query">
           <figcaption>한 번의 조회로 얻은 네 기간의 결과 <span>가상 데이터 · 기기별 순방문자</span></figcaption>
-          <p class="visit-hint" hidden>기간이나 숫자를 눌러 집계 대상을 확인하세요.</p>
+          <p class="visit-hint" hidden>기간이나 숫자를 눌러 집계에 포함된 방문자를 확인하세요.</p>
           <table class="visit-table">
             <caption class="sr-only">조회 기간별 순방문자 수와 집계 대상 선택</caption>
             <thead><tr><th scope="col">기기</th>{headings}</tr></thead>
