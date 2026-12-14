@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=a970c8a6d9">
-  <script src="../../portfolio.js?v=64d54c8d98" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=bb869a0902">
+  <script src="../../portfolio.js?v=af07184fd5" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="a6e27ff7c1">
+<body class="detail-page case-education" data-page-version="5167e79fe8">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -50,11 +50,13 @@
       <div class="edu-bar"><b>Campus CMS</b><span>운영 현황　　 게시물　　 계정 관리</span></div>
       <div class="edu-dash">
         <div class="edu-tasks"><b>확인할 일</b><span>임시저장</span><span>미게시 글</span><span>반영 대기</span></div>
-        <div class="edu-graph"><b>방문 추이</b><small>최근 7일 · 예시 데이터</small>
+        <div class="edu-graph"><b>방문 추이</b><small>최근 7일</small>
+          <div class="edu-legend"><span>PC</span><span>모바일</span><small>예시 데이터</small></div>
           <svg viewBox="0 0 220 90" fill="none">
             <path d="M2 14h216M2 48h216M2 82h216" stroke="#dde6fa"/>
             <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24V82H3Z" fill="#edf3ff"/>
             <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24" stroke="#265df3" stroke-width="3"/>
+            <path d="M3 75 39 62 75 65 110 49 146 56 181 39 216 48" stroke="#6399cd" stroke-dasharray="5 3" stroke-width="2"/>
             <g stroke="#265df3" stroke-width="2" fill="white">
               <circle cx="3" cy="70" r="3"/><circle cx="39" cy="45" r="3"/><circle cx="75" cy="54" r="3"/>
               <circle cx="110" cy="20" r="3"/><circle cx="146" cy="31" r="3"/><circle cx="181" cy="12" r="3"/>
@@ -71,14 +73,10 @@
       <div class="edu-bar"><b>Campus</b><span>교육 소개　 수료생 이야기　 지원 안내</span></div>
       <div class="edu-banner">
         <strong>배움이 끝난 뒤,<br>어떤 길이 열렸을까?</strong>
-        <svg viewBox="0 0 158 136" fill="none">
-          <path d="M86 24v84M43 66h86M56 36l60 60m0-60L56 96" stroke="#d1ff54" stroke-width="20"/>
-          <path d="M12 95 81 77l64 15-69 24z" fill="#fcb1de"/>
-          <path d="M12 95v12l64 24v-15z" fill="#fb75c1"/>
-          <path d="M76 116v15l69-26V92z" fill="#fff"/>
-          <path d="m25 79 53-16 59 13-61 22z" fill="#6e94ff"/>
-          <path d="M25 79v10l51 21V98z" fill="#325bfb"/>
-          <path d="M76 98v12l61-22V76z" fill="#e4edff"/>
+        <svg viewBox="0 0 158 136" fill="none" aria-hidden="true">
+          <path d="M5 136V99h34V71h34V43h34V15h46v121" fill="#8cb7ff"/>
+          <path d="m5 99 23-14h11v14zm34-28 23-14h11v14zm34-28 23-14h11v14zm34-28 23-14h46l-23 14z" fill="#e4eeff"/>
+          <path d="M39 99v37H5V99zM107 43v93H73V43z" fill="#527fee"/>
         </svg>
       </div>
       <div class="edu-menu"><span>수료 후기</span><span>인터뷰</span><span>팀 프로젝트</span></div>
@@ -132,16 +130,39 @@
             <thead><tr><th scope="col">기기</th><th scope="col"><label><input id="period-7" data-days="7" aria-label="7일" type="radio" name="period" value="0" hidden><span>7일</span></label></th><th scope="col"><label><input id="period-14" data-days="14" aria-label="14일" type="radio" name="period" value="1" checked hidden><span>14일</span></label></th><th scope="col"><label><input id="period-30" data-days="30" aria-label="30일" type="radio" name="period" value="2" hidden><span>30일</span></label></th><th scope="col"><label><input id="period-90" data-days="90" aria-label="90일" type="radio" name="period" value="3" hidden><span>90일</span></label></th></tr></thead>
             <tbody><tr><th scope="row">PC</th><td><label for="period-7">1명</label></td><td><label for="period-14">2명</label></td><td><label for="period-30">2명</label></td><td><label for="period-90">3명</label></td></tr><tr><th scope="row">모바일</th><td><label for="period-7">1명</label></td><td><label for="period-14">1명</label></td><td><label for="period-30">2명</label></td><td><label for="period-90">3명</label></td></tr></tbody>
           </table>
-          <div class="visit-range" aria-hidden="true" style="--range: 0.1556"><span>89일 전</span><span>오늘</span></div>
+          <div class="visit-range" style="--range: 0.1556">
+            <div aria-hidden="true"><span>89일 전</span><span>오늘</span></div>
+            <ul role="list" aria-label="기기와 방문자별 마지막 방문일"><li data-age="0" class="counted">
+              <span>PC <b>A</b></span>
+              <i aria-hidden="true" style="--age:0.00556"></i>
+              <span>오늘</span>
+            </li><li data-age="7" class="counted">
+              <span>PC <b>B</b></span>
+              <i aria-hidden="true" style="--age:0.08333"></i>
+              <span>7일 전</span>
+            </li><li data-age="30" class="">
+              <span>PC <b>C</b></span>
+              <i aria-hidden="true" style="--age:0.33889"></i>
+              <span>30일 전</span>
+            </li><li data-age="6" class="counted">
+              <span>모바일 <b>A</b></span>
+              <i aria-hidden="true" style="--age:0.07222"></i>
+              <span>6일 전</span>
+            </li><li data-age="14" class="">
+              <span>모바일 <b>D</b></span>
+              <i aria-hidden="true" style="--age:0.16111"></i>
+              <span>14일 전</span>
+            </li><li data-age="45" class="">
+              <span>모바일 <b>E</b></span>
+              <i aria-hidden="true" style="--age:0.50556"></i>
+              <span>45일 전</span>
+            </li></ul>
+          </div>
           <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0" hidden>
-          <p>최근 7일 · 오늘부터 6일 전까지 포함</p>
-          <div class="visit-groups"><div><h4>PC <strong>1명</strong></h4><ul role="list"><li class="included"><b>A</b> 오늘<span class="sr-only">포함</span></li><li class="excluded"><b>B</b> 7일 전<span class="sr-only">제외</span></li><li class="excluded"><b>C</b> 30일 전<span class="sr-only">제외</span></li></ul></div><div><h4>모바일 <strong>1명</strong></h4><ul role="list"><li class="included"><b>A</b> 6일 전<span class="sr-only">포함</span></li><li class="excluded"><b>D</b> 14일 전<span class="sr-only">제외</span></li><li class="excluded"><b>E</b> 45일 전<span class="sr-only">제외</span></li></ul></div></div></div><div class="demo-panel" data-selection="1">
-          <p>최근 14일 · 오늘부터 13일 전까지 포함</p>
-          <div class="visit-groups"><div><h4>PC <strong>2명</strong></h4><ul role="list"><li class="included"><b>A</b> 오늘<span class="sr-only">포함</span></li><li class="included"><b>B</b> 7일 전<span class="sr-only">포함</span></li><li class="excluded"><b>C</b> 30일 전<span class="sr-only">제외</span></li></ul></div><div><h4>모바일 <strong>1명</strong></h4><ul role="list"><li class="included"><b>A</b> 6일 전<span class="sr-only">포함</span></li><li class="excluded"><b>D</b> 14일 전<span class="sr-only">제외</span></li><li class="excluded"><b>E</b> 45일 전<span class="sr-only">제외</span></li></ul></div></div></div><div class="demo-panel" data-selection="2" hidden>
-          <p>최근 30일 · 오늘부터 29일 전까지 포함</p>
-          <div class="visit-groups"><div><h4>PC <strong>2명</strong></h4><ul role="list"><li class="included"><b>A</b> 오늘<span class="sr-only">포함</span></li><li class="included"><b>B</b> 7일 전<span class="sr-only">포함</span></li><li class="excluded"><b>C</b> 30일 전<span class="sr-only">제외</span></li></ul></div><div><h4>모바일 <strong>2명</strong></h4><ul role="list"><li class="included"><b>A</b> 6일 전<span class="sr-only">포함</span></li><li class="included"><b>D</b> 14일 전<span class="sr-only">포함</span></li><li class="excluded"><b>E</b> 45일 전<span class="sr-only">제외</span></li></ul></div></div></div><div class="demo-panel" data-selection="3" hidden>
-          <p>최근 90일 · 오늘부터 89일 전까지 포함</p>
-          <div class="visit-groups"><div><h4>PC <strong>3명</strong></h4><ul role="list"><li class="included"><b>A</b> 오늘<span class="sr-only">포함</span></li><li class="included"><b>B</b> 7일 전<span class="sr-only">포함</span></li><li class="included"><b>C</b> 30일 전<span class="sr-only">포함</span></li></ul></div><div><h4>모바일 <strong>3명</strong></h4><ul role="list"><li class="included"><b>A</b> 6일 전<span class="sr-only">포함</span></li><li class="included"><b>D</b> 14일 전<span class="sr-only">포함</span></li><li class="included"><b>E</b> 45일 전<span class="sr-only">포함</span></li></ul></div></div></div></div>
+          <p>최근 7일에 포함된 방문자　PC A · 모바일 A</p></div><div class="demo-panel" data-selection="1">
+          <p>최근 14일에 포함된 방문자　PC A, B · 모바일 A</p></div><div class="demo-panel" data-selection="2" hidden>
+          <p>최근 30일에 포함된 방문자　PC A, B · 모바일 A, D</p></div><div class="demo-panel" data-selection="3" hidden>
+          <p>최근 90일에 포함된 방문자　PC A, B, C · 모바일 A, D, E</p></div></div>
           <p>A는 PC로 3일 전과 오늘 두 번 방문했지만 한 명으로 셉니다. 6일 전 모바일 방문은 별도로 셉니다.</p>
           <details class="case-zoom"><summary>통합 쿼리 보기 · 설명용 SQL</summary>
             <pre><code>WITH recent AS (

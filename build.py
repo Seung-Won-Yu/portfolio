@@ -167,14 +167,10 @@ def education_screens(preview=False):
       <div class="edu-bar"><b>Campus</b><span>교육 소개　 수료생 이야기　 지원 안내</span></div>
       <div class="edu-banner">
         <strong>배움이 끝난 뒤,<br>어떤 길이 열렸을까?</strong>
-        <svg viewBox="0 0 158 136" fill="none">
-          <path d="M86 24v84M43 66h86M56 36l60 60m0-60L56 96" stroke="#d1ff54" stroke-width="20"/>
-          <path d="M12 95 81 77l64 15-69 24z" fill="#fcb1de"/>
-          <path d="M12 95v12l64 24v-15z" fill="#fb75c1"/>
-          <path d="M76 116v15l69-26V92z" fill="#fff"/>
-          <path d="m25 79 53-16 59 13-61 22z" fill="#6e94ff"/>
-          <path d="M25 79v10l51 21V98z" fill="#325bfb"/>
-          <path d="M76 98v12l61-22V76z" fill="#e4edff"/>
+        <svg viewBox="0 0 158 136" fill="none" aria-hidden="true">
+          <path d="M5 136V99h34V71h34V43h34V15h46v121" fill="#8cb7ff"/>
+          <path d="m5 99 23-14h11v14zm34-28 23-14h11v14zm34-28 23-14h11v14zm34-28 23-14h46l-23 14z" fill="#e4eeff"/>
+          <path d="M39 99v37H5V99zM107 43v93H73V43z" fill="#527fee"/>
         </svg>
       </div>
       <div class="edu-menu"><span>수료 후기</span><span>인터뷰</span><span>팀 프로젝트</span></div>
@@ -183,11 +179,13 @@ def education_screens(preview=False):
       <div class="edu-bar"><b>Campus CMS</b><span>운영 현황　　 게시물　　 계정 관리</span></div>
       <div class="edu-dash">
         <div class="edu-tasks"><b>확인할 일</b><span>임시저장</span><span>미게시 글</span><span>반영 대기</span></div>
-        <div class="edu-graph"><b>방문 추이</b><small>최근 7일 · 예시 데이터</small>
+        <div class="edu-graph"><b>방문 추이</b><small>최근 7일</small>
+          <div class="edu-legend"><span>PC</span><span>모바일</span><small>예시 데이터</small></div>
           <svg viewBox="0 0 220 90" fill="none">
             <path d="M2 14h216M2 48h216M2 82h216" stroke="#dde6fa"/>
             <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24V82H3Z" fill="#edf3ff"/>
             <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24" stroke="#265df3" stroke-width="3"/>
+            <path d="M3 75 39 62 75 65 110 49 146 56 181 39 216 48" stroke="#6399cd" stroke-dasharray="5 3" stroke-width="2"/>
             <g stroke="#265df3" stroke-width="2" fill="white">
               <circle cx="3" cy="70" r="3"/><circle cx="39" cy="45" r="3"/><circle cx="75" cy="54" r="3"/>
               <circle cx="110" cy="20" r="3"/><circle cx="146" cy="31" r="3"/><circle cx="181" cy="12" r="3"/>
@@ -370,26 +368,54 @@ SKILL_CASES = {
 }
 
 
-SKILL_DEFAULTS = {"backend": "postgresql", "voice": "dialog", "vision": "detect", "tools": "playwright"}
+# The illustrated rules use the same examples as the case pages.
+SKILL_COMPARISONS = {
+    "java": ("게시 충돌 예시", ("게시본", "새 항목 추가 · v2"), ("초안에 미반영", "기준 v1 유지"), ("일반 게시", "충돌 감지")),
+    "spring": ("방문 통계 조회", ("운영자 홈", "5분 동안 재사용"), ("날짜 변경", "첫 요청에 갱신"), ("통계 상세", "항상 새로 조회")),
+    "mapper": ("통합 집계의 입출력", ("입력", "시작일 4개"), ("조회", "기기별 집계 1회"), ("출력", "기간별 PC·모바일 수")),
+    "voice": ("음색 제작", ("기준", "멤버의 성격과 말투"), ("합성", "동물 소리와 캐릭터 음색"), ("비교", "같은 상황의 감정 표현")),
+    "wave": ("에스파 캐릭터 음성", ("발음", "여러 언어에서 조합"), ("제외", "단어처럼 들리는 소리"), ("선택", "감정이 전해지는 소리")),
+    "check": ("수정 후 재검사", ("질문", "수정 대상과 기존 문항"), ("의도", "팬이 원한 반응인가?"), ("말투", "캐릭터의 말끝이 남았나?")),
+    "fastapi": ("Mac에서의 실행 구조", ("화면", "React · Konva"), ("서버", "Python · FastAPI"), ("저장", "SQLite · 로컬 파일")),
+    "react": ("완료 조건 변경 예시", ("인계 당시", "PC 확인"), ("변경 후", "PC와 모바일 확인"), ("차이", "모바일 검수 추가")),
+    "typescript": ("검토 목록의 표시 조건", ("조건 유지", "목록에서 제외"), ("조건 변경", "담당자 알림"), ("검토 완료", "목록에서 제외")),
+    "githubactions": ("초안 작성 전 검사", ("당일 글감", "초안 생성"), ("이전 날짜", "사용 보류"), ("수량 부족", "글감 재수집")),
+    "playwright": ("발행 전 화면 검수", ("확인 대상", "표와 코드 블록"), ("PC", "본문 배치 확인"), ("모바일", "좁은 화면에서 재확인")),
+}
 
 
-def skill_marks(key, items):
-    marks = "".join(
-        f'<li><label><input type="radio" name="skill-{key}" value="{icon}"{" checked" if icon == SKILL_DEFAULTS[key] else ""} hidden>'
-        f'<span>{escape(name)}</span></label></li>'
-        for icon, name in items
-    )
-    return f'<ul class="stack-list" role="list">{marks}</ul>'
+def skill_figure(icon):
+    if icon == "postgresql":
+        return f'<div class="skill-window"><span>기기별 마지막 방문일로 집계</span>{query_paths()}</div>'
+    if icon == "dialog":
+        example = PROJECT_BY_ID["character"]["example"]
+        scene = example["scenes"][0]
+        return f"""<div class="skill-dialog">
+            <span>{escape(example["note"])}</span>
+            <b>{escape(scene["question"])}</b>
+            <div>{sample_reply(scene["answers"][0])}</div>
+            <div>{sample_reply(scene["answers"][1])}</div>
+          </div>"""
+    if icon in ("python", "detect", "segment"):
+        filename, alt, width, height = {
+            "python": ("autolabel-review.webp", "원본 예측을 검수하는 화면", 2120, 1382),
+            "detect": ("autolabel-pcb.webp", "PCB 결함 검수 예시", 1266, 1058),
+            "segment": ("autolabel-after.webp", "중복 검출을 정리한 강아지와 공", 1536, 1024),
+        }[icon]
+        return img("", filename, alt, width, height)
+    caption, *rows = SKILL_COMPARISONS[icon]
+    lines = "".join(f'<div><dt>{escape(term)}</dt><dd>{escape(value)}</dd></div>' for term, value in rows)
+    return f'<div class="skill-rules"><span>{escape(caption)}</span><dl>{lines}</dl></div>'
 
 
 def skill_example(icon, name):
     path, title, description = SKILL_CASES[icon]
-    project = PROJECT_BY_ID[path.split("/")[0]]["nav_title"]
+    case = path.split("/")[0]
+    project = PROJECT_BY_ID[case]["nav_title"]
     return f"""<div class="demo-panel" data-selection="{icon}" hidden>
-              <span class="skill-project">{escape(project)}</span>
-              <a href="cases/{path}"><span class="sr-only">{escape(name)} 적용 사례 · </span>
-                <strong>{escape(title)}</strong>{ARROW}
-              </a>
+              <div class="skill-figure figure-{case}">{skill_figure(icon)}</div>
+              <span class="skill-project">{escape(project)} · {escape(name)}</span>
+              <a href="cases/{path}"><strong>{escape(title)}</strong>{ARROW}</a>
               <p>{escape(description)}</p>
             </div>"""
 
@@ -401,22 +427,31 @@ def skills_section():
         ("vision", "컴퓨터비전", (("python", "Python"), ("detect", "YOLO11"), ("segment", "SAM 3"), ("fastapi", "FastAPI"))),
         ("tools", "웹 UI·자동화", (("react", "React"), ("typescript", "TypeScript"), ("githubactions", "GitHub Actions"), ("playwright", "Playwright"))),
     )
-    skills = []
+    groups = []
+    examples = []
+    categories = []
+    defaults = {"backend": "postgresql", "voice": "dialog", "vision": "detect", "tools": "playwright"}
     for key, label, tools in technologies:
-        descriptions = "".join(skill_example(icon, name) for icon, name in tools)
-        skills.append(f"""<section class="stack-group stack-{key}">
-          <div><h3>{label}</h3>
-            <div class="skill-picker" role="radiogroup" aria-label="{label} 적용 사례">{skill_marks(key, tools)}</div>
-          </div>
-          <div class="skill-uses" aria-live="polite" aria-atomic="true" hidden>{descriptions}</div>
-        </section>""")
+        categories.append(f'<button type="button" data-default="{defaults[key]}" aria-pressed="{"true" if not categories else "false"}">{label}</button>')
+        marks = "".join(
+            f'<li><label><input type="radio" name="skill" value="{icon}"{" checked" if icon == "postgresql" else ""} hidden>'
+            f'<span>{escape(name)}</span></label></li>'
+            for icon, name in tools
+        )
+        groups.append(f"""<section class="stack-{key}"><h3>{label}</h3>
+            <ul class="stack-list" role="list">{marks}</ul></section>""")
+        examples.extend(skill_example(icon, name) for icon, name in tools)
     return f"""
         <section class="folio-page folio-stack" id="skills" aria-labelledby="skills-title">
           <header class="section-title">
             <h2 id="skills-title">기술 스택</h2>
-            <p class="skill-hint" hidden>기술을 누르면 적용 사례가 바뀝니다.</p>
+            <p class="skill-hint" hidden>기술을 선택하면 적용 사례가 바뀝니다.</p>
           </header>
-          {"".join(skills)}
+          <div class="stack-group">
+            <div class="skill-types" role="group" aria-label="기술 분야" hidden>{"".join(categories)}</div>
+            <div class="skill-picker" role="radiogroup" aria-label="기술별 적용 사례">{"".join(groups)}</div>
+            <div class="skill-uses" aria-live="polite" aria-atomic="true" hidden>{"".join(examples)}</div>
+          </div>
         </section>
     """
 
@@ -450,30 +485,43 @@ def experience():
     return f'<div class="folio-page folio-profile">{"".join(records)}</div>'
 
 
-def query_paths():
-    paths = []
-    for index, days in enumerate((7, 14, 30, 90)):
-        y = 20 + index * 37
-        # Scale the bend around each starting point. Both states share the same four paths.
-        bend = 75.5 - y
-        paths.append(f"""
-          <g transform="translate(0 {y})">
-            <text x="43" y="5" text-anchor="end">{days}일</text>
-            <path d="M62 0 H94 C155 0 155 {bend} 219 {bend} H263" vector-effect="non-scaling-stroke"/>
-            <circle cx="62" r="4"/>
-            <circle cx="263" cy="{bend}" r="4" style="--offset: {-bend}px"/>
-          </g>""")
-    return f'<svg class="query-paths" viewBox="0 0 280 151" aria-hidden="true">{"".join(paths)}</svg>'
-
-
-def query_sketch(combined):
-    label = "기기별 마지막 방문일을 네 시작일과 비교" if combined else "기간마다 같은 방문 기록을 다시 조회"
-    count = 1 if combined else 4
+def query_sketch(project, combined):
+    diagnosis = project["diagnosis"]
+    device_ms = diagnosis["queries"][0][1]
+    if combined:
+        heading = "마지막 방문일로 네 기간을 한 번에 집계"
+        note = "기간별 집계와 SQL 보기"
+        target = "query"
+    else:
+        heading = "같은 방문 기록을 기간마다 다시 조회"
+        note = f'초기 홈 응답 {diagnosis["total"]}ms 중 약 {device_ms}ms'
+        target = "problem"
     return f"""<div class="query-sketch">
-      <div><span>기기별 조회</span><strong>{count}<small>회</small></strong></div>
-      <span class="sr-only">7일, 14일, 30일, 90일.</span>
-      <a href="cases/education/#query">{label} {ARROW}</a>
+      <strong>{heading}</strong>
+      <span class="sr-only">7일, 14일, 30일, 90일 통계를 {"한 번에" if combined else "네 번에 나눠"} 조회합니다.</span>
+      <a href="cases/education/#{target}">{note} {ARROW}</a>
     </div>"""
+
+
+def query_paths():
+    # Draw all four windows against the same right edge (today).
+    tracks = []
+    for row, days in enumerate((7, 14, 30, 90)):
+        start = 285 - days * 2.45
+        y = 24 + row * 36
+        tracks.append(f"""<g transform="translate(0 {y})">
+            <text x="44" y="5" text-anchor="end">{days}일</text>
+            <path d="M64 0H285" stroke="#405372"/>
+            <path class="time-slice" d="M{start} 0H285" stroke="#8ecbff" stroke-width="6"/>
+            <circle cx="{start}" r="3" fill="#e3f3ff"/>
+            <path class="collector" d="M285 0H304 Q326 0 339 {78-y} H356" stroke="#8ecbff"/>
+            <g class="reads"><path d="M285 0H356" stroke="#8ecbff"/><text x="369" y="5">1회</text></g>
+          </g>""")
+    return f"""<svg class="query-paths" viewBox="0 0 420 157" fill="none" aria-hidden="true">
+      {"".join(tracks)}
+      <path d="M285 9V147" stroke="#e1efff" stroke-dasharray="3 4"/>
+      <text class="collector" x="367" y="84">1회</text>
+    </svg>"""
 
 
 def sample_reply(answer):
@@ -489,7 +537,7 @@ def work_visual(project):
             f'<div class="work-visual work-visual-education">{screen}<span>{label} · 재구성</span></div>'
             for label, screen in zip(labels, education_screens(preview=True))
         ]
-        views.extend([query_sketch(False), query_sketch(True)])
+        views.extend(query_sketch(project, state) for state in (False, True))
         legend = "교육기관 화면과 방문 통계 조회 방식"
     else:
         image = evidence(project, base="", preview=True)
@@ -500,7 +548,8 @@ def work_visual(project):
         labels = ["시작 화면", *example["personas"]]
         views.extend(
             f'<div class="quote-sketch"><span>{escape(example["note"])}</span><p>{escape(scene["question"])}</p>'
-            f'<blockquote>{sample_reply(answer)}</blockquote></div>'
+            f'<blockquote>{sample_reply(answer)}</blockquote>'
+            f'<small>{escape(answer["reason"])}</small></div>'
             for answer in scene["answers"]
         )
         legend = "공식 시작 화면과 가상 캐릭터별 답변 예시"
@@ -522,17 +571,27 @@ def work_visual(project):
 def project_card(project):
     key = project["id"]
     position = project.get("listing_position", project.get("position", project["type"]))
-    conditions = ""
     work = project["listing_role"]
     if "highlight" in project:
         work += " " + project["highlight"][1]
     if key == "education":
         initial, optimized, cached = (ms for _, ms in project["benchmark"])
-        result = f"홈 응답 시간 {initial}ms → {optimized}ms"
-        context = f"두 집계 쿼리 개선 전후 비교 · 캐시 적중 시 {cached}ms"
-        conditions = '<span class="work-conditions">로컬 방문 기록 45만 건 · 5회 예열 후 30회 중앙값</span>'
+        proof = f"""<div class="work-proof">
+            <div class="time-proof" aria-label="홈 응답 시간 비교">
+              <span>기존 <b>{initial}<small>ms</small></b></span>
+              <span>쿼리 개선 <b>{optimized}<small>ms</small></b></span>
+              <span>캐시 적중 <b>{cached}<small>ms</small></b></span>
+            </div>
+            <p class="work-conditions">홈 응답 시간 · 로컬 45만 건 · 5회 예열 후 30회 중앙값</p>
+          </div>"""
+    elif key == "character":
+        proof = f"""<div class="work-proof">
+            <strong>같은 질문으로 의도와 말투를 따로 검수</strong>
+            <p>{escape(project["listing_proof"][1])}</p>
+          </div>"""
     else:
         result, context = project["listing_proof"]
+        proof = f'<div class="work-proof"><strong>{escape(result)}</strong><p>{escape(context)}</p></div>'
     shortcut = ""
     if "listing_case" in project:
         text, anchor = project["listing_case"]
@@ -546,8 +605,8 @@ def project_card(project):
         </div>
         {work_visual(project)}
         <div class="work-body">
-          <p>{escape(work)}</p>
-          <p class="work-proof"><strong>{escape(result)}</strong>{escape(context)}{conditions}</p>
+          <p class="work-account">{escape(work)}</p>
+          {proof}
         </div>
         <div class="work-action">
           <a class="work-open" href="cases/{key}/" aria-labelledby="{key}-work-title {key}-open">
@@ -724,7 +783,7 @@ def character_design(project):
     return f"""
         <figure class="dialogue demo" id="dialogue">
           <figcaption id="dialogue-calm">상황이 바뀌어도 남는 말투 <span>{escape(example["note"])}</span></figcaption>
-          <p class="dialogue-intro">같은 질문에 한 친구는 함께하자고 제안하고, 다른 친구는 작은 행동 하나를 짚어줍니다. 말투를 바꿔 강조한 표현을 비교해 보세요.</p>
+          <p class="dialogue-intro">같은 질문에 대한 두 캐릭터의 반응을 비교해 보세요. 멤버의 성격을 반영해 바꾼 행동과 말끝을 강조했습니다.</p>
           <div class="dialogue-controls">
             {switcher("scene", "상황", [scene["label"] for scene in scenes])}
             {switcher("persona", "말투", personas)}
@@ -741,23 +800,26 @@ def visit_demo():
               "모바일": {"A": [6], "D": [14], "E": [45]}}
     windows = (7, 14, 30, 90)
     totals = {device: [] for device in visits}
+    timeline = []
+    for device, people in visits.items():
+        latest = {name: min(ages) for name, ages in people.items()}
+        totals[device] = [sum(age < days for age in latest.values()) for days in windows]
+        for person, age in latest.items():
+            when = f"{age}일 전" if age else "오늘"
+            timeline.append(f"""<li data-age="{age}" class="{"counted" if age < 14 else ""}">
+              <span>{device} <b>{person}</b></span>
+              <i aria-hidden="true" style="--age:{(age + .5) / 90:.5f}"></i>
+              <span>{when}</span>
+            </li>""")
+
     panels = []
     for index, days in enumerate(windows):
-        groups = []
-        for device, people in visits.items():
-            last_visit = {key: min(ages) for key, ages in people.items()}
-            count = sum(age < days for age in last_visit.values())
-            totals[device].append(count)
-            chips = "".join(
-                f'<li class="{"included" if age < days else "excluded"}">'
-                f'<b>{person}</b> {f"{age}일 전" if age else "오늘"}'
-                f'<span class="sr-only">{"포함" if age < days else "제외"}</span></li>'
-                for person, age in last_visit.items()
-            )
-            groups.append(f'<div><h4>{device} <strong>{count}명</strong></h4><ul role="list">{chips}</ul></div>')
+        summary = " · ".join(
+            f'{device} ' + ", ".join(name for name, ages in people.items() if min(ages) < days)
+            for device, people in visits.items()
+        )
         panels.append(f"""<div class="demo-panel" data-selection="{index}"{" hidden" if days != 14 else ""}>
-          <p>최근 {days}일 · 오늘부터 {days - 1}일 전까지 포함</p>
-          <div class="visit-groups">{"".join(groups)}</div></div>""")
+          <p>최근 {days}일에 포함된 방문자　{summary}</p></div>""")
     headings = "".join(
         f'<th scope="col"><label><input id="period-{days}" data-days="{days}" aria-label="{days}일" type="radio" name="period" value="{index}"'
         f'{" checked" if days == 14 else ""} hidden><span>{days}일</span></label></th>'
@@ -776,7 +838,10 @@ def visit_demo():
             <thead><tr><th scope="col">기기</th>{headings}</tr></thead>
             <tbody>{rows}</tbody>
           </table>
-          <div class="visit-range" aria-hidden="true" style="--range: {14 / 90:.4f}"><span>89일 전</span><span>오늘</span></div>
+          <div class="visit-range" style="--range: {14 / 90:.4f}">
+            <div aria-hidden="true"><span>89일 전</span><span>오늘</span></div>
+            <ul role="list" aria-label="기기와 방문자별 마지막 방문일">{"".join(timeline)}</ul>
+          </div>
           <div aria-live="polite" aria-atomic="true">{"".join(panels)}</div>
           <p>A는 PC로 3일 전과 오늘 두 번 방문했지만 한 명으로 셉니다. 6일 전 모바일 방문은 별도로 셉니다.</p>
           <details class="case-zoom"><summary>통합 쿼리 보기 · 설명용 SQL</summary>

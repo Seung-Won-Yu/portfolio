@@ -151,7 +151,12 @@ for (const demo of document.querySelectorAll(".demo, .stack-group")) {
     panels.forEach(panel => { panel.hidden = panel.dataset.selection !== key; });
     if (table) {
       const column = selected[0].closest("th").cellIndex;
-      demo.querySelector(".visit-range").style.setProperty("--range", selected[0].dataset.days / 90);
+      const days = Number(selected[0].dataset.days);
+      const timeline = demo.querySelector(".visit-range");
+      timeline.style.setProperty("--range", days / 90);
+      for (const record of timeline.querySelectorAll("[data-age]")) {
+        record.classList.toggle("counted", Number(record.dataset.age) < days);
+      }
       for (const row of table.tBodies[0].rows) {
         for (const cell of row.cells) cell.classList.toggle("current-period", cell.cellIndex === column);
       }
@@ -201,4 +206,27 @@ if (viewer?.showModal) {
   viewer.addEventListener("click", event => {
     if (event.target === viewer) viewer.close();
   });
+}
+
+// On small screens keep the selected technology and its example together.
+const types = document.querySelector(".skill-types");
+if (types) {
+  const picker = document.querySelector(".skill-picker");
+  const fields = [...picker.querySelectorAll("section")];
+  const buttons = [...types.querySelectorAll("button")];
+  const syncField = () => {
+    const current = picker.querySelector(":checked").closest("section");
+    buttons.forEach((button, i) => {
+      button.setAttribute("aria-pressed", String(fields[i] === current));
+    });
+  };
+  buttons.forEach((button, i) => {
+    let last = fields[i].querySelector(`[value="${button.dataset.default}"]`);
+    fields[i].addEventListener("change", event => { last = event.target; });
+    button.addEventListener("click", () => last.click());
+  });
+  picker.addEventListener("change", syncField);
+  window.addEventListener("pageshow", syncField);
+  syncField();
+  types.hidden = false;
 }

@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/">
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="preload" href="assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=a970c8a6d9">
-  <script src="portfolio.js?v=64d54c8d98" defer></script>
+  <link rel="stylesheet" href="styles.css?v=bb869a0902">
+  <script src="portfolio.js?v=af07184fd5" defer></script>
 </head>
-<body class="overview-page" data-page-version="a6e27ff7c1">
+<body class="overview-page" data-page-version="5167e79fe8">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -83,11 +83,13 @@
       <div class="edu-bar"><b>Campus CMS</b><span>운영 현황　　 게시물　　 계정 관리</span></div>
       <div class="edu-dash">
         <div class="edu-tasks"><b>확인할 일</b><span>임시저장</span><span>미게시 글</span><span>반영 대기</span></div>
-        <div class="edu-graph"><b>방문 추이</b><small>최근 7일 · 예시 데이터</small>
+        <div class="edu-graph"><b>방문 추이</b><small>최근 7일</small>
+          <div class="edu-legend"><span>PC</span><span>모바일</span><small>예시 데이터</small></div>
           <svg viewBox="0 0 220 90" fill="none">
             <path d="M2 14h216M2 48h216M2 82h216" stroke="#dde6fa"/>
             <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24V82H3Z" fill="#edf3ff"/>
             <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24" stroke="#265df3" stroke-width="3"/>
+            <path d="M3 75 39 62 75 65 110 49 146 56 181 39 216 48" stroke="#6399cd" stroke-dasharray="5 3" stroke-width="2"/>
             <g stroke="#265df3" stroke-width="2" fill="white">
               <circle cx="3" cy="70" r="3"/><circle cx="39" cy="45" r="3"/><circle cx="75" cy="54" r="3"/>
               <circle cx="110" cy="20" r="3"/><circle cx="146" cy="31" r="3"/><circle cx="181" cy="12" r="3"/>
@@ -101,54 +103,65 @@
       <div class="edu-bar"><b>Campus</b><span>교육 소개　 수료생 이야기　 지원 안내</span></div>
       <div class="edu-banner">
         <strong>배움이 끝난 뒤,<br>어떤 길이 열렸을까?</strong>
-        <svg viewBox="0 0 158 136" fill="none">
-          <path d="M86 24v84M43 66h86M56 36l60 60m0-60L56 96" stroke="#d1ff54" stroke-width="20"/>
-          <path d="M12 95 81 77l64 15-69 24z" fill="#fcb1de"/>
-          <path d="M12 95v12l64 24v-15z" fill="#fb75c1"/>
-          <path d="M76 116v15l69-26V92z" fill="#fff"/>
-          <path d="m25 79 53-16 59 13-61 22z" fill="#6e94ff"/>
-          <path d="M25 79v10l51 21V98z" fill="#325bfb"/>
-          <path d="M76 98v12l61-22V76z" fill="#e4edff"/>
+        <svg viewBox="0 0 158 136" fill="none" aria-hidden="true">
+          <path d="M5 136V99h34V71h34V43h34V15h46v121" fill="#8cb7ff"/>
+          <path d="m5 99 23-14h11v14zm34-28 23-14h11v14zm34-28 23-14h11v14zm34-28 23-14h46l-23 14z" fill="#e4eeff"/>
+          <path d="M39 99v37H5V99zM107 43v93H73V43z" fill="#527fee"/>
         </svg>
       </div>
       <div class="edu-menu"><span>수료 후기</span><span>인터뷰</span><span>팀 프로젝트</span></div>
     </div><span>웹사이트 · 재구성</span></div></div><div class="demo-panel" data-selection="2" hidden><div class="query-sketch">
-      <div><span>기기별 조회</span><strong>4<small>회</small></strong></div>
-      <span class="sr-only">7일, 14일, 30일, 90일.</span>
-      <a href="cases/education/#query">기간마다 같은 방문 기록을 다시 조회 <span class="arrow" aria-hidden="true">↗</span></a>
+      <strong>같은 방문 기록을 기간마다 다시 조회</strong>
+      <span class="sr-only">7일, 14일, 30일, 90일 통계를 네 번에 나눠 조회합니다.</span>
+      <a href="cases/education/#problem">초기 홈 응답 699ms 중 약 520ms <span class="arrow" aria-hidden="true">↗</span></a>
     </div></div><div class="demo-panel" data-selection="3" hidden><div class="query-sketch">
-      <div><span>기기별 조회</span><strong>1<small>회</small></strong></div>
-      <span class="sr-only">7일, 14일, 30일, 90일.</span>
-      <a href="cases/education/#query">기기별 마지막 방문일을 네 시작일과 비교 <span class="arrow" aria-hidden="true">↗</span></a>
-    </div></div><svg class="query-paths" viewBox="0 0 280 151" aria-hidden="true">
-          <g transform="translate(0 20)">
-            <text x="43" y="5" text-anchor="end">7일</text>
-            <path d="M62 0 H94 C155 0 155 55.5 219 55.5 H263" vector-effect="non-scaling-stroke"/>
-            <circle cx="62" r="4"/>
-            <circle cx="263" cy="55.5" r="4" style="--offset: -55.5px"/>
+      <strong>마지막 방문일로 네 기간을 한 번에 집계</strong>
+      <span class="sr-only">7일, 14일, 30일, 90일 통계를 한 번에 조회합니다.</span>
+      <a href="cases/education/#query">기간별 집계와 SQL 보기 <span class="arrow" aria-hidden="true">↗</span></a>
+    </div></div><svg class="query-paths" viewBox="0 0 420 157" fill="none" aria-hidden="true">
+      <g transform="translate(0 24)">
+            <text x="44" y="5" text-anchor="end">7일</text>
+            <path d="M64 0H285" stroke="#405372"/>
+            <path class="time-slice" d="M267.85 0H285" stroke="#8ecbff" stroke-width="6"/>
+            <circle cx="267.85" r="3" fill="#e3f3ff"/>
+            <path class="collector" d="M285 0H304 Q326 0 339 54 H356" stroke="#8ecbff"/>
+            <g class="reads"><path d="M285 0H356" stroke="#8ecbff"/><text x="369" y="5">1회</text></g>
+          </g><g transform="translate(0 60)">
+            <text x="44" y="5" text-anchor="end">14일</text>
+            <path d="M64 0H285" stroke="#405372"/>
+            <path class="time-slice" d="M250.7 0H285" stroke="#8ecbff" stroke-width="6"/>
+            <circle cx="250.7" r="3" fill="#e3f3ff"/>
+            <path class="collector" d="M285 0H304 Q326 0 339 18 H356" stroke="#8ecbff"/>
+            <g class="reads"><path d="M285 0H356" stroke="#8ecbff"/><text x="369" y="5">1회</text></g>
+          </g><g transform="translate(0 96)">
+            <text x="44" y="5" text-anchor="end">30일</text>
+            <path d="M64 0H285" stroke="#405372"/>
+            <path class="time-slice" d="M211.5 0H285" stroke="#8ecbff" stroke-width="6"/>
+            <circle cx="211.5" r="3" fill="#e3f3ff"/>
+            <path class="collector" d="M285 0H304 Q326 0 339 -18 H356" stroke="#8ecbff"/>
+            <g class="reads"><path d="M285 0H356" stroke="#8ecbff"/><text x="369" y="5">1회</text></g>
+          </g><g transform="translate(0 132)">
+            <text x="44" y="5" text-anchor="end">90일</text>
+            <path d="M64 0H285" stroke="#405372"/>
+            <path class="time-slice" d="M64.49999999999997 0H285" stroke="#8ecbff" stroke-width="6"/>
+            <circle cx="64.49999999999997" r="3" fill="#e3f3ff"/>
+            <path class="collector" d="M285 0H304 Q326 0 339 -54 H356" stroke="#8ecbff"/>
+            <g class="reads"><path d="M285 0H356" stroke="#8ecbff"/><text x="369" y="5">1회</text></g>
           </g>
-          <g transform="translate(0 57)">
-            <text x="43" y="5" text-anchor="end">14일</text>
-            <path d="M62 0 H94 C155 0 155 18.5 219 18.5 H263" vector-effect="non-scaling-stroke"/>
-            <circle cx="62" r="4"/>
-            <circle cx="263" cy="18.5" r="4" style="--offset: -18.5px"/>
-          </g>
-          <g transform="translate(0 94)">
-            <text x="43" y="5" text-anchor="end">30일</text>
-            <path d="M62 0 H94 C155 0 155 -18.5 219 -18.5 H263" vector-effect="non-scaling-stroke"/>
-            <circle cx="62" r="4"/>
-            <circle cx="263" cy="-18.5" r="4" style="--offset: 18.5px"/>
-          </g>
-          <g transform="translate(0 131)">
-            <text x="43" y="5" text-anchor="end">90일</text>
-            <path d="M62 0 H94 C155 0 155 -55.5 219 -55.5 H263" vector-effect="non-scaling-stroke"/>
-            <circle cx="62" r="4"/>
-            <circle cx="263" cy="-55.5" r="4" style="--offset: 55.5px"/>
-          </g></svg></div>
+      <path d="M285 9V147" stroke="#e1efff" stroke-dasharray="3 4"/>
+      <text class="collector" x="367" y="84">1회</text>
+    </svg></div>
       </div>
         <div class="work-body">
-          <p>기기별 마지막 방문일을 기준으로 통계 조회를 4회에서 1회로 줄였습니다. PR 검토 중 오래된 초안이 최신 글을 덮어쓰는 오류를 찾아 고쳤습니다.</p>
-          <p class="work-proof"><strong>홈 응답 시간 600ms → 217ms</strong>두 집계 쿼리 개선 전후 비교 · 캐시 적중 시 14ms<span class="work-conditions">로컬 방문 기록 45만 건 · 5회 예열 후 30회 중앙값</span></p>
+          <p class="work-account">홈이 느린 원인을 추적해 기기별 통계 조회를 4회에서 1회로 줄였습니다. PR 검토 중에는 초안이 최신 글을 덮어쓰는 오류를 찾아 고쳤습니다.</p>
+          <div class="work-proof">
+            <div class="time-proof" aria-label="홈 응답 시간 비교">
+              <span>기존 <b>600<small>ms</small></b></span>
+              <span>쿼리 개선 <b>217<small>ms</small></b></span>
+              <span>캐시 적중 <b>14<small>ms</small></b></span>
+            </div>
+            <p class="work-conditions">홈 응답 시간 · 로컬 45만 건 · 5회 예열 후 30회 중앙값</p>
+          </div>
         </div>
         <div class="work-action">
           <a class="work-open" href="cases/education/" aria-labelledby="education-work-title education-open">
@@ -165,11 +178,14 @@
         </div>
         <div class="demo work-study">
         <fieldset class="choice" hidden><legend>공식 시작 화면과 가상 캐릭터별 답변 예시</legend><span class="axis-name" aria-hidden="true">공식 시작 화면과 가상 캐릭터별 답변 예시</span><div class="choice-options"><label><input type="radio" name="sample-character" value="0" checked><span>시작 화면</span></label><label><input type="radio" name="sample-character" value="1"><span>함께하는 친구</span></label><label><input type="radio" name="sample-character" value="2"><span>차분한 친구</span></label></div></fieldset>
-        <div class="work-stage" aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><div class="work-visual work-visual-character"><div class="paired"><div class="character-shot" data-screen="에스파 화면"><img src="assets/aespa-start.webp" alt="에스파 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="lazy" decoding="async"></div><div class="character-shot" data-screen="라이즈 화면"><img src="assets/riize-start.webp" alt="라이즈 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="lazy" decoding="async"></div></div></div></div><div class="demo-panel" data-selection="1" hidden><div class="quote-sketch"><span>가상 캐릭터 · 설명용 창작 예시</span><p>내일 발표인데, 또 떨리면 어떡하지?</p><blockquote>떨리면 <mark>나랑 같이</mark> 숨을 쉬자. 하나, 둘! 내가 <mark>응원한다구!</mark></blockquote></div></div><div class="demo-panel" data-selection="2" hidden><div class="quote-sketch"><span>가상 캐릭터 · 설명용 창작 예시</span><p>내일 발표인데, 또 떨리면 어떡하지?</p><blockquote>먼저 <mark>첫 문장만</mark> 천천히 읽어 봐. 잠깐 쉬어 가도 <mark>괜찮아.</mark></blockquote></div></div></div>
+        <div class="work-stage" aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><div class="work-visual work-visual-character"><div class="paired"><div class="character-shot" data-screen="에스파 화면"><img src="assets/aespa-start.webp" alt="에스파 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="lazy" decoding="async"></div><div class="character-shot" data-screen="라이즈 화면"><img src="assets/riize-start.webp" alt="라이즈 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="lazy" decoding="async"></div></div></div></div><div class="demo-panel" data-selection="1" hidden><div class="quote-sketch"><span>가상 캐릭터 · 설명용 창작 예시</span><p>내일 발표인데, 또 떨리면 어떡하지?</p><blockquote>떨리면 <mark>나랑 같이</mark> 숨을 쉬자. 하나, 둘! 내가 <mark>응원한다구!</mark></blockquote><small>혼자 해 보라는 조언을 함께 호흡하는 제안으로 바꾸고, 장난스러운 말끝으로 응원했습니다.</small></div></div><div class="demo-panel" data-selection="2" hidden><div class="quote-sketch"><span>가상 캐릭터 · 설명용 창작 예시</span><p>내일 발표인데, 또 떨리면 어떡하지?</p><blockquote>먼저 <mark>첫 문장만</mark> 천천히 읽어 봐. 잠깐 쉬어 가도 <mark>괜찮아.</mark></blockquote><small>막연한 격려 대신 작은 행동 하나를 짚고, 쉬어도 된다는 말로 부담을 덜었습니다.</small></div></div></div>
       </div>
         <div class="work-body">
-          <p>금지 표현을 추가해도 말투가 일정하지 않아, 멤버별로 답변 범위와 말끝을 정하고 예시 문답을 프롬프트에 넣었습니다. 두 그룹의 캐릭터 음성은 ElevenLabs로 합성했습니다.</p>
-          <p class="work-proof"><strong>질문 의도와 말투를 따로 검수</strong>수정 후에는 문제가 된 질문과 기존에 잘 답하던 질문을 함께 다시 확인했습니다.</p>
+          <p class="work-account">금지 표현을 늘려도 말투가 흔들려, 멤버별로 답변 범위와 말끝을 정하고 예시 문답을 만들었습니다. 두 그룹의 캐릭터 음성은 ElevenLabs로 합성했습니다.</p>
+          <div class="work-proof">
+            <strong>같은 질문으로 의도와 말투를 따로 검수</strong>
+            <p>프롬프트를 고친 뒤 문제가 된 질문과 기존에 잘 답하던 질문을 함께 다시 확인했습니다.</p>
+          </div>
         </div>
         <div class="work-action">
           <a class="work-open" href="cases/character/" aria-labelledby="character-work-title character-open">
@@ -184,125 +200,134 @@
         <section class="folio-page folio-stack" id="skills" aria-labelledby="skills-title">
           <header class="section-title">
             <h2 id="skills-title">기술 스택</h2>
-            <p class="skill-hint" hidden>기술을 누르면 적용 사례가 바뀝니다.</p>
+            <p class="skill-hint" hidden>기술을 선택하면 적용 사례가 바뀝니다.</p>
           </header>
-          <section class="stack-group stack-backend">
-          <div><h3>웹 백엔드</h3>
-            <div class="skill-picker" role="radiogroup" aria-label="웹 백엔드 적용 사례"><ul class="stack-list" role="list"><li><label><input type="radio" name="skill-backend" value="java" hidden><span>Java</span></label></li><li><label><input type="radio" name="skill-backend" value="spring" hidden><span>Spring</span></label></li><li><label><input type="radio" name="skill-backend" value="mapper" hidden><span>MyBatis</span></label></li><li><label><input type="radio" name="skill-backend" value="postgresql" checked hidden><span>PostgreSQL</span></label></li></ul></div>
-          </div>
-          <div class="skill-uses" aria-live="polite" aria-atomic="true" hidden><div class="demo-panel" data-selection="java" hidden>
-              <span class="skill-project">교육기관 CMS</span>
-              <a href="cases/education/#review"><span class="sr-only">Java 적용 사례 · </span>
-                <strong>오래된 초안이 최신 글을 덮어쓴 이유</strong><span class="arrow" aria-hidden="true">↗</span>
-              </a>
+          <div class="stack-group">
+            <div class="skill-types" role="group" aria-label="기술 분야" hidden><button type="button" data-default="postgresql" aria-pressed="true">웹 백엔드</button><button type="button" data-default="dialog" aria-pressed="false">AI 대화·음성</button><button type="button" data-default="detect" aria-pressed="false">컴퓨터비전</button><button type="button" data-default="playwright" aria-pressed="false">웹 UI·자동화</button></div>
+            <div class="skill-picker" role="radiogroup" aria-label="기술별 적용 사례"><section class="stack-backend"><h3>웹 백엔드</h3>
+            <ul class="stack-list" role="list"><li><label><input type="radio" name="skill" value="java" hidden><span>Java</span></label></li><li><label><input type="radio" name="skill" value="spring" hidden><span>Spring</span></label></li><li><label><input type="radio" name="skill" value="mapper" hidden><span>MyBatis</span></label></li><li><label><input type="radio" name="skill" value="postgresql" checked hidden><span>PostgreSQL</span></label></li></ul></section><section class="stack-voice"><h3>AI 대화·음성</h3>
+            <ul class="stack-list" role="list"><li><label><input type="radio" name="skill" value="voice" hidden><span>ElevenLabs</span></label></li><li><label><input type="radio" name="skill" value="dialog" hidden><span>말투 설계</span></label></li><li><label><input type="radio" name="skill" value="wave" hidden><span>발음 조합</span></label></li><li><label><input type="radio" name="skill" value="check" hidden><span>응답 검수</span></label></li></ul></section><section class="stack-vision"><h3>컴퓨터비전</h3>
+            <ul class="stack-list" role="list"><li><label><input type="radio" name="skill" value="python" hidden><span>Python</span></label></li><li><label><input type="radio" name="skill" value="detect" hidden><span>YOLO11</span></label></li><li><label><input type="radio" name="skill" value="segment" hidden><span>SAM 3</span></label></li><li><label><input type="radio" name="skill" value="fastapi" hidden><span>FastAPI</span></label></li></ul></section><section class="stack-tools"><h3>웹 UI·자동화</h3>
+            <ul class="stack-list" role="list"><li><label><input type="radio" name="skill" value="react" hidden><span>React</span></label></li><li><label><input type="radio" name="skill" value="typescript" hidden><span>TypeScript</span></label></li><li><label><input type="radio" name="skill" value="githubactions" hidden><span>GitHub Actions</span></label></li><li><label><input type="radio" name="skill" value="playwright" hidden><span>Playwright</span></label></li></ul></section></div>
+            <div class="skill-uses" aria-live="polite" aria-atomic="true" hidden><div class="demo-panel" data-selection="java" hidden>
+              <div class="skill-figure figure-education"><div class="skill-rules"><span>게시 충돌 예시</span><dl><div><dt>게시본</dt><dd>새 항목 추가 · v2</dd></div><div><dt>초안에 미반영</dt><dd>기준 v1 유지</dd></div><div><dt>일반 게시</dt><dd>충돌 감지</dd></div></dl></div></div>
+              <span class="skill-project">교육기관 CMS · Java</span>
+              <a href="cases/education/#review"><strong>오래된 초안이 최신 글을 덮어쓴 이유</strong><span class="arrow" aria-hidden="true">↗</span></a>
               <p>글은 예전 내용인데 기준 버전만 바뀌고 있었습니다. 게시본의 변경을 반영한 초안만 기준 버전을 갱신하도록 고쳤습니다.</p>
             </div><div class="demo-panel" data-selection="spring" hidden>
-              <span class="skill-project">교육기관 CMS</span>
-              <a href="cases/education/#cache"><span class="sr-only">Spring 적용 사례 · </span>
-                <strong>홈은 5분 캐시, 상세는 매번 조회</strong><span class="arrow" aria-hidden="true">↗</span>
-              </a>
+              <div class="skill-figure figure-education"><div class="skill-rules"><span>방문 통계 조회</span><dl><div><dt>운영자 홈</dt><dd>5분 동안 재사용</dd></div><div><dt>날짜 변경</dt><dd>첫 요청에 갱신</dd></div><div><dt>통계 상세</dt><dd>항상 새로 조회</dd></div></dl></div></div>
+              <span class="skill-project">교육기관 CMS · Spring</span>
+              <a href="cases/education/#cache"><strong>홈은 5분 캐시, 상세는 매번 조회</strong><span class="arrow" aria-hidden="true">↗</span></a>
               <p>홈에서는 할 일 목록을 빨리 보여주고, 상세에서는 운영자가 최신 통계를 확인할 수 있게 했습니다.</p>
             </div><div class="demo-panel" data-selection="mapper" hidden>
-              <span class="skill-project">교육기관 CMS</span>
-              <a href="cases/education/#mapper"><span class="sr-only">MyBatis 적용 사례 · </span>
-                <strong>시작일 네 개를 쿼리 하나에 전달</strong><span class="arrow" aria-hidden="true">↗</span>
-              </a>
+              <div class="skill-figure figure-education"><div class="skill-rules"><span>통합 집계의 입출력</span><dl><div><dt>입력</dt><dd>시작일 4개</dd></div><div><dt>조회</dt><dd>기기별 집계 1회</dd></div><div><dt>출력</dt><dd>기간별 PC·모바일 수</dd></div></dl></div></div>
+              <span class="skill-project">교육기관 CMS · MyBatis</span>
+              <a href="cases/education/#mapper"><strong>시작일 네 개를 쿼리 하나에 전달</strong><span class="arrow" aria-hidden="true">↗</span></a>
               <p>시작일 네 개를 목록으로 넘겨 기간별 집계 열을 한 번의 조회로 받았습니다.</p>
             </div><div class="demo-panel" data-selection="postgresql" hidden>
-              <span class="skill-project">교육기관 CMS</span>
-              <a href="cases/education/#query"><span class="sr-only">PostgreSQL 적용 사례 · </span>
-                <strong>기기별 방문자 조회 4회 → 1회</strong><span class="arrow" aria-hidden="true">↗</span>
-              </a>
+              <div class="skill-figure figure-education"><div class="skill-window"><span>기기별 마지막 방문일로 집계</span><svg class="query-paths" viewBox="0 0 420 157" fill="none" aria-hidden="true">
+      <g transform="translate(0 24)">
+            <text x="44" y="5" text-anchor="end">7일</text>
+            <path d="M64 0H285" stroke="#405372"/>
+            <path class="time-slice" d="M267.85 0H285" stroke="#8ecbff" stroke-width="6"/>
+            <circle cx="267.85" r="3" fill="#e3f3ff"/>
+            <path class="collector" d="M285 0H304 Q326 0 339 54 H356" stroke="#8ecbff"/>
+            <g class="reads"><path d="M285 0H356" stroke="#8ecbff"/><text x="369" y="5">1회</text></g>
+          </g><g transform="translate(0 60)">
+            <text x="44" y="5" text-anchor="end">14일</text>
+            <path d="M64 0H285" stroke="#405372"/>
+            <path class="time-slice" d="M250.7 0H285" stroke="#8ecbff" stroke-width="6"/>
+            <circle cx="250.7" r="3" fill="#e3f3ff"/>
+            <path class="collector" d="M285 0H304 Q326 0 339 18 H356" stroke="#8ecbff"/>
+            <g class="reads"><path d="M285 0H356" stroke="#8ecbff"/><text x="369" y="5">1회</text></g>
+          </g><g transform="translate(0 96)">
+            <text x="44" y="5" text-anchor="end">30일</text>
+            <path d="M64 0H285" stroke="#405372"/>
+            <path class="time-slice" d="M211.5 0H285" stroke="#8ecbff" stroke-width="6"/>
+            <circle cx="211.5" r="3" fill="#e3f3ff"/>
+            <path class="collector" d="M285 0H304 Q326 0 339 -18 H356" stroke="#8ecbff"/>
+            <g class="reads"><path d="M285 0H356" stroke="#8ecbff"/><text x="369" y="5">1회</text></g>
+          </g><g transform="translate(0 132)">
+            <text x="44" y="5" text-anchor="end">90일</text>
+            <path d="M64 0H285" stroke="#405372"/>
+            <path class="time-slice" d="M64.49999999999997 0H285" stroke="#8ecbff" stroke-width="6"/>
+            <circle cx="64.49999999999997" r="3" fill="#e3f3ff"/>
+            <path class="collector" d="M285 0H304 Q326 0 339 -54 H356" stroke="#8ecbff"/>
+            <g class="reads"><path d="M285 0H356" stroke="#8ecbff"/><text x="369" y="5">1회</text></g>
+          </g>
+      <path d="M285 9V147" stroke="#e1efff" stroke-dasharray="3 4"/>
+      <text class="collector" x="367" y="84">1회</text>
+    </svg></div></div>
+              <span class="skill-project">교육기관 CMS · PostgreSQL</span>
+              <a href="cases/education/#query"><strong>기기별 방문자 조회 4회 → 1회</strong><span class="arrow" aria-hidden="true">↗</span></a>
               <p>네 기간이 모두 오늘 끝난다는 점에 주목했습니다. 기기별 마지막 방문일과 각 시작일을 비교해 한 번에 집계했습니다.</p>
-            </div></div>
-        </section><section class="stack-group stack-voice">
-          <div><h3>AI 대화·음성</h3>
-            <div class="skill-picker" role="radiogroup" aria-label="AI 대화·음성 적용 사례"><ul class="stack-list" role="list"><li><label><input type="radio" name="skill-voice" value="voice" hidden><span>ElevenLabs</span></label></li><li><label><input type="radio" name="skill-voice" value="dialog" checked hidden><span>말투 설계</span></label></li><li><label><input type="radio" name="skill-voice" value="wave" hidden><span>발음 조합</span></label></li><li><label><input type="radio" name="skill-voice" value="check" hidden><span>응답 검수</span></label></li></ul></div>
-          </div>
-          <div class="skill-uses" aria-live="polite" aria-atomic="true" hidden><div class="demo-panel" data-selection="voice" hidden>
-              <span class="skill-project">에스파·라이즈</span>
-              <a href="cases/character/#sound-voice"><span class="sr-only">ElevenLabs 적용 사례 · </span>
-                <strong>멤버의 성격을 담은 캐릭터 음색</strong><span class="arrow" aria-hidden="true">↗</span>
-              </a>
+            </div><div class="demo-panel" data-selection="voice" hidden>
+              <div class="skill-figure figure-character"><div class="skill-rules"><span>음색 제작</span><dl><div><dt>기준</dt><dd>멤버의 성격과 말투</dd></div><div><dt>합성</dt><dd>동물 소리와 캐릭터 음색</dd></div><div><dt>비교</dt><dd>같은 상황의 감정 표현</dd></div></dl></div></div>
+              <span class="skill-project">에스파·라이즈 · ElevenLabs</span>
+              <a href="cases/character/#sound-voice"><strong>멤버의 성격을 담은 캐릭터 음색</strong><span class="arrow" aria-hidden="true">↗</span></a>
               <p>두 그룹의 캐릭터마다 동물 소리와 캐릭터 음색을 조합해 목소리를 만들었습니다.</p>
             </div><div class="demo-panel" data-selection="dialog" hidden>
-              <span class="skill-project">에스파·라이즈</span>
-              <a href="cases/character/#dialogue"><span class="sr-only">말투 설계 적용 사례 · </span>
-                <strong>캐릭터별 반응과 말끝 설계</strong><span class="arrow" aria-hidden="true">↗</span>
-              </a>
+              <div class="skill-figure figure-character"><div class="skill-dialog">
+            <span>가상 캐릭터 · 설명용 창작 예시</span>
+            <b>내일 발표인데, 또 떨리면 어떡하지?</b>
+            <div>떨리면 <mark>나랑 같이</mark> 숨을 쉬자. 하나, 둘! 내가 <mark>응원한다구!</mark></div>
+            <div>먼저 <mark>첫 문장만</mark> 천천히 읽어 봐. 잠깐 쉬어 가도 <mark>괜찮아.</mark></div>
+          </div></div>
+              <span class="skill-project">에스파·라이즈 · 말투 설계</span>
+              <a href="cases/character/#dialogue"><strong>캐릭터별 반응과 말끝 설계</strong><span class="arrow" aria-hidden="true">↗</span></a>
               <p>금지 표현을 늘려도 말투가 일정하지 않았습니다. 멤버의 성격에 맞는 반응과 문장 끝 표현을 예시 문답에 담았습니다.</p>
             </div><div class="demo-panel" data-selection="wave" hidden>
-              <span class="skill-project">에스파·라이즈</span>
-              <a href="cases/character/#sound-wave"><span class="sr-only">발음 조합 적용 사례 · </span>
-                <strong>말뜻 없이도 감정을 전하는 발음</strong><span class="arrow" aria-hidden="true">↗</span>
-              </a>
+              <div class="skill-figure figure-character"><div class="skill-rules"><span>에스파 캐릭터 음성</span><dl><div><dt>발음</dt><dd>여러 언어에서 조합</dd></div><div><dt>제외</dt><dd>단어처럼 들리는 소리</dd></div><div><dt>선택</dt><dd>감정이 전해지는 소리</dd></div></dl></div></div>
+              <span class="skill-project">에스파·라이즈 · 발음 조합</span>
+              <a href="cases/character/#sound-wave"><strong>말뜻 없이도 감정을 전하는 발음</strong><span class="arrow" aria-hidden="true">↗</span></a>
               <p>에스파 캐릭터는 여러 언어의 발음을 섞어 말뜻 없이 감정이 전해지도록 했습니다.</p>
             </div><div class="demo-panel" data-selection="check" hidden>
-              <span class="skill-project">에스파·라이즈</span>
-              <a href="cases/character/#verification"><span class="sr-only">응답 검수 적용 사례 · </span>
-                <strong>수정 전후 같은 질문으로 재검사</strong><span class="arrow" aria-hidden="true">↗</span>
-              </a>
+              <div class="skill-figure figure-character"><div class="skill-rules"><span>수정 후 재검사</span><dl><div><dt>질문</dt><dd>수정 대상과 기존 문항</dd></div><div><dt>의도</dt><dd>팬이 원한 반응인가?</dd></div><div><dt>말투</dt><dd>캐릭터의 말끝이 남았나?</dd></div></dl></div></div>
+              <span class="skill-project">에스파·라이즈 · 응답 검수</span>
+              <a href="cases/character/#verification"><strong>수정 전후 같은 질문으로 재검사</strong><span class="arrow" aria-hidden="true">↗</span></a>
               <p>예시 문답을 고친 뒤 문제가 있던 질문과 원래 잘 답하던 질문을 함께 다시 확인했습니다.</p>
-            </div></div>
-        </section><section class="stack-group stack-vision">
-          <div><h3>컴퓨터비전</h3>
-            <div class="skill-picker" role="radiogroup" aria-label="컴퓨터비전 적용 사례"><ul class="stack-list" role="list"><li><label><input type="radio" name="skill-vision" value="python" hidden><span>Python</span></label></li><li><label><input type="radio" name="skill-vision" value="detect" checked hidden><span>YOLO11</span></label></li><li><label><input type="radio" name="skill-vision" value="segment" hidden><span>SAM 3</span></label></li><li><label><input type="radio" name="skill-vision" value="fastapi" hidden><span>FastAPI</span></label></li></ul></div>
-          </div>
-          <div class="skill-uses" aria-live="polite" aria-atomic="true" hidden><div class="demo-panel" data-selection="python" hidden>
-              <span class="skill-project">AutoLabel</span>
-              <a href="cases/autolabel/#implementation"><span class="sr-only">Python 적용 사례 · </span>
-                <strong>모델 예측과 수정 라벨 분리</strong><span class="arrow" aria-hidden="true">↗</span>
-              </a>
+            </div><div class="demo-panel" data-selection="python" hidden>
+              <div class="skill-figure figure-autolabel"><img src="assets/autolabel-review.webp" alt="원본 예측을 검수하는 화면" width="2120" height="1382" loading="lazy" decoding="async"></div>
+              <span class="skill-project">AutoLabel · Python</span>
+              <a href="cases/autolabel/#implementation"><strong>모델 예측과 수정 라벨 분리</strong><span class="arrow" aria-hidden="true">↗</span></a>
               <p>AutoLabel에서 모델의 원본 예측과 사람이 수정한 라벨을 분리해 저장했습니다.</p>
             </div><div class="demo-panel" data-selection="detect" hidden>
-              <span class="skill-project">AutoLabel</span>
-              <a href="cases/autolabel/#implementation"><span class="sr-only">YOLO11 적용 사례 · </span>
-                <strong>승인한 라벨로 모델 재학습</strong><span class="arrow" aria-hidden="true">↗</span>
-              </a>
+              <div class="skill-figure figure-autolabel"><img src="assets/autolabel-pcb.webp" alt="PCB 결함 검수 예시" width="1266" height="1058" loading="lazy" decoding="async"></div>
+              <span class="skill-project">AutoLabel · YOLO11</span>
+              <a href="cases/autolabel/#implementation"><strong>승인한 라벨로 모델 재학습</strong><span class="arrow" aria-hidden="true">↗</span></a>
               <p>승인한 라벨로 YOLO11을 다시 학습하고 같은 검증 사진에서 이전 모델과 비교했습니다.</p>
             </div><div class="demo-panel" data-selection="segment" hidden>
-              <span class="skill-project">AutoLabel</span>
-              <a href="cases/autolabel/#implementation"><span class="sr-only">SAM 3 적용 사례 · </span>
-                <strong>두 모델이 다르게 본 후보부터 검수</strong><span class="arrow" aria-hidden="true">↗</span>
-              </a>
+              <div class="skill-figure figure-autolabel"><img src="assets/autolabel-after.webp" alt="중복 검출을 정리한 강아지와 공" width="1536" height="1024" loading="lazy" decoding="async"></div>
+              <span class="skill-project">AutoLabel · SAM 3</span>
+              <a href="cases/autolabel/#implementation"><strong>두 모델이 다르게 본 후보부터 검수</strong><span class="arrow" aria-hidden="true">↗</span></a>
               <p>AutoLabel에서 필요할 때 SAM 3를 함께 실행해 두 모델의 예측이 다른 후보부터 검수하도록 했습니다.</p>
             </div><div class="demo-panel" data-selection="fastapi" hidden>
-              <span class="skill-project">AutoLabel</span>
-              <a href="cases/autolabel/#implementation"><span class="sr-only">FastAPI 적용 사례 · </span>
-                <strong>검수 화면과 로컬 저장소 연결</strong><span class="arrow" aria-hidden="true">↗</span>
-              </a>
+              <div class="skill-figure figure-autolabel"><div class="skill-rules"><span>Mac에서의 실행 구조</span><dl><div><dt>화면</dt><dd>React · Konva</dd></div><div><dt>서버</dt><dd>Python · FastAPI</dd></div><div><dt>저장</dt><dd>SQLite · 로컬 파일</dd></div></dl></div></div>
+              <span class="skill-project">AutoLabel · FastAPI</span>
+              <a href="cases/autolabel/#implementation"><strong>검수 화면과 로컬 저장소 연결</strong><span class="arrow" aria-hidden="true">↗</span></a>
               <p>Mac에서 실행하는 라벨 검수 화면과 로컬 파일·SQLite 저장소를 API로 연결했습니다.</p>
-            </div></div>
-        </section><section class="stack-group stack-tools">
-          <div><h3>웹 UI·자동화</h3>
-            <div class="skill-picker" role="radiogroup" aria-label="웹 UI·자동화 적용 사례"><ul class="stack-list" role="list"><li><label><input type="radio" name="skill-tools" value="react" hidden><span>React</span></label></li><li><label><input type="radio" name="skill-tools" value="typescript" hidden><span>TypeScript</span></label></li><li><label><input type="radio" name="skill-tools" value="githubactions" hidden><span>GitHub Actions</span></label></li><li><label><input type="radio" name="skill-tools" value="playwright" checked hidden><span>Playwright</span></label></li></ul></div>
-          </div>
-          <div class="skill-uses" aria-live="polite" aria-atomic="true" hidden><div class="demo-panel" data-selection="react" hidden>
-              <span class="skill-project">협업 도구</span>
-              <a href="cases/handoff/#implementation"><span class="sr-only">React 적용 사례 · </span>
-                <strong>인계 전후의 요구사항 비교</strong><span class="arrow" aria-hidden="true">↗</span>
-              </a>
+            </div><div class="demo-panel" data-selection="react" hidden>
+              <div class="skill-figure figure-handoff"><div class="skill-rules"><span>완료 조건 변경 예시</span><dl><div><dt>인계 당시</dt><dd>PC 확인</dd></div><div><dt>변경 후</dt><dd>PC와 모바일 확인</dd></div><div><dt>차이</dt><dd>모바일 검수 추가</dd></div></dl></div></div>
+              <span class="skill-project">협업 도구 · React</span>
+              <a href="cases/handoff/#implementation"><strong>인계 전후의 요구사항 비교</strong><span class="arrow" aria-hidden="true">↗</span></a>
               <p>협업 도구에서 업무를 넘길 때 합의한 조건과 현재 조건을 나란히 비교하는 화면을 만들었습니다.</p>
             </div><div class="demo-panel" data-selection="typescript" hidden>
-              <span class="skill-project">협업 도구</span>
-              <a href="cases/handoff/#implementation"><span class="sr-only">TypeScript 적용 사례 · </span>
-                <strong>완료 조건이 달라진 티켓 선별</strong><span class="arrow" aria-hidden="true">↗</span>
-              </a>
+              <div class="skill-figure figure-handoff"><div class="skill-rules"><span>검토 목록의 표시 조건</span><dl><div><dt>조건 유지</dt><dd>목록에서 제외</dd></div><div><dt>조건 변경</dt><dd>담당자 알림</dd></div><div><dt>검토 완료</dt><dd>목록에서 제외</dd></div></dl></div></div>
+              <span class="skill-project">협업 도구 · TypeScript</span>
+              <a href="cases/handoff/#implementation"><strong>완료 조건이 달라진 티켓 선별</strong><span class="arrow" aria-hidden="true">↗</span></a>
               <p>협업 도구에서 인계 후 완료 조건이 달라진 티켓만 검토 목록에 표시했습니다.</p>
             </div><div class="demo-panel" data-selection="githubactions" hidden>
-              <span class="skill-project">블로그 자동화</span>
-              <a href="cases/blog/#implementation"><span class="sr-only">GitHub Actions 적용 사례 · </span>
-                <strong>오래된 글감의 재사용 방지</strong><span class="arrow" aria-hidden="true">↗</span>
-              </a>
+              <div class="skill-figure figure-blog"><div class="skill-rules"><span>초안 작성 전 검사</span><dl><div><dt>당일 글감</dt><dd>초안 생성</dd></div><div><dt>이전 날짜</dt><dd>사용 보류</dd></div><div><dt>수량 부족</dt><dd>글감 재수집</dd></div></dl></div></div>
+              <span class="skill-project">블로그 자동화 · GitHub Actions</span>
+              <a href="cases/blog/#implementation"><strong>오래된 글감의 재사용 방지</strong><span class="arrow" aria-hidden="true">↗</span></a>
               <p>블로그 글감 수집과 초안 작성 과정을 자동화하고 당일 수집 결과가 없으면 이전 후보를 제외했습니다.</p>
             </div><div class="demo-panel" data-selection="playwright" hidden>
-              <span class="skill-project">블로그 자동화</span>
-              <a href="cases/blog/#verification"><span class="sr-only">Playwright 적용 사례 · </span>
-                <strong>발행 전 PC·모바일 화면 점검</strong><span class="arrow" aria-hidden="true">↗</span>
-              </a>
+              <div class="skill-figure figure-blog"><div class="skill-rules"><span>발행 전 화면 검수</span><dl><div><dt>확인 대상</dt><dd>표와 코드 블록</dd></div><div><dt>PC</dt><dd>본문 배치 확인</dd></div><div><dt>모바일</dt><dd>좁은 화면에서 재확인</dd></div></dl></div></div>
+              <span class="skill-project">블로그 자동화 · Playwright</span>
+              <a href="cases/blog/#verification"><strong>발행 전 PC·모바일 화면 점검</strong><span class="arrow" aria-hidden="true">↗</span></a>
               <p>블로그 초안이 PC와 모바일 브라우저에서 어떻게 보이는지 발행 전에 점검했습니다.</p>
             </div></div>
-        </section>
+          </div>
         </section>
 
       <section class="folio-page project-gallery" id="personal" aria-labelledby="personal-title">
@@ -319,8 +344,8 @@
         <div class="work-stage" aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><div class="work-visual work-visual-autolabel"><div class="review-screen" data-screen="검수 화면"><img src="assets/autolabel-review.webp" alt="AutoLabel 공개 데모의 검수 목록과 PCB 결함 후보 표시" width="2120" height="1382" loading="lazy" decoding="async"></div></div></div><div class="demo-panel" data-selection="1" hidden><div class="work-visual work-crop" data-screen="결함 후보"><img src="assets/autolabel-pcb.webp" alt="PCB 결함 후보와 승인 및 거절 표시" width="1266" height="1058" loading="lazy" decoding="async"></div></div></div>
       </div>
         <div class="work-body">
-          <p>검수 화면을 만들고, 승인한 라벨로 YOLO11을 재학습해 다음 사진에 적용하도록 구현했습니다.</p>
-          <p class="work-proof"><strong>교체 기준에 못 미친 새 모델 제외</strong>60장으로 학습한 후보와 기존 모델을 같은 사진으로 검증했습니다.</p>
+          <p class="work-account">검수 화면을 만들고, 승인한 라벨로 YOLO11을 재학습해 다음 사진에 적용하도록 구현했습니다.</p>
+          <div class="work-proof"><strong>교체 기준에 못 미친 새 모델 제외</strong><p>60장으로 학습한 후보와 기존 모델을 같은 사진으로 검증했습니다.</p></div>
         </div>
         <div class="work-action">
           <a class="work-open" href="cases/autolabel/" aria-labelledby="autolabel-work-title autolabel-open">
