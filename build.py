@@ -330,127 +330,77 @@ def profile():
 def tech_icon(key):
     # Use the bundled Devicon marks for tools, line drawings for techniques.
     drawings = {
-        "mapper": '<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/>',
         "dialog": '<path d="M5 17H3V4h18v13h-9l-6 4v-4M8 9h8m-8 4h5"/>',
         "check": '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
-        "wave": '<path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/>',
-        "detect": '<path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="4"/>',
-        "segment": '<path fill="currentColor" fill-opacity=".15" d="M4 14C0 9 5 3 11 4s10 0 10 6-4 11-10 10-4-4-7-6Z"/><path d="M8 8h1m3 8 4-6"/>',
     }
     if key not in drawings:
         return f'<img src="assets/devicon/{key}.svg" alt="" width="26" height="26" loading="lazy">'
     return f'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">{drawings[key]}</svg>'
 
 
-# The skill list remains readable without JavaScript.
-SKILL_CASES = {
-    "java": ("education/#review", "오래된 초안이 최신 글을 덮어쓴 이유", "글은 예전 내용인데 기준 버전만 바뀌고 있었습니다. 게시본의 변경을 반영한 초안만 기준 버전을 갱신하도록 고쳤습니다."),
-    "spring": ("education/#cache", "홈은 5분 캐시, 상세는 매번 조회", "홈에서는 할 일 목록을 빨리 보여주고, 상세에서는 운영자가 최신 통계를 확인할 수 있게 했습니다."),
-    "mapper": ("education/#mapper", "시작일 네 개를 쿼리 하나에 전달", "시작일 네 개를 목록으로 넘겨 기간별 집계 열을 한 번의 조회로 받았습니다."),
-    "postgresql": ("education/#query", "마지막 방문일로 네 기간을 한 번에 집계", "네 기간의 종료일이 같아 마지막 방문일만 각 시작일과 비교했습니다. 기존 쿼리와 방문자 수도 일치했습니다."),
-    "voice": ("character/#sound-voice", "멤버의 성격을 담은 캐릭터 음색", "두 그룹의 캐릭터마다 동물 소리와 캐릭터 음색을 조합해 목소리를 만들었습니다."),
-    "dialog": ("character/#dialogue", "캐릭터별 반응과 말끝 설계", "금지 표현을 늘려도 말투가 일정하지 않았습니다. 멤버의 성격에 맞는 반응과 문장 끝 표현을 예시 문답에 담았습니다."),
-    "wave": ("character/#sound-wave", "말뜻 없이도 감정을 전하는 발음", "에스파 캐릭터는 여러 언어의 발음을 섞어 말뜻 없이 감정이 전해지도록 했습니다."),
-    "check": ("character/#verification", "수정 전후 같은 질문으로 재검사", "예시 문답을 고친 뒤 문제가 있던 질문과 원래 잘 답하던 질문을 함께 다시 확인했습니다."),
-    "python": ("autolabel/#implementation", "모델 예측과 수정 라벨 분리", "AutoLabel에서 모델의 원본 예측과 사람이 수정한 라벨을 분리해 저장했습니다."),
-    "detect": ("autolabel/#implementation", "승인한 라벨로 모델 재학습", "승인한 라벨로 YOLO11을 다시 학습하고 같은 검증 사진에서 이전 모델과 비교했습니다."),
-    "segment": ("autolabel/#implementation", "두 모델이 다르게 본 후보부터 검수", "AutoLabel에서 필요할 때 SAM 3를 함께 실행해 두 모델의 예측이 다른 후보부터 검수하도록 했습니다."),
-    "fastapi": ("autolabel/#implementation", "검수 화면과 로컬 저장소 연결", "Mac에서 실행하는 라벨 검수 화면과 로컬 파일·SQLite 저장소를 API로 연결했습니다."),
-    "react": ("handoff/#implementation", "인계 전후의 요구사항 비교", "협업 도구에서 업무를 넘길 때 합의한 조건과 현재 조건을 나란히 비교하는 화면을 만들었습니다."),
-    "typescript": ("handoff/#implementation", "완료 조건이 달라진 티켓 선별", "협업 도구에서 인계 후 완료 조건이 달라진 티켓만 검토 목록에 표시했습니다."),
-    "githubactions": ("blog/#implementation", "오래된 글감의 재사용 방지", "블로그 글감 수집과 초안 작성 과정을 자동화하고 당일 수집 결과가 없으면 이전 후보를 제외했습니다."),
-    "playwright": ("blog/#verification", "발행 전 PC·모바일 화면 점검", "블로그 초안이 PC와 모바일 브라우저에서 어떻게 보이는지 발행 전에 점검했습니다."),
-}
-
-
-# The illustrated rules use the same examples as the case pages.
-SKILL_COMPARISONS = {
-    "java": ("게시 충돌 예시", ("게시본", "새 항목 추가 · v2"), ("초안에 미반영", "기준 v1 유지"), ("일반 게시", "충돌 감지")),
-    "spring": ("방문 통계 조회", ("운영자 홈", "5분 동안 재사용"), ("날짜 변경", "첫 요청에 갱신"), ("통계 상세", "항상 새로 조회")),
-    "mapper": ("통합 집계의 입출력", ("입력", "시작일 4개"), ("조회", "기기별 집계 1회"), ("출력", "기간별 PC·모바일 수")),
-    "voice": ("음색 제작", ("기준", "멤버의 성격과 말투"), ("합성", "동물 소리와 캐릭터 음색"), ("비교", "같은 상황의 감정 표현")),
-    "wave": ("에스파 캐릭터 음성", ("발음", "여러 언어에서 조합"), ("제외", "단어처럼 들리는 소리"), ("선택", "감정이 전해지는 소리")),
-    "check": ("수정 후 재검사", ("질문", "수정 대상과 기존 문항"), ("의도", "팬이 원한 반응인가?"), ("말투", "캐릭터의 말끝이 남았나?")),
-    "fastapi": ("Mac에서의 실행 구조", ("화면", "React · Konva"), ("서버", "Python · FastAPI"), ("저장", "SQLite · 로컬 파일")),
-    "react": ("완료 조건 변경 예시", ("인계 당시", "PC 확인"), ("변경 후", "PC와 모바일 확인"), ("차이", "모바일 검수 추가")),
-    "typescript": ("검토 목록의 표시 조건", ("조건 유지", "목록에서 제외"), ("조건 변경", "담당자 알림"), ("검토 완료", "목록에서 제외")),
-    "githubactions": ("초안 작성 전 검사", ("당일 글감", "초안 생성"), ("이전 날짜", "사용 보류"), ("수량 부족", "글감 재수집")),
-    "playwright": ("발행 전 화면 검수", ("확인 대상", "표와 코드 블록"), ("PC", "본문 배치 확인"), ("모바일", "좁은 화면에서 재확인")),
-}
-
-
-def skill_figure(icon):
-    if icon == "postgresql":
-        bands = "".join(
-            f'<div><span>{days}일</span><i style="--period:{days / max(WINDOWS):.4f}"></i></div>'
-            for days in WINDOWS
-        )
-        return f"""<div class="window-study">
-            <div>기기별 통계 조회<b>4<span>→</span>1<small>회</small></b></div>
-            <div class="window-bars"><span>오늘</span>{bands}</div>
-          </div>"""
-    if icon == "dialog":
-        example = PROJECT_BY_ID["character"]["example"]
-        scene = example["scenes"][0]
-        return f"""<div class="skill-dialog">
-            <span>{escape(example["note"])}</span>
-            <b>{escape(scene["question"])}</b>
-            <div>{sample_reply(scene["answers"][0])}</div>
-            <div>{sample_reply(scene["answers"][1])}</div>
-          </div>"""
-    if icon in ("python", "detect", "segment"):
-        filename, alt, width, height = {
-            "python": ("autolabel-review.webp", "원본 예측을 검수하는 화면", 2120, 1382),
-            "detect": ("autolabel-pcb.webp", "PCB 결함 검수 예시", 1266, 1058),
-            "segment": ("autolabel-after.webp", "중복 검출을 정리한 강아지와 공", 1536, 1024),
-        }[icon]
-        return img("", filename, alt, width, height)
-    caption, *rows = SKILL_COMPARISONS[icon]
-    lines = "".join(f'<div><dt>{escape(term)}</dt><dd>{escape(value)}</dd></div>' for term, value in rows)
-    return f'<div class="skill-rules"><span>{escape(caption)}</span><dl>{lines}</dl></div>'
-
-
-def skill_example(icon, name):
-    path, title, description = SKILL_CASES[icon]
-    case = path.split("/")[0]
-    project = PROJECT_BY_ID[case]["nav_title"]
-    return f"""<div class="demo-panel" data-selection="{icon}" hidden>
-              <div class="skill-figure figure-{case}">{skill_figure(icon)}</div>
-              <span class="skill-project">{escape(project)} · {escape(name)}</span>
-              <a href="cases/{path}"><strong>{escape(title)}</strong>{ARROW}</a>
-              <p>{escape(description)}</p>
-            </div>"""
+# Each row explains the work up front. The disclosure links decisions to case sections.
+CAPABILITIES = (
+    ("웹 백엔드", "교육기관 웹사이트 · CMS",
+     "게시물 검색과 계정 관리 기능을 만들고, 기기별 방문 통계 조회를 4회에서 1회로 줄였습니다.",
+     (
+         ("Java", "java", "팀원 코드에서 오래된 초안이 최신 글을 덮어쓰는 오류를 찾아 고쳤습니다.", "education/#review"),
+         ("Spring", "spring", "관리자 홈에서는 통계를 5분간 재사용하고, 상세 화면에서는 매번 새로 조회합니다.", "education/#cache"),
+         ("MyBatis", None, "조회할 네 기간의 시작일을 목록으로 묶어 한 번에 전달했습니다.", "education/#mapper"),
+         ("PostgreSQL", "postgresql", "네 기간의 종료일이 같아 기기별 마지막 방문일로 기간별 방문자 수를 계산했습니다.", "education/#query"),
+     )),
+    ("AI 대화·음성", "에스파·라이즈 AI 캐릭터",
+     "멤버별 말투와 반응을 예시 대화로 설계하고, 캐릭터마다 다른 목소리를 합성했습니다.",
+     (
+         ("프롬프트 설계", None, "금지 규칙을 늘려도 말투가 달라져, 캐릭터별로 쓸 표현과 말끝을 예시 문답에 담았습니다.", "character/#dialogue"),
+         ("ElevenLabs", None, "동물 소리와 캐릭터 음색을 조합해 멤버별 성격에 어울리는 목소리를 만들었습니다.", "character/#sound-voice"),
+         ("발음 설계", None, "에스파 캐릭터는 단어의 뜻 없이도 감정을 전하도록 여러 언어의 발음을 섞었습니다.", "character/#sound-wave"),
+         ("응답 검수", None, "같은 질문을 다시 넣고, 의도에 맞게 답했는지와 캐릭터의 말투가 유지됐는지를 따로 봤습니다.", "character/#verification"),
+     )),
+    ("컴퓨터 비전", "AutoLabel · AIVIS",
+     "사진에 라벨을 붙이는 도구를 만들고, 영상에서 작업자의 낙상을 감지했습니다.",
+     (
+         ("Python", "python", "AIVIS에서 작업자를 구분하고 보호구 미착용과 낙상을 감지하는 기능을 개발했습니다.", "aivis/#implementation"),
+         ("YOLO11", None, "AutoLabel에서 승인한 라벨로 모델을 다시 학습하고 같은 사진으로 이전 모델과 비교했습니다.", "autolabel/#implementation"),
+         ("SAM 3", None, "두 모델의 예측이 다른 물체부터 사람이 확인할 수 있도록 검수 순서를 정했습니다.", "autolabel/#implementation"),
+         ("FastAPI", "fastapi", "검수 화면과 저장소를 연결하고 모델의 예측과 사람이 고친 결과를 따로 저장했습니다.", "autolabel/#implementation"),
+     )),
+    ("웹 화면·자동화", "협업 작업공간 · 블로그 자동화",
+     "인계 전후의 업무 조건을 비교하는 화면을 만들고, 블로그 글의 PC·모바일 검사를 자동화했습니다.",
+     (
+         ("React", "react", "인계 당시 합의한 조건과 현재 조건을 한 화면에 나란히 배치했습니다.", "handoff/#implementation"),
+         ("TypeScript", "typescript", "완료 조건이 바뀐 작업만 골라 담당자의 검토 목록에 표시했습니다.", "handoff/#implementation"),
+         ("GitHub Actions", "githubactions", "글감 수집과 초안 작성을 자동화하고 당일 수집에 실패하면 이전 글감을 제외했습니다.", "blog/#implementation"),
+         ("Playwright", "playwright", "블로그 초안을 PC와 모바일 너비로 열어 표와 코드가 잘리는지 확인했습니다.", "blog/#verification"),
+     )),
+)
 
 
 def skills_section():
-    technologies = (
-        ("backend", "웹 백엔드", (("java", "Java"), ("spring", "Spring"), ("mapper", "MyBatis"), ("postgresql", "PostgreSQL"))),
-        ("voice", "AI 대화·음성", (("voice", "ElevenLabs"), ("dialog", "말투 설계"), ("wave", "발음 조합"), ("check", "응답 검수"))),
-        ("vision", "컴퓨터비전", (("python", "Python"), ("detect", "YOLO11"), ("segment", "SAM 3"), ("fastapi", "FastAPI"))),
-        ("tools", "웹 UI·자동화", (("react", "React"), ("typescript", "TypeScript"), ("githubactions", "GitHub Actions"), ("playwright", "Playwright"))),
-    )
-    groups = []
-    examples = []
-    contexts = {"backend": "현재 실무", "voice": "실무 프로젝트", "vision": "개인·팀 프로젝트", "tools": "개인 프로젝트"}
-    for key, label, tools in technologies:
-        marks = "".join(
-            f'<li><label><input type="radio" name="skill" value="{icon}"{" checked" if icon == "postgresql" else ""} hidden>'
-            f'<span>{escape(name)}</span></label></li>'
-            for icon, name in tools
-        )
-        groups.append(f"""<section class="stack-{key}"><h3>{label}<small>{contexts[key]}</small></h3>
-            <ul class="stack-list" role="list">{marks}</ul></section>""")
-        examples.extend(skill_example(icon, name) for icon, name in tools)
+    rows = []
+    for field, projects, summary, tools in CAPABILITIES:
+        names = []
+        examples = []
+        for name, icon, decision, path in tools:
+            mark = tech_icon(icon) if icon else ""
+            names.append(f'<li>{mark}{escape(name)}</li>')
+            examples.append(f'<li><a href="cases/{path}"><strong>{escape(name)}</strong>'
+                            f'<span>{escape(decision)}</span>{ARROW}</a></li>')
+        rows.append(f"""
+          <section class="capability">
+            <header><h3>{escape(field)}</h3><p>{escape(projects)}</p></header>
+            <div class="capability-work">
+              <p>{escape(summary)}</p>
+              <ul role="list" aria-label="사용 기술과 작업 방식">{"".join(names)}</ul>
+            </div>
+            <details>
+              <summary aria-label="{escape(field)} 적용 사례">적용 사례</summary>
+              <ul role="list">{"".join(examples)}</ul>
+            </details>
+          </section>""")
     return f"""
         <section class="folio-page folio-stack" id="skills" aria-labelledby="skills-title">
-          <header class="section-title">
-            <h2 id="skills-title">기술 스택</h2>
-            <p class="skill-hint" hidden>기술을 눌러 적용 사례 보기</p>
-          </header>
-          <div class="stack-group">
-            <div class="skill-picker" role="radiogroup" aria-label="기술별 적용 사례">{"".join(groups)}</div>
-            <div class="skill-uses" aria-live="polite" aria-atomic="true" hidden>{"".join(examples)}</div>
-          </div>
+          <h2 id="skills-title">기술 스택</h2>
+          {"".join(rows)}
         </section>
     """
 
@@ -503,7 +453,7 @@ def query_sketch(project, combined):
     </div>"""
 
 
-# Use the same fictional visits in the preview, skills and detailed SQL walkthrough.
+# Use the same fictional visits in the preview and detailed SQL walkthrough.
 VISITS = {"PC": {"A": [0, 3], "B": [7], "C": [30]},
           "모바일": {"A": [6], "D": [14], "E": [45]}}
 WINDOWS = (7, 14, 30, 90)

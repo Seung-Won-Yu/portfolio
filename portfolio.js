@@ -289,19 +289,8 @@ function projectDeck(stage, inputs, panels) {
   return slide;
 }
 
-// One opaque example at a time. Animate only the incoming content, never two superimposed samples.
-function showSkill(current) {
-  if (!current.animate || !allowMotion.matches) return;
-  current.parentElement.getAnimations({subtree: true}).forEach(a => a.cancel());
-  for (const part of current.querySelectorAll(".skill-figure, :scope > :not(.skill-figure)")) {
-    part.animate({opacity: [.15, 1], transform: ["translateY(4px)", "none"]}, {
-      duration: 240, easing: settle,
-    });
-  }
-}
-
 // State keys follow the order of the selected radio groups, e.g. scene 2, persona 1.
-for (const demo of document.querySelectorAll(".demo, .stack-group")) {
+for (const demo of document.querySelectorAll(".demo")) {
   const inputs = demo.querySelectorAll('input[type="radio"]');
   if (!demo.querySelector(":checked")) inputs[0].checked = true;
   const panels = [...demo.querySelectorAll(".demo-panel")];
@@ -318,9 +307,8 @@ for (const demo of document.querySelectorAll(".demo, .stack-group")) {
       panel.hidden = i !== to;
       panel.inert = panel.hidden;
     });
-    if (event?.type === "change" && from >= 0 && to >= 0 && from !== to) {
-      if (switchPreview) switchPreview(from, to);
-      else if (demo.matches(".stack-group")) showSkill(panels[to]);
+    if (switchPreview && event?.type === "change" && from >= 0 && to >= 0 && from !== to) {
+      switchPreview(from, to);
     }
     if (caption) {
       caption.hidden = false;
@@ -343,11 +331,8 @@ for (const demo of document.querySelectorAll(".demo, .stack-group")) {
   demo.addEventListener("change", update);
   window.addEventListener("pageshow", update);
   update();
-  demo.querySelectorAll(".choice, .skill-uses, .visit-hint, input[hidden]").forEach(el => { el.hidden = false; });
+  demo.querySelectorAll(".choice, .visit-hint, input[hidden]").forEach(el => { el.hidden = false; });
 }
-
-const skillHint = document.querySelector(".skill-hint");
-if (skillHint) skillHint.hidden = false;
 
 // Enlarge the selected image without losing the reader's position in the case list.
 const viewer = document.querySelector(".screen-viewer");
@@ -440,31 +425,6 @@ if (viewer?.showModal) {
   });
 }
 
-
-// Keep the selected tool marked even when its row wraps on small screens.
-const tools = document.querySelector(".skill-picker");
-if (tools) {
-  const line = document.createElement("span");
-  line.className = "reading-mark";
-  line.setAttribute("aria-hidden", "true");
-  function selectTool(event) {
-    const label = tools.querySelector(":checked").closest("label");
-    const from = line.getBoundingClientRect();
-    line.getAnimations().forEach(animation => animation.cancel());
-    label.append(line);
-    if (event?.type !== "change" || !allowMotion.matches) return;
-    const to = line.getBoundingClientRect();
-    if (!to.width) return;
-    // Never sweep a line through unrelated text when the field changes.
-    const start = Math.abs(from.y - to.y) < 2
-      ? `translateX(${from.left - to.left}px) scaleX(${from.width / to.width})`
-      : "scaleX(0)";
-    line.animate({transform: [start, "none"]}, {duration: 245, easing: settle});
-  }
-  tools.addEventListener("change", selectTool);
-  window.addEventListener("pageshow", selectTool);
-  selectTool();
-}
 
 const filter = document.querySelector("#projects .section-title fieldset");
 if (filter) {
