@@ -9,17 +9,17 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/blog/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../assets/fonts/GowunBatang-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=ae3ce79a80">
-  <script src="../../portfolio.js?v=6b1f211d21" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=1b538cf09c">
+  <script src="../../portfolio.js?v=f070293681" defer></script>
 </head>
-<body class="detail-page case-blog" data-page-version="a1126e3f10">
+<body class="detail-page case-blog" data-page-version="89f3b2e671">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="../../" aria-label="유승원 포트폴리오 홈">
         <strong>SW</strong><span>웹 백엔드 · AI<span class="brand-long"> 서비스</span></span>
       </a>
+      <a class="mobile-return" href="../../#preview-blog">← 프로젝트 목록</a>
       <nav aria-label="주 메뉴">
         <a href="../../#profile">프로필</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술 스택</a> <a href="../../#projects">프로젝트</a>
       </nav>
@@ -39,18 +39,22 @@
       <header class="folio-page chapter-opener" id="overview">
         <div class="chapter-running-head">
           <a class="case-return" href="../../#preview-blog">← 프로젝트 목록</a>
-          <i class="folio-number" aria-hidden="true">Nº 03</i>
         </div>
         <h1 class="chapter-title" id="chapter-title">블로그 초안 제작 자동화</h1>
         <p class="chapter-meta"><span>개인 프로젝트</span><span>2026.07 – 진행 중</span></p>
-        <p class="chapter-summary">기술 블로그의 글감 수집부터 초안 작성과 발행 전 검수까지 연결하는 도구입니다.</p>
+        <div class="chapter-deck">
+          <p class="chapter-summary">기술 블로그의 글감 수집부터 초안 작성과 발행 전 검수까지 연결하는 도구입니다.</p>
+          <a href="#problem" class="decision-link">
+            <span>이전 글감이 새 초안에 들어가지 않도록 수집 날짜를 확인했습니다.</span><span aria-hidden="true">↓</span>
+          </a>
+        </div>
         <div class="chapter-preview">
           <div class="chapter-media"><figure class="evidence evidence-blog">
-      <div class="evidence-media"><img src="../../assets/tistory.jpg" alt="기술 블로그 발행 글의 대표 이미지와 본문 일부" width="705" height="558" loading="eager" decoding="async"></div>
-      <figcaption><span>티스토리에 공개된 대표 발행 사례</span></figcaption>
+      <div class="evidence-media" data-screen="블로그 자동화"><img src="../../assets/tistory.jpg" alt="기술 블로그 발행 글의 대표 이미지와 본문 일부" width="705" height="558" loading="eager" decoding="async"></div>
+      <figcaption><span>티스토리에 공개된 대표 발행 사례</span><a class="evidence-zoom" href="../../assets/tistory.jpg">이미지 크게 보기 <span class="arrow" aria-hidden="true">↗</span></a></figcaption>
     </figure></div>
           <dl class="chapter-facts">
-            <div><dt>맡은 일</dt><dd>글감 수집에 실패하면 이전 날짜의 후보를 걸러냈습니다. 발행 전에는 Playwright로 PC와 모바일에서 표와 코드가 잘리는지 확인했습니다.</dd></div>
+            <div><dt>맡은 일</dt><dd>글감 수집과 재수집 조건을 구현하고, 초안과 발행 화면을 검수하는 흐름을 만들었습니다.</dd></div>
 
             <div>
               <dt>검증</dt>
@@ -115,11 +119,17 @@
 
           <section class="folio-page case-sources"><h2>공개 자료</h2><ul><li><a href="https://won0322.tistory.com/">티스토리 블로그 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://seung-won-yu.github.io/blog-writing/">발행 준비 도구 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://won0322.tistory.com/259">대표 발행 사례 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://won0322.tistory.com/209">검수 기록에 연결된 발행 글 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/blog-writing/blob/main/reports/editorial-runs/2026-11-23.md">2026.11.23 검수 기록 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/blog-writing">저장소 <span class="arrow" aria-hidden="true">↗</span></a></li></ul></section>
           <nav class="folio-page case-nav" aria-label="프로젝트 탐색">
-            <a href="../../#preview-blog">← 프로젝트 목록</a><a href="../autolabel/"><span>다음 프로젝트</span><strong>AutoLabel 이미지 라벨링 <span class="arrow" aria-hidden="true">↗</span></strong></a>
+            <a href="../../#preview-blog">← 프로젝트 목록</a><a class="next-all" href="../autolabel/"><span>다음 프로젝트</span><strong>AutoLabel 이미지 라벨링 <span class="arrow" aria-hidden="true">↗</span></strong></a><a data-next="other" hidden href="../autolabel/"><span>다음 개인·팀 프로젝트</span><strong>AutoLabel 이미지 라벨링 <span class="arrow" aria-hidden="true">↗</span></strong></a>
           </nav>
         </div>
       </div>
-
+      <dialog class="screen-viewer" aria-labelledby="screen-name">
+      <div>
+        <header><strong id="screen-name"></strong><button type="button" autofocus>닫기</button></header>
+        <div class="photo-window"><img alt=""></div>
+        <footer><button type="button" class="photo-scale" aria-pressed="false">확대</button><button class="swap-screen" type="button"></button><button class="screen-size" type="button" hidden>모바일 화면</button><a>원본 보기 ↗</a></footer>
+      </div>
+    </dialog>
     </main>
   <footer class="site-footer">
     <div class="wrap footer-row">

@@ -9,17 +9,17 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/handoff/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../assets/fonts/GowunBatang-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=ae3ce79a80">
-  <script src="../../portfolio.js?v=6b1f211d21" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=1b538cf09c">
+  <script src="../../portfolio.js?v=f070293681" defer></script>
 </head>
-<body class="detail-page case-handoff" data-page-version="a1126e3f10">
+<body class="detail-page case-handoff" data-page-version="89f3b2e671">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="../../" aria-label="유승원 포트폴리오 홈">
         <strong>SW</strong><span>웹 백엔드 · AI<span class="brand-long"> 서비스</span></span>
       </a>
+      <a class="mobile-return" href="../../#preview-handoff">← 프로젝트 목록</a>
       <nav aria-label="주 메뉴">
         <a href="../../#profile">프로필</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술 스택</a> <a href="../../#projects">프로젝트</a>
       </nav>
@@ -39,22 +39,26 @@
       <header class="folio-page chapter-opener" id="overview">
         <div class="chapter-running-head">
           <a class="case-return" href="../../#preview-handoff">← 프로젝트 목록</a>
-          <i class="folio-number" aria-hidden="true">Nº 01</i>
         </div>
         <h1 class="chapter-title" id="chapter-title">이음 · 기획과 개발을 잇는 작업공간</h1>
         <p class="chapter-meta"><span>개인 프로젝트 · 기획부터 개발까지</span><span>2026.11 – 2026.12</span></p>
-        <p class="chapter-summary">IT 회사에서 일할 때 한 기능을 파악하려면 화면 설계와 기획 문서, 개발 티켓을 따로 찾아야 했습니다. 흩어진 기획과 진행 상황을 한눈에 보고 싶어 이음을 만들었습니다.</p>
+        <div class="chapter-deck">
+          <p class="chapter-summary">IT 회사에서 일할 때 한 기능을 파악하려면 화면 설계와 기획 문서, 개발 티켓을 따로 찾아야 했습니다. 흩어진 기획과 진행 상황을 한눈에 보고 싶어 이음을 만들었습니다.</p>
+          <a href="#changes" class="decision-link">
+            <span>원본을 고쳐도 인계 당시의 요청은 남도록 했습니다.</span><span aria-hidden="true">↓</span>
+          </a>
+        </div>
         <div class="chapter-preview">
           <div class="chapter-media"><figure class="evidence evidence-handoff">
       <div class="evidence-media"><div class="ieum-shot" data-mobile="../../assets/ieum-team-mobile.webp" data-screen="팀 칸반"><img src="../../assets/ieum-team.webp" alt="두 프로젝트의 티켓을 할 일, 진행 중, 완료로 나눈 팀 칸반" width="1360" height="850" loading="eager" decoding="async"></div></div>
       <figcaption><span>팀 칸반 · 예시 데이터로 실행한 실제 화면</span></figcaption>
     </figure></div>
           <dl class="chapter-facts">
-            <div><dt>맡은 일</dt><dd>보드의 도형과 문서의 문단을 티켓에 연결했습니다. 여러 프로젝트의 작업을 칸반에 모으고, 인계할 때마다 요청과 스크린샷 표시를 함께 저장했습니다.</dd></div>
+            <div><dt>맡은 일</dt><dd>도형과 문단을 티켓에 연결했습니다. 인계할 때 화면과 표시의 좌표·크기·메모를 함께 저장해 회차별로 비교할 수 있게 했습니다.</dd></div>
 
             <div>
               <dt>검증</dt>
-              <dd><strong>인계 관련 자동 테스트 91건 통과</strong> <span class="proof-context">보드 연결, 인계 기록 보존, 회차 비교 등 5개 테스트 파일 기준</span>
+              <dd><strong>서버를 재시작해도 이전 표시 위치를 보존</strong> <span class="proof-context">원본을 수정해 다시 인계한 뒤 이전 회차와 대조했습니다. 인계 관련 자동 테스트 91건 통과 · 5개 파일 기준</span>
                 <span class="reader-links"><a class="chapter-proof-link" href="#problem">실제 화면 <span aria-hidden="true">↓</span></a><a class="chapter-proof-link" href="#changes">개선 전후 <span aria-hidden="true">↓</span></a><a class="chapter-proof-link" href="#verification">검증 근거 <span aria-hidden="true">↓</span></a></span></dd>
             </div>
           </dl>
@@ -152,7 +156,7 @@
 
 
           <nav class="folio-page case-nav" aria-label="프로젝트 탐색">
-            <a href="../../#preview-handoff">← 프로젝트 목록</a><a href="../education/"><span>다음 프로젝트</span><strong>교육기관 웹사이트 및 통합 CMS <span class="arrow" aria-hidden="true">↗</span></strong></a>
+            <a href="../../#preview-handoff">← 프로젝트 목록</a><a class="next-all" href="../education/"><span>다음 프로젝트</span><strong>교육기관 웹사이트 및 통합 CMS <span class="arrow" aria-hidden="true">↗</span></strong></a><a data-next="other" hidden href="../blog/"><span>다음 개인·팀 프로젝트</span><strong>블로그 초안 제작 자동화 <span class="arrow" aria-hidden="true">↗</span></strong></a>
           </nav>
         </div>
       </div>

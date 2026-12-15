@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcfbf8">
-  <meta name="description" content="지원자는 수료생 후기와 프로젝트를 탐색하고, 운영자는 CMS에서 게시물과 방문 통계를 관리합니다.">
+  <meta name="description" content="지원자가 보는 웹사이트와 운영자가 게시물·통계를 관리하는 CMS를 팀과 함께 개발했습니다.">
   <title>교육기관 웹사이트 및 통합 CMS · 유승원</title>
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../assets/fonts/GowunBatang-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=ae3ce79a80">
-  <script src="../../portfolio.js?v=6b1f211d21" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=1b538cf09c">
+  <script src="../../portfolio.js?v=f070293681" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="a1126e3f10">
+<body class="detail-page case-education" data-page-version="89f3b2e671">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="../../" aria-label="유승원 포트폴리오 홈">
         <strong>SW</strong><span>웹 백엔드 · AI<span class="brand-long"> 서비스</span></span>
       </a>
+      <a class="mobile-return" href="../../#preview-education">← 프로젝트 목록</a>
       <nav aria-label="주 메뉴">
         <a href="../../#profile">프로필</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술 스택</a> <a href="../../#projects">프로젝트</a>
       </nav>
@@ -39,11 +39,15 @@
       <header class="folio-page chapter-opener" id="overview">
         <div class="chapter-running-head">
           <a class="case-return" href="../../#preview-education">← 프로젝트 목록</a>
-          <i class="folio-number" aria-hidden="true">Nº 02</i>
         </div>
         <h1 class="chapter-title" id="chapter-title">교육기관 웹사이트 및 통합 CMS</h1>
-        <p class="chapter-meta"><span class="chapter-position">웹 백엔드·CMS 개발</span><span>이스트소프트 · 프리랜서</span><span>통합 CMS · 2026.10 – 진행 중</span></p>
-        <p class="chapter-summary">지원자는 수료생 후기와 프로젝트를 탐색하고, 운영자는 CMS에서 게시물과 방문 통계를 관리합니다.</p>
+        <p class="chapter-meta"><span class="chapter-position">웹 백엔드·CMS 개발</span><span>이스트소프트 · 프리랜서</span><span>2026.10 – 진행 중</span></p>
+        <div class="chapter-deck">
+          <p class="chapter-summary">지원자가 보는 웹사이트와 운영자가 게시물·통계를 관리하는 CMS를 팀과 함께 개발했습니다.</p>
+          <a href="#query" class="decision-link">
+            <span>기기별 방문 통계 조회를 4회에서 1회로 줄였습니다.</span><span aria-hidden="true">↓</span>
+          </a>
+        </div>
         <div class="chapter-preview">
           <div class="chapter-media"><fieldset class="review-switch edu-switch" aria-label="교육기관 서비스 화면">
       <input type="radio" name="screen" id="cms" checked>
@@ -90,13 +94,13 @@
       <p>공개 준비 중인 두 화면을 가상 데이터로 재구성했습니다.</p>
     </fieldset></div>
           <dl class="chapter-facts">
-            <div><dt>직접 구현</dt><dd><b>기기별 방문 통계 조회를 4회에서 1회로 줄였습니다.</b> 전체 순방문자 집계도 고치고, 홈에만 5분 캐시를 적용했습니다.</dd></div>
+            <div><dt>직접 구현</dt><dd>네 기간의 종료일이 같아 마지막 방문일만 비교해도 됐습니다. 전체 순방문자 집계도 고치고, 홈에만 5분 캐시를 적용했습니다.</dd></div>
             <div><dt>PR 검토</dt><dd>팀원 PR에서 초안이 최신 글을 덮어쓰는 오류와 백업 누락을 찾아 직접 수정했습니다. 두 사례 모두 회귀 테스트를 추가했습니다.</dd></div>
             <div>
               <dt>검증</dt>
               <dd><span class="proof-label">홈 응답 · 로컬 45만 건 · 5회 예열 후 30회 중앙값</span>
-                <span class="timing"><strong><span>쿼리 2개 개선</span> 600ms → 217ms</strong>
-                <span>캐시 적중 <b>14ms</b></span></span>
+                <span class="timing"><strong>600ms → 217ms</strong>
+                <span>쿼리 2개 개선 · 캐시 적중 <b>14ms</b></span></span>
                 <span class="reader-links"><a class="chapter-proof-link" href="#problem">병목과 쿼리 <span aria-hidden="true">↓</span></a><a class="chapter-proof-link" href="#review">충돌 해결 <span aria-hidden="true">↓</span></a><a class="chapter-proof-link" href="#verification">검증 근거 <span aria-hidden="true">↓</span></a></span></dd>
             </div>
           </dl>
@@ -236,12 +240,16 @@ GROUP BY device;</code></pre>
         <section class="folio-page chapter-spread" id="verification" aria-labelledby="verification-title">
           <header class="case-section-heading">
           <p>검증</p>
-          <h2 id="verification-title">쿼리 개선 전후의 응답 시간과 집계값을 비교했습니다</h2>
+          <h2 id="verification-title">관리자 홈 응답 시간과 집계값을 비교했습니다</h2>
         </header>
-          <figure class="study edu-speed">
+          <div class="speed-result">
+          <p><span>600<small>ms</small></span> → <b>217<small>ms</small></b></p>
+          <div>기기별 집계와 전체 순방문자 집계를 함께 바꾼 결과입니다. 홈 캐시가 적중한 경우에는 14ms가 걸렸습니다.</div>
+        </div>
+        <figure class="study edu-speed">
           <figcaption>관리자 홈 응답 시간 재측정 <span>로컬 · 방문 기록 45만 건 · 30회 중앙값</span></figcaption>
           <ul role="list"><li><span>기존 집계</span><i aria-hidden="true" style="--ratio:100.00%"></i><b>600ms</b></li><li><span>쿼리 개선</span><i aria-hidden="true" style="--ratio:36.17%"></i><b>217ms</b></li><li><span>캐시 적중</span><i aria-hidden="true" style="--ratio:2.33%"></i><b>14ms</b></li></ul>
-          <p>초기 점검과 별도로 같은 PostgreSQL 테스트 데이터에서 조건별로 5회 예열했습니다. 기기별·전체 집계를 함께 개선한 결과이며, 캐시 갱신 요청은 약 220ms였습니다.</p>
+          <p>같은 PostgreSQL 테스트 데이터에서 조건별로 5회씩 예열했습니다. 캐시를 갱신하는 요청은 약 220ms가 걸렸습니다.</p>
         </figure>
 
           <ul class="spread-checks" role="list"><li>
@@ -300,7 +308,7 @@ GROUP BY device;</code></pre>
 
 
           <nav class="folio-page case-nav" aria-label="프로젝트 탐색">
-            <a href="../../#preview-education">← 프로젝트 목록</a><a href="../blog/"><span>다음 프로젝트</span><strong>블로그 초안 제작 자동화 <span class="arrow" aria-hidden="true">↗</span></strong></a>
+            <a href="../../#preview-education">← 프로젝트 목록</a><a class="next-all" href="../blog/"><span>다음 프로젝트</span><strong>블로그 초안 제작 자동화 <span class="arrow" aria-hidden="true">↗</span></strong></a><a data-next="work" hidden href="../character/"><span>다음 실무 프로젝트</span><strong>에스파·라이즈 AI 캐릭터 <span class="arrow" aria-hidden="true">↗</span></strong></a>
           </nav>
         </div>
       </div>

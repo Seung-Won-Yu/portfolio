@@ -129,6 +129,34 @@ if (queryDemo) {
   updateRange();
 }
 
+// Store only the non-default filter and preview choices in links between cases.
+const gallery = document.querySelector("#projects");
+const filter = gallery?.querySelector(".section-title fieldset");
+const groups = ["all", "work", "other"];
+const params = currentUrl.searchParams;
+if (filter) {
+  for (const input of gallery.querySelectorAll('input[type="radio"]')) {
+    const selection = input.name === "work-filter"
+      ? groups.indexOf(params.get("list")) : params.get(input.name);
+    if (selection != null && String(selection) === input.value) input.checked = true;
+  }
+} else if (caseNav) {
+  const next = document.querySelector("[data-next]");
+  const filtered = next.dataset.next === params.get("list");
+  next.hidden = !filtered;
+  const regular = document.querySelector(".next-all");
+  if (regular) regular.hidden = filtered;
+  const choices = new URLSearchParams();
+  for (const [key, value] of params) {
+    if ((key === "list" && filtered) || (/^sample-[a-z]+$/.test(key) && /^[1-9]$/.test(value))) {
+      choices.set(key, value);
+    }
+  }
+  for (const link of document.querySelectorAll(".mobile-return, .case-return, .case-nav a, .header-row nav a[href$='#projects']")) {
+    link.search = choices.toString();
+  }
+}
+
 // Carry the chosen voice through the example link, including when opened in a new tab.
 const previewVoice = document.querySelector('#preview-character .work-study');
 if (previewVoice) {
@@ -400,7 +428,7 @@ if (viewer?.showModal) {
   // Move from the thumbnail's on-screen bounds, even on narrow viewports.
   function zoom(out) {
     if (!allowMotion.matches || !photo.animate) return;
-    if (out && (!origin.clientWidth || frame.classList.contains("magnified"))) {
+    if (out && (!origin.clientWidth || getComputedStyle(origin).visibility === "hidden" || frame.classList.contains("magnified"))) {
       return viewer.animate({opacity: [1, 0]}, {duration: 150, easing: settle});
     }
     const small = origin.getBoundingClientRect();
@@ -465,7 +493,7 @@ if (viewer?.showModal) {
     origin = current;
     displayPhoto();
     swap.hidden = shots.length < 2;
-    swap.textContent = origin.parentElement.dataset.mobile
+    swap.textContent = shots.length > 2 || current.parentElement.dataset.mobile
       ? "다음 화면" : shots[next].parentElement.dataset.screen + " 보기";
     swap.onclick = () => {
       if (closing) return;
@@ -475,7 +503,7 @@ if (viewer?.showModal) {
       }
     };
   };
-  for (const study of document.querySelectorAll(".work-study, .case-handoff .folio-chapter")) {
+  for (const study of document.querySelectorAll(".work-study, .chapter-media, .ieum-tour, .change-pair, .label-example")) {
     const shots = [...study.querySelectorAll("[data-screen] > img")];
     if (!shots.length) continue;
     const hint = study.querySelector(".ieum-note span");
@@ -486,13 +514,24 @@ if (viewer?.showModal) {
       trigger.type = "button";
       trigger.setAttribute("aria-haspopup", "dialog");
       trigger.setAttribute("aria-label", shot.alt + " 크게 보기");
-      trigger.addEventListener("click", () => {
+      const openPhoto = () => {
         mobile = matchMedia("(max-width: 760px)").matches;
         show(shots, index);
         viewer.showModal();
         zoom(false);
-      });
+      };
+      trigger.addEventListener("click", openPhoto);
       shot.after(trigger);
+      const captionLink = shot.closest("figure")?.querySelector(".evidence-zoom");
+      if (captionLink) {
+        const button = document.createElement("button");
+        button.className = captionLink.className;
+        button.type = "button";
+        button.textContent = "크게 보기";
+        button.setAttribute("aria-haspopup", "dialog");
+        button.addEventListener("click", openPhoto);
+        captionLink.replaceWith(button);
+      }
       const zoomHint = study.querySelector(".zoom-hint");
       if (zoomHint && !shot.closest("[hidden]")) zoomHint.hidden = false;
     });
@@ -508,11 +547,30 @@ if (viewer?.showModal) {
 }
 
 
-const filter = document.querySelector("#projects .section-title fieldset");
+function syncGalleryLinks(event) {
+  const choices = new URLSearchParams();
+  const group = groups[filter.querySelector(":checked").value];
+  if (group !== "all") choices.set("list", group);
+  for (const input of gallery.querySelectorAll(".work-study input:checked")) {
+    if (input.value !== "0") choices.set(input.name, input.value);
+  }
+  if (event?.type === "change") {
+    const url = new URL(location.href);
+    for (const key of [...url.searchParams.keys()]) {
+      if (key === "list" || key.startsWith("sample-")) url.searchParams.delete(key);
+    }
+    for (const [key, value] of choices) url.searchParams.set(key, value);
+    if (document.getElementById(url.hash.slice(1))?.closest(".work-item[hidden]")) url.hash = "projects";
+    history.replaceState(history.state, "", url);
+  }
+  for (const link of gallery.querySelectorAll(".work-head a, .work-action a")) {
+    link.search = choices.toString();
+  }
+}
 if (filter) {
   const items = document.querySelectorAll(".work-item");
   function applyFilter(event) {
-    const group = ["all", "work", "other"][filter.querySelector(":checked").value];
+    const group = groups[filter.querySelector(":checked").value];
     for (const item of items) {
       item.hidden = group !== "all" && group !== item.dataset.group;
     }
@@ -528,6 +586,9 @@ if (filter) {
     filter.querySelector("input").click();
     target.scrollIntoView();
   }
+  gallery.addEventListener("change", syncGalleryLinks);
+  window.addEventListener("pageshow", syncGalleryLinks);
+  syncGalleryLinks();
   filter.hidden = false;
   filter.addEventListener("change", applyFilter);
   window.addEventListener("hashchange", revealAnchor);

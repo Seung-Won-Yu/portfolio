@@ -9,17 +9,17 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/aivis/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../assets/fonts/GowunBatang-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=ae3ce79a80">
-  <script src="../../portfolio.js?v=6b1f211d21" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=1b538cf09c">
+  <script src="../../portfolio.js?v=f070293681" defer></script>
 </head>
-<body class="detail-page case-aivis" data-page-version="a1126e3f10">
+<body class="detail-page case-aivis" data-page-version="89f3b2e671">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="../../" aria-label="유승원 포트폴리오 홈">
         <strong>SW</strong><span>웹 백엔드 · AI<span class="brand-long"> 서비스</span></span>
       </a>
+      <a class="mobile-return" href="../../#preview-aivis">← 프로젝트 목록</a>
       <nav aria-label="주 메뉴">
         <a href="../../#profile">프로필</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술 스택</a> <a href="../../#projects">프로젝트</a>
       </nav>
@@ -39,18 +39,22 @@
       <header class="folio-page chapter-opener" id="overview">
         <div class="chapter-running-head">
           <a class="case-return" href="../../#preview-aivis">← 프로젝트 목록</a>
-          <i class="folio-number" aria-hidden="true">Nº 06</i>
         </div>
         <h1 class="chapter-title" id="chapter-title">AIVIS 산업안전 통합 관제</h1>
         <p class="chapter-meta"><span>인공지능사관학교 6기 · 4인 팀</span><span>2025.10 – 2025.12</span></p>
-        <p class="chapter-summary">CCTV에서 작업자를 식별하고, 보호구 미착용이나 낙상을 감지하면 관제 화면에 알리는 산업안전 프로토타입입니다.</p>
+        <div class="chapter-deck">
+          <p class="chapter-summary">CCTV에서 작업자를 식별하고, 보호구 미착용이나 낙상을 감지하면 관제 화면에 알리는 산업안전 프로토타입입니다.</p>
+          <a href="#problem" class="decision-link">
+            <span>낙상 자세가 1초 이상 이어질 때만 경보를 내도록 했습니다.</span><span aria-hidden="true">↓</span>
+          </a>
+        </div>
         <div class="chapter-preview">
           <div class="chapter-media"><figure class="evidence evidence-aivis">
-      <div class="evidence-media"><img src="../../assets/aivis-demo.webp" alt="AIVIS 팀 발표의 안전 점수, 주간 통계와 위험 이벤트 대시보드" width="804" height="486" loading="eager" decoding="async"></div>
+      <div class="evidence-media" data-screen="AIVIS"><img src="../../assets/aivis-demo.webp" alt="AIVIS 팀 발표의 안전 점수, 주간 통계와 위험 이벤트 대시보드" width="804" height="486" loading="eager" decoding="async"></div>
       <figcaption><span>팀 발표 자료의 통합 관제 화면 · 이름 가림</span><a class="evidence-zoom" href="../../assets/aivis-demo.webp">이미지 크게 보기 <span class="arrow" aria-hidden="true">↗</span></a></figcaption>
     </figure></div>
           <dl class="chapter-facts">
-            <div><dt>맡은 일</dt><dd>작업자를 식별하고 보호구 미착용을 탐지했습니다. 낙상은 자세가 유지된 시간까지 고려해 판정하고, 영상과 관제 화면의 이벤트를 대조했습니다.</dd></div>
+            <div><dt>맡은 일</dt><dd>4인 팀의 AI 기능을 맡아 작업자 식별, 보호구 탐지 개선, 자세 기반 낙상 판단을 구현했습니다. 결과를 팀 대시보드에 연결하는 통합 테스트에도 참여했습니다.</dd></div>
 
             <div>
               <dt>검증</dt>
@@ -130,11 +134,17 @@
 
           <section class="folio-page case-sources"><h2>공개 자료</h2><ul><li><a href="https://github.com/Ihan0316/AIVIS">팀 저장소 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Ihan0316/AIVIS/blob/871e831ebc8f0783c5390813fa1b341ffbeaf1f2/aivis-project-mac-windows/src/backend/state.py#L244">지속 시간 설정 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Ihan0316/AIVIS/blob/871e831ebc8f0783c5390813fa1b341ffbeaf1f2/aivis-project-mac-windows/src/backend/ai_processors.py#L525-L544">자세 판정 코드 <span class="arrow" aria-hidden="true">↗</span></a></li></ul></section>
           <nav class="folio-page case-nav" aria-label="프로젝트 탐색">
-            <a href="../../#preview-aivis">← 프로젝트 목록</a>
+            <a href="../../#preview-aivis">← 프로젝트 목록</a><a data-next="other" hidden href="../handoff/"><span>다음 개인·팀 프로젝트</span><strong>이음 · 기획과 개발을 잇는 작업공간 <span class="arrow" aria-hidden="true">↗</span></strong></a>
           </nav>
         </div>
       </div>
-
+      <dialog class="screen-viewer" aria-labelledby="screen-name">
+      <div>
+        <header><strong id="screen-name"></strong><button type="button" autofocus>닫기</button></header>
+        <div class="photo-window"><img alt=""></div>
+        <footer><button type="button" class="photo-scale" aria-pressed="false">확대</button><button class="swap-screen" type="button"></button><button class="screen-size" type="button" hidden>모바일 화면</button><a>원본 보기 ↗</a></footer>
+      </div>
+    </dialog>
     </main>
   <footer class="site-footer">
     <div class="wrap footer-row">

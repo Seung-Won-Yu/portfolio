@@ -7,7 +7,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 PROJECTS = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
 WORK_IDS = {"education", "character"}
-PROJECT_BY_ID = {project["id"]: project for project in PROJECTS}
 # Use the first recorded work month. A later evaluation does not reset the date.
 PROJECTS.sort(key=lambda item: item["period"][:7], reverse=True)
 ROLE = "웹 백엔드 · AI 서비스 개발자"
@@ -53,7 +52,6 @@ def page(title, description, content, *, path="", base=""):
   <link rel="canonical" href="{SITE_URL}{path}">
   <link rel="icon" href="{base}assets/icon.png" type="image/png">
   <link rel="preload" href="{base}assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{base}assets/fonts/GowunBatang-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{base}styles.css?v={STYLE_VERSION}">
   <script src="{base}portfolio.js?v={SCRIPT_VERSION}" defer></script>
 </head>
@@ -64,6 +62,7 @@ def page(title, description, content, *, path="", base=""):
       <a class="brand" href="{base or "./"}" aria-label="유승원 포트폴리오 홈">
         <strong>SW</strong><span>웹 백엔드 · AI<span class="brand-long"> 서비스</span></span>
       </a>
+      {f'<a class="mobile-return" href="{base}#preview-{Path(path).name}">← 프로젝트 목록</a>' if detail else ""}
       <nav aria-label="주 메뉴">
         {' '.join(menu)}
       </nav>
@@ -137,11 +136,12 @@ def verification_summary(project):
     if project["id"] == "education":
         initial, optimized, cached = (ms for _, ms in project["benchmark"])
         return f"""<span class="proof-label">홈 응답 · 로컬 45만 건 · 5회 예열 후 30회 중앙값</span>
-                <span class="timing"><strong><span>쿼리 2개 개선</span> {initial}ms → {optimized}ms</strong>
-                <span>캐시 적중 <b>{cached}ms</b></span></span>"""
+                <span class="timing"><strong>{initial}ms → {optimized}ms</strong>
+                <span>쿼리 2개 개선 · 캐시 적중 <b>{cached}ms</b></span></span>"""
     if project["id"] == "character":
-        result, context = project["listing_proof"]
-        return f'<span class="proof-label">{escape(context)}</span><strong>{escape(result)}</strong>'
+        return '<span>말끝이 바뀐 답변을 고친 뒤, 문제가 된 질문과 기존에 잘 답하던 질문을 함께 다시 확인했습니다.</span>'
+    if project["id"] == "autolabel":
+        return '<span>서명 20장 자동 검수에서 직접 그린 박스는 2개 줄었지만 대기 시간은 16.33초 늘었습니다.</span>'
     if "listing_proof" in project:
         result, context = project["listing_proof"]
     elif "metric" in project:
@@ -217,6 +217,7 @@ def education_screens(preview=False):
 
 def evidence(project, *, base, eager=False, preview=False):
     name = project["id"]
+    screen = ""
     zoom = ""
     if name == "education":
         return education_screens()
@@ -237,12 +238,13 @@ def evidence(project, *, base, eager=False, preview=False):
         }
         filename, alt, width, height = images[name]
         media = img(base, filename, alt, width, height, eager=eager)
-        if not preview and name in {"autolabel", "aivis"}:
+        if not preview:
+            screen = f' data-screen="{escape(project["nav_title"])}"'
             zoom = f'<a class="evidence-zoom" href="{base}assets/{filename}">이미지 크게 보기 {ARROW}</a>'
     if preview:
         return f'<div class="review-screen" data-screen="검수 화면">{media}</div>' if name == "autolabel" else media
     return f"""<figure class="evidence evidence-{name}">
-      <div class="evidence-media">{media}</div>
+      <div class="evidence-media"{screen}>{media}</div>
       <figcaption><span>{escape(project["caption"])}</span>{zoom}</figcaption>
     </figure>"""
 
@@ -257,7 +259,7 @@ def review_workspace(project, base):
       <label for="crop">결함 후보 확대</label>
       {full}
       <figure class="evidence evidence-pcb">
-        <div class="pcb-crop">{crop}</div>
+        <div class="pcb-crop" data-screen="결함 후보">{crop}</div>
         <figcaption>초록색 ✓는 승인, 빨간색 ×는 거절한 후보입니다.</figcaption>
       </figure>
     </fieldset>"""
@@ -271,10 +273,10 @@ def label_review(base):
       <label for="before">검수 전 · 3개</label>
       <input type="radio" name="review" id="after">
       <label for="after">검수 후 · 2개</label>
-      <figure class="review-before">{before}
+      <figure class="review-before"><div data-screen="검수 전">{before}</div>
         <figcaption>강아지는 한 마리인데 상자는 두 개입니다. Grounding DINO가 앞부분을 중복 검출했습니다.</figcaption>
       </figure>
-      <figure class="review-after">{after}
+      <figure class="review-after"><div data-screen="검수 후">{after}</div>
         <figcaption>겹친 상자를 지우고 두 모델이 함께 찾은 강아지와 축구공만 하나씩 승인했습니다.</figcaption>
       </figure>
       <p>AI 생성 이미지에 두 모델을 적용했습니다. 빨간 ×는 검수자가 표시한 삭제 대상입니다.</p>
@@ -378,7 +380,7 @@ def skills_section():
     rows = []
     for field, projects, summary, tools in CAPABILITIES:
         references = "".join(
-            f'<a href="cases/{key}/">{escape(label)}{folio_number(PROJECT_BY_ID[key])}</a>'
+            f'<a href="cases/{key}/">{escape(label)}</a>'
             for key, label in projects
         )
         names = []
@@ -587,11 +589,6 @@ def work_visual(project):
       </div>"""
 
 
-def folio_number(project):
-    number = PROJECTS.index(project) + 1
-    return f'<i class="folio-number" aria-hidden="true">Nº {number:02}</i>'
-
-
 def project_card(project):
     key = project["id"]
     position = project.get("listing_position", project.get("position", project["type"]))
@@ -622,13 +619,13 @@ def project_card(project):
     # Keep links to the former personal-project section pointing to AutoLabel.
     legacy_anchor = ' id="personal"' if key == "autolabel" else ""
     group = "work" if key in WORK_IDS else "other"
-    service = f'<p class="work-service">{escape(project["listing_service"])}</p>' if not compact else ""
+
     return f"""
       <li class="work-item work-item-{key}{" work-brief" if compact else ""}" id="preview-{key}" data-group="{group}">
         <div class="work-head"{legacy_anchor}>
-          <p class="work-meta">{folio_number(project)}<span>{escape(period)}</span>{escape(position)}</p>
-          <h3 id="{key}-work-title"><a href="cases/{key}/">{escape(project["title"])}</a></h3>
-          {service}
+          <p class="work-meta"><span>{escape(period)}</span>{escape(position)}</p>
+          <h3 id="{key}-work-title"><a href="cases/{key}/"><span>{escape(project["title"])}</span>{ARROW}</a></h3>
+          <p class="work-lead">{escape(project["lead"])}</p>
         </div>
         {work_visual(project)}
         <div class="work-body">
@@ -731,23 +728,21 @@ def chapter_opener(project, *, base):
         f'<a class="chapter-proof-link" href="#{target}">{label} <span aria-hidden="true">↓</span></a>'
         for label, target in jumps
     )
-    period_label = "통합 CMS · " if project_id == "education" else ""
     position = f'<span class="chapter-position">{escape(project["position"])}</span>' if project_id == "education" else ""
-    role = project["role"] if extra_facts or project_id == "handoff" else project["listing_role"]
-    role_text = escape(role)
-    if project_id in WORK_IDS:
-        lead, _, rest = role.partition(". ")
-        if rest:
-            role_text = f'<b>{escape(lead)}.</b> {escape(rest)}'
+    role_text = escape(project["role"])
     return f"""
       <header class="folio-page chapter-opener" id="overview">
         <div class="chapter-running-head">
           <a class="case-return" href="{overview_href(f'preview-{project_id}', base=base)}">← 프로젝트 목록</a>
-          {folio_number(project)}
         </div>
         <h1 class="chapter-title" id="chapter-title">{escape(project["title"])}</h1>
-        <p class="chapter-meta">{position}<span>{escape(project["type"])}</span><span>{period_label}{escape(project["period"])}</span></p>
-        <p class="chapter-summary">{escape(project["summary"])}</p>
+        <p class="chapter-meta">{position}<span>{escape(project["type"])}</span><span>{escape(project["period"])}</span></p>
+        <div class="chapter-deck">
+          <p class="chapter-summary">{escape(project["summary"])}</p>
+          <a href="#{project['lead_target']}" class="decision-link">
+            <span>{escape(project["lead"])}</span><span aria-hidden="true">↓</span>
+          </a>
+        </div>
         <div class="chapter-preview">
           <div class="chapter-media">{visual}</div>
           <dl class="chapter-facts">
@@ -971,10 +966,15 @@ def case_figure(project):
             f'<li><span>{escape(label)}</span><i aria-hidden="true" style="--ratio:{ms / peak:.2%}"></i><b>{ms}ms</b></li>'
             for label, ms in project["benchmark"]
         )
-        return f"""<figure class="study edu-speed">
+        initial, optimized, cached = (ms for _, ms in project["benchmark"])
+        return f"""<div class="speed-result">
+          <p><span>{initial}<small>ms</small></span> → <b>{optimized}<small>ms</small></b></p>
+          <div>기기별 집계와 전체 순방문자 집계를 함께 바꾼 결과입니다. 홈 캐시가 적중한 경우에는 {cached}ms가 걸렸습니다.</div>
+        </div>
+        <figure class="study edu-speed">
           <figcaption>관리자 홈 응답 시간 재측정 <span>로컬 · 방문 기록 45만 건 · 30회 중앙값</span></figcaption>
           <ul role="list">{bars}</ul>
-          <p>초기 점검과 별도로 같은 PostgreSQL 테스트 데이터에서 조건별로 5회 예열했습니다. 기기별·전체 집계를 함께 개선한 결과이며, 캐시 갱신 요청은 약 220ms였습니다.</p>
+          <p>같은 PostgreSQL 테스트 데이터에서 조건별로 5회씩 예열했습니다. 캐시를 갱신하는 요청은 약 220ms가 걸렸습니다.</p>
         </figure>"""
     return branch_figure(project)
 
@@ -1107,10 +1107,11 @@ def verification_checks(project):
             f'<div><dt><span>{escape(label)}</span>{escape(question)}</dt><dd>{escape(action)}</dd></div>'
             for label, question, action in project["checks"]
         )
-        return f"""<dl class="voice-criteria">{rows}</dl>
-          <div class="recheck"><h3>실제 검수에서 다시 작업한 경우</h3><p>{escape(project["retest"])}</p>
-            <a class="chapter-proof-link" href="#dialogue">가상 문답으로 수정 전후 비교하기 ↑</a>
-          </div>"""
+        return f"""<div class="recheck"><h3>의도는 맞았지만 멤버 특유의 말끝이 사라졌습니다.</h3>
+            <div><p>{escape(project["retest"])}</p>
+            <a class="chapter-proof-link" href="#dialogue">가상 예시에서 말투 비교하기 ↑</a></div>
+          </div>
+          <dl class="voice-criteria">{rows}</dl>"""
     result_label = "확인 결과" if project["id"] in {"education", "handoff"} else "확인 사항"
     checks = [
         f"""<li>
@@ -1240,10 +1241,15 @@ def case_page(project, following):
         f'<section class="folio-page case-sources"><h2>공개 자료</h2><ul>{sources}</ul></section>'
         if sources else ""
     )
+    group = "work" if project_id in WORK_IDS else "other"
+    # A reader who chose a subset should be able to stay in it.
+    peers = [item for item in PROJECTS if (item["id"] in WORK_IDS) == (group == "work")]
+    sibling = peers[(peers.index(project) + 1) % len(peers)]
     next_link = (
-        f'<a href="../{following["id"]}/"><span>다음 프로젝트</span><strong>{escape(following["title"])} {ARROW}</strong></a>'
+        f'<a class="next-all" href="../{following["id"]}/"><span>다음 프로젝트</span><strong>{escape(following["title"])} {ARROW}</strong></a>'
         if following else ""
     )
+    next_link += f'<a data-next="{group}" hidden href="../{sibling["id"]}/"><span>다음 {"실무" if group == "work" else "개인·팀"} 프로젝트</span><strong>{escape(sibling["title"])} {ARROW}</strong></a>'
     return page(f'{project["title"]} · 유승원', project["summary"], f"""
       <div class="folio-page case-layout">
         <nav class="case-jump" aria-label="사례 탐색">
@@ -1259,7 +1265,7 @@ def case_page(project, following):
           </nav>
         </div>
       </div>
-      {screen_viewer() if project_id == "handoff" else ""}
+      {screen_viewer() if project_id != "education" else ""}
     """, path=f'cases/{project_id}/', base=base)
 
 
