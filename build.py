@@ -219,12 +219,7 @@ def evidence(project, *, base, eager=False, preview=False):
     if name == "education":
         return education_screens()
     elif name == "handoff":
-        media = """<div class="concept-comparison">
-          <p class="concept-label">기능 개념도 · 예시 데이터</p>
-          <div><strong>인계 당시</strong><p>안내 문구 수정</p><p>PC 확인</p></div>
-          <div><strong>변경 후</strong><p>안내 문구 수정</p><p>PC와 모바일 확인</p></div>
-          <p>조건 변경 감지 <span aria-hidden="true">→</span> 담당자 알림 <span aria-hidden="true">→</span> 검토 완료</p>
-        </div>"""
+        media = ieum_screen(project["screens"][0], base, eager=eager)
     elif name == "character":
         screens = []
         for filename, label in (("aespa-start.webp", "에스파"), ("riize-start.webp", "라이즈")):
@@ -364,7 +359,7 @@ CAPABILITIES = (
          ("SAM 3", None, "두 모델의 예측이 다른 물체부터 사람이 확인할 수 있도록 검수 순서를 정했습니다.", "autolabel/#implementation"),
          ("FastAPI", "fastapi", "검수 화면과 저장소를 연결하고 모델의 예측과 사람이 고친 결과를 따로 저장했습니다.", "autolabel/#implementation"),
      )),
-    ("웹 화면·자동화", "협업 작업공간 · 블로그 자동화",
+    ("웹 화면·자동화", "이음 · 블로그 자동화",
      "인계 전후의 업무 조건을 비교하는 화면을 만들고, 블로그 글의 PC·모바일 검사를 자동화했습니다.",
      (
          ("React", "react", "인계 당시 합의한 조건과 현재 조건을 한 화면에 나란히 배치했습니다.", "handoff/#implementation"),
@@ -485,31 +480,38 @@ def sample_reply(answer):
     return f'{intro}<mark>{action}</mark>{body}<mark>{ending}</mark>'
 
 
+def ieum_screen(screen, base, *, eager=False):
+    key, label, alt = screen[:3]
+    photo = img(base, f"ieum-{key}.webp", alt, 1360, 850, eager=eager)
+    return f'<div class="ieum-shot" data-mobile="{base}assets/ieum-{key}-mobile.webp" data-screen="{escape(label)}">{photo}</div>'
+
+
+def ieum_tour(project, base):
+    screens = project["screens"][1:]
+    panels = "".join(
+        f"""<figure class="demo-panel" data-selection="{index}">
+          <figcaption><h3>{escape(screen[3])}</h3><p>{escape(screen[4])}</p></figcaption>
+          {ieum_screen(screen, base)}
+        </figure>"""
+        for index, screen in enumerate(screens)
+    )
+    return f"""<div class="demo ieum-tour">
+        {switcher("ieum-view", "기능별 실제 화면", [screen[1] for screen in screens])}
+        <div class="work-stage" aria-live="polite" aria-atomic="true">{panels}</div>
+        <p class="ieum-note">예시 데이터로 촬영한 이음 실행 화면<span hidden>화면을 눌러 PC·모바일 비교</span></p>
+      </div>"""
+
+
 def work_visual(project):
     key = project["id"]
     if key in ("blog", "aivis"):
         image = evidence(project, base="", preview=True)
         return f"""<a class="work-still" href="cases/{key}/" aria-label="{escape(project['title'])} 상세 보기">{image}</a>"""
     if key == "handoff":
-        legend = "인계 전후 완료 조건 비교 예시"
-        labels = ["인계 당시", "변경 감지", "검토 완료"]
-        states = (
-            ("인계", "PC 확인", "완료 조건 저장"),
-            ("변경 감지", "PC<ins>와 모바일</ins> 확인", "담당자에게 알림"),
-            ("검토 완료", "PC와 모바일 확인", "검토 목록에서 제외"),
-        )
-        views = [
-            f"""<div class="ticket-study"><div class="ticket-page">
-              <div class="ticket-top"><span>개발 티켓 · 예시</span><b>{state}</b></div>
-              <strong>안내 문구 수정</strong>
-              <dl>
-                <div><dt>인계 당시</dt><dd>PC 확인</dd></div>
-                <div><dt>현재 조건</dt><dd>{condition}</dd></div>
-              </dl>
-              <p>{result}</p>
-            </div></div>"""
-            for state, condition, result in states
-        ]
+        legend = "이음 실제 화면 · 예시 데이터"
+        screens = [project["screens"][i] for i in (0, 1, 3)]
+        labels = [screen[1] for screen in screens]
+        views = [ieum_screen(screen, "") for screen in screens]
     elif key == "education":
         labels = ["운영자 CMS", "웹사이트", "기존 조회", "통합 조회"]
         views = [
@@ -537,7 +539,7 @@ def work_visual(project):
         crop = img("", "autolabel-pcb.webp", "PCB 결함 후보와 승인 및 거절 표시", 1266, 1058)
         views.append(f'<div class="work-visual work-crop" data-screen="결함 후보">{crop}</div>')
         legend = "AutoLabel 검수 화면과 PCB 상세"
-    initial = 1 if key == "handoff" else 0
+    initial = 0
     panels = "".join(
         f'<div class="demo-panel" data-selection="{i}"{" hidden" if i != initial else ""}>{view}</div>'
         for i, view in enumerate(views)
@@ -619,14 +621,17 @@ def project_gallery():
 def homepage():
     description = f"{ROLE} 유승원의 포트폴리오. 교육기관 웹사이트와 CMS, 에스파·라이즈 AI 캐릭터, 컴퓨터비전 프로젝트를 소개합니다."
     sections = f'<div id="all-projects">{experience()}{skills_section()}{project_gallery()}</div>'
-    viewer = """<dialog class="screen-viewer" aria-labelledby="screen-name">
+    return page(f"유승원 · {ROLE}", description, cover() + profile() + sections + screen_viewer())
+
+
+def screen_viewer():
+    return """<dialog class="screen-viewer" aria-labelledby="screen-name">
       <div>
         <header><strong id="screen-name"></strong><button type="button" autofocus>닫기</button></header>
         <img alt="">
-        <footer><button class="swap-screen" type="button"></button><a>원본 보기 ↗</a></footer>
+        <footer><button class="swap-screen" type="button"></button><button class="screen-size" type="button" hidden>모바일 화면</button><a>원본 보기 ↗</a></footer>
       </div>
     </dialog>"""
-    return page(f"유승원 · {ROLE}", description, cover() + profile() + sections + viewer)
 
 
 def page_redirect(destination, title, *, path="", base=""):
@@ -676,6 +681,8 @@ def chapter_opener(project, *, base):
         jumps = [("병목과 쿼리", "problem"), ("충돌 해결", "review")]
     elif project_id == "character":
         jumps = [("설계 과정", "implementation"), ("대화 예시", "dialogue")]
+    elif project_id == "handoff":
+        jumps = [("실제 화면", "problem"), ("구현 방식", "implementation")]
     jumps.append(("검증 근거", "verification"))
     jump_links = "".join(
         f'<a class="chapter-proof-link" href="#{target}">{label} <span aria-hidden="true">↓</span></a>'
@@ -692,7 +699,7 @@ def chapter_opener(project, *, base):
         <div class="chapter-preview">
           <div class="chapter-media">{visual}</div>
           <dl class="chapter-facts">
-            <div><dt>{"직접 구현" if project_id == "education" else "맡은 일"}</dt><dd>{escape(project["role"] if extra_facts else project["listing_role"])}</dd></div>
+            <div><dt>{"직접 구현" if project_id == "education" else "맡은 일"}</dt><dd>{escape(project["role"] if extra_facts or project_id == "handoff" else project["listing_role"])}</dd></div>
             {extra_facts}
             <div>
               <dt>검증</dt>
@@ -1050,7 +1057,7 @@ def verification_checks(project):
         )
         return f"""<dl class="voice-criteria">{rows}</dl>
           <div class="recheck"><h3>수정 후 재검사</h3><p>{escape(project["retest"])}</p></div>"""
-    result_label = "확인 결과" if project["id"] == "education" else "확인 사항"
+    result_label = "확인 결과" if project["id"] in {"education", "handoff"} else "확인 사항"
     checks = [
         f"""<li>
           <h3>{escape(title)}</h3>
@@ -1093,7 +1100,9 @@ def render_chapter(project, *, base):
     if note := project.get("verification_note"):
         result += f'<p class="evidence-note">{escape(note)}</p>'
     figure = f'<div class="result-panel">{result}</div>' if result else ""
-    evidence = "" if project["id"] == "character" else case_figure(project)
+    evidence = "" if project["id"] == "character" else (
+        ieum_tour(project, base) if project["id"] == "handoff" else case_figure(project)
+    )
     figure_section = "verification" if project["id"] == "education" else "problem"
     scope_rows = "".join(
         f'<div><dt>{escape(label)}</dt><dd>{escape(detail)}</dd></div>'
@@ -1104,7 +1113,7 @@ def render_chapter(project, *, base):
       <article class="folio-chapter" aria-labelledby="chapter-title">
         {chapter_opener(project, base=base)}
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
-          {section_heading("문제", project["challenge"], "problem-title")}
+          {section_heading("기획 의도" if project["id"] == "handoff" else "문제", project["challenge"], "problem-title")}
           <p class="case-prose">{escape(project["problem"])}</p>
           {diagnostic_chart(project["diagnosis"], project["benchmark"]) if "diagnosis" in project else ""}
           {evidence if figure_section == "problem" else ""}
@@ -1147,7 +1156,7 @@ def case_page(project, following):
       <div class="folio-page case-layout">
         <nav class="case-jump" aria-label="사례 탐색">
           <strong class="case-name">{escape(project["nav_title"])}</strong>
-          <a href="#overview">개요</a><a href="#problem">문제</a>
+          <a href="#overview">개요</a><a href="#problem">{"기획과 화면" if project_id == "handoff" else "문제"}</a>
           <a href="#implementation">구현과 판단</a><a href="#verification">검증</a>
         </nav>
         <div class="case-content">
@@ -1158,6 +1167,7 @@ def case_page(project, following):
           </nav>
         </div>
       </div>
+      {screen_viewer() if project_id == "handoff" else ""}
     """, path=f'cases/{project_id}/', base=base)
 
 

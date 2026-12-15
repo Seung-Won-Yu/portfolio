@@ -148,7 +148,7 @@ function projectDeck(stage, inputs, panels) {
   let blockClick = false;
   const width = () => stage.getBoundingClientRect().width;
   const shift = x => `translateX(${x}px)`;
-  const comparison = panels.map(panel => panel.querySelector(".quote-answer, .query-result tfoot, .ticket-page dl div:last-child dd"));
+  const comparison = panels.map(panel => panel.querySelector(".quote-answer, .query-result tfoot"));
   const comparing = (a, b) => comparison[a] && comparison[b];
 
   function clear() {
@@ -175,9 +175,6 @@ function projectDeck(stage, inputs, panels) {
     if (!allowMotion.matches || !stage.animate) return;
     if (comparing(from, to) && positions.size === 1) {
       // Keep the stable fields in place and reveal only the changed values.
-      for (const part of panels[to].querySelectorAll(".ticket-top b, .ticket-page p")) {
-        part.animate({opacity: [.35, 1], transform: ["translateY(3px)", "none"]}, {duration: 195, easing: settle});
-      }
       comparison[to].animate({opacity: [.24, 1]}, {duration: 220, easing: settle});
       return;
     }
@@ -380,26 +377,47 @@ if (viewer?.showModal) {
     if (animation) animation.onfinish = animation.oncancel = done;
     else done();
   }
-  const show = (current, other) => {
+  // Keep the chosen viewport while browsing other screens in the same project.
+  const size = viewer.querySelector(".screen-size");
+  let mobile;
+  function displayPhoto() {
+    const alternate = origin.parentElement.dataset.mobile;
+    const compact = mobile && alternate;
+    photo.width = compact ? 390 : Number(origin.getAttribute("width"));
+    photo.height = compact ? 640 : Number(origin.getAttribute("height"));
+    title.textContent = alternate
+      ? origin.parentElement.dataset.screen + (compact ? " · 모바일" : " · PC")
+      : origin.alt;
+    source.href = photo.src = compact ? alternate : origin.src;
+    photo.alt = origin.alt;
+    size.hidden = !alternate;
+    size.textContent = compact ? "PC 화면" : "모바일 화면";
+  }
+  size.addEventListener("click", () => {
+    if (closing) return;
+    mobile = !mobile;
+    displayPhoto();
+  });
+  const show = (shots, index) => {
+    const current = shots[index];
+    const next = (index + 1) % shots.length;
     if (closing) return;
     origin = current;
-    photo.width = current.naturalWidth || current.width;
-    photo.height = current.naturalHeight || current.height;
-    title.textContent = current.alt;
-    source.href = photo.src = current.src;
-    photo.alt = current.alt;
-    swap.textContent = other.parentElement.dataset.screen + " 보기";
+    displayPhoto();
+    swap.textContent = shots[next].parentElement.dataset.screen + " 보기";
     swap.onclick = () => {
       if (closing) return;
-      show(other, current);
+      show(shots, next);
       if (allowMotion.matches && photo.animate) {
         photo.animate({opacity: [.35, 1]}, {duration: 220, easing: settle});
       }
     };
   };
-  for (const study of document.querySelectorAll(".work-study")) {
+  for (const study of document.querySelectorAll(".work-study, .case-handoff .folio-chapter")) {
     const shots = [...study.querySelectorAll("[data-screen] > img")];
-    if (shots.length !== 2) continue;
+    if (shots.length < 2) continue;
+    const hint = study.querySelector(".ieum-note span");
+    if (hint) hint.hidden = false;
     shots.forEach((shot, index) => {
       const trigger = document.createElement("button");
       trigger.className = "screen-expand";
@@ -407,12 +425,14 @@ if (viewer?.showModal) {
       trigger.setAttribute("aria-haspopup", "dialog");
       trigger.setAttribute("aria-label", shot.alt + " 크게 보기");
       trigger.addEventListener("click", () => {
-        show(shot, shots[1 - index]);
+        mobile = matchMedia("(max-width: 760px)").matches;
+        show(shots, index);
         viewer.showModal();
         zoom(false);
       });
       shot.after(trigger);
-      if (!shot.closest("[hidden]")) study.querySelector(".zoom-hint").hidden = false;
+      const zoomHint = study.querySelector(".zoom-hint");
+      if (zoomHint && !shot.closest("[hidden]")) zoomHint.hidden = false;
     });
   }
   close.addEventListener("click", dismiss);

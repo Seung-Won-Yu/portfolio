@@ -18,6 +18,7 @@ Java와 Spring으로 교육기관 웹사이트와 CMS를 개발합니다. 에스
 
 ## 개인·팀 프로젝트
 
+- [이음](https://seung-won-yu.github.io/portfolio/cases/handoff/) · 흩어진 화면 설계와 기획 문서를 개발 티켓에 연결하고, 인계 후 변경을 비교할 수 있도록 직접 기획·개발한 협업 도구
 - [AutoLabel](https://seung-won-yu.github.io/portfolio/cases/autolabel/) · 이미지 검수부터 승인한 라벨을 이용한 모델 재학습까지 연결한 로컬 웹 앱
 - [AIVIS](https://seung-won-yu.github.io/portfolio/cases/aivis/) · 작업자 식별과 보호구 미착용, 낙상 탐지를 담당한 산업안전 관제 팀 프로젝트
 
