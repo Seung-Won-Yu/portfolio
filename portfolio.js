@@ -536,7 +536,7 @@ if (viewer?.showModal) {
     photo.addEventListener(name, endSwipe);
   }
   photo.addEventListener("dragstart", event => event.preventDefault());
-  for (const study of document.querySelectorAll(".work-study, .chapter-media, .ieum-tour, .change-pair, .label-example")) {
+  for (const study of document.querySelectorAll(".work-study, .chapter-media, .ieum-tour, .change-pair, .label-example, .sea-plan")) {
     const shots = [...study.querySelectorAll("[data-screen] > img")];
     if (!shots.length) continue;
     const hint = study.querySelector(".ieum-note span");
@@ -601,7 +601,7 @@ function syncGalleryLinks(event) {
     history.replaceState(history.state, "", url);
   }
   for (const link of gallery.querySelectorAll(".work-head a, .work-action a")) {
-    link.search = choices.toString();
+    if (link.origin === location.origin) link.search = choices.toString();
   }
 }
 if (filter) {

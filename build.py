@@ -217,12 +217,22 @@ def education_screens(preview=False):
     </fieldset>"""
 
 
+def sea_screens(screens, base, *, eager=False):
+    shots = "".join(
+        f'<div data-screen="{escape(label)}">{img(base, "badajari-" + key + ".png", alt, 390, 844, eager=eager)}</div>'
+        for key, label, alt in screens
+    )
+    return f'<div class="sea-pair">{shots}</div>'
+
+
 def evidence(project, *, base, eager=False, preview=False):
     name = project["id"]
     screen = ""
     zoom = ""
     if name == "education":
         return education_screens()
+    elif name == "badajari":
+        media = sea_screens(project["screens"][:2], base, eager=eager)
     elif name == "handoff":
         media = ieum_screen(project["screens"][0], base, eager=eager)
     elif name == "character":
@@ -366,11 +376,11 @@ CAPABILITIES = (
          ("SAM 3", None, "두 모델의 예측이 다른 물체부터 사람이 확인할 수 있도록 검수 순서를 정했습니다.", "autolabel/#implementation"),
          ("FastAPI", "fastapi", "검수 화면과 저장소를 연결하고 모델의 예측과 사람이 고친 결과를 따로 저장했습니다.", "autolabel/#implementation"),
      )),
-    ("웹 화면·자동화", (('handoff', '이음'), ('blog', '블로그 자동화')),
+    ("웹 화면·자동화", (('handoff', '이음'), ('badajari', '바다자리'), ('blog', '블로그 자동화')),
      "인계 전후의 업무 조건을 비교하는 화면을 만들고, 블로그 글의 PC·모바일 검사를 자동화했습니다.",
      (
          ("React", "react", "인계 당시 합의한 조건과 현재 조건을 한 화면에 나란히 배치했습니다.", "handoff/#implementation"),
-         ("TypeScript", "typescript", "완료 조건이 바뀐 작업만 골라 담당자의 검토 목록에 표시했습니다.", "handoff/#implementation"),
+         ("TypeScript", "typescript", "바다자리에서 일주일치 물때를 날짜별로 저장하고, 빠진 날만 다시 조회하도록 했습니다.", "badajari/#implementation"),
          ("GitHub Actions", "githubactions", "글감 수집과 초안 작성을 자동화하고 당일 수집에 실패하면 이전 글감을 제외했습니다.", "blog/#implementation"),
          ("Playwright", "playwright", "블로그 초안을 PC와 모바일 너비로 열어 표와 코드가 잘리는지 확인했습니다.", "blog/#verification"),
      )),
@@ -544,7 +554,11 @@ def work_visual(project):
           <div class="work-still" data-screen="{escape(project['nav_title'])}">{image}</div>
           <figcaption class="study-caption">{escape(project['nav_title'])} · 작업 화면<button type="button" class="zoom-hint" aria-haspopup="dialog" hidden>크게 보기</button></figcaption>
         </figure>"""
-    if key == "handoff":
+    if key == "badajari":
+        legend = "바다자리 운영 화면 · 2026년 12월 15일"
+        labels = ["장소와 물때", "비교와 계획"]
+        views = [sea_screens(project["screens"][i:i + 2], "") for i in (0, 2)]
+    elif key == "handoff":
         legend = "이음 실제 화면 · 예시 데이터"
         screens = project["screens"][:2]
         labels = ["인계 비교", *(screen[1] for screen in screens)]
@@ -590,11 +604,16 @@ def work_visual(project):
       </div>"""
 
 
+def service_link(project):
+    label, url = project["links"][0]
+    return f'<a class="service-link" href="{escape(url)}">{escape(label)} {ARROW}</a>'
+
+
 def project_card(project):
     key = project["id"]
     position = project.get("listing_position", project.get("position", project["type"]))
     period = project["period"].split(" · ")[0]
-    compact = key in ("blog", "aivis", "handoff")
+    compact = key in ("blog", "aivis", "handoff", "badajari")
     work = escape(project["listing_role"])
     if "highlight" in project:
         work += f' <span>{escape(project["highlight"][1])}</span>'
@@ -614,7 +633,9 @@ def project_card(project):
         result, context = project["listing_proof"]
         proof = f'<div class="work-proof"><strong>{escape(result)}</strong><p>{escape(context)}</p></div>'
     shortcut = ""
-    if "listing_case" in project:
+    if key == "badajari":
+        shortcut = service_link(project)
+    elif "listing_case" in project:
         text, anchor = project["listing_case"]
         shortcut = f'<a class="work-shortcut" href="cases/{key}/#{anchor}">{escape(text)} {ARROW}</a>'
     # Keep links to the former personal-project section pointing to AutoLabel.
@@ -737,6 +758,8 @@ def chapter_opener(project, *, base):
         jumps = [("설계 과정", "implementation"), ("대화 예시", "dialogue")]
     elif project_id == "handoff":
         jumps = [("실제 화면", "problem"), ("개선 전후", "changes")]
+    elif project_id == "badajari":
+        jumps = [("기획 의도", "problem"), ("재조회 설계", "implementation")]
     elif project_id == "autolabel":
         jumps.append(("검수 실험", "search-trial"))
     jumps.append(("검증 근거", "verification"))
@@ -746,6 +769,7 @@ def chapter_opener(project, *, base):
     )
     position = f'<span class="chapter-position">{escape(project["position"])}</span>' if project_id == "education" else ""
     role_text = escape(project["role"])
+    service = service_link(project) if project_id == "badajari" else ""
     return f"""
       <header class="folio-page chapter-opener" id="overview">
         <div class="chapter-running-head">
@@ -754,7 +778,7 @@ def chapter_opener(project, *, base):
         <h1 class="chapter-title" id="chapter-title">{escape(project["title"])}</h1>
         <p class="chapter-meta">{position}<span>{escape(project["type"])}</span><span>{escape(project["period"])}</span></p>
         <div class="chapter-deck">
-          <p class="chapter-summary">{escape(project["summary"])}</p>
+          <p class="chapter-summary">{escape(project["summary"])}{service}</p>
           <a href="#{project['lead_target']}" class="decision-link">
             <span>{escape(project["lead"])}</span><span aria-hidden="true">↓</span>
           </a>
@@ -943,9 +967,19 @@ def case_flow(project):
       </figure>"""
 
 
-def case_figure(project):
+def case_figure(project, base):
     """A worked example of the decision, separate from measured outcomes."""
     key = project["id"]
+    if key == "badajari":
+        return f"""<figure class="sea-plan">
+          {sea_screens(project["screens"][2:], base)}
+          <figcaption>
+            <h3>제주에서 오후 5시부터 8시까지</h3>
+            <p>주간 비교에서 17일을 고르면 그날 세 시간 동안의 최대 풍속과 돌풍을 볼 수 있습니다.</p>
+            <p>‘이 구간으로 계획’을 누르면 장소와 날짜, 시작·종료 시각이 그대로 채워집니다. 낚시를 마친 뒤에는 실제로 잡은 어종과 사진을 계획과 구분해 남길 수 있습니다.</p>
+            <small>2026.12.15 운영 화면 · 예보와 특보는 캡처 당시 기준</small>
+          </figcaption>
+        </figure>"""
     if key == "autolabel":
         cells = "".join(
             f'<li><span>{escape(name)}</span><strong>{escape(value)}</strong><small>{escape(note)}</small></li>'
@@ -1128,7 +1162,7 @@ def verification_checks(project):
             <a class="chapter-proof-link" href="#dialogue">가상 예시에서 말투 비교하기 ↑</a></div>
           </div>
           <dl class="voice-criteria">{rows}</dl>"""
-    result_label = "확인 결과" if project["id"] in {"education", "handoff"} else "확인 사항"
+    result_label = "확인 결과" if project["id"] in {"education", "handoff", "badajari"} else "확인 사항"
     checks = [
         f"""<li>
           <h3>{escape(title)}</h3>
@@ -1211,7 +1245,7 @@ def render_chapter(project, *, base):
         result += f'<p class="evidence-note">{escape(note)}</p>'
     figure = f'<div class="result-panel">{result}</div>' if result else ""
     evidence = "" if project["id"] == "character" else (
-        ieum_tour(project, base) if project["id"] == "handoff" else case_figure(project)
+        ieum_tour(project, base) if project["id"] == "handoff" else case_figure(project, base)
     )
     figure_section = "verification" if project["id"] == "education" else "problem"
     scope_rows = "".join(
@@ -1223,7 +1257,7 @@ def render_chapter(project, *, base):
       <article class="folio-chapter" aria-labelledby="chapter-title">
         {chapter_opener(project, base=base)}
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
-          {section_heading("기획 의도" if project["id"] == "handoff" else "문제", project["challenge"], "problem-title")}
+          {section_heading("기획 의도" if project["id"] in ("handoff", "badajari") else "문제", project["challenge"], "problem-title")}
           <p class="case-prose">{escape(project["problem"])}</p>
           {diagnostic_chart(project["diagnosis"], project["benchmark"]) if "diagnosis" in project else ""}
           {evidence if figure_section == "problem" else ""}
@@ -1260,6 +1294,7 @@ def case_page(project, following):
         f'<section class="folio-page case-sources"><h2>공개 자료</h2><ul>{sources}</ul></section>'
         if sources else ""
     )
+    problem_label = {"handoff": "기획과 화면", "badajari": "기획 의도"}.get(project_id, "문제")
     # The desktop margin can point to specific comparisons within long chapters.
     landmarks = {
         "education": [("query", "통계 쿼리"), ("review", "PR 검토")],
@@ -1284,7 +1319,7 @@ def case_page(project, following):
       <div class="folio-page case-layout">
         <nav class="case-jump" aria-label="사례 탐색">
           <strong class="case-name">{escape(project["nav_title"])}</strong>
-          <a href="#overview">개요</a><a href="#problem">{"기획과 화면" if project_id == "handoff" else "문제"}</a>
+          <a href="#overview">개요</a><a href="#problem">{problem_label}</a>
           <a href="#implementation">구현과 판단</a>
           {sublinks if project_id != "autolabel" else ""}
           <a href="#verification">검증</a>

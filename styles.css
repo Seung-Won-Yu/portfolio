@@ -1709,6 +1709,54 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
 .work-item-aivis .work-still { aspect-ratio: 804 / 486; }
 .work-brief .work-body { margin-top: 1rem; }
 .work-brief .work-action { margin-top: .7rem; }
+.case-badajari {
+  --case-accent: #07695f;
+  --case-line: #9ccdc3;
+}
+.work-item-badajari { --accent: #07695f; }
+.service-link {
+  display: flex;
+  width: fit-content;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: .32rem;
+  font-size: var(--small);
+  font-weight: 670;
+  color: #07695f;
+}
+.service-link:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .22em; }
+.case-badajari .chapter-preview { margin-top: 0; }
+.case-badajari .chapter-deck { margin-bottom: 1.4rem; }
+.sea-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4%;
+  width: min(100%, 24rem);
+  margin-inline: auto;
+}
+.sea-pair > div { position: relative; }
+.sea-pair img { width: 100%; }
+.work-list .work-item-badajari .work-stage {
+  height: clamp(16rem, 73cqw, 26rem);
+  outline: none;
+}
+.work-item-badajari .demo-panel { display: grid; place-items: center; }
+.work-item-badajari .sea-pair { width: min(100%, 96cqh); }
+.evidence-badajari .evidence-media { background: none; border: 0; padding: 0; }
+.evidence-badajari figcaption { justify-content: center; }
+.sea-plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  margin-top: 2rem;
+}
+.sea-plan h3 { color: var(--case-accent); font-size: 1.28rem; letter-spacing: -.025em; }
+.sea-plan p { line-height: 1.72; margin-top: .85rem; }
+.sea-plan small { display: block; margin-top: 1.15rem; color: var(--muted); word-break: keep-all; }
+@media (max-width: 760px) {
+  .sea-plan { grid-template-columns: minmax(0, 1fr); }
+}
 .work-item-character { --accent: #89376f; }
 .work-item-character .work-stage { height: max(68cqw, 13rem); }
 .work-item-character .work-proof strong { color: var(--accent); }
