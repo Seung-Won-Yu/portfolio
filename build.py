@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 PROJECTS = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
-FEATURED_IDS = ("education", "character", "autolabel")
+WORK_IDS = {"education", "character"}
 PROJECT_BY_ID = {project["id"]: project for project in PROJECTS}
 # Use the first recorded work month. A later evaluation does not reset the date.
 PROJECTS.sort(key=lambda item: item["period"][:7], reverse=True)
@@ -314,9 +314,9 @@ def profile():
             <img src="assets/profile-character.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
           </figure>
           <div class="about-copy">
-            <p>제가 만든 서비스를 처음 쓰는 사람에게서 많이 배웁니다.</p>
+            <p>사용자가 어디서 막혔는지 듣고, 직접 같은 상황을 재현해 보는 개발자입니다.</p>
             <p>MWC26에서 서비스를 시연할 때, 방문객마다 처음 묻는 게 달랐습니다. 그 질문에 맞춰 설명 순서를 바꾸고, 여러 번 나온 질문은 팀에 가져가 함께 살펴봤습니다.</p>
-            <p>지금은 이스트소프트에서 웹 백엔드를 개발하고 새로 온 인턴의 적응을 돕습니다. 동료와 문제를 풀 때는 같은 상황을 재현하고, 고치기 전과 후를 나란히 기록하는 편입니다.</p>
+            <p>지금은 이스트소프트에서 웹 백엔드를 개발하고 새로 온 인턴의 적응을 돕습니다. 동료가 같은 문제를 만났을 때 참고할 수 있도록 수정 전후를 나란히 기록합니다.</p>
             <div class="contact-links">
               {profile_link("이메일", EMAIL, f"mailto:{EMAIL}")}
               {profile_link("GitHub", GITHUB.removeprefix("https://github.com/"), GITHUB)}
@@ -331,7 +331,6 @@ def tech_icon(key):
     # Use the bundled Devicon marks for tools, line drawings for techniques.
     drawings = {
         "mapper": '<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/>',
-        "voice": '<path stroke-width="4.5" stroke-linecap="butt" d="M7.5 2v20m9-20v20"/>',
         "dialog": '<path d="M5 17H3V4h18v13h-9l-6 4v-4M8 9h8m-8 4h5"/>',
         "check": '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
         "wave": '<path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/>',
@@ -348,7 +347,7 @@ SKILL_CASES = {
     "java": ("education/#review", "오래된 초안이 최신 글을 덮어쓴 이유", "글은 예전 내용인데 기준 버전만 바뀌고 있었습니다. 게시본의 변경을 반영한 초안만 기준 버전을 갱신하도록 고쳤습니다."),
     "spring": ("education/#cache", "홈은 5분 캐시, 상세는 매번 조회", "홈에서는 할 일 목록을 빨리 보여주고, 상세에서는 운영자가 최신 통계를 확인할 수 있게 했습니다."),
     "mapper": ("education/#mapper", "시작일 네 개를 쿼리 하나에 전달", "시작일 네 개를 목록으로 넘겨 기간별 집계 열을 한 번의 조회로 받았습니다."),
-    "postgresql": ("education/#query", "기기별 방문자 조회 4회 → 1회", "네 기간이 모두 오늘 끝난다는 점에 주목했습니다. 기기별 마지막 방문일과 각 시작일을 비교해 한 번에 집계했습니다."),
+    "postgresql": ("education/#query", "마지막 방문일로 네 기간을 한 번에 집계", "네 기간의 종료일이 같아 마지막 방문일만 각 시작일과 비교했습니다. 기존 쿼리와 방문자 수도 일치했습니다."),
     "voice": ("character/#sound-voice", "멤버의 성격을 담은 캐릭터 음색", "두 그룹의 캐릭터마다 동물 소리와 캐릭터 음색을 조합해 목소리를 만들었습니다."),
     "dialog": ("character/#dialogue", "캐릭터별 반응과 말끝 설계", "금지 표현을 늘려도 말투가 일정하지 않았습니다. 멤버의 성격에 맞는 반응과 문장 끝 표현을 예시 문답에 담았습니다."),
     "wave": ("character/#sound-wave", "말뜻 없이도 감정을 전하는 발음", "에스파 캐릭터는 여러 언어의 발음을 섞어 말뜻 없이 감정이 전해지도록 했습니다."),
@@ -382,7 +381,14 @@ SKILL_COMPARISONS = {
 
 def skill_figure(icon):
     if icon == "postgresql":
-        return f'<div class="skill-window"><span>기기별 마지막 방문일로 집계</span>{query_result(True)}</div>'
+        bands = "".join(
+            f'<div><span>{days}일</span><i style="--period:{days / max(WINDOWS):.4f}"></i></div>'
+            for days in WINDOWS
+        )
+        return f"""<div class="window-study">
+            <div>기기별 통계 조회<b>4<span>→</span>1<small>회</small></b></div>
+            <div class="window-bars"><span>오늘</span>{bands}</div>
+          </div>"""
     if icon == "dialog":
         example = PROJECT_BY_ID["character"]["example"]
         scene = example["scenes"][0]
@@ -425,27 +431,21 @@ def skills_section():
     )
     groups = []
     examples = []
-    categories = []
-    defaults = {"backend": "postgresql", "voice": "dialog", "vision": "detect", "tools": "playwright"}
+    contexts = {"backend": "현재 실무", "voice": "실무 프로젝트", "vision": "개인·팀 프로젝트", "tools": "개인 프로젝트"}
     for key, label, tools in technologies:
-        categories.append(f'<option value="{key}" data-default="{defaults[key]}">{label}</option>')
         marks = "".join(
             f'<li><label><input type="radio" name="skill" value="{icon}"{" checked" if icon == "postgresql" else ""} hidden>'
             f'<span>{escape(name)}</span></label></li>'
             for icon, name in tools
         )
-        groups.append(f"""<section class="stack-{key}"><h3>{label}</h3>
+        groups.append(f"""<section class="stack-{key}"><h3>{label}<small>{contexts[key]}</small></h3>
             <ul class="stack-list" role="list">{marks}</ul></section>""")
         examples.extend(skill_example(icon, name) for icon, name in tools)
     return f"""
         <section class="folio-page folio-stack" id="skills" aria-labelledby="skills-title">
           <header class="section-title">
             <h2 id="skills-title">기술 스택</h2>
-            <p class="skill-hint" hidden>기술을 선택하면 적용 사례가 바뀝니다.</p>
-            <label class="skill-types" hidden>
-              <span class="sr-only">기술 분야</span>
-              <select>{"".join(categories)}</select>
-            </label>
+            <p class="skill-hint" hidden>기술을 눌러 적용 사례 보기</p>
           </header>
           <div class="stack-group">
             <div class="skill-picker" role="radiogroup" aria-label="기술별 적용 사례">{"".join(groups)}</div>
@@ -459,10 +459,10 @@ def experience():
     rows = (
         ("2026.03 – 현재", "이스트소프트", "프리랜서",
          "교육기관 웹사이트 개발 · 인턴 온보딩 · 개발팀 멘토링",
-         ("2026년 10월부터 웹 백엔드와 통합 CMS 개발", "education")),
+         ("CMS 방문 통계 쿼리 개선 과정", "education/#query")),
         ("2026.01 – 2026.03", "이스트소프트", "프롬프트 엔지니어",
          "캐릭터별 대화 설계 · 음성 제작 · 출시 전 품질 검수",
-         ("에스파·라이즈 AI 캐릭터", "character")),
+         ("에스파·라이즈 캐릭터별 말투 비교", "character/#dialogue")),
         ("2025.06 – 2025.12", "인공지능사관학교 6기", "교육",
          "컴퓨터비전 과정 수료", ("광주광역시장상 대상 · 생성형 AI 온라인 해커톤 대상", "")),
         ("2024.07 – 2024.12", "스마트인재개발원", "교육",
@@ -471,7 +471,7 @@ def experience():
     records = []
     for dates, title, role, description, note in rows:
         text, target = note
-        detail = (f'<a href="cases/{target}/">{text} {ARROW}</a>' if target
+        detail = (f'<a href="cases/{target}">{text}&nbsp;{ARROW}</a>' if target
                   else f'<span class="career-award">{text}</span>')
         records.append(f"""
             <li>
@@ -531,12 +531,36 @@ def query_result(combined):
 
 def sample_reply(answer):
     intro, action, body, ending = map(escape, answer["reply"])
+    body = body.replace("읽어 봐", "읽어&nbsp;봐")
     return f'{intro}<mark>{action}</mark>{body}<mark>{ending}</mark>'
 
 
 def work_visual(project):
     key = project["id"]
-    if key == "education":
+    if key in ("blog", "aivis"):
+        image = evidence(project, base="", preview=True)
+        return f"""<a class="work-still" href="cases/{key}/" aria-label="{escape(project['title'])} 상세 보기">{image}</a>"""
+    if key == "handoff":
+        legend = "인계 전후 완료 조건 비교 예시"
+        labels = ["인계 당시", "변경 감지", "검토 완료"]
+        states = (
+            ("인계", "PC 확인", "완료 조건 저장"),
+            ("변경 감지", "PC<ins>와 모바일</ins> 확인", "담당자에게 알림"),
+            ("검토 완료", "PC와 모바일 확인", "검토 목록에서 제외"),
+        )
+        views = [
+            f"""<div class="ticket-study"><div class="ticket-page">
+              <div class="ticket-top"><span>개발 티켓 · 예시</span><b>{state}</b></div>
+              <strong>안내 문구 수정</strong>
+              <dl>
+                <div><dt>인계 당시</dt><dd>PC 확인</dd></div>
+                <div><dt>현재 조건</dt><dd>{condition}</dd></div>
+              </dl>
+              <p>{result}</p>
+            </div></div>"""
+            for state, condition, result in states
+        ]
+    elif key == "education":
         labels = ["운영자 CMS", "웹사이트", "기존 조회", "통합 조회"]
         views = [
             f'<div class="work-visual work-visual-education">{screen}<span>{label} · 재구성</span></div>'
@@ -563,12 +587,14 @@ def work_visual(project):
         crop = img("", "autolabel-pcb.webp", "PCB 결함 후보와 승인 및 거절 표시", 1266, 1058)
         views.append(f'<div class="work-visual work-crop" data-screen="결함 후보">{crop}</div>')
         legend = "AutoLabel 검수 화면과 PCB 상세"
+    initial = 1 if key == "handoff" else 0
     panels = "".join(
-        f'<div class="demo-panel" data-selection="{i}"{" hidden" if i else ""}>{view}</div>'
+        f'<div class="demo-panel" data-selection="{i}"{" hidden" if i != initial else ""}>{view}</div>'
         for i, view in enumerate(views)
     )
     return f"""<div class="demo work-study">
-        {switcher("sample-" + key, legend, labels)}
+        {switcher("sample-" + key, legend, labels, initial)}
+        <div class="study-caption" hidden><span class="study-count"></span><span class="swipe-hint">좌우로 넘기기</span><span class="zoom-hint" hidden>이미지 선택 시 확대</span></div>
         <div class="work-stage" aria-live="polite" aria-atomic="true">{panels}</div>
       </div>"""
 
@@ -577,10 +603,13 @@ def project_card(project):
     key = project["id"]
     position = project.get("listing_position", project.get("position", project["type"]))
     period = project["period"].split(" · ")[0]
+    compact = key in ("blog", "aivis", "handoff")
     work = escape(project["listing_role"])
     if "highlight" in project:
         work += f' <span>{escape(project["highlight"][1])}</span>'
-    if key == "education":
+    if compact:
+        proof = ""
+    elif key == "education":
         initial, optimized, cached = (ms for _, ms in project["benchmark"])
         proof = f"""<div class="work-proof">
             <div class="time-proof" aria-label="홈 응답 시간 비교">
@@ -599,12 +628,14 @@ def project_card(project):
         shortcut = f'<a class="work-shortcut" href="cases/{key}/#{anchor}">{escape(text)} {ARROW}</a>'
     # Keep links to the former personal-project section pointing to AutoLabel.
     legacy_anchor = ' id="personal"' if key == "autolabel" else ""
+    group = "work" if key in WORK_IDS else "other"
+    service = f'<p class="work-service">{escape(project["listing_service"])}</p>' if not compact else ""
     return f"""
-      <li class="work-item work-item-{key}" id="preview-{key}">
+      <li class="work-item work-item-{key}{" work-brief" if compact else ""}" id="preview-{key}" data-group="{group}">
         <div class="work-head"{legacy_anchor}>
           <p class="work-meta"><span>{escape(period)}</span>{escape(position)}</p>
           <h3 id="{key}-work-title"><a href="cases/{key}/">{escape(project["title"])}</a></h3>
-          <p class="work-service">{escape(project["listing_service"])}</p>
+          {service}
         </div>
         {work_visual(project)}
         <div class="work-body">
@@ -621,26 +652,15 @@ def project_card(project):
 
 
 def project_gallery():
-    entries = []
-    for project in PROJECTS:
-        key = project["id"]
-        if key in FEATURED_IDS:
-            entries.append(project_card(project))
-            continue
-        entries.append(f"""
-          <li class="archive-item" id="preview-{key}">
-            <a href="cases/{key}/">
-              <div>
-                <p class="work-meta"><span>{escape(project["period"])}</span>{escape(project["type"])}</p>
-                <h3>{escape(project["title"])}</h3>
-              </div>
-              <p class="archive-description">{escape(project["listing_role"])}</p>
-              {ARROW}
-            </a>
-          </li>""")
+    entries = [project_card(project) for project in PROJECTS]
+    total = len(entries)
+    filters = ["전체 " + str(total), f"실무 {len(WORK_IDS)}", f"개인·팀 {total - len(WORK_IDS)}"]
     return f"""
       <section class="folio-page project-gallery" id="projects" aria-labelledby="projects-title">
-        <header class="section-title"><h2 id="projects-title">프로젝트</h2><p>시작 월 기준 최신순</p></header>
+        <header class="section-title">
+          <h2 id="projects-title">프로젝트</h2>
+          {switcher("work-filter", "프로젝트 유형 · 시작 월 기준 최신순", filters)}
+        </header>
         <ol class="work-list" id="featured-title">{"".join(entries)}</ol>
       </section>
     """
@@ -768,8 +788,7 @@ def character_design(project):
             </dl>
           </div>""")
     stages = "".join(
-        f'<li><span class="stage-icon" aria-hidden="true">{tech_icon(icon)}</span>'
-        f'<h4 id="sound-{icon}">{escape(title)}</h4><p>{escape(description)}</p></li>'
+        f'<li><h4 id="sound-{icon}">{escape(title)}</h4><p>{escape(description)}</p></li>'
         for icon, (title, description) in zip(("wave", "voice"), project["voice_steps"])
     )
     return f"""

@@ -148,7 +148,7 @@ function projectDeck(stage, inputs, panels) {
   let blockClick = false;
   const width = () => stage.getBoundingClientRect().width;
   const shift = x => `translateX(${x}px)`;
-  const comparison = panels.map(panel => panel.querySelector(".quote-answer, .query-result tfoot"));
+  const comparison = panels.map(panel => panel.querySelector(".quote-answer, .query-result tfoot, .ticket-page dl div:last-child dd"));
   const comparing = (a, b) => comparison[a] && comparison[b];
 
   function clear() {
@@ -174,6 +174,10 @@ function projectDeck(stage, inputs, panels) {
     clear();
     if (!allowMotion.matches || !stage.animate) return;
     if (comparing(from, to) && positions.size === 1) {
+      // Keep the stable fields in place and reveal only the changed values.
+      for (const part of panels[to].querySelectorAll(".ticket-top b, .ticket-page p")) {
+        part.animate({opacity: [.35, 1], transform: ["translateY(3px)", "none"]}, {duration: 195, easing: settle});
+      }
       comparison[to].animate({opacity: [.24, 1]}, {duration: 220, easing: settle});
       return;
     }
@@ -289,7 +293,7 @@ function projectDeck(stage, inputs, panels) {
 function showSkill(current) {
   if (!current.animate || !allowMotion.matches) return;
   current.parentElement.getAnimations({subtree: true}).forEach(a => a.cancel());
-  for (const part of current.querySelectorAll(".skill-figure > *, :scope > :not(.skill-figure)")) {
+  for (const part of current.querySelectorAll(".skill-figure, :scope > :not(.skill-figure)")) {
     part.animate({opacity: [.15, 1], transform: ["translateY(4px)", "none"]}, {
       duration: 240, easing: settle,
     });
@@ -304,6 +308,7 @@ for (const demo of document.querySelectorAll(".demo, .stack-group")) {
   const stage = demo.querySelector(".work-stage");
   const switchPreview = stage && projectDeck(stage, inputs, panels);
   const table = demo.querySelector(".visit-table");
+  const caption = demo.querySelector(".study-caption");
   const update = event => {
     const selected = Array.from(inputs).filter(input => input.checked);
     const key = selected.map(input => input.value).join("-");
@@ -316,6 +321,11 @@ for (const demo of document.querySelectorAll(".demo, .stack-group")) {
     if (event?.type === "change" && from >= 0 && to >= 0 && from !== to) {
       if (switchPreview) switchPreview(from, to);
       else if (demo.matches(".stack-group")) showSkill(panels[to]);
+    }
+    if (caption) {
+      caption.hidden = false;
+      caption.querySelector(".study-count").textContent = (to + 1) + " / " + panels.length;
+      caption.querySelector(".zoom-hint").hidden = !panels[to].querySelector(".screen-expand");
     }
     if (table) {
       const column = selected[0].closest("th").cellIndex;
@@ -417,6 +427,7 @@ if (viewer?.showModal) {
         zoom(false);
       });
       shot.after(trigger);
+      if (!shot.closest("[hidden]")) study.querySelector(".zoom-hint").hidden = false;
     });
   }
   close.addEventListener("click", dismiss);
@@ -429,23 +440,55 @@ if (viewer?.showModal) {
   });
 }
 
-// Remember one selection per field, including keyboard changes and history restoration.
-const types = document.querySelector(".skill-types");
-if (types) {
-  const select = types.querySelector("select");
-  const picker = document.querySelector(".skill-picker");
-  const fields = [...picker.querySelectorAll("section")];
-  const selected = fields.map((field, i) =>
-    field.querySelector(`[value="${select.options[i].dataset.default}"]`));
-  const syncField = () => {
-    const input = picker.querySelector(":checked");
-    const i = fields.indexOf(input.closest("section"));
-    selected[i] = input;
-    select.selectedIndex = i;
-  };
-  select.addEventListener("change", () => selected[select.selectedIndex].click());
-  picker.addEventListener("change", syncField);
-  window.addEventListener("pageshow", syncField);
-  syncField();
-  types.hidden = false;
+
+// Keep the selected tool marked even when its row wraps on small screens.
+const tools = document.querySelector(".skill-picker");
+if (tools) {
+  const line = document.createElement("span");
+  line.className = "reading-mark";
+  line.setAttribute("aria-hidden", "true");
+  function selectTool(event) {
+    const label = tools.querySelector(":checked").closest("label");
+    const from = line.getBoundingClientRect();
+    line.getAnimations().forEach(animation => animation.cancel());
+    label.append(line);
+    if (event?.type !== "change" || !allowMotion.matches) return;
+    const to = line.getBoundingClientRect();
+    if (!to.width) return;
+    // Never sweep a line through unrelated text when the field changes.
+    const start = Math.abs(from.y - to.y) < 2
+      ? `translateX(${from.left - to.left}px) scaleX(${from.width / to.width})`
+      : "scaleX(0)";
+    line.animate({transform: [start, "none"]}, {duration: 245, easing: settle});
+  }
+  tools.addEventListener("change", selectTool);
+  window.addEventListener("pageshow", selectTool);
+  selectTool();
+}
+
+const filter = document.querySelector("#projects .section-title fieldset");
+if (filter) {
+  const items = document.querySelectorAll(".work-item");
+  function applyFilter(event) {
+    const group = ["all", "work", "other"][filter.querySelector(":checked").value];
+    for (const item of items) {
+      item.hidden = group !== "all" && group !== item.dataset.group;
+    }
+    if (event?.type === "change" && allowMotion.matches) {
+      const list = document.querySelector(".work-list");
+      list.getAnimations().forEach(animation => animation.cancel());
+      list.animate({opacity: [.55, 1], transform: ["translateY(5px)", "none"]}, {duration: 230, easing: settle});
+    }
+  }
+  function revealAnchor() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target?.closest(".work-item[hidden]")) return;
+    filter.querySelector("input").click();
+    target.scrollIntoView();
+  }
+  filter.hidden = false;
+  filter.addEventListener("change", applyFilter);
+  window.addEventListener("hashchange", revealAnchor);
+  window.addEventListener("pageshow", () => { applyFilter(); revealAnchor(); });
+  applyFilter();
 }
