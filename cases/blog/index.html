@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/blog/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=3cf73af360">
-  <script src="../../portfolio.js?v=a96de23271" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=701ae86f3a">
+  <script src="../../portfolio.js?v=3cb130c909" defer></script>
 </head>
-<body class="detail-page case-blog" data-page-version="499b201741">
+<body class="detail-page case-blog" data-page-version="67de0153ea">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -30,7 +30,9 @@
       <div class="folio-page case-layout">
         <nav class="case-jump" aria-label="사례 탐색">
           <strong class="case-name">블로그 자동화</strong>
-          <a href="#overview">개요</a><a href="#problem">문제</a>
+          <a href="#overview">개요</a>
+
+          <a href="#problem">문제</a>
           <a href="#implementation">구현과 판단</a>
 
           <a href="#verification">검증</a>
@@ -45,29 +47,19 @@
           <a class="case-return" href="../../#preview-blog">← 프로젝트 목록</a>
         </div>
         <h1 class="chapter-title" id="chapter-title">블로그 초안 제작 자동화</h1>
-        <p class="chapter-meta"><span>개인 프로젝트</span><span>2026.07 – 진행 중</span></p>
-        <div class="chapter-deck">
-          <p class="chapter-summary">기술 블로그의 글감 수집부터 초안 작성과 발행 전 검수까지 연결하는 도구입니다.</p>
-          <a href="#problem" class="decision-link">
-            <span>이전 글감이 새 초안에 들어가지 않도록 수집 날짜를 확인했습니다.</span><span aria-hidden="true">↓</span>
-          </a>
-        </div>
-        <div class="chapter-preview">
-          <div class="chapter-media"><figure class="evidence evidence-blog">
+      <p class="chapter-meta"><span>개인 프로젝트</span><span>2026.07 – 진행 중</span></p><p class="case-intro">기술 블로그의 글감 수집부터 초안 작성까지 자동화했습니다. 당일 수집에 실패했을 때 이전 글감으로 새 글을 쓰는 문제를 해결했습니다.</p>
+          <div class="report-opening">
+            <div class="chapter-media"><figure class="evidence evidence-blog">
       <div class="evidence-media" data-screen="블로그 자동화"><img src="../../assets/tistory.jpg" alt="기술 블로그 발행 글의 대표 이미지와 본문 일부" width="705" height="558" loading="eager" decoding="async"></div>
       <figcaption><span>티스토리에 공개된 대표 발행 사례</span><a class="evidence-zoom" href="../../assets/tistory.jpg">이미지 크게 보기 <span class="arrow" aria-hidden="true">↗</span></a></figcaption>
     </figure></div>
-          <dl class="chapter-facts">
-            <div><dt>맡은 일</dt><dd>글감 수집과 재수집 조건을 구현하고, 초안과 발행 화면을 검수하는 흐름을 만들었습니다.</dd></div>
-
             <div>
-              <dt>검증</dt>
-              <dd><strong>글감 수집 실패 시 이전 후보 차단</strong> <span class="proof-context">발행 전 PC·모바일에서 표와 코드 블록 검수</span>
-                <span class="reader-links"><a class="chapter-proof-link" href="#problem">해결 과정 <span aria-hidden="true">↓</span></a><a class="chapter-proof-link" href="#verification">검증 근거 <span aria-hidden="true">↓</span></a></span></dd>
+              <p>글감이 부족하면 다시 수집하고, 원고 오류와 게시 화면의 문제를 따로 기록하도록 했습니다.</p>
+              <p class="report-result">글감 수집 실패 시 이전 후보 차단</p>
+              <p>발행 전 PC·모바일에서 표와 코드 블록 검수</p>
             </div>
-          </dl>
-        </div>
-        <div class="case-stack"><h3>사용 기술</h3><ul class="tags" aria-label="사용 기술"><li>Python</li><li>GitHub Actions</li><li>Playwright</li></ul></div>
+          </div>
+        <div class="case-stack"><h2>사용 기술</h2><ul class="tags" aria-label="사용 기술"><li>Python</li><li>GitHub Actions</li><li>Playwright</li></ul></div>
         <nav class="case-evidence-links" aria-label="대표 공개 자료"><a href="https://seung-won-yu.github.io/blog-writing/">발행 준비 도구 <span class="arrow" aria-hidden="true">↗</span></a><a href="https://github.com/Seung-Won-Yu/blog-writing/blob/main/reports/editorial-runs/2026-11-23.md">2026.11.23 검수 기록 <span class="arrow" aria-hidden="true">↗</span></a></nav>
       </header>
 
@@ -88,7 +80,7 @@
           <p class="case-prose">당일 수집이 실패하면 이전 자료가 그대로 남아 있어도 새 글감으로 쓰지 않도록 했습니다.</p>
 
 
-          <ol class="spread-steps" role="list"><li><h3>원고와 화면을 따로 기록</h3><p>본문의 오류와 브라우저 렌더링 결과를 각각 기록해 수정할 곳을 구분했습니다.</p></li><li><h3>발행 전 편집자 확인</h3><p>자동 검수 뒤에도 사람이 글을 확인하고 발행 여부를 정하도록 했습니다.</p></li></ol>
+          <ul class="spread-steps" role="list"><li><h3>원고와 화면을 따로 기록</h3><p>본문의 오류와 브라우저 렌더링 결과를 각각 기록해 수정할 곳을 구분했습니다.</p></li><li><h3>발행 전 편집자 확인</h3><p>자동 검수 뒤에도 사람이 글을 확인하고 발행 여부를 정하도록 했습니다.</p></li></ul>
 
 
         </section>

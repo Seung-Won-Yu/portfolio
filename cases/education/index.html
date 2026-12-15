@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=3cf73af360">
-  <script src="../../portfolio.js?v=a96de23271" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=701ae86f3a">
+  <script src="../../portfolio.js?v=3cb130c909" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="499b201741">
+<body class="detail-page case-education" data-page-version="67de0153ea">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -30,7 +30,9 @@
       <div class="folio-page case-layout">
         <nav class="case-jump" aria-label="사례 탐색">
           <strong class="case-name">교육기관 CMS</strong>
-          <a href="#overview">개요</a><a href="#problem">문제</a>
+          <a href="#overview">개요</a>
+
+          <a href="#problem">문제</a>
           <a href="#implementation">구현과 판단</a>
           <a class="case-landmark" href="#query">통계 쿼리</a><a class="case-landmark" href="#review">PR 검토</a>
           <a href="#verification">검증</a>
@@ -45,15 +47,17 @@
           <a class="case-return" href="../../#preview-education">← 프로젝트 목록</a>
         </div>
         <h1 class="chapter-title" id="chapter-title">교육기관 웹사이트 및 통합 CMS</h1>
-        <p class="chapter-meta"><span class="chapter-position">웹 백엔드·CMS 개발</span><span>이스트소프트 · 프리랜서</span><span>2026.10 – 진행 중</span></p>
-        <div class="chapter-deck">
-          <p class="chapter-summary">지원자가 보는 웹사이트와 운영자가 게시물·통계를 관리하는 CMS를 팀과 함께 개발했습니다.</p>
-          <a href="#query" class="decision-link">
-            <span>기기별 방문 통계 조회를 4회에서 1회로 줄였습니다.</span><span aria-hidden="true">↓</span>
-          </a>
+      <p class="chapter-meta"><span class="chapter-position">웹 백엔드·CMS 개발</span><span>이스트소프트 · 프리랜서</span><span>2026.10 – 진행 중</span></p><p class="case-intro">팀과 함께 개발한 CMS에서 관리자의 할 일 목록이 늦게 뜨는 원인을 추적했습니다. 가장 오래 걸리던 기기별 방문 통계 조회를 4회에서 1회로 줄였습니다.</p><div class="cms-opening">
+        <div>
+          <p class="measure-label">관리자 홈 응답 시간</p>
+          <p class="measure-value">600<small>ms</small> → <strong>217<small>ms</small></strong></p>
+          <p class="measure-note">로컬 방문 기록 45만 건 · 5회 예열 후 30회 중앙값</p>
+          <p>조회 종료일이 같아 기기별 마지막 방문일로 네 기간을 한 번에 집계했습니다. 전체 순방문자 쿼리도 개선하고 홈에만 5분 캐시를 뒀습니다. 캐시가 적중하면 14ms가 걸렸습니다.</p>
+          <a class="story-link" href="#query">기간별 집계와 SQL 보기</a>
+          <p>팀원 PR에서 초안이 최신 글을 덮어쓰는 오류와 백업 누락을 찾아 직접 수정했습니다. 두 사례 모두 회귀 테스트를 추가했습니다.</p>
+          <a class="story-link" href="#review">초안 충돌 수정 전후 비교</a>
         </div>
-        <div class="chapter-preview">
-          <div class="chapter-media"><fieldset class="review-switch edu-switch" aria-label="교육기관 서비스 화면">
+        <fieldset class="review-switch edu-switch" aria-label="교육기관 서비스 화면">
       <input type="radio" name="screen" id="cms" checked>
       <label for="cms">운영자 CMS</label>
       <input type="radio" name="screen" id="visitor">
@@ -96,20 +100,9 @@
         <figcaption>지원자는 수료생 인터뷰와 프로젝트를 연이어 읽고, 뒤로 가기 한 번으로 목록에 돌아갑니다.</figcaption>
       </figure>
       <p>공개 준비 중인 두 화면을 가상 데이터로 재구성했습니다.</p>
-    </fieldset></div>
-          <dl class="chapter-facts">
-            <div><dt>직접 구현</dt><dd>네 기간의 종료일이 같아 마지막 방문일만 비교해도 됐습니다. 전체 순방문자 집계도 고치고, 홈에만 5분 캐시를 적용했습니다.</dd></div>
-            <div><dt>PR 검토</dt><dd>팀원 PR에서 초안이 최신 글을 덮어쓰는 오류와 백업 누락을 찾아 직접 수정했습니다. 두 사례 모두 회귀 테스트를 추가했습니다.</dd></div>
-            <div>
-              <dt>검증</dt>
-              <dd><span class="proof-label">홈 응답 · 로컬 45만 건 · 5회 예열 후 30회 중앙값</span>
-                <span class="timing"><strong>600ms → 217ms</strong>
-                <span>쿼리 2개 개선 · 캐시 적중 <b>14ms</b></span></span>
-                <span class="reader-links"><a class="chapter-proof-link" href="#problem">병목과 쿼리 <span aria-hidden="true">↓</span></a><a class="chapter-proof-link" href="#review">충돌 해결 <span aria-hidden="true">↓</span></a><a class="chapter-proof-link" href="#verification">검증 근거 <span aria-hidden="true">↓</span></a></span></dd>
-            </div>
-          </dl>
-        </div>
-        <div class="case-stack"><h3>사용 기술</h3><ul class="tags" aria-label="사용 기술"><li><a href="#review">Java</a></li><li><a href="#cache">Spring</a></li><li><a href="#mapper">MyBatis</a></li><li><a href="#query">PostgreSQL</a></li><li>JavaScript</li></ul></div>
+    </fieldset>
+      </div>
+        <div class="case-stack"><h2>사용 기술</h2><ul class="tags" aria-label="사용 기술"><li><a href="#review">Java</a></li><li><a href="#cache">Spring</a></li><li><a href="#mapper">MyBatis</a></li><li><a href="#query">PostgreSQL</a></li><li>JavaScript</li></ul></div>
 
       </header>
 
@@ -209,7 +202,7 @@ GROUP BY device;</code></pre>
             <p class="case-prose">전체 순방문자 수는 기기를 구분하지 않습니다. 이 쿼리에서는 방문자 ID의 중복을 먼저 제거한 뒤 행 수를 세도록 바꿔, PostgreSQL이 정렬 대신 해시 집계도 선택할 수 있게 했습니다.</p>
           </aside>
 
-          <ol class="spread-steps" role="list" id="cache"><li><h3>홈에만 캐시를 둔 이유</h3><p>홈에서는 운영자가 할 일부터 빨리 볼 수 있게 통계와 집계 시각을 함께 저장했습니다. 최신 수치가 필요한 상세 화면은 캐시를 거치지 않습니다.</p></li><li><h3>갱신 시점과 범위</h3><p>서버 메모리에 결과 한 건을 두고, 같은 인스턴스에서는 한 번에 한 요청만 갱신하도록 했습니다. 5분이 지나거나 날짜가 바뀌면 다음 요청에서 다시 집계합니다.</p></li></ol>
+          <ul class="spread-steps" role="list" id="cache"><li><h3>홈에만 캐시를 둔 이유</h3><p>홈에서는 운영자가 할 일부터 빨리 볼 수 있게 통계와 집계 시각을 함께 저장했습니다. 최신 수치가 필요한 상세 화면은 캐시를 거치지 않습니다.</p></li><li><h3>갱신 시점과 범위</h3><p>서버 메모리에 결과 한 건을 두고, 같은 인스턴스에서는 한 번에 한 요청만 갱신하도록 했습니다. 5분이 지나거나 날짜가 바뀌면 다음 요청에서 다시 집계합니다.</p></li></ul>
 
           <section id="review" class="review-example" aria-labelledby="review-title">
           <header class="case-section-heading">

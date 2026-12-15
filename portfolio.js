@@ -344,6 +344,7 @@ for (const demo of document.querySelectorAll(".demo")) {
   const switchPreview = stage && projectDeck(stage, inputs, panels);
   const table = demo.querySelector(".visit-table");
   const caption = demo.querySelector(".study-caption");
+  const seaCaption = demo.querySelector(".sea-caption");
   const update = event => {
     const selected = Array.from(inputs).filter(input => input.checked);
     const key = selected.map(input => input.value).join("-");
@@ -356,6 +357,7 @@ for (const demo of document.querySelectorAll(".demo")) {
     if (switchPreview && event?.type === "change" && from >= 0 && to >= 0 && from !== to) {
       switchPreview(from, to);
     }
+    if (seaCaption) seaCaption.textContent = panels[to].dataset.caption;
     if (caption) {
       caption.hidden = false;
       caption.querySelector(".study-count").textContent = (to + 1) + " / " + panels.length;
@@ -462,13 +464,14 @@ if (viewer?.showModal) {
   let mobile;
   function displayPhoto() {
     setScale(false);
-    const alternate = origin.parentElement.dataset.mobile;
+    const screen = origin.closest("[data-screen]").dataset;
+    const alternate = screen.mobile;
     const compact = mobile && alternate;
     photo.width = compact ? 390 : Number(origin.getAttribute("width"));
     photo.height = compact ? 640 : Number(origin.getAttribute("height"));
     title.textContent = alternate
-      ? origin.parentElement.dataset.screen + (compact ? " · 모바일" : " · PC")
-      : origin.parentElement.dataset.screen || origin.alt;
+      ? screen.screen + (compact ? " · 모바일" : " · PC")
+      : screen.screen || origin.alt;
     source.href = photo.src = compact ? alternate : origin.src;
     photo.alt = origin.alt;
     size.hidden = !alternate;
@@ -545,8 +548,8 @@ if (viewer?.showModal) {
     photo.addEventListener(name, endSwipe);
   }
   photo.addEventListener("dragstart", event => event.preventDefault());
-  for (const study of document.querySelectorAll(".work-study, .chapter-media, .ieum-tour, .change-pair, .label-example, .sea-plan")) {
-    const shots = [...study.querySelectorAll("[data-screen] > img")];
+  for (const study of document.querySelectorAll(".work-study, .chapter-media, .ieum-tour, .change-pair, .label-example")) {
+    const shots = [...study.querySelectorAll("[data-screen] > img, [data-screen] > picture > img")];
     if (!shots.length) continue;
     const hint = study.querySelector(".ieum-note span");
     if (hint) hint.hidden = false;
@@ -568,7 +571,7 @@ if (viewer?.showModal) {
         zoom(false);
       };
       trigger.addEventListener("click", openPhoto);
-      shot.after(trigger);
+      (shot.closest("picture") || shot).after(trigger);
       const captionLink = shot.closest("figure")?.querySelector(".evidence-zoom");
       if (captionLink) {
         const button = document.createElement("button");
