@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#fcfbf8">
   <meta name="description" content="시즌그리팅 구매자가 에스파·라이즈 3D 캐릭터와 대화할 수 있는 서비스입니다.">
   <title>에스파·라이즈 AI 캐릭터 · 유승원</title>
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/character/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=e56a270e76">
-  <script src="../../portfolio.js?v=d7d9906abf" defer></script>
+  <link rel="preload" href="../../assets/fonts/GowunBatang-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles.css?v=ae3ce79a80">
+  <script src="../../portfolio.js?v=6b1f211d21" defer></script>
 </head>
-<body class="detail-page case-character" data-page-version="3cad1277fd">
+<body class="detail-page case-character" data-page-version="a1126e3f10">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -36,7 +37,10 @@
       <article class="folio-chapter" aria-labelledby="chapter-title">
 
       <header class="folio-page chapter-opener" id="overview">
-        <a class="case-return" href="../../#preview-character">← 프로젝트 목록</a>
+        <div class="chapter-running-head">
+          <a class="case-return" href="../../#preview-character">← 프로젝트 목록</a>
+          <i class="folio-number" aria-hidden="true">Nº 05</i>
+        </div>
         <h1 class="chapter-title" id="chapter-title">에스파·라이즈 AI 캐릭터</h1>
         <p class="chapter-meta"><span>이스트소프트 · 프롬프트 엔지니어</span><span>2026.01 – 2026.03</span></p>
         <p class="chapter-summary">시즌그리팅 구매자가 에스파·라이즈 3D 캐릭터와 대화할 수 있는 서비스입니다.</p>
@@ -46,11 +50,11 @@
       <figcaption><span>에스파·라이즈 공식 서비스 시작 화면</span></figcaption>
     </figure></div>
           <dl class="chapter-facts">
-            <div><dt>맡은 일</dt><dd>질문이 달라져도 멤버의 성격이 드러나도록 프롬프트에 답변 범위와 상황별 예시 문답을 넣었습니다. 두 그룹의 캐릭터 음성도 직접 만들었습니다.</dd></div>
+            <div><dt>맡은 일</dt><dd><b>멤버별로 허용할 반응과 말끝을 예시 문답으로 정했습니다.</b> 두 그룹의 캐릭터 음성도 직접 합성했습니다.</dd></div>
             <div><dt>현장 시연</dt><dd>MWC26에서 서비스를 직접 시연하고 방문객의 질문을 모아 팀에 공유했습니다.</dd></div>
             <div>
               <dt>검증</dt>
-              <dd><span class="proof-label">예시 문답을 고칠 때마다 문제가 된 질문과 기존에 잘 답하던 질문을 함께 다시 입력했습니다.</span><strong>질문 의도와 말투를 따로 검수</strong>
+              <dd><span class="proof-label">해당 상황의 예시 답변을 고친 뒤, 문제가 된 질문과 기존에 잘 답하던 질문을 함께 다시 입력했습니다.</span><strong>내용이 맞아도 말끝이 달라지면 다시 검수했습니다</strong>
                 <span class="reader-links"><a class="chapter-proof-link" href="#implementation">설계 과정 <span aria-hidden="true">↓</span></a><a class="chapter-proof-link" href="#dialogue">대화 예시 <span aria-hidden="true">↓</span></a><a class="chapter-proof-link" href="#verification">검증 근거 <span aria-hidden="true">↓</span></a></span></dd>
             </div>
           </dl>
@@ -161,6 +165,7 @@
 
 
 
+
         </section>
         <section class="folio-page chapter-spread" id="verification" aria-labelledby="verification-title">
           <header class="case-section-heading">
@@ -170,7 +175,10 @@
 
 
           <dl class="voice-criteria"><div><dt><span>질문 의도</span>팬이 원한 반응인가?</dt><dd>질문과 답변을 나란히 놓고 의도에 맞는지 먼저 확인했습니다.</dd></div><div><dt><span>말끝</span>내용은 맞지만 캐릭터가 바뀐 듯한가?</dt><dd>멤버 특유의 반응이나 말끝이 사라지면 해당 상황의 예시 문답을 고쳤습니다.</dd></div><div><dt><span>발음</span>특정 단어처럼 들리는가?</dt><dd>에스파는 말뜻이 없는 소리가 필요해 여러 언어의 발음을 조합하며 단어처럼 들리는 부분을 걸러냈습니다.</dd></div><div><dt><span>감정</span>말뜻 없이도 감정이 전해지는가?</dt><dd>같은 상황의 음성을 번갈아 듣고 감정과 멤버의 성격이 함께 드러나는 음색을 골랐습니다.</dd></div></dl>
-          <div class="recheck"><h3>수정 후 재검사</h3><p>수정한 질문과 기존에 잘 답하던 질문을 다시 입력했습니다. 같은 질문의 수정 전후 답변을 비교해 팬이 원한 반응을 유지하는지, 다른 상황에서도 캐릭터의 말끝이 사라지지 않는지 확인했습니다.</p></div>
+          <div class="recheck"><h3>실제 검수에서 다시 작업한 경우</h3><p>답변이 질문 의도에 맞아도 멤버 특유의 말끝이 사라지면 해당 상황의 예시 문답을 고쳤습니다. 같은 질문으로 수정 전후를 비교한 뒤, 기존에 잘 답하던 질문에도 그 말투가 유지되는지 다시 확인했습니다.</p>
+            <a class="chapter-proof-link" href="#dialogue">가상 문답으로 수정 전후 비교하기 ↑</a>
+          </div>
+
 
         </section>
       </article>

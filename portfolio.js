@@ -19,6 +19,36 @@ if (pageDestination) {
   history.replaceState(history.state, "", currentUrl.href);
 }
 
+// Move only the cover light, never the letterforms or their hit targets.
+const cover = document.querySelector(".folio-cover");
+if (cover) {
+  const trackLight = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  function resetLight() {
+    cover.style.removeProperty("--light-x");
+    cover.style.removeProperty("--light-y");
+  }
+  cover.addEventListener("pointermove", event => {
+    if (!trackLight.matches || event.pointerType !== "mouse") return;
+    const x = event.clientX / innerWidth - .5;
+    const y = event.clientY / innerHeight - .5;
+    cover.style.setProperty("--light-x", (x * 18).toFixed(1) + "%");
+    cover.style.setProperty("--light-y", (y * 14).toFixed(1) + "%");
+  });
+  cover.addEventListener("pointerleave", resetLight);
+  trackLight.addEventListener("change", resetLight);
+}
+
+// Cross-page links should open on the evidence, without scrolling past the entire case.
+// Let the browser handle history, focus and scroll interruption for local links.
+document.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const section = document.getElementById(link.hash.slice(1));
+  if (!section || Math.abs(section.getBoundingClientRect().top) > innerHeight * 1.6) return;
+  document.documentElement.classList.add("local-scroll");
+  requestAnimationFrame(() => document.documentElement.classList.remove("local-scroll"));
+});
+
 const header = document.querySelector(".site-header");
 const caseNav = document.querySelector(".case-jump");
 const pageNav = caseNav || (document.body.classList.contains("overview-page") && header?.querySelector("nav"));
@@ -336,14 +366,43 @@ const viewer = document.querySelector(".screen-viewer");
 if (viewer?.showModal) {
   const title = viewer.querySelector("strong");
   const photo = viewer.querySelector("img");
+  const frame = viewer.querySelector(".photo-window");
+  const scaleButton = viewer.querySelector(".photo-scale");
   const swap = viewer.querySelector(".swap-screen");
   const source = viewer.querySelector("a");
   const close = viewer.querySelector("header button");
   let origin;
   let closing = false;
+  // Keep the tapped point in view and use native panning at full resolution.
+  function setScale(expanded, x = .5, y = .5) {
+    // Keep a useful second zoom level even when the original already fits.
+    if (expanded) frame.style.setProperty("--zoom-width", Math.round(photo.offsetWidth * 1.65) + "px");
+    frame.classList.toggle("magnified", expanded);
+    scaleButton.setAttribute("aria-pressed", String(expanded));
+    scaleButton.textContent = expanded ? "전체 보기" : "확대";
+    if (expanded) {
+      frame.tabIndex = 0;
+      frame.scrollLeft = photo.offsetWidth * x - frame.clientWidth / 2;
+      frame.scrollTop = photo.offsetHeight * y - frame.clientHeight / 2;
+    } else {
+      frame.removeAttribute("tabindex");
+    }
+  }
+  function toggleScale(event) {
+    if (closing) return;
+    photo.getAnimations().forEach(animation => animation.cancel());
+    const point = event.target === photo
+      ? [event.offsetX / photo.offsetWidth, event.offsetY / photo.offsetHeight] : [];
+    setScale(!frame.classList.contains("magnified"), ...point);
+  }
+  scaleButton.addEventListener("click", toggleScale);
+  photo.addEventListener("click", toggleScale);
   // Move from the thumbnail's on-screen bounds, even on narrow viewports.
   function zoom(out) {
-    if (!allowMotion.matches || !photo.animate || !origin?.clientWidth) return;
+    if (!allowMotion.matches || !photo.animate) return;
+    if (out && (!origin.clientWidth || frame.classList.contains("magnified"))) {
+      return viewer.animate({opacity: [1, 0]}, {duration: 150, easing: settle});
+    }
     const small = origin.getBoundingClientRect();
     const large = photo.getBoundingClientRect();
     if (!large.width || !large.height) return;
@@ -358,7 +417,7 @@ if (viewer?.showModal) {
       bar.animate({opacity: out ? [1, 0] : [0, 1]}, {duration: out ? 150 : 260, fill: "both", delay: out ? 0 : 80});
     }
     // The alternate AutoLabel crop may not be the selected thumbnail.
-    if (out && origin.closest("[hidden]")) {
+    if (out && (small.bottom < 0 || small.top > innerHeight || origin.closest("[hidden]"))) {
       return photo.animate({opacity: [1, 0]}, options);
     }
     return photo.animate({transform: out ? [start, thumb] : [thumb, "none"]}, options);
@@ -381,13 +440,14 @@ if (viewer?.showModal) {
   const size = viewer.querySelector(".screen-size");
   let mobile;
   function displayPhoto() {
+    setScale(false);
     const alternate = origin.parentElement.dataset.mobile;
     const compact = mobile && alternate;
     photo.width = compact ? 390 : Number(origin.getAttribute("width"));
     photo.height = compact ? 640 : Number(origin.getAttribute("height"));
     title.textContent = alternate
       ? origin.parentElement.dataset.screen + (compact ? " · 모바일" : " · PC")
-      : origin.alt;
+      : origin.closest(".single-study") ? origin.parentElement.dataset.screen : origin.alt;
     source.href = photo.src = compact ? alternate : origin.src;
     photo.alt = origin.alt;
     size.hidden = !alternate;
@@ -404,7 +464,9 @@ if (viewer?.showModal) {
     if (closing) return;
     origin = current;
     displayPhoto();
-    swap.textContent = shots[next].parentElement.dataset.screen + " 보기";
+    swap.hidden = shots.length < 2;
+    swap.textContent = origin.parentElement.dataset.mobile
+      ? "다음 화면" : shots[next].parentElement.dataset.screen + " 보기";
     swap.onclick = () => {
       if (closing) return;
       show(shots, next);
@@ -415,7 +477,7 @@ if (viewer?.showModal) {
   };
   for (const study of document.querySelectorAll(".work-study, .case-handoff .folio-chapter")) {
     const shots = [...study.querySelectorAll("[data-screen] > img")];
-    if (shots.length < 2) continue;
+    if (!shots.length) continue;
     const hint = study.querySelector(".ieum-note span");
     if (hint) hint.hidden = false;
     shots.forEach((shot, index) => {

@@ -18,8 +18,8 @@ Java와 Spring으로 교육기관 웹사이트와 CMS를 개발합니다. 에스
 
 ## 개인·팀 프로젝트
 
-- [이음](https://seung-won-yu.github.io/portfolio/cases/handoff/) · 흩어진 화면 설계와 기획 문서를 개발 티켓에 연결하고, 인계 후 변경을 비교할 수 있도록 직접 기획·개발한 협업 도구
-- [AutoLabel](https://seung-won-yu.github.io/portfolio/cases/autolabel/) · 이미지 검수부터 승인한 라벨을 이용한 모델 재학습까지 연결한 로컬 웹 앱
+- [이음](https://seung-won-yu.github.io/portfolio/cases/handoff/) · 흩어진 화면 설계와 기획 문서를 개발 티켓에 연결하고, [전달한 스크린샷의 변경 지점](https://seung-won-yu.github.io/portfolio/cases/handoff/#changes)을 회차별로 비교하는 협업 도구
+- [AutoLabel](https://seung-won-yu.github.io/portfolio/cases/autolabel/) · 이미지 검수와 모델 재학습을 연결한 로컬 웹 앱 · [맞춤 검색을 기본값으로 채택하지 않은 이유](https://seung-won-yu.github.io/portfolio/cases/autolabel/#search-trial)
 - [AIVIS](https://seung-won-yu.github.io/portfolio/cases/aivis/) · 작업자 식별과 보호구 미착용, 낙상 탐지를 담당한 산업안전 관제 팀 프로젝트
 
 <details>
@@ -34,6 +34,6 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 브라우저에서 `http://127.0.0.1:8000/`을 엽니다. GitHub Pages는 `main`의 루트에서 정적 페이지를 제공합니다.
 
-[Wanted Sans](assets/fonts/WantedSans-OFL.txt) · [Devicon](assets/devicon/LICENSE)
+[Gowun Batang](assets/fonts/GowunBatang-OFL.txt) · [Wanted Sans](assets/fonts/WantedSans-OFL.txt) · [Devicon](assets/devicon/LICENSE)
 
 </details>

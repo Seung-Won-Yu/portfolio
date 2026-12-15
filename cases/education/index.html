@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#fcfbf8">
   <meta name="description" content="지원자는 수료생 후기와 프로젝트를 탐색하고, 운영자는 CMS에서 게시물과 방문 통계를 관리합니다.">
   <title>교육기관 웹사이트 및 통합 CMS · 유승원</title>
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=e56a270e76">
-  <script src="../../portfolio.js?v=d7d9906abf" defer></script>
+  <link rel="preload" href="../../assets/fonts/GowunBatang-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles.css?v=ae3ce79a80">
+  <script src="../../portfolio.js?v=6b1f211d21" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="3cad1277fd">
+<body class="detail-page case-education" data-page-version="a1126e3f10">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -36,7 +37,10 @@
       <article class="folio-chapter" aria-labelledby="chapter-title">
 
       <header class="folio-page chapter-opener" id="overview">
-        <a class="case-return" href="../../#preview-education">← 프로젝트 목록</a>
+        <div class="chapter-running-head">
+          <a class="case-return" href="../../#preview-education">← 프로젝트 목록</a>
+          <i class="folio-number" aria-hidden="true">Nº 02</i>
+        </div>
         <h1 class="chapter-title" id="chapter-title">교육기관 웹사이트 및 통합 CMS</h1>
         <p class="chapter-meta"><span class="chapter-position">웹 백엔드·CMS 개발</span><span>이스트소프트 · 프리랜서</span><span>통합 CMS · 2026.10 – 진행 중</span></p>
         <p class="chapter-summary">지원자는 수료생 후기와 프로젝트를 탐색하고, 운영자는 CMS에서 게시물과 방문 통계를 관리합니다.</p>
@@ -86,7 +90,7 @@
       <p>공개 준비 중인 두 화면을 가상 데이터로 재구성했습니다.</p>
     </fieldset></div>
           <dl class="chapter-facts">
-            <div><dt>직접 구현</dt><dd>홈 응답에서 가장 오래 걸린 기기별 방문 통계 조회를 4회에서 1회로 줄였습니다. 전체 순방문자 집계도 고치고 홈에만 5분 캐시를 적용했습니다.</dd></div>
+            <div><dt>직접 구현</dt><dd><b>기기별 방문 통계 조회를 4회에서 1회로 줄였습니다.</b> 전체 순방문자 집계도 고치고, 홈에만 5분 캐시를 적용했습니다.</dd></div>
             <div><dt>PR 검토</dt><dd>팀원 PR에서 초안이 최신 글을 덮어쓰는 오류와 백업 누락을 찾아 직접 수정했습니다. 두 사례 모두 회귀 테스트를 추가했습니다.</dd></div>
             <div>
               <dt>검증</dt>
@@ -198,6 +202,7 @@ GROUP BY device;</code></pre>
           </aside>
 
           <ol class="spread-steps" role="list" id="cache"><li><h3>홈에만 캐시를 둔 이유</h3><p>홈에서는 운영자가 할 일부터 빨리 볼 수 있게 통계와 집계 시각을 함께 저장했습니다. 최신 수치가 필요한 상세 화면은 캐시를 거치지 않습니다.</p></li><li><h3>갱신 시점과 범위</h3><p>서버 메모리에 결과 한 건을 두고, 같은 인스턴스에서는 한 번에 한 요청만 갱신하도록 했습니다. 5분이 지나거나 날짜가 바뀌면 다음 요청에서 다시 집계합니다.</p></li></ol>
+
           <section id="review" class="review-example" aria-labelledby="review-title">
           <header class="case-section-heading">
             <p>팀원 PR 검토</p>
@@ -276,6 +281,7 @@ GROUP BY device;</code></pre>
           </dl>
         </li></ul>
           </details>
+
           <details class="case-zoom"><summary>게시물 검색 조건 유지 예시 보기</summary>
         <figure class="study query-study">
           <figcaption>검색 범위 유지 <span>기능 예시 · 가상 게시물 86건</span></figcaption>
