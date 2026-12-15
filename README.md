@@ -1,6 +1,6 @@
 # 유승원 · 웹 백엔드와 AI 서비스
 
-[포트폴리오 보기](https://seung-won-yu.github.io/portfolio/) · [실무 프로젝트](https://seung-won-yu.github.io/portfolio/#projects) · [기술 스택](https://seung-won-yu.github.io/portfolio/#skills)
+[포트폴리오 보기](https://seung-won-yu.github.io/portfolio/) · [커리어](https://seung-won-yu.github.io/portfolio/#career) · [기술 스택](https://seung-won-yu.github.io/portfolio/#skills) · [프로젝트](https://seung-won-yu.github.io/portfolio/#projects)
 
 Java와 Spring으로 교육기관 웹사이트와 CMS를 개발합니다. 에스파·라이즈 AI 캐릭터 프로젝트에서는 멤버별 대화와 음성을 설계했습니다.
 
