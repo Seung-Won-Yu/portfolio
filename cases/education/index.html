@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcfbf8">
-  <meta name="description" content="지원자가 보는 웹사이트와 운영자가 게시물·통계를 관리하는 CMS를 팀과 함께 개발했습니다.">
+  <meta name="description" content="교육기관 소개 사이트와 통합 CMS를 팀과 함께 만들었습니다. 기획과 개발을 총괄하고 PR 병합 기준을 정해 서버 인계까지 맡았습니다.">
   <title>교육기관 웹사이트 및 통합 CMS · 유승원</title>
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=701ae86f3a">
+  <link rel="stylesheet" href="../../styles.css?v=10b9730bff">
   <script src="../../portfolio.js?v=3cb130c909" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="67de0153ea">
+<body class="detail-page case-education" data-page-version="ca71f728d9">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -32,8 +32,10 @@
           <strong class="case-name">교육기관 CMS</strong>
           <a href="#overview">개요</a>
 
-          <a href="#problem">문제</a>
-          <a href="#implementation">구현과 판단</a>
+          <a href="#delivery">팀 운영</a>
+          <a href="#problem">병목</a>
+          <a href="#implementation">구현</a>
+
           <a class="case-landmark" href="#query">통계 쿼리</a><a class="case-landmark" href="#review">PR 검토</a>
           <a href="#verification">검증</a>
 
@@ -47,7 +49,7 @@
           <a class="case-return" href="../../#preview-education">← 프로젝트 목록</a>
         </div>
         <h1 class="chapter-title" id="chapter-title">교육기관 웹사이트 및 통합 CMS</h1>
-      <p class="chapter-meta"><span class="chapter-position">웹 백엔드·CMS 개발</span><span>이스트소프트 · 프리랜서</span><span>2026.10 – 진행 중</span></p><p class="case-intro">팀과 함께 개발한 CMS에서 관리자의 할 일 목록이 늦게 뜨는 원인을 추적했습니다. 가장 오래 걸리던 기기별 방문 통계 조회를 4회에서 1회로 줄였습니다.</p><div class="cms-opening">
+      <p class="chapter-meta"><span class="chapter-position">PMO · 기획·개발 총괄</span><span>이스트소프트 · 프리랜서</span><span>2026.10 – 2026.12</span></p><p class="case-intro">팀원 8명과 지원자용 웹사이트와 운영자용 CMS를 만들었습니다. 기획과 개발을 총괄하면서 백엔드를 구현하고, PR 최종 승인과 서버 인계를 맡았습니다.</p><a class="story-link" href="#delivery">팀 운영과 서버 인계 과정</a><div class="cms-opening">
         <div>
           <p class="measure-label">관리자 홈 응답 시간</p>
           <p class="measure-value">600<small>ms</small> → <strong>217<small>ms</small></strong></p>
@@ -102,10 +104,27 @@
       <p>공개 준비 중인 두 화면을 가상 데이터로 재구성했습니다.</p>
     </fieldset>
       </div>
-        <div class="case-stack"><h2>사용 기술</h2><ul class="tags" aria-label="사용 기술"><li><a href="#review">Java</a></li><li><a href="#cache">Spring</a></li><li><a href="#mapper">MyBatis</a></li><li><a href="#query">PostgreSQL</a></li><li>JavaScript</li></ul></div>
+        <div class="case-stack"><h2>사용 기술</h2><ul class="tags" aria-label="사용 기술"><li><a href="#review">Java 17</a></li><li><a href="#cache">Spring Framework</a></li><li><a href="#mapper">MyBatis</a></li><li><a href="#query">PostgreSQL</a></li><li>JavaScript</li><li>GitHub Actions</li><li>Tomcat</li></ul></div>
 
       </header>
 
+        <section id="delivery" class="chapter-spread" aria-labelledby="delivery-title">
+        <header class="case-section-heading">
+          <p>팀 운영과 서버 인계</p>
+          <h2 id="delivery-title">병합 전에 실제 화면을 끝까지 확인하도록 바꿨습니다</h2>
+        </header>
+        <dl class="delivery-facts">
+          <div><dt>팀 전체 병합 PR</dt><dd>790건</dd></div>
+          <div><dt>리허설 재배포 통과</dt><dd>5회</dd></div>
+          <div><dt>운영·인계 문서</dt><dd>4종</dd></div>
+        </dl>
+        <p class="evidence-note">2026.10.06 첫 커밋부터 12.15 서버 인계까지의 팀 기록입니다. 병합 건수에는 Claude Code와 Codex로 작성한 PR도 포함됩니다.</p>
+        <ul class="spread-steps" role="list"><li><h3>작업 분담</h3><p>Notion 티켓에 담당자와 PR을 연결하고 매일 진행 상황을 확인했습니다. 팀원과 AI 도구가 같은 파일을 고치는 일이 생겨, 경로마다 수정 담당을 한 명으로 정하고 작성과 검수를 분리했습니다.</p></li><li><h3>병합 기준</h3><p>게시물이 없는 목록 화면이 중간에 끊겼는데도 서버는 정상 응답(HTTP 200)을 보냈습니다. 이후에는 최신 코드와 PR을 합친 상태로 화면이 끝까지 표시되는지, 서버 로그에 오류가 없는지 확인한 뒤 병합했습니다.</p></li><li><h3>운영 인계</h3><p>재배포할 때 담당자가 CMS에서 수정한 문구를 덮어쓸 수 있었습니다. 변경한 부분만 합치고 설치·재배포·점검 절차를 정리했습니다. 첫 재배포 실패를 수정한 뒤 리허설에서 재배포 5회를 통과했습니다.</p></li></ul>
+        <details class="service-checks">
+          <summary>개발팀 없이도 배포할 수 있도록 준비한 자료</summary>
+          <p class="case-prose">공개 사이트는 Node.js로 HTML을 생성하고, CMS는 Spring Framework 기반 WAR로 패키징했습니다. 운영자가 두 배포물을 직접 교체할 수 있도록 인수인계서, 서버 인계 안내, 운영자 매뉴얼, CMS 사용 매뉴얼을 전달했습니다.</p>
+        </details>
+      </section>
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
           <header class="case-section-heading">
           <p>문제</p>
@@ -234,6 +253,7 @@ GROUP BY device;</code></pre>
           <p class="case-prose">Notion에서 티켓을 배분하고 이슈별로 PR을 연결했습니다. 로컬 검사부터 QA 확인과 병합까지의 절차를 팀 문서에 정리하고, 충돌 해결 내역은 PR에 남겼습니다.</p>
         </section>
         </section>
+
         <section class="folio-page chapter-spread" id="verification" aria-labelledby="verification-title">
           <header class="case-section-heading">
           <p>검증</p>
@@ -286,6 +306,7 @@ GROUP BY device;</code></pre>
           </dl>
         </li></ul>
           </details>
+
 
           <details class="case-zoom"><summary>게시물 검색 조건 유지 예시 보기</summary>
         <figure class="study query-study">

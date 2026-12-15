@@ -84,7 +84,8 @@ def page(title, description, content, *, path="", base=""):
 def tags(project, label):
     # Only link tools whose implementation is described in this case.
     destinations = {
-        "education": {"Java": "review", "Spring": "cache", "MyBatis": "mapper", "PostgreSQL": "query"},
+        "education": {"Java 17": "review", "Spring Framework": "cache", "MyBatis": "mapper", "PostgreSQL": "query"},
+        "blog": {"Search Console": "problem", "Playwright": "verification", "GitHub Actions": "implementation", "JavaScript": "renewal"},
         "character": {"페르소나 설계": "implementation", "예시 문답 작성": "dialogue",
                       "ElevenLabs 음성 합성": "voice", "응답 회귀 검수": "verification"},
     }.get(project["id"], {})
@@ -220,7 +221,7 @@ def evidence(project, *, base, eager=False, preview=False):
     else:
         images = {
             "autolabel": ("autolabel-review.webp", "AutoLabel 공개 데모의 검수 목록과 PCB 결함 후보 표시", 2120, 1382),
-            "blog": ("tistory.jpg", "기술 블로그 발행 글의 대표 이미지와 본문 일부", 705, 558),
+            "blog": ("haru-home.jpg", "하루의 생활연구소 홈의 와이파이 특집과 주제별 추천 글", 1248, 900),
             "aivis": ("aivis-demo.webp", "AIVIS 팀 발표의 안전 점수, 주간 통계와 위험 이벤트 대시보드", 804, 486),
         }
         filename, alt, width, height = images[name]
@@ -351,12 +352,12 @@ CAPABILITIES = (
          ("SAM 3", None, "두 모델의 예측이 다른 물체부터 사람이 확인할 수 있도록 검수 순서를 정했습니다.", "autolabel/#implementation"),
          ("FastAPI", "fastapi", "검수 화면과 저장소를 연결하고 모델의 예측과 사람이 고친 결과를 따로 저장했습니다.", "autolabel/#implementation"),
      )),
-    ("웹 화면·자동화", (('handoff', '이음'), ('haewang', '해왕'), ('blog', '블로그 자동화')),
+    ("웹 화면·자동화", (('handoff', '이음'), ('haewang', '해왕'), ('blog', '생활연구소')),
      "인계 전후의 업무 조건을 비교하는 화면을 만들고, 블로그 글의 PC·모바일 검사를 자동화했습니다.",
      (
          ("React", "react", "인계 당시 합의한 조건과 현재 조건을 한 화면에 나란히 배치했습니다.", "handoff/#implementation"),
          ("TypeScript", "typescript", "해왕에서 일주일치 물때를 날짜별로 저장하고, 빠진 날만 다시 조회하도록 했습니다.", "haewang/#implementation"),
-         ("GitHub Actions", "githubactions", "글감 수집과 초안 작성을 자동화하고 당일 수집에 실패하면 이전 글감을 제외했습니다.", "blog/#implementation"),
+         ("GitHub Actions", "githubactions", "생활연구소의 글감 수집을 예약하고 검수한 원고를 GitHub Pages 발행 도구에 배포했습니다.", "blog/#implementation"),
          ("Playwright", "playwright", "블로그 초안을 PC와 모바일 너비로 열어 표와 코드가 잘리는지 확인했습니다.", "blog/#verification"),
      )),
 )
@@ -407,11 +408,11 @@ def experience():
           <ol role="list">
             <li>
               <div class="career-heading">
-                <h3><a href="cases/education/#query" aria-label="이스트랩 · CMS 방문 통계 쿼리 개선 과정">이스트랩 {ARROW}</a></h3>
+                <h3><a href="cases/education/#delivery" aria-label="이스트랩 · 팀 운영과 서버 인계">이스트랩 {ARROW}</a></h3>
                 <span class="career-date">2026.03 – 현재</span>
               </div>
-              <p>교육기관 웹사이트·CMS 백엔드 개발 · 프리랜서</p>
-              <p>PR 리뷰 · 인턴 온보딩 · 개발팀 멘토링</p>
+              <p>교육기관 웹사이트·CMS 기획 및 개발 총괄 · 프리랜서</p>
+              <p>PR 최종 승인 · 인턴 온보딩 · 개발팀 멘토링</p>
             </li>
             <li>
               <div class="career-heading">
@@ -761,7 +762,12 @@ def chapter_opener(project, *, base):
     if key == "haewang":
         opening = fishing_tour(project, base, title)
     elif key == "education":
-        opening = title + intro + cms_opening(project)
+        opening = title + intro + '<a class="story-link" href="#delivery">팀 운영과 서버 인계 과정</a>' + cms_opening(project)
+    elif key == "blog":
+        opening = f"""{title}
+          <p class="haru-title"><strong>{escape(project["lead"])}</strong></p>
+          {intro}
+          <div class="chapter-media haru-cover">{evidence(project, base=base, eager=True)}</div>"""
     elif key == "character":
         opening = title + intro + character_dialogue(project)
     elif key == "handoff":
@@ -1038,7 +1044,23 @@ def case_figure(project, base):
           <ul role="list">{bars}</ul>
           <p>같은 PostgreSQL 테스트 데이터에서 조건별로 5회씩 예열했습니다. 캐시를 갱신하는 요청은 약 220ms가 걸렸습니다.</p>
         </figure>"""
-    return branch_figure(project)
+    if key == "blog":
+        return f"""{case_flow(project, base)}
+          <div class="publish-desk">
+            <div>
+              <h3>이미 발행한 글이라면</h3>
+              <p>‘볼륨 확장 안됨’ 원고는 11월 30일에 공개한 글입니다. 12월 15일에 내용을 보완했을 때, 발행 도구에 원문 링크와 ‘본문 교체’ 안내를 함께 표시했습니다. 운영자가 새 글과 수정본을 구별할 수 있도록 했습니다.</p>
+              <p>발행 뒤에는 노출·클릭과 색인 상태를 살펴 다음에 보완할 글을 정합니다.</p>
+              <a class="story-link" href="{escape(project["links"][1][1])}">발행 준비 도구 열기 {ARROW}</a>
+            </div>
+            <figure class="chapter-media evidence">
+              <div class="evidence-media" data-screen="기존 글 수정본">
+                {img(base, "haru-publish.jpg", "발행 도구에 표시된 12월 15일 원고와 기존 글 교체 안내", 1234, 712)}
+              </div>
+              <figcaption>기존 글 교체 안내 <button type="button" class="zoom-hint" hidden>크게 보기</button></figcaption>
+            </figure>
+          </div>"""
+    return ""
 
 
 def search_demo():
@@ -1055,14 +1077,6 @@ def search_demo():
           </form>
           <p>표시 건수를 바꿔도 검색어는 그대로 두고 마지막 페이지의 번호와 범위만 다시 계산합니다.</p>
         </figure></details>"""
-
-
-def branch_figure(project):
-    lines = "".join(
-        f'<div class="branch"><strong>{escape(test)}</strong><span>{escape(action)}</span><b>{escape(outcome)}</b></div>'
-        for test, action, outcome in project["branches"]
-    )
-    return f'<figure class="study decision-tree"><figcaption>{escape(project["branch_title"])}</figcaption>{lines}</figure>'
 
 
 def defect_breakdown():
@@ -1249,6 +1263,52 @@ def project_study(study, base):
         </section>"""
 
 
+def delivery_section(project):
+    decisions = "".join(f'<li><h3>{escape(label)}</h3><p>{escape(text)}</p></li>'
+                        for label, text in project["delivery"])
+    return f"""<section id="delivery" class="chapter-spread" aria-labelledby="delivery-title">
+        {section_heading("팀 운영과 서버 인계", "병합 전에 실제 화면을 끝까지 확인하도록 바꿨습니다", "delivery-title")}
+        <dl class="delivery-facts">
+          <div><dt>팀 전체 병합 PR</dt><dd>790건</dd></div>
+          <div><dt>리허설 재배포 통과</dt><dd>5회</dd></div>
+          <div><dt>운영·인계 문서</dt><dd>4종</dd></div>
+        </dl>
+        <p class="evidence-note">2026.10.06 첫 커밋부터 12.15 서버 인계까지의 팀 기록입니다. 병합 건수에는 Claude Code와 Codex로 작성한 PR도 포함됩니다.</p>
+        <ul class="spread-steps" role="list">{decisions}</ul>
+        <details class="service-checks">
+          <summary>개발팀 없이도 배포할 수 있도록 준비한 자료</summary>
+          <p class="case-prose">공개 사이트는 Node.js로 HTML을 생성하고, CMS는 Spring Framework 기반 WAR로 패키징했습니다. 운영자가 두 배포물을 직접 교체할 수 있도록 인수인계서, 서버 인계 안내, 운영자 매뉴얼, CMS 사용 매뉴얼을 전달했습니다.</p>
+        </details>
+      </section>"""
+
+
+def haru_renewal(base):
+    return f"""<section id="renewal" class="chapter-spread" aria-labelledby="renewal-title">
+        {section_heading("하루의 생활연구소", "독자가 해결하려는 일에 맞춰 첫 화면을 바꿨습니다", "renewal-title")}
+        <p class="case-prose">예전에는 안내 글에 추천 링크를 모았습니다. 개편한 홈에서는 비용 절약, 시간 절약, 생활 탐구, 디지털 해결 중 하나를 고르면 관련 글을 바로 볼 수 있습니다.</p>
+        <div class="haru-renewal">
+          <div class="chapter-media haru-pair">
+            <figure>
+              <figcaption>이전 안내 글 <time datetime="2026-11-16">11월 16일</time></figcaption>
+              <div data-screen="개편 전 · 처음 오셨다면">{img(base, "haru-guide.jpg", "처음 방문한 독자에게 기술 글 링크를 소개하는 이전 안내 글", 390, 844)}</div>
+            </figure>
+            <figure>
+              <figcaption>개편한 홈 <time datetime="2026-12-15">12월 15일</time></figcaption>
+              <div data-screen="개편 후 · 모바일 홈">{img(base, "haru-mobile.jpg", "주제 메뉴와 특집 일러스트, 검색과 책갈피가 있는 생활연구소 홈", 390, 844)}</div>
+            </figure>
+            <button class="zoom-hint" type="button" hidden>두 화면 크게 보기</button>
+          </div>
+          <div>
+            <h3>한눈에 알아보는 표지</h3>
+            <p>공유기 위의 고양이처럼 글마다 주제를 보여주는 그림을 골랐습니다. 작은 목록에서도 그림의 중심이 남도록 표지 규격과 글자 크기, 여백을 디자인 시스템에 정리했습니다.</p>
+            <h3>읽던 글을 다시 찾는 방법</h3>
+            <p>제목을 기억하면 검색하고, 저장한 글은 같은 브라우저의 책갈피에서 다시 열 수 있습니다. 목차가 없는 글은 소제목이 3~16개일 때만 목차를 자동으로 붙였습니다.</p>
+            <a class="story-link" href="https://won0322.tistory.com/">생활연구소 열기 {ARROW}</a>
+          </div>
+        </div>
+      </section>"""
+
+
 def render_chapter(project, *, base):
     example = labeling_example(project, base) if project["id"] == "autolabel" else ""
     implementation = "".join(
@@ -1281,14 +1341,15 @@ def render_chapter(project, *, base):
     return f"""
       <article class="folio-chapter" aria-labelledby="chapter-title">
         {chapter_opener(project, base=base)}
+        {delivery_section(project) if project["id"] == "education" else ""}
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
-          {section_heading("기획 의도" if project["id"] in ("handoff", "haewang") else "문제", project["challenge"], "problem-title")}
+          {section_heading("제작과 발행" if project["id"] == "blog" else "기획 의도" if project["id"] in ("handoff", "haewang") else "문제", project["challenge"], "problem-title")}
           <p class="case-prose">{escape(project["problem"])}</p>
           {diagnostic_chart(project["diagnosis"], project["benchmark"]) if "diagnosis" in project else ""}
           {evidence if figure_section == "problem" else ""}
         </section>
         <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
-          {section_heading("구현과 판단", project["decision"], "implementation-title")}
+          {section_heading("운영 문제" if project["id"] == "blog" else "구현과 판단", project["decision"], "implementation-title")}
           <p class="case-prose">{escape(project["design_reason"])}</p>
           {case_flow(project, base) if project["id"] not in ("handoff", "blog") else ""}
           {scope}
@@ -1296,11 +1357,13 @@ def render_chapter(project, *, base):
           {project_study(project["study"], base) if project["id"] == "handoff" else ""}
           {review_example(project.get("review"))}
         </section>
+        {haru_renewal(base) if project["id"] == "blog" else ""}
         <section class="folio-page chapter-spread" id="verification" aria-labelledby="verification-title">
           {section_heading("검증", project["verification_title"], "verification-title")}
           {evidence if figure_section == "verification" else ""}{figure}
           {comparison_table(project.get("comparison"))}
           {verification_checks(project)}
+          {'<a class="story-link" href="#renewal">모바일 개편 전후 비교 ↑</a>' if project["id"] == "blog" else ""}
           {project_study(project["study"], base) if project["id"] == "autolabel" else ""}
           {search_demo() if project["id"] == "education" else ""}
         </section>
@@ -1319,7 +1382,8 @@ def case_page(project, following):
         f'<section class="folio-page case-sources"><h2>공개 자료</h2><ul>{sources}</ul></section>'
         if sources else ""
     )
-    problem_label = {"handoff": "기획과 화면", "haewang": "기획 의도"}.get(project_id, "문제")
+    problem_label = {"education": "병목", "blog": "제작", "handoff": "기획과 화면", "haewang": "기획 의도"}.get(project_id, "문제")
+    implementation_label = {"blog": "운영", "education": "구현"}.get(project_id, "구현과 판단")
     # The desktop margin can point to specific comparisons within long chapters.
     landmarks = {
         "education": [("query", "통계 쿼리"), ("review", "PR 검토")],
@@ -1346,8 +1410,10 @@ def case_page(project, following):
           <strong class="case-name">{escape(project["nav_title"])}</strong>
           <a href="#overview">개요</a>
           {'<a class="case-landmark" href="#dialogue">대화 비교</a>' if project_id == "character" else ""}
+          {'<a href="#delivery">팀 운영</a>' if project_id == "education" else ""}
           <a href="#problem">{problem_label}</a>
-          <a href="#implementation">구현과 판단</a>
+          <a href="#implementation">{implementation_label}</a>
+          {'<a href="#renewal">홈 개편</a>' if project_id == "blog" else ""}
           {sublinks if project_id != "autolabel" else ""}
           <a href="#verification">검증</a>
           {sublinks if project_id == "autolabel" else ""}
