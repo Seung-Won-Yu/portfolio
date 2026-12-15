@@ -4,21 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcfbf8">
-  <meta name="description" content="사진마다 같은 물체에 박스를 다시 그리는 일을 줄이려고 Mac용 라벨링 도구를 만들었습니다. 모델이 놓친 물체를 제가 표시하고 승인하면, 그 라벨로 전용 모델을 학습해 다음 사진에 쓸 수 있습니다.">
+  <meta name="description" content="Mac에서 사진을 검수하고 승인한 라벨로 전용 모델을 학습해 다음 사진에 적용하는 도구입니다.">
   <title>AutoLabel 이미지 라벨링 · 유승원</title>
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/autolabel/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=1b538cf09c">
-  <script src="../../portfolio.js?v=f070293681" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=86065e2f73">
+  <script src="../../portfolio.js?v=1ec29f9e37" defer></script>
 </head>
-<body class="detail-page case-autolabel" data-page-version="89f3b2e671">
+<body class="detail-page case-autolabel" data-page-version="024fb72b86">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="../../" aria-label="유승원 포트폴리오 홈">
         <strong>SW</strong><span>웹 백엔드 · AI<span class="brand-long"> 서비스</span></span>
       </a>
+      <strong class="mobile-title">AutoLabel</strong>
       <a class="mobile-return" href="../../#preview-autolabel">← 프로젝트 목록</a>
       <nav aria-label="주 메뉴">
         <a href="../../#profile">프로필</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술 스택</a> <a href="../../#projects">프로젝트</a>
@@ -30,7 +31,10 @@
         <nav class="case-jump" aria-label="사례 탐색">
           <strong class="case-name">AutoLabel</strong>
           <a href="#overview">개요</a><a href="#problem">문제</a>
-          <a href="#implementation">구현과 판단</a><a href="#verification">검증</a>
+          <a href="#implementation">구현과 판단</a>
+
+          <a href="#verification">검증</a>
+          <a class="case-landmark" href="#comparison">성능 비교</a><a class="case-landmark" href="#search-trial">검수 실험</a>
         </nav>
         <div class="case-content">
 
@@ -43,9 +47,9 @@
         <h1 class="chapter-title" id="chapter-title">AutoLabel 이미지 라벨링</h1>
         <p class="chapter-meta"><span>개인 프로젝트</span><span>2026.07 – 2026.08 · 2026.12 검수 실험</span></p>
         <div class="chapter-deck">
-          <p class="chapter-summary">사진마다 같은 물체에 박스를 다시 그리는 일을 줄이려고 Mac용 라벨링 도구를 만들었습니다. 모델이 놓친 물체를 제가 표시하고 승인하면, 그 라벨로 전용 모델을 학습해 다음 사진에 쓸 수 있습니다.</p>
-          <a href="#search-trial" class="decision-link">
-            <span>수정 횟수가 같아 대기 시간이 짧은 검색 방식을 골랐습니다.</span><span aria-hidden="true">↓</span>
+          <p class="chapter-summary">Mac에서 사진을 검수하고 승인한 라벨로 전용 모델을 학습해 다음 사진에 적용하는 도구입니다.</p>
+          <a href="#implementation" class="decision-link">
+            <span>같은 물체에 매번 박스를 그리지 않도록 검수와 재학습을 연결했습니다.</span><span aria-hidden="true">↓</span>
           </a>
         </div>
         <div class="chapter-preview">
@@ -206,7 +210,7 @@
           <p class="case-prose">승인한 라벨을 예시로 삼아 다음 사진에서 비슷한 물체를 찾는 방법을 비교했습니다. 네 분야의 사진 467장으로 후보를 평가한 뒤 철강, 서명, 회로기판에서 자동 검수를 반복했습니다.</p>
           <table class="trial-table">
             <caption>문서 서명 20장 · 조건별 2회 평균</caption>
-            <thead><tr><th scope="col">검수 과정</th><th scope="col">기존 검색</th><th scope="col">맞춤 검색</th></tr></thead>
+            <thead><tr><th scope="col">검수 과정</th><th scope="col">기존 검색<small>기본값 유지</small></th><th scope="col">맞춤 검색</th></tr></thead>
             <tbody><tr><th scope="row">직접 그린 박스</th><td>13개</td><td>11개</td></tr><tr><th scope="row">제안 수락</th><td>7개</td><td>9개</td></tr><tr><th scope="row">검색 대기</th><td>4.58초</td><td>20.91초</td></tr><tr><th scope="row">조작과 대기 합계</th><td>7.63초</td><td>23.62초</td></tr></tbody>
           </table>
           <p class="case-prose">직접 그린 박스가 2개 줄어든 만큼 제안 수락이 2회 늘어, 총 수정 횟수는 20회로 같았습니다. 검색 대기까지 길어져 기존 검색을 기본값으로 유지했습니다.</p>
@@ -218,15 +222,21 @@
 
           <section class="folio-page case-sources"><h2>공개 자료</h2><ul><li><a href="https://seung-won-yu.github.io/autolabel/">공개 데모 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/autolabel/tree/main/release">배포 모델 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/autolabel">저장소 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/autolabel/blob/46290b01f0c088abae25b09b3d776ff29a7fdc95/server/train.py#L62-L118">데이터 분리 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/autolabel/blob/46290b01f0c088abae25b09b3d776ff29a7fdc95/server/train_worker.py#L267-L293">교체 조건 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/autolabel/blob/main/server/ensemble.py">모델 비교 로직 <span class="arrow" aria-hidden="true">↗</span></a></li></ul></section>
           <nav class="folio-page case-nav" aria-label="프로젝트 탐색">
-            <a href="../../#preview-autolabel">← 프로젝트 목록</a><a class="next-all" href="../character/"><span>다음 프로젝트</span><strong>에스파·라이즈 AI 캐릭터 <span class="arrow" aria-hidden="true">↗</span></strong></a><a data-next="other" hidden href="../aivis/"><span>다음 개인·팀 프로젝트</span><strong>AIVIS 산업안전 통합 관제 <span class="arrow" aria-hidden="true">↗</span></strong></a>
+            <a href="../../#preview-autolabel">← 프로젝트 목록</a><a class="next-case next-all" href="../character/"><span>다음 프로젝트</span><strong>에스파·라이즈 AI 캐릭터 <span class="arrow" aria-hidden="true">↗</span></strong></a><a class="next-case" data-next="other" hidden href="../aivis/"><span>다음 개인·팀 프로젝트</span><strong>AIVIS 산업안전 통합 관제 <span class="arrow" aria-hidden="true">↗</span></strong></a>
           </nav>
         </div>
       </div>
       <dialog class="screen-viewer" aria-labelledby="screen-name">
       <div>
-        <header><strong id="screen-name"></strong><button type="button" autofocus>닫기</button></header>
+        <header><strong id="screen-name" aria-live="polite"></strong><button type="button" autofocus>닫기</button></header>
         <div class="photo-window"><img alt=""></div>
-        <footer><button type="button" class="photo-scale" aria-pressed="false">확대</button><button class="swap-screen" type="button"></button><button class="screen-size" type="button" hidden>모바일 화면</button><a>원본 보기 ↗</a></footer>
+        <footer><button type="button" class="photo-scale" aria-pressed="false">확대</button>
+          <div class="photo-pager" hidden>
+            <button type="button" aria-label="이전 화면">←</button>
+            <span></span>
+            <button type="button" class="swap-screen" aria-label="다음 화면">→</button>
+          </div>
+          <button class="screen-size" type="button" hidden>모바일 화면</button><a>원본 보기 ↗</a></footer>
       </div>
     </dialog>
     </main>

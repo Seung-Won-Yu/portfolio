@@ -31,6 +31,7 @@ def overview_href(section, *, base=""):
 
 def page(title, description, content, *, path="", base=""):
     detail = bool(path)
+    current_project = next((item for item in PROJECTS if item["id"] == Path(path).name), None)
     body_class = f"detail-page case-{Path(path).name}" if detail else "overview-page"
     menu = [
         f'<a href="{overview_href(section, base=base)}">{label}</a>'
@@ -62,6 +63,7 @@ def page(title, description, content, *, path="", base=""):
       <a class="brand" href="{base or "./"}" aria-label="유승원 포트폴리오 홈">
         <strong>SW</strong><span>웹 백엔드 · AI<span class="brand-long"> 서비스</span></span>
       </a>
+      {f'<strong class="mobile-title">{escape(current_project["nav_title"])}</strong>' if current_project else ""}
       {f'<a class="mobile-return" href="{base}#preview-{Path(path).name}">← 프로젝트 목록</a>' if detail else ""}
       <nav aria-label="주 메뉴">
         {' '.join(menu)}
@@ -285,11 +287,10 @@ def label_review(base):
 
 def cover():
     title = "PORTFOLIO"
-    letters = "".join(f'<span style="--i:{i}">{letter}</span>' for i, letter in enumerate(title))
     return f"""
       <section class="folio-page folio-cover" id="cover" aria-labelledby="cover-title">
         <div class="cover-lockup">
-          <h1 id="cover-title" lang="en" aria-label="{title}"><span aria-hidden="true">{letters}</span></h1>
+          <h1 id="cover-title" lang="en" aria-label="{title}"><span>{title}</span></h1>
           <p><strong>유승원</strong><span>{ROLE}</span></p>
         </div>
         <a class="cover-feature" href="cases/education/#review">CMS 게시물 덮어쓰기 오류 해결 과정 {ARROW}</a>
@@ -541,7 +542,7 @@ def work_visual(project):
         image = evidence(project, base="", preview=True)
         return f"""<figure class="work-study single-study">
           <div class="work-still" data-screen="{escape(project['nav_title'])}">{image}</div>
-          <figcaption class="study-caption">{escape(project['nav_title'])} · 작업 화면<span class="zoom-hint" hidden>이미지 선택 시 확대</span></figcaption>
+          <figcaption class="study-caption">{escape(project['nav_title'])} · 작업 화면<button type="button" class="zoom-hint" aria-haspopup="dialog" hidden>크게 보기</button></figcaption>
         </figure>"""
     if key == "handoff":
         legend = "이음 실제 화면 · 예시 데이터"
@@ -584,7 +585,7 @@ def work_visual(project):
     )
     return f"""<div class="demo work-study">
         {switcher("sample-" + key, legend, labels, initial)}
-        <div class="study-caption" hidden><span class="study-count"></span><span class="swipe-hint">좌우로 넘기기</span><span class="zoom-hint" hidden>이미지 선택 시 확대</span></div>
+        <div class="study-caption" hidden><span class="study-count"></span><span class="swipe-hint">좌우로 넘기기</span><button type="button" class="zoom-hint" aria-haspopup="dialog" hidden>크게 보기</button></div>
         <div class="work-stage" aria-live="polite" aria-atomic="true">{panels}</div>
       </div>"""
 
@@ -643,6 +644,11 @@ def project_card(project):
 
 def project_gallery():
     entries = [project_card(project) for project in PROJECTS]
+    contents = "".join(
+        f'<a href="#preview-{item["id"]}" data-group="{"work" if item["id"] in WORK_IDS else "other"}">'
+        f'{escape(item["nav_title"])}<span>{escape(item["index_role"])}</span></a>'
+        for item in PROJECTS
+    )
     total = len(entries)
     filters = ["전체 " + str(total), f"실무 {len(WORK_IDS)}", f"개인·팀 {total - len(WORK_IDS)}"]
     return f"""
@@ -651,6 +657,10 @@ def project_gallery():
           <h2 id="projects-title">프로젝트</h2>
           {switcher("work-filter", "프로젝트 유형 · 시작 월 기준 최신순", filters)}
         </header>
+        <details class="project-index">
+          <summary>프로젝트 바로가기</summary>
+          <nav aria-label="프로젝트별 미리보기">{contents}</nav>
+        </details>
         <ol class="work-list" id="featured-title">{"".join(entries)}</ol>
       </section>
     """
@@ -665,9 +675,15 @@ def homepage():
 def screen_viewer():
     return """<dialog class="screen-viewer" aria-labelledby="screen-name">
       <div>
-        <header><strong id="screen-name"></strong><button type="button" autofocus>닫기</button></header>
+        <header><strong id="screen-name" aria-live="polite"></strong><button type="button" autofocus>닫기</button></header>
         <div class="photo-window"><img alt=""></div>
-        <footer><button type="button" class="photo-scale" aria-pressed="false">확대</button><button class="swap-screen" type="button"></button><button class="screen-size" type="button" hidden>모바일 화면</button><a>원본 보기 ↗</a></footer>
+        <footer><button type="button" class="photo-scale" aria-pressed="false">확대</button>
+          <div class="photo-pager" hidden>
+            <button type="button" aria-label="이전 화면">←</button>
+            <span></span>
+            <button type="button" class="swap-screen" aria-label="다음 화면">→</button>
+          </div>
+          <button class="screen-size" type="button" hidden>모바일 화면</button><a>원본 보기 ↗</a></footer>
       </div>
     </dialog>"""
 
@@ -1153,7 +1169,10 @@ def project_study(study, base):
         )
         evidence = f'<div class="change-pair">{screens}</div>'
     else:
-        columns = "".join(f'<th scope="col">{escape(name)}</th>' for name in study["columns"])
+        columns = "".join(
+            f'<th scope="col">{escape(name)}{"<small>기본값 유지</small>" if i == 1 else ""}</th>'
+            for i, name in enumerate(study["columns"])
+        )
         rows = "".join(
             f'<tr><th scope="row">{escape(name)}</th><td>{escape(before)}</td><td>{escape(after)}</td></tr>'
             for name, before, after in study["rows"]
@@ -1241,21 +1260,35 @@ def case_page(project, following):
         f'<section class="folio-page case-sources"><h2>공개 자료</h2><ul>{sources}</ul></section>'
         if sources else ""
     )
+    # The desktop margin can point to specific comparisons within long chapters.
+    landmarks = {
+        "education": [("query", "통계 쿼리"), ("review", "PR 검토")],
+        "character": [("dialogue", "대화 비교"), ("voice", "음성 제작")],
+        "handoff": [("changes", "인계 전후")],
+        "autolabel": [("comparison", "성능 비교"), ("search-trial", "검수 실험")],
+    }
+    sublinks = "".join(
+        f'<a class="case-landmark" href="#{target}">{label}</a>'
+        for target, label in landmarks.get(project_id, [])
+    )
     group = "work" if project_id in WORK_IDS else "other"
     # A reader who chose a subset should be able to stay in it.
     peers = [item for item in PROJECTS if (item["id"] in WORK_IDS) == (group == "work")]
     sibling = peers[(peers.index(project) + 1) % len(peers)]
     next_link = (
-        f'<a class="next-all" href="../{following["id"]}/"><span>다음 프로젝트</span><strong>{escape(following["title"])} {ARROW}</strong></a>'
+        f'<a class="next-case next-all" href="../{following["id"]}/"><span>다음 프로젝트</span><strong>{escape(following["title"])} {ARROW}</strong></a>'
         if following else ""
     )
-    next_link += f'<a data-next="{group}" hidden href="../{sibling["id"]}/"><span>다음 {"실무" if group == "work" else "개인·팀"} 프로젝트</span><strong>{escape(sibling["title"])} {ARROW}</strong></a>'
+    next_link += f'<a class="next-case" data-next="{group}" hidden href="../{sibling["id"]}/"><span>다음 {"실무" if group == "work" else "개인·팀"} 프로젝트</span><strong>{escape(sibling["title"])} {ARROW}</strong></a>'
     return page(f'{project["title"]} · 유승원', project["summary"], f"""
       <div class="folio-page case-layout">
         <nav class="case-jump" aria-label="사례 탐색">
           <strong class="case-name">{escape(project["nav_title"])}</strong>
           <a href="#overview">개요</a><a href="#problem">{"기획과 화면" if project_id == "handoff" else "문제"}</a>
-          <a href="#implementation">구현과 판단</a><a href="#verification">검증</a>
+          <a href="#implementation">구현과 판단</a>
+          {sublinks if project_id != "autolabel" else ""}
+          <a href="#verification">검증</a>
+          {sublinks if project_id == "autolabel" else ""}
         </nav>
         <div class="case-content">
           {render_chapter(project, base=base)}

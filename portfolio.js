@@ -19,25 +19,6 @@ if (pageDestination) {
   history.replaceState(history.state, "", currentUrl.href);
 }
 
-// Move only the cover light, never the letterforms or their hit targets.
-const cover = document.querySelector(".folio-cover");
-if (cover) {
-  const trackLight = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-  function resetLight() {
-    cover.style.removeProperty("--light-x");
-    cover.style.removeProperty("--light-y");
-  }
-  cover.addEventListener("pointermove", event => {
-    if (!trackLight.matches || event.pointerType !== "mouse") return;
-    const x = event.clientX / innerWidth - .5;
-    const y = event.clientY / innerHeight - .5;
-    cover.style.setProperty("--light-x", (x * 18).toFixed(1) + "%");
-    cover.style.setProperty("--light-y", (y * 14).toFixed(1) + "%");
-  });
-  cover.addEventListener("pointerleave", resetLight);
-  trackLight.addEventListener("change", resetLight);
-}
-
 // Cross-page links should open on the evidence, without scrolling past the entire case.
 // Let the browser handle history, focus and scroll interruption for local links.
 document.addEventListener("click", event => {
@@ -73,6 +54,7 @@ if (pageNav) {
     const readingLine = Math.max(navigationBottom + 24, window.innerHeight * 0.3);
     let nextLink;
     for (const {link, section} of sections) {
+      if (link.classList.contains("case-landmark") && !link.offsetWidth) continue;
       if (section.getBoundingClientRect().top > readingLine) break;
       nextLink = link;
     }
@@ -396,10 +378,12 @@ if (viewer?.showModal) {
   const photo = viewer.querySelector("img");
   const frame = viewer.querySelector(".photo-window");
   const scaleButton = viewer.querySelector(".photo-scale");
-  const swap = viewer.querySelector(".swap-screen");
+  const pager = viewer.querySelector(".photo-pager");
+  const count = pager.querySelector("span");
+  const [previous, next] = pager.querySelectorAll("button");
   const source = viewer.querySelector("a");
   const close = viewer.querySelector("header button");
-  let origin;
+  let origin, collection, position;
   let closing = false;
   // Keep the tapped point in view and use native panning at full resolution.
   function setScale(expanded, x = .5, y = .5) {
@@ -417,7 +401,7 @@ if (viewer?.showModal) {
     }
   }
   function toggleScale(event) {
-    if (closing) return;
+    if (closing || (event.target === photo && swiped)) return;
     photo.getAnimations().forEach(animation => animation.cancel());
     const point = event.target === photo
       ? [event.offsetX / photo.offsetWidth, event.offsetY / photo.offsetHeight] : [];
@@ -475,7 +459,7 @@ if (viewer?.showModal) {
     photo.height = compact ? 640 : Number(origin.getAttribute("height"));
     title.textContent = alternate
       ? origin.parentElement.dataset.screen + (compact ? " · 모바일" : " · PC")
-      : origin.closest(".single-study") ? origin.parentElement.dataset.screen : origin.alt;
+      : origin.parentElement.dataset.screen || origin.alt;
     source.href = photo.src = compact ? alternate : origin.src;
     photo.alt = origin.alt;
     size.hidden = !alternate;
@@ -486,28 +470,82 @@ if (viewer?.showModal) {
     mobile = !mobile;
     displayPhoto();
   });
-  const show = (shots, index) => {
-    const current = shots[index];
-    const next = (index + 1) % shots.length;
-    if (closing) return;
-    origin = current;
+  function show(shots, index) {
+    collection = shots;
+    position = index;
+    origin = shots[index];
     displayPhoto();
-    swap.hidden = shots.length < 2;
-    swap.textContent = shots.length > 2 || current.parentElement.dataset.mobile
-      ? "다음 화면" : shots[next].parentElement.dataset.screen + " 보기";
-    swap.onclick = () => {
-      if (closing) return;
-      show(shots, next);
-      if (allowMotion.matches && photo.animate) {
-        photo.animate({opacity: [.35, 1]}, {duration: 220, easing: settle});
-      }
-    };
-  };
+    pager.hidden = shots.length < 2;
+    count.textContent = (index + 1) + " / " + shots.length;
+  }
+
+  function step(direction) {
+    if (closing || pager.hidden) return;
+    photo.getAnimations().forEach(a => a.cancel());
+    show(collection, (position + direction + collection.length) % collection.length);
+    if (allowMotion.matches && photo.animate) {
+      photo.animate([{opacity: .48, transform: "translateX(" + direction * 18 + "px)"},
+        {opacity: 1, transform: "none"}], {duration: 235, easing: settle});
+    }
+  }
+  previous.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  viewer.addEventListener("keydown", event => {
+    if (event.metaKey || event.ctrlKey || event.altKey || pager.hidden ||
+        frame.classList.contains("magnified")) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    step(event.key === "ArrowLeft" ? -1 : 1);
+  });
+
+  // At full resolution the browser owns panning. A short drag at fit size settles back.
+  let swipe;
+  let swiped = false;
+  photo.addEventListener("pointerdown", event => {
+    swiped = false;
+    if (closing || pager.hidden || event.button !== 0 || !event.isPrimary ||
+        frame.classList.contains("magnified")) return;
+    swipe = {id: event.pointerId, x: event.clientX, y: event.clientY};
+  });
+  photo.addEventListener("pointermove", event => {
+    if (event.pointerId !== swipe?.id) return;
+    const dx = event.clientX - swipe.x;
+    if (!swiped) {
+      if (Math.abs(dx) < 8) return;
+      if (Math.abs(dx) < Math.abs(event.clientY - swipe.y)) { swipe = null; return; }
+      photo.setPointerCapture(event.pointerId);
+      photo.getAnimations().forEach(a => a.cancel());
+      swiped = true;
+    }
+    if (allowMotion.matches) photo.style.transform = "translateX(" + dx * .42 + "px)";
+  });
+  function endSwipe(event) {
+    if (event.pointerId !== swipe?.id) return;
+    const dx = event.clientX - swipe.x;
+    swipe = null;
+    const start = photo.style.transform;
+    photo.style.transform = "";
+    if (!swiped) return;
+    if (event.type === "pointerup" && Math.abs(dx) >= Math.min(64, photo.clientWidth * .18)) {
+      step(dx < 0 ? 1 : -1);
+    } else if (start && allowMotion.matches) {
+      photo.animate({transform: [start, "none"]}, {duration: 180, easing: settle});
+    }
+  }
+  for (const name of ["pointerup", "pointercancel", "lostpointercapture", "pointerleave"]) {
+    photo.addEventListener(name, endSwipe);
+  }
+  photo.addEventListener("dragstart", event => event.preventDefault());
   for (const study of document.querySelectorAll(".work-study, .chapter-media, .ieum-tour, .change-pair, .label-example")) {
     const shots = [...study.querySelectorAll("[data-screen] > img")];
     if (!shots.length) continue;
     const hint = study.querySelector(".ieum-note span");
     if (hint) hint.hidden = false;
+    const zoomHint = study.querySelector(".zoom-hint");
+    zoomHint?.addEventListener("click", () => {
+      const panel = study.querySelector(".demo-panel:not([hidden])") || study;
+      panel.querySelector(".screen-expand")?.click();
+    });
     shots.forEach((shot, index) => {
       const trigger = document.createElement("button");
       trigger.className = "screen-expand";
@@ -532,7 +570,6 @@ if (viewer?.showModal) {
         button.addEventListener("click", openPhoto);
         captionLink.replaceWith(button);
       }
-      const zoomHint = study.querySelector(".zoom-hint");
       if (zoomHint && !shot.closest("[hidden]")) zoomHint.hidden = false;
     });
   }
@@ -542,7 +579,7 @@ if (viewer?.showModal) {
     dismiss();
   });
   viewer.addEventListener("click", event => {
-    if (event.target === viewer) dismiss();
+    if (event.target === viewer || (event.target === frame && !frame.classList.contains("magnified"))) dismiss();
   });
 }
 
@@ -568,7 +605,7 @@ function syncGalleryLinks(event) {
   }
 }
 if (filter) {
-  const items = document.querySelectorAll(".work-item");
+  const items = gallery.querySelectorAll("[data-group]");
   function applyFilter(event) {
     const group = groups[filter.querySelector(":checked").value];
     for (const item of items) {

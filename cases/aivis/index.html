@@ -9,16 +9,17 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/aivis/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=1b538cf09c">
-  <script src="../../portfolio.js?v=f070293681" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=86065e2f73">
+  <script src="../../portfolio.js?v=1ec29f9e37" defer></script>
 </head>
-<body class="detail-page case-aivis" data-page-version="89f3b2e671">
+<body class="detail-page case-aivis" data-page-version="024fb72b86">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="../../" aria-label="유승원 포트폴리오 홈">
         <strong>SW</strong><span>웹 백엔드 · AI<span class="brand-long"> 서비스</span></span>
       </a>
+      <strong class="mobile-title">AIVIS</strong>
       <a class="mobile-return" href="../../#preview-aivis">← 프로젝트 목록</a>
       <nav aria-label="주 메뉴">
         <a href="../../#profile">프로필</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술 스택</a> <a href="../../#projects">프로젝트</a>
@@ -30,7 +31,10 @@
         <nav class="case-jump" aria-label="사례 탐색">
           <strong class="case-name">AIVIS</strong>
           <a href="#overview">개요</a><a href="#problem">문제</a>
-          <a href="#implementation">구현과 판단</a><a href="#verification">검증</a>
+          <a href="#implementation">구현과 판단</a>
+
+          <a href="#verification">검증</a>
+
         </nav>
         <div class="case-content">
 
@@ -134,15 +138,21 @@
 
           <section class="folio-page case-sources"><h2>공개 자료</h2><ul><li><a href="https://github.com/Ihan0316/AIVIS">팀 저장소 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Ihan0316/AIVIS/blob/871e831ebc8f0783c5390813fa1b341ffbeaf1f2/aivis-project-mac-windows/src/backend/state.py#L244">지속 시간 설정 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Ihan0316/AIVIS/blob/871e831ebc8f0783c5390813fa1b341ffbeaf1f2/aivis-project-mac-windows/src/backend/ai_processors.py#L525-L544">자세 판정 코드 <span class="arrow" aria-hidden="true">↗</span></a></li></ul></section>
           <nav class="folio-page case-nav" aria-label="프로젝트 탐색">
-            <a href="../../#preview-aivis">← 프로젝트 목록</a><a data-next="other" hidden href="../handoff/"><span>다음 개인·팀 프로젝트</span><strong>이음 · 기획과 개발을 잇는 작업공간 <span class="arrow" aria-hidden="true">↗</span></strong></a>
+            <a href="../../#preview-aivis">← 프로젝트 목록</a><a class="next-case" data-next="other" hidden href="../handoff/"><span>다음 개인·팀 프로젝트</span><strong>이음 · 기획과 개발을 잇는 작업공간 <span class="arrow" aria-hidden="true">↗</span></strong></a>
           </nav>
         </div>
       </div>
       <dialog class="screen-viewer" aria-labelledby="screen-name">
       <div>
-        <header><strong id="screen-name"></strong><button type="button" autofocus>닫기</button></header>
+        <header><strong id="screen-name" aria-live="polite"></strong><button type="button" autofocus>닫기</button></header>
         <div class="photo-window"><img alt=""></div>
-        <footer><button type="button" class="photo-scale" aria-pressed="false">확대</button><button class="swap-screen" type="button"></button><button class="screen-size" type="button" hidden>모바일 화면</button><a>원본 보기 ↗</a></footer>
+        <footer><button type="button" class="photo-scale" aria-pressed="false">확대</button>
+          <div class="photo-pager" hidden>
+            <button type="button" aria-label="이전 화면">←</button>
+            <span></span>
+            <button type="button" class="swap-screen" aria-label="다음 화면">→</button>
+          </div>
+          <button class="screen-size" type="button" hidden>모바일 화면</button><a>원본 보기 ↗</a></footer>
       </div>
     </dialog>
     </main>
