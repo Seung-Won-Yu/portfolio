@@ -19,7 +19,7 @@ Java와 Spring으로 교육기관 웹사이트와 CMS를 개발합니다. 에스
 ## 개인·팀 프로젝트
 
 - [이음](https://seung-won-yu.github.io/portfolio/cases/handoff/) · 흩어진 화면 설계와 기획 문서를 개발 티켓에 연결하고, [전달한 스크린샷의 변경 지점](https://seung-won-yu.github.io/portfolio/cases/handoff/#changes)을 회차별로 비교하는 협업 도구
-- [바다자리](https://seung-won-yu.github.io/portfolio/cases/badajari/) · 낚시를 다니며 물때표와 날씨 앱을 오가던 불편에서 출발해, 주간 비교와 출조 계획·조과 기록을 직접 기획하고 개발한 모바일 웹 앱 · [Oracle Cloud 운영판 열기](https://haewang.141.147.162.50.sslip.io/)
+- [해왕](https://seung-won-yu.github.io/portfolio/cases/haewang/) · 낚시를 다니며 물때표와 날씨 앱을 오가던 불편에서 출발해, 주간 비교와 출조 계획·조과 기록을 직접 기획하고 개발한 모바일 웹 앱 · [Oracle Cloud 운영판 열기](https://haewang.141.147.162.50.sslip.io/)
 - [AutoLabel](https://seung-won-yu.github.io/portfolio/cases/autolabel/) · 이미지 검수와 모델 재학습을 연결한 로컬 웹 앱 · [맞춤 검색을 기본값으로 채택하지 않은 이유](https://seung-won-yu.github.io/portfolio/cases/autolabel/#search-trial)
 - [AIVIS](https://seung-won-yu.github.io/portfolio/cases/aivis/) · 작업자 식별과 보호구 미착용, 낙상 탐지를 담당한 산업안전 관제 팀 프로젝트
 

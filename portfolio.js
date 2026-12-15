@@ -6,6 +6,15 @@ const previousSection = document.body.classList.contains("overview-page") &&
 
 if (hasVersion) currentUrl.searchParams.delete("v");
 
+// Migrate saved preview choices before building the gallery and return links.
+const oldSample = currentUrl.searchParams.get("sample-badajari");
+if (oldSample !== null) {
+  if (!currentUrl.searchParams.has("sample-haewang")) currentUrl.searchParams.set("sample-haewang", oldSample);
+  currentUrl.searchParams.delete("sample-badajari");
+}
+const oldPreview = currentUrl.hash === "#preview-badajari";
+if (oldPreview) currentUrl.hash = "preview-haewang";
+
 if (pageDestination) {
   const destination = new URL(pageDestination.href);
   destination.search = currentUrl.search;
@@ -14,7 +23,7 @@ if (pageDestination) {
 } else if (previousSection) {
   const [, project, section, heading = ""] = previousSection;
   location.replace(new URL(`./cases/${project}/#${section}${heading}`, currentUrl).href);
-} else if (hasVersion || currentUrl.pathname.endsWith("/index.html")) {
+} else if (hasVersion || oldPreview || oldSample !== null || currentUrl.pathname.endsWith("/index.html")) {
   currentUrl.pathname = currentUrl.pathname.replace(/index\.html$/, "");
   history.replaceState(history.state, "", currentUrl.href);
 }
@@ -629,6 +638,10 @@ if (filter) {
   filter.hidden = false;
   filter.addEventListener("change", applyFilter);
   window.addEventListener("hashchange", revealAnchor);
-  window.addEventListener("pageshow", () => { applyFilter(); revealAnchor(); });
+  window.addEventListener("pageshow", event => {
+    applyFilter();
+    revealAnchor();
+    if (oldPreview && !event.persisted) document.getElementById("preview-haewang")?.scrollIntoView();
+  });
   applyFilter();
 }
