@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=64d5f555ff">
-  <script src="../../portfolio.js?v=9d7d636f09" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=a7b4692157">
+  <script src="../../portfolio.js?v=e73ee64e08" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="d02ba2282b">
+<body class="detail-page case-education" data-page-version="380a1f167b">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -111,11 +111,13 @@
       </header>
 
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
-          <header class="case-section-heading">
+          <div class="chapter-argument">
+            <header class="case-section-heading">
           <p>문제</p>
           <h2 id="problem-title">방문 통계 때문에 할 일 목록까지 늦게 떴습니다</h2>
         </header>
-          <p class="case-prose">관리자 홈 API를 집계별로 나눠 시간을 쟀습니다. 응답 시간의 약 4분의 3을 차지한 기기별 쿼리는 기간만 바꿔 같은 기록을 네 번 읽고 있었습니다.</p>
+            <p class="case-prose">관리자 홈 API를 집계별로 나눠 시간을 쟀습니다. 응답 시간의 약 4분의 3을 차지한 기기별 쿼리는 기간만 바꿔 같은 기록을 네 번 읽고 있었습니다.</p>
+          </div>
           <figure class="study edu-speed query-cost">
           <figcaption>초기 점검 · 홈 응답 699ms <span>로컬 테스트 · 90일간 방문 기록 45만 건</span></figcaption>
           <ul role="list"><li><span>기기별 순방문자 · 4회</span><i aria-hidden="true" style="--ratio:74.39%"></i><b>약 520ms</b></li><li><span>전체 순방문자 · 90일</span><i aria-hidden="true" style="--ratio:15.74%"></i><b>약 110ms</b></li></ul>
@@ -124,11 +126,13 @@
 
         </section>
         <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
-          <header class="case-section-heading">
+          <div class="chapter-argument">
+            <header class="case-section-heading">
           <p>구현과 판단</p>
           <h2 id="implementation-title">마지막 방문일로 네 기간을 한 번에 집계했습니다</h2>
         </header>
-          <p class="case-prose">7일, 14일, 30일, 90일 모두 조회 종료일이 같았습니다. 기기와 방문자별로 마지막 방문일을 구하면 각 기간의 시작일과 비교하는 것만으로 집계할 수 있습니다.</p>
+            <p class="case-prose">7일, 14일, 30일, 90일 모두 조회 종료일이 같았습니다. 기기와 방문자별로 마지막 방문일을 구하면 각 기간의 시작일과 비교하는 것만으로 집계할 수 있습니다.</p>
+          </div>
           <ol class="query-route" id="mapper" aria-label="기기별 순방문자 집계 과정"><li><span>MyBatis</span><strong>시작일을 한 번에 전달</strong><p>네 시작일을 목록으로 넘기고, 시작일마다 집계 열을 하나씩 만들었습니다.</p></li><li><span>PostgreSQL</span><strong>마지막 방문일로 집계</strong><p>기기와 방문자별로 마지막 방문일을 구해 각 시작일 이후의 방문자를 셌습니다.</p></li><li><span>Java</span><strong>기간별 결과로 변환</strong><p>시작일을 넘긴 순서대로 결과 열을 읽어 기간별 PC·모바일 방문자 수로 나눴습니다.</p></li></ol>
 
         <figure class="study demo visit-demo" id="query">

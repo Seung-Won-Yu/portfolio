@@ -243,12 +243,17 @@ def cover():
           <h1 id="cover-title" lang="en" aria-label="{title}"><span>{title}</span></h1>
           <p><strong>유승원</strong><span>{ROLE}</span></p>
         </div>
-        <a class="cover-feature" href="#projects">프로젝트 모아보기 {ARROW}</a>
-        <a class="cover-scroll" href="#profile" aria-label="소개로 이동">
-          <svg aria-hidden="true" width="24" height="36" viewBox="0 0 24 36" stroke="currentColor" stroke-width="1.6" fill="none">
-            <path d="M12 3v28M4 23l8 8 8-8"/>
-          </svg>
-        </a>
+        <div class="shore" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 760px) and (max-aspect-ratio: 4/5)" srcset="assets/blue-hour-small.webp" width="1830" height="900">
+            <img src="assets/blue-hour.webp" width="4800" height="900" alt="" fetchpriority="high">
+          </picture>
+          <canvas></canvas>
+        </div>
+        <nav class="cover-contents wrap" aria-label="표지 바로가기">
+          <a href="#profile">프로필 <span aria-hidden="true">↓</span></a>
+          <a href="#projects">프로젝트 모아보기 <span aria-hidden="true">↓</span></a>
+        </nav>
       </section>
     """
 
@@ -267,7 +272,8 @@ def profile():
           </figure>
           <div class="about-copy">
             <p>제가 자주 겪는 불편을<br>직접 쓸 도구로 만듭니다.</p>
-            <p>회사에서는 기획서를 찾느라 티켓과 문서를 오갔고, 낚시를 갈 때는 물때표와 날씨 앱을 번갈아 열었습니다. 그렇게 협업 도구 이음과 출조 플래너 해왕을 만들었습니다.</p>
+            <p>낚시를 가기 전에는 물때표와 날씨 앱을 번갈아 봤습니다. 낚시할 세 시간의 바람과 물때를 한 화면에서 보고 싶어 <a href="cases/haewang/#problem">해왕</a>을 만들었습니다.</p>
+            <p>회사에서는 티켓을 받을 때마다 기획서와 화면을 찾아다녔습니다. 셋을 한곳에서 볼 수 있게 만든 협업 도구가 <a href="cases/handoff/#changes">이음</a>입니다.</p>
             <p>이스트소프트에서 AI 캐릭터의 대화와 음성을 설계했고, 지금은 프리랜서로 웹 백엔드를 개발합니다. 동료의 코드를 검토하고 인턴의 첫 개발 과제를 함께 풀어갑니다.</p>
             <div class="contact-links">
               {profile_link("이메일", EMAIL, f"mailto:{EMAIL}")}
@@ -614,14 +620,14 @@ def project_gallery():
         <header class="section-title">
           <h2 id="projects-title">프로젝트</h2>
           {switcher("work-filter", "프로젝트 유형 · 시작 월 기준 최신순", filters)}
+          <nav class="work-direct" data-group="work" aria-label="실무 프로젝트 바로가기">
+            <strong>실무 사례</strong>
+            <a href="cases/education/#problem">CMS 병목 분석 {ARROW}</a>
+            <a href="cases/character/#dialogue">캐릭터 말투 비교 {ARROW}</a>
+          </nav>
         </header>
-        <nav class="work-direct" data-group="work" aria-label="실무 프로젝트 바로가기">
-          <strong>실무 사례</strong>
-          <a href="cases/education/">교육기관 CMS {ARROW}</a>
-          <a href="cases/character/">에스파·라이즈 {ARROW}</a>
-        </nav>
         <details class="project-index">
-          <summary>프로젝트 바로가기</summary>
+          <summary>프로젝트 바로가기<span class="current-project"></span></summary>
           <nav aria-label="프로젝트별 미리보기">{contents}</nav>
         </details>
         <ol class="work-list" id="featured-title">{"".join(entries)}</ol>
@@ -1289,14 +1295,18 @@ def render_chapter(project, *, base):
       <article class="folio-chapter" aria-labelledby="chapter-title">
         {chapter_opener(project, base=base)}
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
-          {section_heading("제작과 발행" if project["id"] == "blog" else "기획 의도" if project["id"] in ("handoff", "haewang") else "문제", project["challenge"], "problem-title")}
-          <p class="case-prose">{escape(project["problem"])}</p>
+          <div class="chapter-argument">
+            {section_heading("제작과 발행" if project["id"] == "blog" else "기획 의도" if project["id"] in ("handoff", "haewang") else "문제", project["challenge"], "problem-title")}
+            <p class="case-prose">{escape(project["problem"])}</p>
+          </div>
           {diagnostic_chart(project["diagnosis"]) if "diagnosis" in project else ""}
           {evidence if figure_section == "problem" else ""}
         </section>
         <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
-          {section_heading("운영 문제" if project["id"] == "blog" else "구현과 판단", project["decision"], "implementation-title")}
-          <p class="case-prose">{escape(project["design_reason"])}</p>
+          <div class="chapter-argument">
+            {section_heading("운영 문제" if project["id"] == "blog" else "구현과 판단", project["decision"], "implementation-title")}
+            <p class="case-prose">{escape(project["design_reason"])}</p>
+          </div>
           {case_flow(project, base) if project["id"] not in ("handoff", "blog") else ""}
           {example}{implementation}
           {project_study(project["study"], base) if project["id"] == "handoff" else ""}

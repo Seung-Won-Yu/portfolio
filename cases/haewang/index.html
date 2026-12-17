@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/haewang/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=64d5f555ff">
-  <script src="../../portfolio.js?v=9d7d636f09" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=a7b4692157">
+  <script src="../../portfolio.js?v=e73ee64e08" defer></script>
 </head>
-<body class="detail-page case-haewang" data-page-version="d02ba2282b">
+<body class="detail-page case-haewang" data-page-version="380a1f167b">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -67,20 +67,24 @@
       </header>
 
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
-          <header class="case-section-heading">
+          <div class="chapter-argument">
+            <header class="case-section-heading">
           <p>기획 의도</p>
           <h2 id="problem-title">하루 중 낚시할 세 시간만 비교하려면</h2>
         </header>
-          <p class="case-prose">오후 5시부터 8시까지의 바람과 물때를 나란히 보고 날짜를 고르면, 장소와 시간이 출조 계획에 그대로 들어갑니다.</p>
+            <p class="case-prose">오후 5시부터 8시까지의 바람과 물때를 나란히 보고 날짜를 고르면, 장소와 시간이 출조 계획에 그대로 들어갑니다.</p>
+          </div>
 
 
         </section>
         <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
-          <header class="case-section-heading">
+          <div class="chapter-argument">
+            <header class="case-section-heading">
           <p>구현과 판단</p>
           <h2 id="implementation-title">하루치가 빠져도 나머지 여섯 날은 남깁니다</h2>
         </header>
-          <p class="case-prose">날짜별로 결과를 저장해 이미 받은 예보를 다시 불러오지 않도록 했습니다. 호출 한도에 걸렸을 때는 한도의 종류에 따라 재시도 여부를 나눴습니다.</p>
+            <p class="case-prose">날짜별로 결과를 저장해 이미 받은 예보를 다시 불러오지 않도록 했습니다. 호출 한도에 걸렸을 때는 한도의 종류에 따라 재시도 여부를 나눴습니다.</p>
+          </div>
           <figure class="case-flow">
         <figcaption>주간 물때 조회 테스트 · 하루치 응답이 누락된 경우</figcaption>
         <ol role="list"><li><strong>7일 조회</strong><span>6일 성공, 1일 실패</span></li><li><strong>다시 열기</strong><span>추가 요청 0건</span></li><li><strong>재시도</strong><span>빠진 하루만 1건 요청</span></li></ol>

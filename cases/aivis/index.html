@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/aivis/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=64d5f555ff">
-  <script src="../../portfolio.js?v=9d7d636f09" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=a7b4692157">
+  <script src="../../portfolio.js?v=e73ee64e08" defer></script>
 </head>
-<body class="detail-page case-aivis" data-page-version="d02ba2282b">
+<body class="detail-page case-aivis" data-page-version="380a1f167b">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -64,11 +64,13 @@
       </header>
 
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
-          <header class="case-section-heading">
+          <div class="chapter-argument">
+            <header class="case-section-heading">
           <p>문제</p>
           <h2 id="problem-title">앉으려는 동작도 한 장면만 보면 낙상처럼 보입니다</h2>
         </header>
-          <p class="case-prose">의자에 앉거나 몸을 잠깐 숙일 때도 상체가 낮아집니다. 이런 순간을 낙상으로 잘못 알릴 수 있어 후보 자세가 이어진 시간을 함께 봤습니다.</p>
+            <p class="case-prose">의자에 앉거나 몸을 잠깐 숙일 때도 상체가 낮아집니다. 이런 순간을 낙상으로 잘못 알릴 수 있어 후보 자세가 이어진 시간을 함께 봤습니다.</p>
+          </div>
 
           <figure class="study pose-study">
           <figcaption>낙상 후보가 유지된 시간 <span>프로토타입 기준 · 예시</span></figcaption>
@@ -83,11 +85,13 @@
         </figure>
         </section>
         <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
-          <header class="case-section-heading">
+          <div class="chapter-argument">
+            <header class="case-section-heading">
           <p>구현과 판단</p>
           <h2 id="implementation-title">한 프레임에서 내린 판정을 바로 경보로 보내지 않았습니다</h2>
         </header>
-          <p class="case-prose">YOLO Pose의 관절 위치와 검출 박스 비율로 후보를 찾았습니다. 프로토타입에서는 후보 자세가 1초 이상 이어지면 낙상으로 판정하고, 중간에 자세가 풀리면 시간을 초기화했습니다.</p>
+            <p class="case-prose">YOLO Pose의 관절 위치와 검출 박스 비율로 후보를 찾았습니다. 프로토타입에서는 후보 자세가 1초 이상 이어지면 낙상으로 판정하고, 중간에 자세가 풀리면 시간을 초기화했습니다.</p>
+          </div>
           <figure class="case-flow">
         <figcaption>팀 전체 관제 흐름</figcaption>
         <ol role="list"><li><strong>영상 입력</strong><span>카메라 프레임을 분석에 전달</span></li><li><strong>AI 분석</strong><span>작업자 식별·보호구·낙상 후보를 각각 처리</span></li><li><strong>팀 이벤트 통합</strong><span>작업자 정보와 위험 판정을 합쳐 WebSocket으로 전송</span></li><li><strong>팀 관제 화면</strong><span>MJPEG 영상과 위험 이벤트 확인</span></li></ol>

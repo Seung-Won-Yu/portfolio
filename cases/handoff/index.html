@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/handoff/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=64d5f555ff">
-  <script src="../../portfolio.js?v=9d7d636f09" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=a7b4692157">
+  <script src="../../portfolio.js?v=e73ee64e08" defer></script>
 </head>
-<body class="detail-page case-handoff" data-page-version="d02ba2282b">
+<body class="detail-page case-handoff" data-page-version="380a1f167b">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -62,11 +62,13 @@
       </header>
 
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
-          <header class="case-section-heading">
+          <div class="chapter-argument">
+            <header class="case-section-heading">
           <p>기획 의도</p>
           <h2 id="problem-title">인계 후 원본이 바뀌면 어떤 화면을 따라야 할까?</h2>
         </header>
-          <p class="case-prose">티켓에 원본 링크만 남기면 개발자가 작업을 시작할 때는 기획자가 표시해 둔 위치가 이미 달라져 있을 수 있습니다.</p>
+            <p class="case-prose">티켓에 원본 링크만 남기면 개발자가 작업을 시작할 때는 기획자가 표시해 둔 위치가 이미 달라져 있을 수 있습니다.</p>
+          </div>
 
           <div class="demo ieum-tour">
         <fieldset class="choice" hidden><legend>기능별 실제 화면</legend><span class="axis-name" aria-hidden="true">기능별 실제 화면</span><div class="choice-options"><label><input type="radio" name="ieum-view" value="0" checked><span>대시보드</span></label><label><input type="radio" name="ieum-view" value="1"><span>보드</span></label><label><input type="radio" name="ieum-view" value="2"><span>기획 문서</span></label><label><input type="radio" name="ieum-view" value="3"><span>팀 칸반</span></label></div></fieldset>
@@ -87,11 +89,13 @@
       </div>
         </section>
         <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
-          <header class="case-section-heading">
+          <div class="chapter-argument">
+            <header class="case-section-heading">
           <p>구현과 판단</p>
           <h2 id="implementation-title">인계 시점의 화면을 회차별로 남겼습니다</h2>
         </header>
-          <p class="case-prose">원본은 계속 편집할 수 있게 두고, 인계할 때마다 화면과 표시 위치, 완료 조건을 함께 저장했습니다.</p>
+            <p class="case-prose">원본은 계속 편집할 수 있게 두고, 인계할 때마다 화면과 표시 위치, 완료 조건을 함께 저장했습니다.</p>
+          </div>
 
           <ul class="spread-steps" role="list"><li><h3>원문 연결</h3><p>Excalidraw 도형과 BlockNote 문단의 ID를 티켓에 저장해 해당 위치를 바로 엽니다.</p></li><li><h3>변경 구분</h3><p>같은 표시의 ID를 기준으로 비교합니다. 새 사각형이 이전 영역을 모두 포함하며 커진 경우에만 ‘범위 확대’로 표시합니다.</p></li></ul>
           <section class="case-study" id="changes" aria-labelledby="changes-title">

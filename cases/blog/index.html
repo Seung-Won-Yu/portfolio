@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/blog/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=64d5f555ff">
-  <script src="../../portfolio.js?v=9d7d636f09" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=a7b4692157">
+  <script src="../../portfolio.js?v=e73ee64e08" defer></script>
 </head>
-<body class="detail-page case-blog" data-page-version="d02ba2282b">
+<body class="detail-page case-blog" data-page-version="380a1f167b">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -59,11 +59,13 @@
       </header>
 
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
-          <header class="case-section-heading">
+          <div class="chapter-argument">
+            <header class="case-section-heading">
           <p>제작과 발행</p>
           <h2 id="problem-title">같은 질문에 답하는 글이 두 편 생기지 않도록</h2>
         </header>
-          <p class="case-prose">Search Console에서 독자가 검색한 질문을 기존 글과 대조합니다. 설명이 부족하면 원문을 보완하고, 다루지 않은 질문만 새 글로 씁니다.</p>
+            <p class="case-prose">Search Console에서 독자가 검색한 질문을 기존 글과 대조합니다. 설명이 부족하면 원문을 보완하고, 다루지 않은 질문만 새 글로 씁니다.</p>
+          </div>
 
           <figure class="case-flow">
         <figcaption>검색어에서 발행까지</figcaption>
@@ -84,11 +86,13 @@
           </div>
         </section>
         <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
-          <header class="case-section-heading">
+          <div class="chapter-argument">
+            <header class="case-section-heading">
           <p>운영 문제</p>
           <h2 id="implementation-title">예약 검수가 멈춰도 초안을 잃지 않게 했습니다</h2>
         </header>
-          <p class="case-prose">예약 작업이 사용 중인 브라우저에 연결하지 못하면 검수가 끊겼습니다. 전용 Playwright 환경을 만들고, 실패한 원고는 로컬에 남겨 중단된 단계부터 다시 검사합니다.</p>
+            <p class="case-prose">예약 작업이 사용 중인 브라우저에 연결하지 못하면 검수가 끊겼습니다. 전용 Playwright 환경을 만들고, 실패한 원고는 로컬에 남겨 중단된 단계부터 다시 검사합니다.</p>
+          </div>
 
           <ul class="spread-steps" role="list"><li><h3>수집 실패</h3><p>전날의 글감이 오늘의 후보로 남지 않도록 수집 날짜와 건수를 먼저 검사합니다.</p></li><li><h3>배포 확인</h3><p>GitHub Actions로 배포한 뒤 공개된 HTML과 이미지를 검수한 파일과 대조합니다.</p></li></ul>
 

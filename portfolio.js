@@ -671,3 +671,131 @@ if (filter) {
   });
   applyFilter();
 }
+
+// Catch light on short stretches of water. The print remains complete without motion.
+const water = document.querySelector(".shore canvas");
+const context = water?.getContext("2d");
+if (context && "IntersectionObserver" in window) {
+  const shore = water.parentElement;
+  const glints = Array.from({length: 290}, () => ({
+    spread: Math.random() + Math.random() - 1,
+    depth: Math.random(),
+    phase: Math.random() * Math.PI * 2,
+    length: 1 + Math.random() * 9,
+  }));
+  let focusX = .68, targetX = .68, lastInput = 0, previous = 0, frame = 0;
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    context.clearRect(0, 0, water.width, water.height);
+  }
+  function draw(now) {
+    const t = now - lastInput;
+    if (!allowMotion.matches || t > 1750 || document.hidden) return stop();
+    const w = water.width, h = water.height;
+    const fade = Math.min(1, (1750 - t) / 1200);
+    focusX += (targetX - focusX) * (1 - Math.exp(-Math.max(0, now - previous) / 135));
+    previous = now;
+    context.clearRect(0, 0, w, h);
+    context.fillStyle = "#fff1cb";
+    for (const {spread, depth, phase, length} of glints) {
+      const pulse = Math.sin(now * .004 + phase);
+      if (pulse <= 0) continue;
+      const x = focusX * w + h * (spread * (.17 + depth * .5) + .035 * pulse);
+      const y = h * (.035 + depth * .87 + .01 * Math.cos(phase + now * .002));
+      context.globalAlpha = pulse * pulse * fade * (1 - Math.abs(spread)) * (1 - depth * .86) * .86;
+      context.fillRect(x, y, length * (.4 + depth) * h / 150, Math.max(1, h * (.003 + depth * .004)));
+    }
+    frame = requestAnimationFrame(draw);
+  }
+  function reflect(x) {
+    if (!allowMotion.matches) return;
+    targetX = x;
+    lastInput = performance.now();
+    if (frame) return;
+    const ratio = Math.min(2, devicePixelRatio);
+    water.width = Math.round(water.clientWidth * ratio);
+    water.height = Math.round(water.clientHeight * ratio);
+    focusX = targetX;
+    previous = lastInput;
+    frame = requestAnimationFrame(draw);
+  }
+  const respond = event => reflect(event.clientX / water.clientWidth);
+  shore.addEventListener("pointermove", respond, {passive: true});
+  shore.addEventListener("pointerdown", respond, {passive: true});
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) stop();
+    else if (entry.intersectionRatio >= .8) reflect(.68);
+  }, {threshold: [0, .8]}).observe(shore);
+  window.addEventListener("pagehide", stop);
+  allowMotion.addEventListener("change", stop);
+}
+
+// Keep one chronological index for wide screens and the compact disclosure.
+if (gallery) {
+  const index = gallery.querySelector(".project-index");
+  const summary = index.querySelector("summary");
+  const label = summary.querySelector(".current-project");
+  const wide = matchMedia("(min-width: 901px)");
+  const links = Array.from(index.querySelectorAll("a"), link => ({
+    link, item: document.getElementById(link.hash.slice(1)),
+  }));
+  let queued = false;
+  function markProject() {
+    queued = false;
+    const box = gallery.getBoundingClientRect();
+    if (box.top > innerHeight || box.bottom < 0) return;
+    const edge = Math.max(index.getBoundingClientRect().bottom + 30, innerHeight * .43);
+    let current;
+    for (const entry of links) {
+      if (entry.item.hidden) continue;
+      if (!current || entry.item.getBoundingClientRect().top <= edge) current = entry.link;
+    }
+    if (!current) return;
+    if (!current.hasAttribute("aria-current")) {
+      index.querySelector("[aria-current]")?.removeAttribute("aria-current");
+      current.setAttribute("aria-current", "location");
+      label.textContent = current.firstChild.textContent;
+    }
+    if (wide.matches) {
+      index.style.setProperty("--mark-left", current.offsetLeft + "px");
+      index.style.setProperty("--mark-width", current.offsetWidth);
+    }
+  }
+  function scheduleMark() {
+    if (!queued) requestAnimationFrame(markProject);
+    queued = true;
+  }
+  function layoutIndex() {
+    index.classList.toggle("wide", wide.matches);
+    index.open = wide.matches;
+    scheduleMark();
+  }
+  function collapse() {
+    if (!wide.matches && index.open) index.open = false;
+  }
+  document.addEventListener("pointerdown", event => {
+    if (!index.contains(event.target)) collapse();
+  });
+  index.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !wide.matches) {
+      collapse();
+      summary.focus({preventScroll: true});
+    }
+  });
+  index.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    collapse();
+  });
+  document.addEventListener("focusin", event => {
+    if (!index.contains(event.target)) collapse();
+  });
+  wide.addEventListener("change", layoutIndex);
+  window.addEventListener("scroll", scheduleMark, {passive: true});
+  window.addEventListener("resize", scheduleMark);
+  window.addEventListener("pageshow", layoutIndex);
+  filter.addEventListener("change", scheduleMark);
+  new ResizeObserver(scheduleMark).observe(gallery);
+  layoutIndex();
+}

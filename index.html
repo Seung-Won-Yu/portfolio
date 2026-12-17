@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/">
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="preload" href="assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=64d5f555ff">
-  <script src="portfolio.js?v=9d7d636f09" defer></script>
+  <link rel="stylesheet" href="styles.css?v=a7b4692157">
+  <script src="portfolio.js?v=e73ee64e08" defer></script>
 </head>
-<body class="overview-page" data-page-version="d02ba2282b">
+<body class="overview-page" data-page-version="380a1f167b">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -30,12 +30,17 @@
           <h1 id="cover-title" lang="en" aria-label="PORTFOLIO"><span>PORTFOLIO</span></h1>
           <p><strong>유승원</strong><span>웹 백엔드 · AI 서비스 개발자</span></p>
         </div>
-        <a class="cover-feature" href="#projects">프로젝트 모아보기 <span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="cover-scroll" href="#profile" aria-label="소개로 이동">
-          <svg aria-hidden="true" width="24" height="36" viewBox="0 0 24 36" stroke="currentColor" stroke-width="1.6" fill="none">
-            <path d="M12 3v28M4 23l8 8 8-8"/>
-          </svg>
-        </a>
+        <div class="shore" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 760px) and (max-aspect-ratio: 4/5)" srcset="assets/blue-hour-small.webp" width="1830" height="900">
+            <img src="assets/blue-hour.webp" width="4800" height="900" alt="" fetchpriority="high">
+          </picture>
+          <canvas></canvas>
+        </div>
+        <nav class="cover-contents wrap" aria-label="표지 바로가기">
+          <a href="#profile">프로필 <span aria-hidden="true">↓</span></a>
+          <a href="#projects">프로젝트 모아보기 <span aria-hidden="true">↓</span></a>
+        </nav>
       </section>
 
       <div id="profile">
@@ -50,7 +55,8 @@
           </figure>
           <div class="about-copy">
             <p>제가 자주 겪는 불편을<br>직접 쓸 도구로 만듭니다.</p>
-            <p>회사에서는 기획서를 찾느라 티켓과 문서를 오갔고, 낚시를 갈 때는 물때표와 날씨 앱을 번갈아 열었습니다. 그렇게 협업 도구 이음과 출조 플래너 해왕을 만들었습니다.</p>
+            <p>낚시를 가기 전에는 물때표와 날씨 앱을 번갈아 봤습니다. 낚시할 세 시간의 바람과 물때를 한 화면에서 보고 싶어 <a href="cases/haewang/#problem">해왕</a>을 만들었습니다.</p>
+            <p>회사에서는 티켓을 받을 때마다 기획서와 화면을 찾아다녔습니다. 셋을 한곳에서 볼 수 있게 만든 협업 도구가 <a href="cases/handoff/#changes">이음</a>입니다.</p>
             <p>이스트소프트에서 AI 캐릭터의 대화와 음성을 설계했고, 지금은 프리랜서로 웹 백엔드를 개발합니다. 동료의 코드를 검토하고 인턴의 첫 개발 과제를 함께 풀어갑니다.</p>
             <div class="contact-links">
               <a class="profile-link" href="mailto:a98857283@gmail.com">
@@ -170,14 +176,14 @@
         <header class="section-title">
           <h2 id="projects-title">프로젝트</h2>
           <fieldset class="choice" hidden><legend>프로젝트 유형 · 시작 월 기준 최신순</legend><span class="axis-name" aria-hidden="true">프로젝트 유형 · 시작 월 기준 최신순</span><div class="choice-options"><label><input type="radio" name="work-filter" value="0" checked><span>전체 7</span></label><label><input type="radio" name="work-filter" value="1"><span>실무 2</span></label><label><input type="radio" name="work-filter" value="2"><span>개인·팀 5</span></label></div></fieldset>
+          <nav class="work-direct" data-group="work" aria-label="실무 프로젝트 바로가기">
+            <strong>실무 사례</strong>
+            <a href="cases/education/#problem">CMS 병목 분석 <span class="arrow" aria-hidden="true">↗</span></a>
+            <a href="cases/character/#dialogue">캐릭터 말투 비교 <span class="arrow" aria-hidden="true">↗</span></a>
+          </nav>
         </header>
-        <nav class="work-direct" data-group="work" aria-label="실무 프로젝트 바로가기">
-          <strong>실무 사례</strong>
-          <a href="cases/education/">교육기관 CMS <span class="arrow" aria-hidden="true">↗</span></a>
-          <a href="cases/character/">에스파·라이즈 <span class="arrow" aria-hidden="true">↗</span></a>
-        </nav>
         <details class="project-index">
-          <summary>프로젝트 바로가기</summary>
+          <summary>프로젝트 바로가기<span class="current-project"></span></summary>
           <nav aria-label="프로젝트별 미리보기"><a href="#preview-handoff" data-group="other">이음<span>기획·개발</span></a><a href="#preview-haewang" data-group="other">해왕<span>기획·개발·배포</span></a><a href="#preview-education" data-group="work">교육기관 CMS<span>쿼리 개선·PR 검토</span></a><a href="#preview-blog" data-group="other">생활연구소<span>AI 제작·검수·운영</span></a><a href="#preview-autolabel" data-group="other">AutoLabel<span>라벨 검수·재학습</span></a><a href="#preview-character" data-group="work">에스파·라이즈<span>대화 설계·음성 제작</span></a><a href="#preview-aivis" data-group="other">AIVIS<span>작업자 식별·낙상 감지</span></a></nav>
         </details>
         <ol class="work-list" id="featured-title">
