@@ -32,6 +32,8 @@ def overview_href(section, *, base=""):
 def page(title, description, content, *, path="", base=""):
     detail = bool(path)
     body_class = f"detail-page case-{Path(path).name}" if detail else "overview-page"
+    brand_caption = (f'<span>유승원<span class="brand-long"> · {ROLE}</span></span>'
+                     if detail else '<span lang="en">Portfolio</span>')
     menu = [
         f'<a href="{overview_href(section, base=base)}">{label}</a>'
         for section, label in (("profile", "프로필"), ("career", "커리어"), ("skills", "기술 스택"), ("projects", "프로젝트"))
@@ -60,7 +62,7 @@ def page(title, description, content, *, path="", base=""):
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="{base or "./"}" aria-label="유승원 포트폴리오 홈">
-        <strong>SW</strong><span>유승원<span class="brand-long"> · {ROLE}</span></span>
+        <strong>SW</strong>{brand_caption}
       </a>
       <nav aria-label="주 메뉴">
         {' '.join(menu)}
@@ -239,14 +241,17 @@ def cover():
     return f"""
       <section class="folio-page folio-cover" id="cover" aria-labelledby="cover-title">
         <div class="cover-lockup">
-          <h1 id="cover-title" lang="en">Portfolio</h1>
-          <a href="#profile" class="byline"><strong>유승원</strong><span>{ROLE}</span></a>
+          <p class="cover-role">{ROLE}<span lang="en">Portfolio</span></p>
+          <h1 id="cover-title">유승원</h1>
+          <p class="cover-intro">직접 겪은 불편에서 시작해<br>서비스를 기획하고, 만들고, 운영합니다.</p>
         </div>
-        <img class="cover-scene" src="assets/portfolio-scene.webp" alt="" width="2181" height="721" fetchpriority="high">
+        <div class="workbench">
+          <img src="assets/workbench.webp" alt="" width="1536" height="1024" fetchpriority="high">
+        </div>
         <nav class="cover-contents" aria-label="대표 작업 바로가기">
-          <a href="cases/education/"><span>실무 · 웹 백엔드</span><strong>교육기관 웹사이트·CMS</strong>{ARROW}</a>
-          <a href="cases/character/"><span>실무 · 대화 설계와 음성 제작</span><strong>에스파·라이즈 AI 캐릭터</strong>{ARROW}</a>
-          <a href="?list=other#projects"><span>개인·팀 프로젝트</span><strong>이음과 해왕 외 {len(PROJECTS) - len(WORK_IDS) - 2}개</strong>{ARROW}</a>
+          <a href="cases/education/"><span>실무<span> · 백엔드 개발</span></span><strong>교육기관 웹사이트·CMS</strong>{ARROW}</a>
+          <a href="cases/character/"><span>실무<span> · 대화 및 음성 설계</span></span><strong>에스파·라이즈 AI 캐릭터</strong>{ARROW}</a>
+          <a href="?list=other#projects"><span>개인·팀<span> 프로젝트</span></span><strong>이음과 해왕 외 {len(PROJECTS) - len(WORK_IDS) - 2}개</strong>{ARROW}</a>
         </nav>
       </section>
     """
@@ -256,16 +261,14 @@ def profile():
     return f"""
       <section id="profile" class="folio-page folio-about" aria-labelledby="about-title">
         <div class="identity">
-          <h2 id="about-title">제가 만든 도구의<br>첫 사용자는 저입니다.</h2>
-          <p>새 기술을 배울 때는 제가 자주 쓸 도구부터 만듭니다. 직접 쓰다 보면 처음 설계할 때 놓쳤던 게 보입니다.</p>
-        </div>
-        <div class="workbench">
-          {img("", "workbench.webp", "", 1536, 1024)}
+          {img("", "profile-character.webp", "", 768, 768)}
+          <div><strong>유승원</strong><p>{ROLE}</p></div>
         </div>
         <div class="about-copy">
-          <p>이스트소프트에서 <a href="cases/character/">AI 캐릭터</a>의 말투와 목소리를 설계했습니다. 지금은 <a href="cases/education/">교육기관 웹사이트와 CMS</a>를 개발하며 동료의 코드를 검토하고 인턴의 첫 과제를 함께 풀어갑니다.</p>
-          <p>개발 티켓 하나를 이해하려고 여러 문서를 오가다 <a href="cases/handoff/">이음</a>을 만들었습니다. 링크만 모아서는 처음 합의한 내용을 알 수 없어, 인계 당시의 화면과 문서도 함께 남기도록 바꿨습니다.</p>
-          <p>주말에는 낚시를 즐깁니다. 물때와 날씨를 여러 앱에서 따로 확인하는 게 번거로워 <a href="cases/haewang/">해왕</a>을 직접 기획하고 개발해 운영하고 있습니다. 낚시할 곳의 물때와 기온, 풍향, 풍속을 한눈에 보고 출조를 계획할 수 있습니다.</p>
+          <h2 id="about-title">제가 만든 도구의 <span>첫 사용자는 저입니다.</span></h2>
+          <p>개발 티켓과 기획서를 한눈에 보려고 <a href="cases/handoff/">이음</a>을 만들었습니다. 직접 써 보니 문서가 바뀐 뒤에는 처음 합의한 내용을 확인하기 어려웠습니다. 그래서 인계 당시의 화면과 문서를 티켓에 함께 남기도록 바꿨습니다.</p>
+          <p>주말에 낚시를 갈 때마다 물때표와 날씨 앱을 오가는 게 번거로웠습니다. 그래서 낚시할 곳의 물때와 기온, 풍향, 풍속을 한눈에 보고 출조를 계획할 수 있는 <a href="cases/haewang/">해왕</a>을 직접 기획하고 개발해 운영하고 있습니다.</p>
+          <p>이스트소프트에서는 <a href="cases/character/">AI 캐릭터</a>의 말투와 목소리를 설계했습니다. 지금은 <a href="cases/education/">교육기관 웹사이트와 CMS</a>를 개발하며 동료의 코드를 검토하고 인턴의 첫 과제를 함께 풀어갑니다.</p>
         </div>
         <div class="contact-links">
           {profile_link("이메일", EMAIL, f"mailto:{EMAIL}")}
@@ -354,7 +357,7 @@ def skills_section():
         <section class="folio-page folio-stack" id="skills" aria-labelledby="skills-title">
           <header class="section-title">
             <h2 id="skills-title">기술 스택</h2>
-            <p>기술을 선택해 적용 사례를 확인해 보세요.</p>
+            <p>기술을 선택하면 적용 사례가 바뀝니다.</p>
           </header>
           {"".join(rows)}
         </section>
@@ -392,7 +395,7 @@ def experience():
           <section aria-labelledby="training-title">
             <header>
               <h2 id="training-title">교육·수상</h2>
-              <p class="career-lead awards-total"><span>대상 <b>2</b>회</span><span>최우수상 <b>1</b>회</span></p>
+              <p class="career-lead awards-total"><span>대상 2회</span><span>최우수상 1회</span></p>
             </header>
             <ol role="list">
               <li>
