@@ -2327,6 +2327,11 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
 .work-item-handoff .work-stage { height: 62.5cqw; }
 .ieum-shot { position: relative; width: 100%; }
 .ieum-shot img { width: 100%; height: auto; aspect-ratio: 8 / 5; }
+.ieum-shot:is(.ieum-dashboard, .ieum-plan, .ieum-doc) img { aspect-ratio: 1366 / 820; }
+@media (max-width: 760px) {
+  .ieum-tour .ieum-shot { max-width: 22rem; margin-inline: auto; }
+  .ieum-tour .ieum-shot picture img { aspect-ratio: auto; }
+}
 .evidence-handoff .evidence-media { padding: 0; }
 .ieum-tour { margin-top: 1.8rem; --tone: var(--case-accent); }
 .ieum-tour .choice { width: 100%; margin-bottom: 0; }
@@ -2746,7 +2751,7 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
 .haru-title { margin-top: 1.55rem; color: var(--case-accent); }
 .haru-title + .case-intro { margin-top: .45rem; }
 .haru-cover { margin-top: 1.7rem; }
-.haru-cover .evidence-media { aspect-ratio: 1248 / 900; }
+.haru-cover .evidence-media { aspect-ratio: 1280 / 860; }
 .publish-desk, .haru-renewal {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);

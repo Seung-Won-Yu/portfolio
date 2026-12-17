@@ -221,7 +221,7 @@ def evidence(project, *, base, eager=False, preview=False):
     else:
         images = {
             "autolabel": ("autolabel-review.webp", "AutoLabel 공개 데모의 검수 목록과 PCB 결함 후보 표시", 2120, 1382),
-            "blog": ("haru-home.jpg", "하루의 생활연구소 홈의 와이파이 특집과 주제별 추천 글", 1248, 900),
+            "blog": ("haru-home.jpg", "하루의 생활연구소 홈의 와이파이 특집과 주제별 추천 글", 1280, 860),
             "aivis": ("aivis-demo.webp", "AIVIS 팀 발표의 안전 점수, 주간 통계와 위험 이벤트 대시보드", 804, 486),
         }
         filename, alt, width, height = images[name]
@@ -500,13 +500,14 @@ def sample_reply(answer):
     return f'{intro}<mark>{action}</mark>{body}<mark>{ending}</mark>'
 
 
-def ieum_screen(screen, base, *, eager=False):
+def ieum_screen(screen, base, *, eager=False, preview=False):
     key, label, alt = screen[:3]
-    photo = img(base, f"ieum-{key}.webp", alt, 1360, 850, eager=eager)
+    size = (1366, 820) if key in {"dashboard", "plan", "doc"} else (1360, 850)
+    photo = img(base, f"ieum-{key}.webp", alt, *size, eager=eager)
     mobile = f"{base}assets/ieum-{key}-mobile.webp"
-    if key == "ticket":
+    if not preview:
         photo = f'<picture><source media="(max-width: 760px)" srcset="{mobile}">{photo}</picture>'
-    return f'<div class="ieum-shot" data-mobile="{mobile}" data-screen="{escape(label)}">{photo}</div>'
+    return f'<div class="ieum-shot ieum-{key}" data-mobile="{mobile}" data-screen="{escape(label)}">{photo}</div>'
 
 
 def ieum_tour(project, base):
@@ -543,7 +544,7 @@ def work_visual(project):
         labels = ["인계 비교", *(screen[1] for screen in screens)]
         comparison = img("", "ieum-arrow.png", "인계 비교 · 도움말 버튼을 가리킨 화살표 삭제", 1280, 800)
         views = [f'<div class="ieum-shot" data-screen="인계 비교">{comparison}</div>']
-        views.extend(ieum_screen(screen, "") for screen in screens)
+        views.extend(ieum_screen(screen, "", preview=True) for screen in screens)
     elif key == "education":
         labels = ["운영자 CMS", "웹사이트", "기존 조회", "통합 조회"]
         views = [
@@ -1048,16 +1049,16 @@ def case_figure(project, base):
         return f"""{case_flow(project, base)}
           <div class="publish-desk">
             <div>
-              <h3>이미 발행한 글이라면</h3>
-              <p>‘볼륨 확장 안됨’ 원고는 11월 30일에 공개한 글입니다. 12월 15일에 내용을 보완했을 때, 발행 도구에 원문 링크와 ‘본문 교체’ 안내를 함께 표시했습니다. 운영자가 새 글과 수정본을 구별할 수 있도록 했습니다.</p>
-              <p>발행 뒤에는 노출·클릭과 색인 상태를 살펴 다음에 보완할 글을 정합니다.</p>
+              <h3>새 글과 보완 원고를 한 화면에서</h3>
+              <p>12월 16일에는 아이클라우드 사진 삭제에 관한 새 글과 애플 로그인 이메일 오류를 다룬 보완 원고를 준비했습니다. 보완할 글에는 원문 링크를 붙여 같은 질문에 답하는 글이 두 편 생기지 않도록 했습니다.</p>
+              <p>도구에서 제목과 이미지, 본문을 확인하고 제가 직접 발행합니다. 발행 후에는 검색어별 노출과 클릭을 보고 보완할 글을 고릅니다.</p>
               <a class="story-link" href="{escape(project["links"][1][1])}">발행 준비 도구 열기 {ARROW}</a>
             </div>
             <figure class="chapter-media evidence">
-              <div class="evidence-media" data-screen="기존 글 수정본">
-                {img(base, "haru-publish.jpg", "발행 도구에 표시된 12월 15일 원고와 기존 글 교체 안내", 1234, 712)}
+              <div class="evidence-media" data-screen="날짜별 원고와 본문 미리보기">
+                {img(base, "haru-publish.jpg", "12월 16일 새 글과 보완 원고를 구분한 목록, 이미지 네 장과 본문 미리보기", 1265, 850)}
               </div>
-              <figcaption>기존 글 교체 안내 <button type="button" class="zoom-hint" hidden>크게 보기</button></figcaption>
+              <figcaption>원고함 101건 · 12월 17일 확인 <button type="button" class="zoom-hint" hidden>크게 보기</button></figcaption>
             </figure>
           </div>"""
     return ""
@@ -1224,6 +1225,22 @@ def verification_checks(project):
 
 
 
+def trial_table(study, *, show_default=False):
+    columns = "".join(
+        f'<th scope="col">{escape(name)}{"<small>기본값 유지</small>" if show_default and i == 1 else ""}</th>'
+        for i, name in enumerate(study["columns"])
+    )
+    rows = "".join(
+        f'<tr><th scope="row">{escape(name)}</th><td>{escape(before)}</td><td>{escape(after)}</td></tr>'
+        for name, before, after in study["rows"]
+    )
+    return f"""<table class="trial-table">
+        <caption>{escape(study["caption"])}</caption>
+        <thead><tr>{columns}</tr></thead>
+        <tbody>{rows}</tbody>
+      </table>"""
+
+
 def project_study(study, base):
     anchor = study["id"]
     if "images" in study:
@@ -1238,19 +1255,16 @@ def project_study(study, base):
         )
         evidence = f'<div class="change-pair">{screens}</div>'
     else:
-        columns = "".join(
-            f'<th scope="col">{escape(name)}{"<small>기본값 유지</small>" if i == 1 else ""}</th>'
-            for i, name in enumerate(study["columns"])
-        )
-        rows = "".join(
-            f'<tr><th scope="row">{escape(name)}</th><td>{escape(before)}</td><td>{escape(after)}</td></tr>'
-            for name, before, after in study["rows"]
-        )
-        evidence = f"""<table class="trial-table">
-            <caption>{escape(study["caption"])}</caption>
-            <thead><tr>{columns}</tr></thead>
-            <tbody>{rows}</tbody>
-          </table>"""
+        evidence = trial_table(study, show_default=True)
+    followup = ""
+    if trial := study.get("followup"):
+        followup = f"""<details class="service-checks">
+            <summary>{escape(trial["title"])}</summary>
+            <p class="case-prose">{escape(trial["intro"])}</p>
+            {trial_table(trial)}
+            <p class="case-prose">{escape(trial["decision"])}</p>
+            <p class="evidence-note">{escape(trial["note"])}</p>
+          </details>"""
     return f"""<section class="case-study" id="{anchor}" aria-labelledby="{anchor}-title">
           <header class="case-section-heading">
             <p>{escape(study["label"])}</p>
@@ -1260,6 +1274,7 @@ def project_study(study, base):
           {evidence}
           <p class="case-prose">{escape(study["decision"])}</p>
           <p class="evidence-note">{escape(study["note"])}</p>
+          {followup}
         </section>"""
 
 
@@ -1267,17 +1282,18 @@ def delivery_section(project):
     decisions = "".join(f'<li><h3>{escape(label)}</h3><p>{escape(text)}</p></li>'
                         for label, text in project["delivery"])
     return f"""<section id="delivery" class="chapter-spread" aria-labelledby="delivery-title">
-        {section_heading("팀 운영과 서버 인계", "병합 전에 실제 화면을 끝까지 확인하도록 바꿨습니다", "delivery-title")}
+        {section_heading("팀 운영과 서버 인계", "지원자의 질문에서 시작해 운영자가 쓸 배포판까지", "delivery-title")}
+        <p class="case-prose">9월 11일에 첫 요구사항을 정리했습니다. 10월 6일 첫 커밋부터 12월 15일 서버 인계까지 71일이 걸렸습니다. 인계 당시에는 일반 공개 전이었습니다.</p>
         <dl class="delivery-facts">
           <div><dt>팀 전체 병합 PR</dt><dd>790건</dd></div>
           <div><dt>리허설 재배포 통과</dt><dd>5회</dd></div>
           <div><dt>운영·인계 문서</dt><dd>4종</dd></div>
         </dl>
-        <p class="evidence-note">2026.10.06 첫 커밋부터 12.15 서버 인계까지의 팀 기록입니다. 병합 건수에는 Claude Code와 Codex로 작성한 PR도 포함됩니다.</p>
+        <p class="evidence-note">10월 20일 저장소 통합부터 12월 15일 인계까지 팀이 병합한 PR입니다. 문서 변경과 AI 도구를 활용한 작업도 포함됩니다.</p>
         <ul class="spread-steps" role="list">{decisions}</ul>
         <details class="service-checks">
           <summary>개발팀 없이도 배포할 수 있도록 준비한 자료</summary>
-          <p class="case-prose">공개 사이트는 Node.js로 HTML을 생성하고, CMS는 Spring Framework 기반 WAR로 패키징했습니다. 운영자가 두 배포물을 직접 교체할 수 있도록 인수인계서, 서버 인계 안내, 운영자 매뉴얼, CMS 사용 매뉴얼을 전달했습니다.</p>
+          <p class="case-prose">공개 사이트는 Node.js로 HTML을 생성하고, CMS는 Spring Framework 기반 WAR로 패키징했습니다. 설치 전에 배포 파일의 무결성을 확인하고, DB 구조가 바뀌면 담당자의 승인을 기다리도록 했습니다. 배포판과 함께 인수인계서, 서버 인계 안내, 운영자 매뉴얼, CMS 사용 매뉴얼을 전달했습니다.</p>
         </details>
       </section>"""
 
@@ -1285,7 +1301,7 @@ def delivery_section(project):
 def haru_renewal(base):
     return f"""<section id="renewal" class="chapter-spread" aria-labelledby="renewal-title">
         {section_heading("하루의 생활연구소", "독자가 해결하려는 일에 맞춰 첫 화면을 바꿨습니다", "renewal-title")}
-        <p class="case-prose">예전에는 안내 글에 추천 링크를 모았습니다. 개편한 홈에서는 비용 절약, 시간 절약, 생활 탐구, 디지털 해결 중 하나를 고르면 관련 글을 바로 볼 수 있습니다.</p>
+        <p class="case-prose">예전에는 안내 글에 추천 링크를 모았습니다. 개편한 홈에서는 생활비 절약, 생활 정보, 디지털 생활, 똑똑한 소비, 업무 효율로 글을 나누고 첫 화면에서 관련 글을 이어 볼 수 있게 했습니다.</p>
         <div class="haru-renewal">
           <div class="chapter-media haru-pair">
             <figure>
@@ -1293,7 +1309,7 @@ def haru_renewal(base):
               <div data-screen="개편 전 · 처음 오셨다면">{img(base, "haru-guide.jpg", "처음 방문한 독자에게 기술 글 링크를 소개하는 이전 안내 글", 390, 844)}</div>
             </figure>
             <figure>
-              <figcaption>개편한 홈 <time datetime="2026-12-15">12월 15일</time></figcaption>
+              <figcaption>개편한 홈 <time datetime="2026-12-17">12월 17일</time></figcaption>
               <div data-screen="개편 후 · 모바일 홈">{img(base, "haru-mobile.jpg", "주제 메뉴와 특집 일러스트, 검색과 책갈피가 있는 생활연구소 홈", 390, 844)}</div>
             </figure>
             <button class="zoom-hint" type="button" hidden>두 화면 크게 보기</button>

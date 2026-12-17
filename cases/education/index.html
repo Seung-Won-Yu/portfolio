@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=10b9730bff">
+  <link rel="stylesheet" href="../../styles.css?v=b3b48244e7">
   <script src="../../portfolio.js?v=3cb130c909" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="ca71f728d9">
+<body class="detail-page case-education" data-page-version="d0a5714cf8">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -49,7 +49,7 @@
           <a class="case-return" href="../../#preview-education">← 프로젝트 목록</a>
         </div>
         <h1 class="chapter-title" id="chapter-title">교육기관 웹사이트 및 통합 CMS</h1>
-      <p class="chapter-meta"><span class="chapter-position">PMO · 기획·개발 총괄</span><span>이스트소프트 · 프리랜서</span><span>2026.10 – 2026.12</span></p><p class="case-intro">팀원 8명과 지원자용 웹사이트와 운영자용 CMS를 만들었습니다. 기획과 개발을 총괄하면서 백엔드를 구현하고, PR 최종 승인과 서버 인계를 맡았습니다.</p><a class="story-link" href="#delivery">팀 운영과 서버 인계 과정</a><div class="cms-opening">
+      <p class="chapter-meta"><span class="chapter-position">PMO · 기획·개발 총괄</span><span>이스트소프트 · 프리랜서</span><span>2026.09 – 2026.12</span></p><p class="case-intro">지원자가 수료생의 후기와 프로젝트를 찾아볼 수 있는 사이트를 팀원 8명과 만들었습니다. 기획과 개발을 총괄하며 CMS 백엔드를 구현하고 PR 최종 승인과 서버 인계를 맡았습니다.</p><a class="story-link" href="#delivery">팀 운영과 서버 인계 과정</a><div class="cms-opening">
         <div>
           <p class="measure-label">관리자 홈 응답 시간</p>
           <p class="measure-value">600<small>ms</small> → <strong>217<small>ms</small></strong></p>
@@ -111,18 +111,19 @@
         <section id="delivery" class="chapter-spread" aria-labelledby="delivery-title">
         <header class="case-section-heading">
           <p>팀 운영과 서버 인계</p>
-          <h2 id="delivery-title">병합 전에 실제 화면을 끝까지 확인하도록 바꿨습니다</h2>
+          <h2 id="delivery-title">지원자의 질문에서 시작해 운영자가 쓸 배포판까지</h2>
         </header>
+        <p class="case-prose">9월 11일에 첫 요구사항을 정리했습니다. 10월 6일 첫 커밋부터 12월 15일 서버 인계까지 71일이 걸렸습니다. 인계 당시에는 일반 공개 전이었습니다.</p>
         <dl class="delivery-facts">
           <div><dt>팀 전체 병합 PR</dt><dd>790건</dd></div>
           <div><dt>리허설 재배포 통과</dt><dd>5회</dd></div>
           <div><dt>운영·인계 문서</dt><dd>4종</dd></div>
         </dl>
-        <p class="evidence-note">2026.10.06 첫 커밋부터 12.15 서버 인계까지의 팀 기록입니다. 병합 건수에는 Claude Code와 Codex로 작성한 PR도 포함됩니다.</p>
-        <ul class="spread-steps" role="list"><li><h3>작업 분담</h3><p>Notion 티켓에 담당자와 PR을 연결하고 매일 진행 상황을 확인했습니다. 팀원과 AI 도구가 같은 파일을 고치는 일이 생겨, 경로마다 수정 담당을 한 명으로 정하고 작성과 검수를 분리했습니다.</p></li><li><h3>병합 기준</h3><p>게시물이 없는 목록 화면이 중간에 끊겼는데도 서버는 정상 응답(HTTP 200)을 보냈습니다. 이후에는 최신 코드와 PR을 합친 상태로 화면이 끝까지 표시되는지, 서버 로그에 오류가 없는지 확인한 뒤 병합했습니다.</p></li><li><h3>운영 인계</h3><p>재배포할 때 담당자가 CMS에서 수정한 문구를 덮어쓸 수 있었습니다. 변경한 부분만 합치고 설치·재배포·점검 절차를 정리했습니다. 첫 재배포 실패를 수정한 뒤 리허설에서 재배포 5회를 통과했습니다.</p></li></ul>
+        <p class="evidence-note">10월 20일 저장소 통합부터 12월 15일 인계까지 팀이 병합한 PR입니다. 문서 변경과 AI 도구를 활용한 작업도 포함됩니다.</p>
+        <ul class="spread-steps" role="list"><li><h3>기획 범위</h3><p>처음 받은 요청은 기관의 역사를 보여 주는 페이지였습니다. 담당자와 이야기를 나누며 지원자가 궁금해하는 수료생 경험을 중심에 뒀습니다. 후기와 인터뷰는 메뉴로 나누고, 모든 글에 공통인 기수는 검색 조건으로 뒀습니다.</p></li><li><h3>백엔드 통합</h3><p>사이트와 CMS가 사용하는 데이터 구조가 달랐습니다. 팀에서 실제 게시물이 이미 담긴 CMS 쪽으로 백엔드를 통합했습니다. 이제 운영자가 CMS에서 글을 고치면 지원자가 보는 사이트에도 반영됩니다.</p></li><li><h3>작업 분담</h3><p>Notion에서 담당자와 PR을 티켓에 연결했습니다. 여러 작업이 같은 파일에서 충돌하자 경로마다 수정 담당을 한 명으로 정하고 작성자와 검수자를 나눴습니다.</p></li><li><h3>병합 기준</h3><p>게시물이 없는 목록이 중간에 끊겨도 서버는 정상 응답을 보냈습니다. 병합 전에는 최신 코드와 PR을 합쳐 화면 끝과 서버 로그까지 확인하고, 병합 후에는 QA 서버에서 다른 팀원의 변경과 함께 다시 점검했습니다.</p></li><li><h3>재배포 리허설</h3><p>파일을 복사하던 중 CMS가 멈췄습니다. 복사할 폴더 안에 임시 파일까지 만들어 함께 복사하려던 게 원인이었습니다. 팀에서 작업 경로를 분리하고 설치·재배포·점검 명령을 하나로 묶었습니다. 인계 전 서버 설치 2회와 재배포 5회를 통과했습니다.</p></li></ul>
         <details class="service-checks">
           <summary>개발팀 없이도 배포할 수 있도록 준비한 자료</summary>
-          <p class="case-prose">공개 사이트는 Node.js로 HTML을 생성하고, CMS는 Spring Framework 기반 WAR로 패키징했습니다. 운영자가 두 배포물을 직접 교체할 수 있도록 인수인계서, 서버 인계 안내, 운영자 매뉴얼, CMS 사용 매뉴얼을 전달했습니다.</p>
+          <p class="case-prose">공개 사이트는 Node.js로 HTML을 생성하고, CMS는 Spring Framework 기반 WAR로 패키징했습니다. 설치 전에 배포 파일의 무결성을 확인하고, DB 구조가 바뀌면 담당자의 승인을 기다리도록 했습니다. 배포판과 함께 인수인계서, 서버 인계 안내, 운영자 매뉴얼, CMS 사용 매뉴얼을 전달했습니다.</p>
         </details>
       </section>
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
@@ -326,7 +327,7 @@ GROUP BY device;</code></pre>
 
 
           <nav class="folio-page case-nav" aria-label="프로젝트 탐색">
-            <a href="../../#preview-education">← 프로젝트 목록</a><a class="next-case next-all" href="../haewang/"><span>다음 프로젝트</span><strong>해왕 · 낚시 출조 플래너 <span class="arrow" aria-hidden="true">↗</span></strong></a><a class="next-case" data-next="work" hidden href="../character/"><span>다음 실무 프로젝트</span><strong>에스파·라이즈 AI 캐릭터 <span class="arrow" aria-hidden="true">↗</span></strong></a>
+            <a href="../../#preview-education">← 프로젝트 목록</a><a class="next-case next-all" href="../blog/"><span>다음 프로젝트</span><strong>AI 기반 콘텐츠 운영 자동화 플랫폼 <span class="arrow" aria-hidden="true">↗</span></strong></a><a class="next-case" data-next="work" hidden href="../character/"><span>다음 실무 프로젝트</span><strong>에스파·라이즈 AI 캐릭터 <span class="arrow" aria-hidden="true">↗</span></strong></a>
           </nav>
         </div>
       </div>
