@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=b3b48244e7">
+  <link rel="stylesheet" href="../../styles.css?v=d4ae2ab95f">
   <script src="../../portfolio.js?v=3cb130c909" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="d0a5714cf8">
+<body class="detail-page case-education" data-page-version="6cf7a79b88">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -32,12 +32,12 @@
           <strong class="case-name">교육기관 CMS</strong>
           <a href="#overview">개요</a>
 
-          <a href="#delivery">팀 운영</a>
           <a href="#problem">병목</a>
           <a href="#implementation">구현</a>
 
           <a class="case-landmark" href="#query">통계 쿼리</a><a class="case-landmark" href="#review">PR 검토</a>
           <a href="#verification">검증</a>
+          <a href="#delivery">팀 운영</a>
 
         </nav>
         <div class="case-content">
@@ -49,14 +49,14 @@
           <a class="case-return" href="../../#preview-education">← 프로젝트 목록</a>
         </div>
         <h1 class="chapter-title" id="chapter-title">교육기관 웹사이트 및 통합 CMS</h1>
-      <p class="chapter-meta"><span class="chapter-position">PMO · 기획·개발 총괄</span><span>이스트소프트 · 프리랜서</span><span>2026.09 – 2026.12</span></p><p class="case-intro">지원자가 수료생의 후기와 프로젝트를 찾아볼 수 있는 사이트를 팀원 8명과 만들었습니다. 기획과 개발을 총괄하며 CMS 백엔드를 구현하고 PR 최종 승인과 서버 인계를 맡았습니다.</p><a class="story-link" href="#delivery">팀 운영과 서버 인계 과정</a><div class="cms-opening">
+      <p class="chapter-meta"><span class="chapter-position">PMO · 기획·개발 총괄</span><span>이스트소프트 · 프리랜서</span><span>2026.09 – 2026.12</span></p><p class="case-intro">팀원 8명과 지원자용 웹사이트와 운영자용 CMS를 만들었습니다. 기획과 개발을 총괄하며 CMS 백엔드 개발, PR 최종 검토와 서버 인계를 맡았습니다.</p><div class="cms-opening">
         <div>
           <p class="measure-label">관리자 홈 응답 시간</p>
           <p class="measure-value">600<small>ms</small> → <strong>217<small>ms</small></strong></p>
           <p class="measure-note">로컬 방문 기록 45만 건 · 5회 예열 후 30회 중앙값</p>
-          <p>조회 종료일이 같아 기기별 마지막 방문일로 네 기간을 한 번에 집계했습니다. 전체 순방문자 쿼리도 개선하고 홈에만 5분 캐시를 뒀습니다. 캐시가 적중하면 14ms가 걸렸습니다.</p>
+          <p>기기별 조회를 4회에서 1회로 줄이고 전체 순방문자 쿼리도 고쳤습니다. 캐시가 적중하면 14ms가 걸렸습니다.</p>
           <a class="story-link" href="#query">기간별 집계와 SQL 보기</a>
-          <p>팀원 PR에서 초안이 최신 글을 덮어쓰는 오류와 백업 누락을 찾아 직접 수정했습니다. 두 사례 모두 회귀 테스트를 추가했습니다.</p>
+          <p>PR 검토 중 오래된 초안이 최신 게시물을 덮어쓰는 오류도 찾아 수정했습니다.</p>
           <a class="story-link" href="#review">초안 충돌 수정 전후 비교</a>
         </div>
         <fieldset class="review-switch edu-switch" aria-label="교육기관 서비스 화면">
@@ -108,34 +108,16 @@
 
       </header>
 
-        <section id="delivery" class="chapter-spread" aria-labelledby="delivery-title">
-        <header class="case-section-heading">
-          <p>팀 운영과 서버 인계</p>
-          <h2 id="delivery-title">지원자의 질문에서 시작해 운영자가 쓸 배포판까지</h2>
-        </header>
-        <p class="case-prose">9월 11일에 첫 요구사항을 정리했습니다. 10월 6일 첫 커밋부터 12월 15일 서버 인계까지 71일이 걸렸습니다. 인계 당시에는 일반 공개 전이었습니다.</p>
-        <dl class="delivery-facts">
-          <div><dt>팀 전체 병합 PR</dt><dd>790건</dd></div>
-          <div><dt>리허설 재배포 통과</dt><dd>5회</dd></div>
-          <div><dt>운영·인계 문서</dt><dd>4종</dd></div>
-        </dl>
-        <p class="evidence-note">10월 20일 저장소 통합부터 12월 15일 인계까지 팀이 병합한 PR입니다. 문서 변경과 AI 도구를 활용한 작업도 포함됩니다.</p>
-        <ul class="spread-steps" role="list"><li><h3>기획 범위</h3><p>처음 받은 요청은 기관의 역사를 보여 주는 페이지였습니다. 담당자와 이야기를 나누며 지원자가 궁금해하는 수료생 경험을 중심에 뒀습니다. 후기와 인터뷰는 메뉴로 나누고, 모든 글에 공통인 기수는 검색 조건으로 뒀습니다.</p></li><li><h3>백엔드 통합</h3><p>사이트와 CMS가 사용하는 데이터 구조가 달랐습니다. 팀에서 실제 게시물이 이미 담긴 CMS 쪽으로 백엔드를 통합했습니다. 이제 운영자가 CMS에서 글을 고치면 지원자가 보는 사이트에도 반영됩니다.</p></li><li><h3>작업 분담</h3><p>Notion에서 담당자와 PR을 티켓에 연결했습니다. 여러 작업이 같은 파일에서 충돌하자 경로마다 수정 담당을 한 명으로 정하고 작성자와 검수자를 나눴습니다.</p></li><li><h3>병합 기준</h3><p>게시물이 없는 목록이 중간에 끊겨도 서버는 정상 응답을 보냈습니다. 병합 전에는 최신 코드와 PR을 합쳐 화면 끝과 서버 로그까지 확인하고, 병합 후에는 QA 서버에서 다른 팀원의 변경과 함께 다시 점검했습니다.</p></li><li><h3>재배포 리허설</h3><p>파일을 복사하던 중 CMS가 멈췄습니다. 복사할 폴더 안에 임시 파일까지 만들어 함께 복사하려던 게 원인이었습니다. 팀에서 작업 경로를 분리하고 설치·재배포·점검 명령을 하나로 묶었습니다. 인계 전 서버 설치 2회와 재배포 5회를 통과했습니다.</p></li></ul>
-        <details class="service-checks">
-          <summary>개발팀 없이도 배포할 수 있도록 준비한 자료</summary>
-          <p class="case-prose">공개 사이트는 Node.js로 HTML을 생성하고, CMS는 Spring Framework 기반 WAR로 패키징했습니다. 설치 전에 배포 파일의 무결성을 확인하고, DB 구조가 바뀌면 담당자의 승인을 기다리도록 했습니다. 배포판과 함께 인수인계서, 서버 인계 안내, 운영자 매뉴얼, CMS 사용 매뉴얼을 전달했습니다.</p>
-        </details>
-      </section>
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
           <header class="case-section-heading">
           <p>문제</p>
-          <h2 id="problem-title">기기별 방문자 수를 집계하는 동안 할 일 목록도 늦게 떴습니다</h2>
+          <h2 id="problem-title">방문 통계 때문에 할 일 목록까지 늦게 떴습니다</h2>
         </header>
-          <p class="case-prose">운영자가 미게시 글을 확인하려고 홈을 열 때마다 통계도 함께 불러왔습니다. 초기 API 점검에서 집계별 소요 시간을 비교해 보니, 같은 기록을 네 번 읽는 기기별 조회가 가장 오래 걸렸습니다.</p>
+          <p class="case-prose">관리자 홈 API를 집계별로 나눠 시간을 쟀습니다. 응답 시간의 약 4분의 3을 차지한 기기별 쿼리는 기간만 바꿔 같은 기록을 네 번 읽고 있었습니다.</p>
           <figure class="study edu-speed query-cost">
           <figcaption>초기 점검 · 홈 응답 699ms <span>로컬 테스트 · 90일간 방문 기록 45만 건</span></figcaption>
           <ul role="list"><li><span>기기별 순방문자 · 4회</span><i aria-hidden="true" style="--ratio:74.39%"></i><b>약 520ms</b></li><li><span>전체 순방문자 · 90일</span><i aria-hidden="true" style="--ratio:15.74%"></i><b>약 110ms</b></li></ul>
-          <p>초기 점검에서 약 4분의 3을 차지한 기기별 집계부터 살펴봤습니다. <a href="#verification">개선 전후 비교</a>는 같은 데이터로 5회씩 예열한 뒤 30회 측정했습니다. 이때 홈 응답 시간의 중앙값은 600ms에서 217ms로 줄었습니다.</p>
+          <p>초기 점검은 병목을 찾기 위한 측정입니다. <a href="#verification">개선 전후 비교</a>에는 조건별로 30회 측정한 중앙값을 썼습니다.</p>
         </figure>
 
         </section>
@@ -144,7 +126,7 @@
           <p>구현과 판단</p>
           <h2 id="implementation-title">마지막 방문일로 네 기간을 한 번에 집계했습니다</h2>
         </header>
-          <p class="case-prose">최근 7일, 14일, 30일, 90일은 종료일이 모두 오늘입니다. 방문자가 각 기간에 한 번이라도 왔는지는 마지막 방문일과 시작일만 비교해도 알 수 있습니다.</p>
+          <p class="case-prose">7일, 14일, 30일, 90일 모두 조회 종료일이 같았습니다. 기기와 방문자별로 마지막 방문일을 구하면 각 기간의 시작일과 비교하는 것만으로 집계할 수 있습니다.</p>
           <ol class="query-route" id="mapper" aria-label="기기별 순방문자 집계 과정"><li><span>MyBatis</span><strong>시작일을 한 번에 전달</strong><p>네 시작일을 목록으로 넘기고, 시작일마다 집계 열을 하나씩 만들었습니다.</p></li><li><span>PostgreSQL</span><strong>마지막 방문일로 집계</strong><p>기기와 방문자별로 마지막 방문일을 구해 각 시작일 이후의 방문자를 셌습니다.</p></li><li><span>Java</span><strong>기간별 결과로 변환</strong><p>시작일을 넘긴 순서대로 결과 열을 읽어 기간별 PC·모바일 방문자 수로 나눴습니다.</p></li></ol>
 
         <figure class="study demo visit-demo" id="query">
@@ -219,18 +201,16 @@ GROUP BY device;</code></pre>
           </details>
         </figure>
           <aside class="overall-count"><h3>전체 순방문자 집계도 바꾼 이유</h3>
-            <p class="case-prose">전체 순방문자 수는 기기를 구분하지 않습니다. 이 쿼리에서는 방문자 ID의 중복을 먼저 제거한 뒤 행 수를 세도록 바꿔, PostgreSQL이 정렬 대신 해시 집계도 선택할 수 있게 했습니다.</p>
+            <p class="case-prose">전체 순방문자는 기기와 관계없이 한 명으로 셉니다. 방문자 ID를 먼저 중복 제거하고 행을 세도록 바꿔 PostgreSQL이 해시 집계도 선택할 수 있게 했습니다.</p>
           </aside>
-
-          <ul class="spread-steps" role="list" id="cache"><li><h3>홈에만 캐시를 둔 이유</h3><p>홈에서는 운영자가 할 일부터 빨리 볼 수 있게 통계와 집계 시각을 함께 저장했습니다. 최신 수치가 필요한 상세 화면은 캐시를 거치지 않습니다.</p></li><li><h3>갱신 시점과 범위</h3><p>서버 메모리에 결과 한 건을 두고, 같은 인스턴스에서는 한 번에 한 요청만 갱신하도록 했습니다. 5분이 지나거나 날짜가 바뀌면 다음 요청에서 다시 집계합니다.</p></li></ul>
+          <ul class="spread-steps" role="list" id="cache"><li><h3>홈과 상세의 차이</h3><p>홈은 통계와 집계 시각을 5분간 재사용합니다. 최신 수치를 확인하는 상세 화면은 매번 새로 조회합니다.</p></li><li><h3>동시 요청 처리</h3><p>5분이 지나거나 날짜가 바뀌면 서버 인스턴스마다 한 요청만 집계를 갱신하도록 했습니다.</p></li></ul>
 
           <section id="review" class="review-example" aria-labelledby="review-title">
           <header class="case-section-heading">
             <p>팀원 PR 검토</p>
-            <h3 id="review-title">초안이 최신 글을 덮어쓰지 않도록 고쳤습니다</h3>
+            <h3 id="review-title">내용이 바뀌지 않은 초안의 버전이 올라갔습니다</h3>
           </header>
-          <p class="case-prose">팀원 PR에서 새 항목이 초안에 빠져도 기준 버전만 갱신되는 오류를 찾았습니다. 변경이 초안에도 반영됐을 때만 기준을 갱신하도록 고쳤습니다.</p>
-          <p class="review-result"><b>회귀 테스트</b> 덮어쓰기와 백업 누락을 재현한 테스트 2건 모두 수정 전에는 실패했고, 수정 후에는 통과했습니다.</p>
+          <p class="case-prose">팀원 코드를 검토하면서 게시물에 새 항목을 추가한 뒤 예전 초안을 게시해 봤습니다. 시스템이 초안을 최신본으로 인식해 새 항목이 사라졌습니다.</p>
 
         <figure class="study demo conflict-demo" id="conflict">
           <figcaption>게시본에만 새 항목이 추가된 경우 <span>버전 비교 예시</span></figcaption>
@@ -246,68 +226,27 @@ GROUP BY device;</code></pre>
             </div>
           </div>
         </figure>
-          <div class="review-issues"><div><h4>기준 버전을 바꾸는 조건</h4><p>초안의 기준 해시와 변경 전 게시본의 해시가 같은지만 확인하면, 초안이 실제로 바뀌었는지 알 수 없습니다.</p>
-          <p><b>직접 수정</b> 두 해시가 일치하고 변경이 초안에도 적용됐을 때만 기준 해시를 새로 저장하도록 고쳤습니다.</p>
-          <p class="review-outcome"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>일반 게시 시 충돌 감지</p></div><div><h4>재시작 후 백업 누락</h4><p>버전 기록이 비어 있을 때만 백업을 읽는데, 서버가 켜지면서 새 버전부터 만들어 기존 백업을 건너뛰었습니다.</p>
-          <p><b>직접 수정</b> 기존 백업을 먼저 읽은 다음 새 버전을 만들도록 초기화 순서를 바꿨습니다.</p>
+          <div class="review-issues"><div><h4>버전 갱신 조건</h4><p>변경 전 게시본과 초안의 기준 해시만 비교하고 있었습니다.</p>
+          <p><b>직접 수정</b> 두 해시가 같고 변경 내용도 초안에 반영됐을 때만 기준 버전을 갱신했습니다.</p>
+          <p class="review-outcome"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>오래된 초안을 게시하면 충돌 감지</p></div><div><h4>재시작 시 백업 누락</h4><p>서버가 새 버전을 먼저 만들어 기존 백업을 건너뛰었습니다.</p>
+          <p><b>직접 수정</b> 기존 백업을 읽은 뒤 새 버전을 만들도록 순서를 바꿨습니다.</p>
           <p class="review-outcome"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>기존 백업과 새 버전 모두 표시</p></div></div>
-          <p class="case-prose">Notion에서 티켓을 배분하고 이슈별로 PR을 연결했습니다. 로컬 검사부터 QA 확인과 병합까지의 절차를 팀 문서에 정리하고, 충돌 해결 내역은 PR에 남겼습니다.</p>
+          <p class="review-result"><b>회귀 테스트</b> 두 오류를 재현한 테스트가 수정 전에는 모두 실패했고 수정 후에는 모두 통과했습니다.</p>
         </section>
         </section>
 
         <section class="folio-page chapter-spread" id="verification" aria-labelledby="verification-title">
           <header class="case-section-heading">
           <p>검증</p>
-          <h2 id="verification-title">관리자 홈 응답 시간과 집계값을 비교했습니다</h2>
+          <h2 id="verification-title">집계값은 같고 응답은 빨라졌습니다</h2>
         </header>
-          <div class="speed-result">
-          <p><span>600<small>ms</small></span> → <b>217<small>ms</small></b></p>
-          <div>기기별 집계와 전체 순방문자 집계를 함께 바꾼 결과입니다. 홈 캐시가 적중한 경우에는 14ms가 걸렸습니다.</div>
-        </div>
-        <figure class="study edu-speed">
+          <figure class="study edu-speed">
           <figcaption>관리자 홈 응답 시간 재측정 <span>로컬 · 방문 기록 45만 건 · 30회 중앙값</span></figcaption>
           <ul role="list"><li><span>기존 집계</span><i aria-hidden="true" style="--ratio:100.00%"></i><b>600ms</b></li><li><span>쿼리 개선</span><i aria-hidden="true" style="--ratio:36.17%"></i><b>217ms</b></li><li><span>캐시 적중</span><i aria-hidden="true" style="--ratio:2.33%"></i><b>14ms</b></li></ul>
           <p>같은 PostgreSQL 테스트 데이터에서 조건별로 5회씩 예열했습니다. 캐시를 갱신하는 요청은 약 220ms가 걸렸습니다.</p>
         </figure>
 
-          <ul class="spread-checks" role="list"><li>
-          <h3>집계값 비교</h3>
-          <dl>
-            <div><dt>쿼리 결과 대조</dt><dd>기존 쿼리와 통합 쿼리에 같은 데이터를 넣고 시작일 당일과 전날을 비교했습니다. 시작일 순서를 바꾼 경우와 방문 기록이 없는 경우도 확인했습니다.</dd></div>
-            <div><dt>확인 결과</dt><dd>비교한 모든 기간에서 두 쿼리의 방문자 수가 일치했습니다.</dd></div>
-          </dl>
-        </li><li>
-          <h3>캐시 갱신</h3>
-          <dl>
-            <div><dt>테스트 시계로 만료 재현</dt><dd>새 방문을 추가한 뒤 홈과 상세를 비교하고, 테스트 시계를 캐시 만료 시점까지 이동했습니다.</dd></div>
-            <div><dt>확인 결과</dt><dd>상세에는 새 방문이 즉시 반영됐습니다. 홈은 만료 전까지 수치와 기준 시각을 유지한 뒤 다시 집계했습니다.</dd></div>
-          </dl>
-        </li></ul>
-          <div class="pr-check"><a href="#review">PR 검토와 회귀 테스트 <span class="arrow" aria-hidden="true">↗</span></a>
-            <p>덮어쓰기와 백업 누락을 재현한 테스트 2건 모두 수정 전에는 실패했고, 수정 후에는 통과했습니다.</p></div>
-          <details class="service-checks">
-            <summary>추가 검증 · 방문자 화면, 게시물 검색, 계정 제한</summary>
-            <ul class="spread-checks" role="list"><li>
-          <h3>방문자 화면 검증</h3>
-          <dl>
-            <div><dt>PC·모바일 화면 확인</dt><dd>다음 글을 열 때 방문 기록이 쌓이지 않게 현재 기록을 교체했습니다. 인터뷰·프로젝트·후기에서 각각 글을 세 번 넘긴 뒤 뒤로 가기를 눌렀습니다.</dd></div>
-            <div><dt>확인 결과</dt><dd>세 유형 모두 중간에 읽은 글을 거치지 않고 한 번에 목록으로 돌아왔습니다.</dd></div>
-          </dl>
-        </li><li>
-          <h3>게시물 검색 검증</h3>
-          <dl>
-            <div><dt>목록 화면 확인</dt><dd>검색한 상태에서 페이지당 표시 건수를 10건, 20건, 50건으로 바꿨습니다.</dd></div>
-            <div><dt>확인 결과</dt><dd>표시 건수와 마지막 페이지가 달라져도 검색어가 유지됐습니다.</dd></div>
-          </dl>
-        </li><li>
-          <h3>계정 제한 검증</h3>
-          <dl>
-            <div><dt>로그인 시나리오</dt><dd>로그인 실패로 일시 제한이 걸리면 안내를 확인하고, 제한 시간이 지난 뒤 다시 접속했습니다.</dd></div>
-            <div><dt>확인 결과</dt><dd>제한 중에는 일시 제한 안내가 표시됐고, 해제 후에는 다시 접속할 수 있었습니다.</dd></div>
-          </dl>
-        </li></ul>
-          </details>
-
+          <dl class="case-findings"><div><dt>집계 정확도</dt><dd>시작일과 그 전날, 기록이 없는 기간까지 대조했습니다. 기간 순서를 바꿔도 기존 쿼리와 방문자 수가 같았습니다.</dd></div><div><dt>통계 갱신</dt><dd>새 방문은 상세 화면에 즉시 반영됐습니다. 홈은 캐시가 만료된 뒤 첫 요청에서 수치와 기준 시각을 함께 갱신했습니다.</dd></div></dl>
 
           <details class="case-zoom"><summary>게시물 검색 조건 유지 예시 보기</summary>
         <figure class="study query-study">
@@ -323,11 +262,18 @@ GROUP BY device;</code></pre>
           <p>표시 건수를 바꿔도 검색어는 그대로 두고 마지막 페이지의 번호와 범위만 다시 계산합니다.</p>
         </figure></details>
         </section>
+        <section id="delivery" class="chapter-spread" aria-labelledby="delivery-title">
+        <header class="case-section-heading">
+          <p>팀 운영과 서버 인계</p>
+          <h2 id="delivery-title">티켓 배분부터 서버 인계까지</h2>
+        </header>
+        <ul class="spread-steps" role="list"><li><h3>기획과 분담</h3><p>후기와 인터뷰는 메뉴로, 기수는 공통 필터로 정했습니다. Notion에서 티켓과 PR을 연결하고, 같은 파일에서 충돌이 반복되자 파일별로 수정 담당자를 한 명으로 정했습니다.</p></li><li><h3>병합 기준</h3><p>빈 목록이 중간에 잘려도 서버는 정상 응답을 보냈습니다. 병합 전에는 화면 끝과 서버 로그를 확인하고, 병합 후에는 QA 서버에서 다시 점검했습니다.</p></li><li><h3>서버 인계</h3><p>재배포 중 CMS가 멈춘 원인은 복사 대상 안에 생긴 임시 파일이었습니다. 팀에서 작업 경로를 분리하고 설치 2회와 재배포 5회를 확인한 뒤 서버를 인계했습니다.</p></li></ul>
+      </section>
       </article>
 
 
           <nav class="folio-page case-nav" aria-label="프로젝트 탐색">
-            <a href="../../#preview-education">← 프로젝트 목록</a><a class="next-case next-all" href="../blog/"><span>다음 프로젝트</span><strong>AI 기반 콘텐츠 운영 자동화 플랫폼 <span class="arrow" aria-hidden="true">↗</span></strong></a><a class="next-case" data-next="work" hidden href="../character/"><span>다음 실무 프로젝트</span><strong>에스파·라이즈 AI 캐릭터 <span class="arrow" aria-hidden="true">↗</span></strong></a>
+            <a href="../../#preview-education">← 프로젝트 목록</a><a class="next-case next-all" href="../blog/"><span>다음 프로젝트</span><strong>하루의 생활연구소 · AI 콘텐츠 자동화 <span class="arrow" aria-hidden="true">↗</span></strong></a><a class="next-case" data-next="work" hidden href="../character/"><span>다음 실무 프로젝트</span><strong>에스파·라이즈 AI 캐릭터 <span class="arrow" aria-hidden="true">↗</span></strong></a>
           </nav>
         </div>
       </div>

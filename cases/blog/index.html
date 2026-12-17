@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcfbf8">
   <meta name="description" content="하루의 생활연구소에서 검색어 분석부터 AI 원고 제작, 발행 전 검수와 기존 글 개선까지 연결했습니다.">
-  <title>AI 기반 콘텐츠 운영 자동화 플랫폼 · 유승원</title>
+  <title>하루의 생활연구소 · AI 콘텐츠 자동화 · 유승원</title>
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/blog/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=b3b48244e7">
+  <link rel="stylesheet" href="../../styles.css?v=d4ae2ab95f">
   <script src="../../portfolio.js?v=3cb130c909" defer></script>
 </head>
-<body class="detail-page case-blog" data-page-version="d0a5714cf8">
+<body class="detail-page case-blog" data-page-version="6cf7a79b88">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -32,12 +32,12 @@
           <strong class="case-name">생활연구소</strong>
           <a href="#overview">개요</a>
 
-
           <a href="#problem">제작</a>
           <a href="#implementation">운영</a>
           <a href="#renewal">홈 개편</a>
 
           <a href="#verification">검증</a>
+
 
         </nav>
         <div class="case-content">
@@ -48,10 +48,9 @@
         <div class="chapter-running-head">
           <a class="case-return" href="../../#preview-blog">← 프로젝트 목록</a>
         </div>
-        <h1 class="chapter-title" id="chapter-title">AI 기반 콘텐츠 운영 자동화 플랫폼</h1>
+        <h1 class="chapter-title" id="chapter-title">하루의 생활연구소 · AI 콘텐츠 자동화</h1>
       <p class="chapter-meta"><span>개인 프로젝트 · 기획·개발·운영</span><span>2026.07 – 진행 중</span></p>
-          <p class="haru-title"><strong>하루의 생활연구소 · 기획부터 제작, 검수, 배포까지</strong></p>
-          <p class="case-intro">독자가 검색한 질문과 기존 글의 답을 대조해 새 글을 쓸지, 기존 글을 고칠지 정합니다. AI로 자료를 조사하고 원고를 만든 뒤, 화면 검수까지 통과한 글만 발행 도구에 올립니다.</p>
+          <p class="case-intro">생활 정보 블로그를 운영하면서 자료 조사와 원고 검수에 드는 시간을 줄이고 싶었습니다. 검색어 분석부터 AI 초안 작성, 발행 전 화면 검사까지 Python으로 연결했습니다.</p>
           <div class="chapter-media haru-cover"><figure class="evidence evidence-blog">
       <div class="evidence-media" data-screen="생활연구소"><img src="../../assets/haru-home.jpg" alt="하루의 생활연구소 홈의 와이파이 특집과 주제별 추천 글" width="1280" height="860" loading="eager" decoding="async"></div>
       <figcaption><span>하루의 생활연구소 · 매거진 홈</span><a class="evidence-zoom" href="../../assets/haru-home.jpg">이미지 크게 보기 <span class="arrow" aria-hidden="true">↗</span></a></figcaption>
@@ -60,51 +59,48 @@
         <nav class="case-evidence-links" aria-label="대표 공개 자료"><a href="https://won0322.tistory.com/">하루의 생활연구소 <span class="arrow" aria-hidden="true">↗</span></a><a href="https://seung-won-yu.github.io/blog-writing/">발행 준비 도구 <span class="arrow" aria-hidden="true">↗</span></a></nav>
       </header>
 
-
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
           <header class="case-section-heading">
           <p>제작과 발행</p>
-          <h2 id="problem-title">어떤 글을 새로 쓰고, 어떤 글을 고칠까?</h2>
+          <h2 id="problem-title">같은 질문에 답하는 글이 두 편 생기지 않도록</h2>
         </header>
-          <p class="case-prose">매번 자료를 찾고 원고를 옮기는 데 시간이 들었습니다. 제작을 자동화하면서 이미 답한 질문으로 글이 늘어나는 것도 막고 싶었습니다. Search Console 검색어와 기존 글을 대조해 빠진 설명은 원문에 보완하고, 새로운 질문은 별도 글로 다뤘습니다.</p>
+          <p class="case-prose">Search Console에서 독자가 검색한 질문을 기존 글과 대조합니다. 설명이 부족하면 원문을 보완하고, 다루지 않은 질문만 새 글로 씁니다.</p>
 
           <figure class="case-flow">
         <figcaption>검색어에서 발행까지</figcaption>
-        <ol role="list"><li><strong>주제 선정</strong><span>검색 수요 분석과 기존 글 중복 검사</span></li><li><strong>콘텐츠 제작</strong><span>AI 자료 조사와 집필, 이미지 생성과 HTML 조립</span></li><li><strong>발행 전 검수</strong><span>비교 조건과 전후 수치 확인, 이미지 검사, Playwright 화면 점검</span></li><li><strong>배포와 발행</strong><span>Actions로 Pages에 검수본 배포 후 직접 확인해 티스토리에 반영</span></li></ol>
+        <ol role="list"><li><strong>주제 선정</strong><span>검색어와 기존 글 대조</span></li><li><strong>AI 초안</strong><span>자료 조사와 집필, 이미지 생성</span></li><li><strong>자동 검수</strong><span>수치와 이미지, PC·모바일 화면 검사</span></li><li><strong>직접 발행</strong><span>Pages에서 확인 후 티스토리에 반영</span></li></ol>
       </figure>
           <div class="publish-desk">
             <div>
               <h3>새 글과 보완 원고를 한 화면에서</h3>
-              <p>12월 16일에는 아이클라우드 사진 삭제에 관한 새 글과 애플 로그인 이메일 오류를 다룬 보완 원고를 준비했습니다. 보완할 글에는 원문 링크를 붙여 같은 질문에 답하는 글이 두 편 생기지 않도록 했습니다.</p>
-              <p>도구에서 제목과 이미지, 본문을 확인하고 제가 직접 발행합니다. 발행 후에는 검색어별 노출과 클릭을 보고 보완할 글을 고릅니다.</p>
+              <p>기존 글을 보완할 때는 원문 링크를 붙였습니다. 발행 도구에서 본문과 이미지를 확인하고 직접 티스토리에 반영합니다.</p>
               <a class="story-link" href="https://seung-won-yu.github.io/blog-writing/">발행 준비 도구 열기 <span class="arrow" aria-hidden="true">↗</span></a>
             </div>
             <figure class="chapter-media evidence">
               <div class="evidence-media" data-screen="날짜별 원고와 본문 미리보기">
                 <img src="../../assets/haru-publish.jpg" alt="12월 16일 새 글과 보완 원고를 구분한 목록, 이미지 네 장과 본문 미리보기" width="1265" height="850" loading="lazy" decoding="async">
               </div>
-              <figcaption>원고함 101건 · 12월 17일 확인 <button type="button" class="zoom-hint" hidden>크게 보기</button></figcaption>
+              <figcaption>새 글과 보완 원고 미리보기 <button type="button" class="zoom-hint" hidden>크게 보기</button></figcaption>
             </figure>
           </div>
         </section>
         <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
           <header class="case-section-heading">
           <p>운영 문제</p>
-          <h2 id="implementation-title">검수가 멈춰도 초안은 남기고 발행은 보류했습니다</h2>
+          <h2 id="implementation-title">예약 검수가 멈춰도 초안을 잃지 않게 했습니다</h2>
         </header>
-          <p class="case-prose">새 글을 만드는 작업과 외부에 공개하는 작업을 분리했습니다. 수집이나 브라우저 검수에 실패하면 어디서 멈췄는지 기록하고, 마지막으로 검증한 초안에서 작업을 재개합니다.</p>
+          <p class="case-prose">예약 작업이 사용 중인 브라우저에 연결하지 못하면 검수가 끊겼습니다. 전용 Playwright 환경을 만들고, 실패한 원고는 로컬에 남겨 중단된 단계부터 다시 검사합니다.</p>
 
-
-          <ul class="spread-steps" role="list"><li><h3>주제 선정</h3><p>수집이 실패하면 전날 후보가 남아 있었습니다. 수집 날짜와 건수를 확인하고 요일별 후보를 분리했습니다. 비교 글은 같은 조건에서 한 가지만 바꿔 결과를 확인할 수 있는 질문을 우선합니다.</p></li><li><h3>예약 검수 복구</h3><p>예약 작업이 기존 브라우저에 연결하지 못하면 검수가 멈췄습니다. 로그인 상태에 의존하지 않는 전용 Playwright 환경을 마련하고, 실패한 원고는 로컬에 보존해 다시 검사했습니다.</p></li><li><h3>배포본 대조</h3><p>검수본을 올린 뒤에도 이전 이미지가 남을 수 있습니다. GitHub Actions로 배포한 뒤 공개된 HTML과 이미지가 이번에 만든 파일과 일치하는지 대조합니다.</p></li></ul>
+          <ul class="spread-steps" role="list"><li><h3>수집 실패</h3><p>전날의 글감이 오늘의 후보로 남지 않도록 수집 날짜와 건수를 먼저 검사합니다.</p></li><li><h3>배포 확인</h3><p>GitHub Actions로 배포한 뒤 공개된 HTML과 이미지를 검수한 파일과 대조합니다.</p></li></ul>
 
 
         </section>
         <section id="renewal" class="chapter-spread" aria-labelledby="renewal-title">
         <header class="case-section-heading">
           <p>하루의 생활연구소</p>
-          <h2 id="renewal-title">독자가 해결하려는 일에 맞춰 첫 화면을 바꿨습니다</h2>
+          <h2 id="renewal-title">추천 링크를 모은 글에서 주제별 홈으로</h2>
         </header>
-        <p class="case-prose">예전에는 안내 글에 추천 링크를 모았습니다. 개편한 홈에서는 생활비 절약, 생활 정보, 디지털 생활, 똑똑한 소비, 업무 효율로 글을 나누고 첫 화면에서 관련 글을 이어 볼 수 있게 했습니다.</p>
+        <p class="case-prose">생활비 절약과 디지털 생활 등 다섯 주제로 글을 나눴습니다. 2026년 12월 17일 기준 공개 글은 141편입니다.</p>
         <div class="haru-renewal">
           <div class="chapter-media haru-pair">
             <figure>
@@ -119,9 +115,9 @@
           </div>
           <div>
             <h3>한눈에 알아보는 표지</h3>
-            <p>공유기 위의 고양이처럼 글마다 주제를 보여주는 그림을 골랐습니다. 작은 목록에서도 그림의 중심이 남도록 표지 규격과 글자 크기, 여백을 디자인 시스템에 정리했습니다.</p>
+            <p>작은 목록에서도 주제가 보이도록 표지 그림의 중심과 글자 크기, 여백을 통일했습니다.</p>
             <h3>읽던 글을 다시 찾는 방법</h3>
-            <p>제목을 기억하면 검색하고, 저장한 글은 같은 브라우저의 책갈피에서 다시 열 수 있습니다. 목차가 없는 글은 소제목이 3~16개일 때만 목차를 자동으로 붙였습니다.</p>
+            <p>같은 브라우저에서 책갈피로 글을 다시 열 수 있습니다. 목차가 없고 소제목이 3~16개인 글에는 자동 목차를 붙였습니다.</p>
             <a class="story-link" href="https://won0322.tistory.com/">생활연구소 열기 <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -129,40 +125,18 @@
         <section class="folio-page chapter-spread" id="verification" aria-labelledby="verification-title">
           <header class="case-section-heading">
           <p>검증</p>
-          <h2 id="verification-title">원고 검수와 공개 화면 점검을 나눠 기록했습니다</h2>
+          <h2 id="verification-title">숫자 오류와 작은 화면의 잘림을 확인했습니다</h2>
         </header>
-          <div class="result-panel"><div class="metric-summary">
 
-      <p class="metric-number"><strong>599</strong> <span>개 자동 테스트 통과</span></p>
-      <p class="metric-context">2026.11.23 원고 1건의 검수 기록 · Chromium 검사 2개 포함</p>
-    </div><dl class="samples"><div><dt>같은 날 이미지 검사</dt><dd>94묶음 통과</dd></div><div><dt>공개 글 · 2026.12.17</dt><dd>141편</dd></div><div><dt>공개 홈 화면 확인</dt><dd>4개 너비</dd></div></dl><p class="evidence-note">12월 17일부터 4주간 생활 문제, 비교 실험, 심화 IT로 주제를 나눠 운영합니다. 검색 유입 변화는 실험이 끝난 뒤 비교할 예정입니다.</p></div>
 
-          <ul class="spread-checks" role="list"><li>
-          <h3>비교 수치 검증</h3>
-          <dl>
-            <div><dt>검증 방법</dt><dd>원고의 기준값 100을 1,100으로 바꾸고, 표의 이웃한 두 칸에 10과 20을 넣어 검사했습니다.</dd></div>
-            <div><dt>확인 사항</dt><dd>다른 숫자에 포함된 100을 일치로 처리하지 않았고, 두 칸을 합쳐 1020으로 읽는 오류도 막았습니다. 12월 17일 원고 검사·발행 도구·운영 보고서 관련 테스트 15건이 통과했습니다.</dd></div>
-          </dl>
-        </li><li>
-          <h3>발행 전 원고</h3>
-          <dl>
-            <div><dt>검증 방법</dt><dd>검수 기록의 PC 1280px, 모바일 390px에서 표, 코드 블록, 이미지와 캡션을 확인했습니다.</dd></div>
-            <div><dt>확인 사항</dt><dd>두 화면 모두 본문이 가로로 넘치지 않았고 긴 코드는 블록 안에서 스크롤할 수 있었습니다.</dd></div>
-          </dl>
-        </li><li>
-          <h3>개편 후 공개 홈</h3>
-          <dl>
-            <div><dt>검증 방법</dt><dd>2026년 12월 17일 공개 홈을 320·390·768·1280px 너비로 열었습니다.</dd></div>
-            <div><dt>확인 사항</dt><dd>네 너비 모두 페이지 전체가 가로로 넘치지 않았습니다.</dd></div>
-          </dl>
-        </li></ul>
-          <a class="story-link" href="#renewal">모바일 개편 전후 비교 ↑</a>
+          <dl class="case-findings"><div><dt>수치 대조</dt><dd>기준값 100을 1,100으로 바꾸자 검수에서 걸러졌습니다. 표의 두 칸에 적힌 10과 20도 1020으로 합쳐 읽지 않게 했습니다.</dd></div><div><dt>화면 검수</dt><dd>공개 홈은 320·390·768·1280px에서 가로 넘침이 없었습니다. PC와 모바일 원고에서 긴 코드는 코드 영역 안에서만 스크롤됐습니다.</dd></div></dl>
 
 
         </section>
+
       </article>
 
-          <section class="folio-page case-sources"><h2>공개 자료</h2><ul><li><a href="https://won0322.tistory.com/">하루의 생활연구소 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://seung-won-yu.github.io/blog-writing/">발행 준비 도구 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/blog-writing/blob/main/agent/CONTENT_GROWTH_TRIAL.md">콘텐츠 운영 기준 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://won0322.tistory.com/209">검수 기록에 연결된 발행 글 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/blog-writing/blob/main/reports/editorial-runs/2026-11-23.md">2026.11.23 검수 기록 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/blog-writing/blob/main/agent/LAB_MONTH.md">4주 운영 실험 설계 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/blog-writing">저장소 <span class="arrow" aria-hidden="true">↗</span></a></li></ul></section>
+          <section class="folio-page case-sources"><h2>공개 자료</h2><ul><li><a href="https://github.com/Seung-Won-Yu/blog-writing">저장소 <span class="arrow" aria-hidden="true">↗</span></a></li></ul></section>
           <nav class="folio-page case-nav" aria-label="프로젝트 탐색">
             <a href="../../#preview-blog">← 프로젝트 목록</a><a class="next-case next-all" href="../autolabel/"><span>다음 프로젝트</span><strong>AutoLabel 이미지 라벨링 <span class="arrow" aria-hidden="true">↗</span></strong></a><a class="next-case" data-next="other" hidden href="../autolabel/"><span>다음 개인·팀 프로젝트</span><strong>AutoLabel 이미지 라벨링 <span class="arrow" aria-hidden="true">↗</span></strong></a>
           </nav>
