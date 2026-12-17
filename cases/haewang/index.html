@@ -9,18 +9,16 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/haewang/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=d4ae2ab95f">
-  <script src="../../portfolio.js?v=3cb130c909" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=64d5f555ff">
+  <script src="../../portfolio.js?v=9d7d636f09" defer></script>
 </head>
-<body class="detail-page case-haewang" data-page-version="6cf7a79b88">
+<body class="detail-page case-haewang" data-page-version="d02ba2282b">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="../../" aria-label="유승원 포트폴리오 홈">
         <strong>SW</strong><span>웹 백엔드 · AI<span class="brand-long"> 서비스</span></span>
       </a>
-      <strong class="mobile-title">해왕</strong>
-      <a class="mobile-return" href="../../#preview-haewang">← 프로젝트 목록</a>
       <nav aria-label="주 메뉴">
         <a href="../../#profile">프로필</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술 스택</a> <a href="../../#projects">프로젝트</a>
       </nav>
@@ -29,11 +27,12 @@
   <main id="main">
       <div class="folio-page case-layout">
         <nav class="case-jump" aria-label="사례 탐색">
+          <a class="mobile-return" href="../../#preview-haewang" aria-label="해왕에서 프로젝트 목록으로">← 해왕</a>
           <strong class="case-name">해왕</strong>
           <a href="#overview">개요</a>
 
           <a href="#problem">기획 의도</a>
-          <a href="#implementation">구현과 판단</a>
+          <a href="#implementation">구현</a>
 
 
           <a href="#verification">검증</a>
@@ -81,12 +80,12 @@
           <p>구현과 판단</p>
           <h2 id="implementation-title">하루치가 빠져도 나머지 여섯 날은 남깁니다</h2>
         </header>
-          <p class="case-prose">일주일 전체를 다시 요청하면 이미 받은 데이터를 또 불러옵니다. 날짜별로 결과를 저장하고 실패한 날만 다시 요청하도록 바꿨습니다.</p>
+          <p class="case-prose">날짜별로 결과를 저장해 이미 받은 예보를 다시 불러오지 않도록 했습니다. 호출 한도에 걸렸을 때는 한도의 종류에 따라 재시도 여부를 나눴습니다.</p>
           <figure class="case-flow">
         <figcaption>주간 물때 조회 테스트 · 하루치 응답이 누락된 경우</figcaption>
         <ol role="list"><li><strong>7일 조회</strong><span>6일 성공, 1일 실패</span></li><li><strong>다시 열기</strong><span>추가 요청 0건</span></li><li><strong>재시도</strong><span>빠진 하루만 1건 요청</span></li></ol>
       </figure>
-          <ul class="spread-steps" role="list"><li><h3>응답 구분</h3><p>좌표와 기간, 계정별로 결과를 5분간 보관합니다. 비교 창을 닫으면 이전 요청을 취소해 늦은 응답이 새 화면을 덮지 않게 했습니다.</p></li><li><h3>예보 변경</h3><p>계획을 저장할 때 예보도 남깁니다. 새 예보와 관측 기준항이 다르면 물때를 비교할 수 없는 이유를 표시합니다.</p></li></ul><details class="service-checks"><summary>배포 환경과 저장소</summary><p class="case-prose">Oracle Cloud에서 Docker로 운영합니다. Caddy로 HTTPS를 적용하고 출조 기록은 SQLite에 저장합니다.</p></details>
+          <ul class="spread-steps" role="list"><li><h3>응답 구분</h3><p>좌표와 기간, 계정별로 결과를 5분간 보관합니다. 비교 창을 닫으면 이전 요청을 취소해 늦은 응답이 새 화면을 덮지 않게 했습니다.</p></li><li><h3>재시도 조건</h3><p>분당 한도에 걸리면 서버가 안내한 시간만큼 기다렸다가 한 번 더 요청합니다. 일일 한도를 다 썼거나 제공 기관에 자료가 없으면 자동 재시도를 멈춥니다.</p></li><li><h3>예보 변경</h3><p>계획을 저장할 때 예보도 남깁니다. 새 예보와 관측 기준항이 다르면 물때를 비교할 수 없는 이유를 표시합니다.</p></li></ul><details class="service-checks"><summary>배포 환경과 저장소</summary><p class="case-prose">Oracle Cloud에서 Docker로 운영합니다. Caddy로 HTTPS를 적용하고 출조 기록은 SQLite에 저장합니다.</p></details>
 
 
         </section>

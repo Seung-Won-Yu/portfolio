@@ -9,18 +9,16 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/">
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="preload" href="assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=d4ae2ab95f">
-  <script src="portfolio.js?v=3cb130c909" defer></script>
+  <link rel="stylesheet" href="styles.css?v=64d5f555ff">
+  <script src="portfolio.js?v=9d7d636f09" defer></script>
 </head>
-<body class="overview-page" data-page-version="6cf7a79b88">
+<body class="overview-page" data-page-version="d02ba2282b">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="./" aria-label="유승원 포트폴리오 홈">
         <strong>SW</strong><span>웹 백엔드 · AI<span class="brand-long"> 서비스</span></span>
       </a>
-
-
       <nav aria-label="주 메뉴">
         <a href="#profile">프로필</a> <a href="#career">커리어</a> <a href="#skills">기술 스택</a> <a href="#projects">프로젝트</a>
       </nav>
@@ -52,8 +50,8 @@
           </figure>
           <div class="about-copy">
             <p>제가 자주 겪는 불편을<br>직접 쓸 도구로 만듭니다.</p>
-            <p>회사에서 기획 문서와 개발 티켓을 오가다 협업 도구 이음을 만들었습니다. 낚시를 갈 때 물때표와 날씨 앱을 번갈아 보던 불편은 출조 플래너 해왕을 만든 계기가 됐습니다.</p>
-            <p>지금은 이스트소프트에서 프리랜서로 웹 백엔드를 개발합니다. 팀원의 코드를 검토하고 새로 온 인턴이 첫 작업을 맡을 수 있도록 돕습니다.</p>
+            <p>회사에서는 기획서를 찾느라 티켓과 문서를 오갔고, 낚시를 갈 때는 물때표와 날씨 앱을 번갈아 열었습니다. 그렇게 협업 도구 이음과 출조 플래너 해왕을 만들었습니다.</p>
+            <p>이스트소프트에서 AI 캐릭터의 대화와 음성을 설계했고, 지금은 프리랜서로 웹 백엔드를 개발합니다. 동료의 코드를 검토하고 인턴의 첫 개발 과제를 함께 풀어갑니다.</p>
             <div class="contact-links">
               <a class="profile-link" href="mailto:a98857283@gmail.com">
       <strong>이메일</strong><span>a98857283@gmail.com</span>
@@ -125,45 +123,45 @@
           <section class="capability">
             <header><h3>웹 백엔드</h3><p class="skill-index"><a href="cases/education/">교육기관 CMS</a></p></header>
             <div class="capability-work">
-              <p>운영자가 게시물과 계정을 관리할 수 있는 CMS를 개발하고 방문 통계 조회를 최적화했습니다.</p>
-              <ul role="list" aria-label="사용 기술과 작업 방식"><li><img src="assets/devicon/java.svg" alt="" width="26" height="26" loading="lazy">Java</li><li><img src="assets/devicon/spring.svg" alt="" width="26" height="26" loading="lazy">Spring</li><li>MyBatis</li><li><img src="assets/devicon/postgresql.svg" alt="" width="26" height="26" loading="lazy">PostgreSQL</li></ul>
+              <p>게시물과 계정을 관리하는 CMS를 개발하고, 방문 통계를 조회할 때 반복되던 쿼리를 줄였습니다.</p>
+              <ul role="list" aria-label="사용 기술과 작업 방식"><li>Java</li><li>Spring</li><li>MyBatis</li><li>PostgreSQL</li></ul>
             </div>
             <details>
               <summary aria-label="웹 백엔드 적용 사례">적용 사례</summary>
-              <ul role="list"><li><a href="cases/education/#review"><strong>Java</strong><span>팀원 코드에서 오래된 초안이 최신 글을 덮어쓰는 오류를 찾아 고쳤습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="cases/education/#query"><strong>PostgreSQL</strong><span>네 기간의 종료일이 같아 기기별 마지막 방문일로 기간별 방문자 수를 계산했습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+              <ul role="list"><li><a href="cases/education/#review"><strong>Java</strong><span>초안에 변경이 반영된 경우에만 기준 버전을 갱신했습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="cases/education/#cache"><strong>Spring</strong><span>관리자 홈만 5분간 캐시하고 상세 화면은 매번 새로 조회합니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="cases/education/#mapper"><strong>MyBatis</strong><span>네 기간의 시작일을 하나의 목록으로 전달했습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="cases/education/#query"><strong>PostgreSQL</strong><span>기기별 마지막 방문일로 네 기간의 순방문자를 한 번에 셌습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
             </details>
           </section>
           <section class="capability">
             <header><h3>AI 대화·음성</h3><p class="skill-index"><a href="cases/character/">에스파·라이즈</a></p></header>
             <div class="capability-work">
-              <p>멤버별 말투와 반응을 예시 대화로 설계하고, 캐릭터마다 다른 목소리를 합성했습니다.</p>
+              <p>같은 질문에도 멤버의 성격이 드러나도록 캐릭터별 말투와 목소리를 설계했습니다.</p>
               <ul role="list" aria-label="사용 기술과 작업 방식"><li>프롬프트 설계</li><li>ElevenLabs</li><li>발음 설계</li><li>응답 검수</li></ul>
             </div>
             <details>
               <summary aria-label="AI 대화·음성 적용 사례">적용 사례</summary>
-              <ul role="list"><li><a href="cases/character/#dialogue"><strong>프롬프트 설계</strong><span>금지 규칙을 늘려도 말투가 달라져, 캐릭터별로 쓸 표현과 말끝을 예시 문답에 담았습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="cases/character/#sound-voice"><strong>ElevenLabs</strong><span>동물 소리와 캐릭터 음색을 조합해 멤버별 성격에 어울리는 목소리를 만들었습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+              <ul role="list"><li><a href="cases/character/#dialogue"><strong>프롬프트 설계</strong><span>금지 표현을 추가해도 말투가 흔들려 상황별 예시 문답을 만들었습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="cases/character/#sound-voice"><strong>ElevenLabs</strong><span>동물 소리와 캐릭터 음색을 섞어 두 그룹의 목소리를 합성했습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="cases/character/#sound-wave"><strong>발음 설계</strong><span>에스파는 뜻 없이도 감정이 전해지도록 여러 언어의 발음을 조합했습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="cases/character/#verification"><strong>응답 검수</strong><span>수정한 질문과 기존 질문에서 반응과 말끝이 유지되는지 비교했습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
             </details>
           </section>
           <section class="capability">
             <header><h3>컴퓨터 비전</h3><p class="skill-index"><a href="cases/autolabel/">AutoLabel</a><a href="cases/aivis/">AIVIS</a></p></header>
             <div class="capability-work">
-              <p>사진에 라벨을 붙이는 도구를 만들고, 영상에서 작업자의 낙상을 감지했습니다.</p>
-              <ul role="list" aria-label="사용 기술과 작업 방식"><li><img src="assets/devicon/python.svg" alt="" width="26" height="26" loading="lazy">Python</li><li>YOLO11</li><li>SAM 3</li><li><img src="assets/devicon/fastapi.svg" alt="" width="26" height="26" loading="lazy">FastAPI</li></ul>
+              <p>사진의 라벨을 검수하는 도구를 만들고, 영상 속 작업자의 자세로 낙상을 감지했습니다.</p>
+              <ul role="list" aria-label="사용 기술과 작업 방식"><li>Python</li><li>YOLO11</li><li>SAM 3</li><li>FastAPI</li></ul>
             </div>
             <details>
               <summary aria-label="컴퓨터 비전 적용 사례">적용 사례</summary>
-              <ul role="list"><li><a href="cases/aivis/#implementation"><strong>Python</strong><span>AIVIS에서 작업자를 구분하고 보호구 미착용과 낙상을 감지하는 기능을 개발했습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="cases/autolabel/#implementation"><strong>YOLO11</strong><span>AutoLabel에서 승인한 라벨로 모델을 다시 학습하고 같은 사진으로 이전 모델과 비교했습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+              <ul role="list"><li><a href="cases/aivis/#problem"><strong>Python</strong><span>AIVIS에서 낙상 후보 자세가 이어진 시간을 작업자별로 확인했습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="cases/autolabel/#replacement"><strong>YOLO11</strong><span>새로 학습한 후보를 같은 검증 사진에서 기존 모델과 비교했습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="cases/autolabel/#implementation"><strong>SAM 3</strong><span>Grounding DINO와 예측이 다른 부분부터 검수하도록 정렬했습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="cases/autolabel/#implementation"><strong>FastAPI</strong><span>모델의 원본 예측과 사람이 수정한 라벨을 따로 저장했습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
             </details>
           </section>
           <section class="capability">
             <header><h3>웹 화면·자동화</h3><p class="skill-index"><a href="cases/handoff/">이음</a><a href="cases/haewang/">해왕</a><a href="cases/blog/">생활연구소</a></p></header>
             <div class="capability-work">
               <p>기획 변경을 비교하는 화면을 만들고 블로그 원고의 PC·모바일 검사를 자동화했습니다.</p>
-              <ul role="list" aria-label="사용 기술과 작업 방식"><li><img src="assets/devicon/react.svg" alt="" width="26" height="26" loading="lazy">React</li><li><img src="assets/devicon/typescript.svg" alt="" width="26" height="26" loading="lazy">TypeScript</li><li><img src="assets/devicon/githubactions.svg" alt="" width="26" height="26" loading="lazy">GitHub Actions</li><li><img src="assets/devicon/playwright.svg" alt="" width="26" height="26" loading="lazy">Playwright</li></ul>
+              <ul role="list" aria-label="사용 기술과 작업 방식"><li>React</li><li>TypeScript</li><li>GitHub Actions</li><li>Playwright</li></ul>
             </div>
             <details>
               <summary aria-label="웹 화면·자동화 적용 사례">적용 사례</summary>
-              <ul role="list"><li><a href="cases/haewang/#implementation"><strong>TypeScript</strong><span>해왕에서 일주일치 물때를 날짜별로 저장하고, 빠진 날만 다시 조회하도록 했습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="cases/blog/#verification"><strong>Playwright</strong><span>블로그 초안을 PC와 모바일 너비로 열어 표와 코드가 잘리는지 확인했습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+              <ul role="list"><li><a href="cases/handoff/#changes"><strong>React</strong><span>인계 전후 달라진 표시를 누르면 해당 위치로 이동하도록 만들었습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="cases/haewang/#implementation"><strong>TypeScript</strong><span>해왕에서 날짜별로 물때를 저장해 빠진 날만 다시 조회합니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="cases/blog/#implementation"><strong>GitHub Actions</strong><span>발행 도구를 배포한 뒤 공개된 파일을 검수본과 대조합니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="cases/blog/#implementation"><strong>Playwright</strong><span>브라우저 연결이 끊겨 검수가 멈추지 않도록 전용 환경을 구성했습니다.</span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
             </details>
           </section>
         </section>
@@ -173,24 +171,29 @@
           <h2 id="projects-title">프로젝트</h2>
           <fieldset class="choice" hidden><legend>프로젝트 유형 · 시작 월 기준 최신순</legend><span class="axis-name" aria-hidden="true">프로젝트 유형 · 시작 월 기준 최신순</span><div class="choice-options"><label><input type="radio" name="work-filter" value="0" checked><span>전체 7</span></label><label><input type="radio" name="work-filter" value="1"><span>실무 2</span></label><label><input type="radio" name="work-filter" value="2"><span>개인·팀 5</span></label></div></fieldset>
         </header>
+        <nav class="work-direct" data-group="work" aria-label="실무 프로젝트 바로가기">
+          <strong>실무 사례</strong>
+          <a href="cases/education/">교육기관 CMS <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="cases/character/">에스파·라이즈 <span class="arrow" aria-hidden="true">↗</span></a>
+        </nav>
         <details class="project-index">
           <summary>프로젝트 바로가기</summary>
-          <nav aria-label="프로젝트별 미리보기"><a href="#preview-handoff" data-group="other">이음<span>기획·개발</span></a><a href="#preview-haewang" data-group="other">해왕<span>기획·개발·배포</span></a><a href="#preview-education" data-group="work">교육기관 CMS<span>기획·개발 총괄</span></a><a href="#preview-blog" data-group="other">생활연구소<span>AI 제작·검수·운영</span></a><a href="#preview-autolabel" data-group="other">AutoLabel<span>라벨 검수·재학습</span></a><a href="#preview-character" data-group="work">에스파·라이즈<span>대화 설계·음성 제작</span></a><a href="#preview-aivis" data-group="other">AIVIS<span>작업자 식별·낙상 감지</span></a></nav>
+          <nav aria-label="프로젝트별 미리보기"><a href="#preview-handoff" data-group="other">이음<span>기획·개발</span></a><a href="#preview-haewang" data-group="other">해왕<span>기획·개발·배포</span></a><a href="#preview-education" data-group="work">교육기관 CMS<span>쿼리 개선·PR 검토</span></a><a href="#preview-blog" data-group="other">생활연구소<span>AI 제작·검수·운영</span></a><a href="#preview-autolabel" data-group="other">AutoLabel<span>라벨 검수·재학습</span></a><a href="#preview-character" data-group="work">에스파·라이즈<span>대화 설계·음성 제작</span></a><a href="#preview-aivis" data-group="other">AIVIS<span>작업자 식별·낙상 감지</span></a></nav>
         </details>
         <ol class="work-list" id="featured-title">
       <li class="work-item work-item-handoff work-brief" id="preview-handoff" data-group="other">
         <div class="work-head">
           <p class="work-meta"><span>2026.11 – 2026.12</span>개인 프로젝트 · 기획·개발</p>
           <h3 id="handoff-work-title"><a href="cases/handoff/"><span>이음 · 기획과 개발을 잇는 작업공간</span><span class="arrow" aria-hidden="true">↗</span></a></h3>
-          <p class="work-lead">티켓을 열면 고쳐야 할 문단과 화면이 바로 보입니다.</p>
+          <p class="work-lead">기획서가 바뀌어도 처음 받은 요청은 남게 했습니다.</p>
         </div>
         <div class="demo work-study">
         <fieldset class="choice" hidden><legend>이음 실제 화면 · 예시 데이터</legend><span class="axis-name" aria-hidden="true">이음 실제 화면 · 예시 데이터</span><div class="choice-options"><label><input type="radio" name="sample-handoff" value="0" checked><span>인계 비교</span></label><label><input type="radio" name="sample-handoff" value="1"><span>대시보드</span></label><label><input type="radio" name="sample-handoff" value="2"><span>보드</span></label></div></fieldset>
         <div class="study-caption" hidden><span class="study-count"></span><span class="swipe-hint">좌우로 넘기기</span><button type="button" class="zoom-hint" aria-haspopup="dialog" hidden>크게 보기</button></div>
-        <div class="work-stage" aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><div class="ieum-shot" data-screen="인계 비교"><img src="assets/ieum-arrow.png" alt="인계 비교 · 도움말 버튼을 가리킨 화살표 삭제" width="1280" height="800" loading="lazy" decoding="async"></div></div><div class="demo-panel" data-selection="1" hidden><div class="ieum-shot ieum-dashboard" data-mobile="assets/ieum-dashboard-mobile.webp" data-screen="대시보드"><img src="assets/ieum-dashboard.webp" alt="팀 현황 위에 먼저 확인할 초대 링크 티켓을 표시한 이음 대시보드" width="1366" height="820" loading="lazy" decoding="async"></div></div><div class="demo-panel" data-selection="2" hidden><div class="ieum-shot ieum-plan" data-mobile="assets/ieum-plan-mobile.webp" data-screen="보드"><img src="assets/ieum-plan.webp" alt="온보딩 흐름 보드에서 초대 링크 도형을 선택한 모습" width="1366" height="820" loading="lazy" decoding="async"></div></div></div>
+        <div class="work-stage" aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><div class="ieum-shot" data-screen="인계 비교" data-focus="0.235 0.73"><img src="assets/ieum-arrow.png" alt="인계 비교 · 도움말 버튼을 가리킨 화살표 삭제" width="1280" height="800" loading="lazy" decoding="async"></div></div><div class="demo-panel" data-selection="1" hidden><div class="ieum-shot ieum-dashboard" data-mobile="assets/ieum-dashboard-mobile.webp" data-screen="대시보드"><img src="assets/ieum-dashboard.webp" alt="팀 현황 위에 먼저 확인할 초대 링크 티켓을 표시한 이음 대시보드" width="1366" height="820" loading="lazy" decoding="async"></div></div><div class="demo-panel" data-selection="2" hidden><div class="ieum-shot ieum-plan" data-mobile="assets/ieum-plan-mobile.webp" data-screen="보드"><img src="assets/ieum-plan.webp" alt="온보딩 흐름 보드에서 초대 링크 도형을 선택한 모습" width="1366" height="820" loading="lazy" decoding="async"></div></div></div>
       </div>
         <div class="work-body">
-          <p class="work-account">인계 당시의 화면을 보관하고, 이후 바뀐 표시를 선택하면 원래 위치로 이동하도록 만들었습니다.</p>
+          <p class="work-account">티켓에 원래 문단과 화면을 연결했습니다. 바뀐 표시를 선택하면 수정할 위치가 바로 열립니다.</p>
 
         </div>
         <div class="work-action">
@@ -204,7 +207,7 @@
         <div class="work-head">
           <p class="work-meta"><span>2026.10 – 진행 중</span>개인 프로젝트 · 기획·개발·운영</p>
           <h3 id="haewang-work-title"><a href="cases/haewang/"><span>해왕 · 낚시 출조 플래너</span><span class="arrow" aria-hidden="true">↗</span></a></h3>
-          <p class="work-lead">토요일과 일요일, 같은 시간의 바람과 물때를 비교합니다.</p>
+          <p class="work-lead">7일치 물때 중 하루가 빠지면 그날만 다시 요청합니다.</p>
         </div>
         <div class="demo work-study">
         <fieldset class="choice" hidden><legend>해왕 로컬 검수 화면 · 2026년 12월 15일</legend><span class="axis-name" aria-hidden="true">해왕 로컬 검수 화면 · 2026년 12월 15일</span><div class="choice-options"><label><input type="radio" name="sample-haewang" value="0" checked><span>장소와 물때</span></label><label><input type="radio" name="sample-haewang" value="1"><span>비교와 계획</span></label></div></fieldset>
@@ -212,7 +215,7 @@
         <div class="work-stage" aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><div class="sea-pair"><div data-screen="장소 검색"><img src="assets/haewang-home.png" alt="항구와 해변을 검색하거나 지도에서 낚시할 곳을 고르는 해왕 홈" width="390" height="844" loading="lazy" decoding="async"></div><div data-screen="물때와 바람"><img src="assets/haewang-place.png" alt="제주에서 16일 오후 5시의 물때 곡선과 풍속을 함께 확인하는 화면" width="390" height="844" loading="lazy" decoding="async"></div></div></div><div class="demo-panel" data-selection="1" hidden><div class="sea-pair"><div data-screen="주간 비교"><img src="assets/haewang-week.png" alt="제주에서 오후 5시부터 8시까지의 바람을 일주일간 비교하고 17일을 선택한 화면" width="390" height="844" loading="lazy" decoding="async"></div><div data-screen="출조 계획"><img src="assets/haewang-plan.png" alt="제주와 12월 17일 오후 5시부터 8시까지가 입력된 출조 계획" width="390" height="844" loading="lazy" decoding="async"></div></div></div></div>
       </div>
         <div class="work-body">
-          <p class="work-account">낚시를 다니며 필요했던 출조 플래너를 기획하고 화면과 API를 개발해 Oracle Cloud에서 운영합니다.</p>
+          <p class="work-account">낚시할 시간대의 바람과 물때를 비교하고 계획까지 저장하도록 기획했습니다. 화면과 API를 개발해 Oracle Cloud에서 운영합니다.</p>
 
         </div>
         <div class="work-action">
@@ -283,7 +286,7 @@
     </div></div></div>
       </div>
         <div class="work-body">
-          <p class="work-account">기기별 통계를 한 번에 집계하고, 최신 수치가 필요한 상세 화면은 캐시에서 제외했습니다.</p>
+          <p class="work-account">네 기간의 종료일이 같아 마지막 방문일만으로 한 번에 집계했습니다. 최신 수치가 필요한 상세 화면에는 캐시를 쓰지 않았습니다.</p>
           <div class="work-proof">
             <div class="time-proof" aria-label="홈 응답 시간 비교">
               <span>기존 <b>600<small>ms</small></b></span>
@@ -297,7 +300,7 @@
           <a class="work-open" href="cases/education/" aria-labelledby="education-work-title education-open">
             <span id="education-open">프로젝트 보기</span> <span aria-hidden="true">→</span>
           </a>
-          <a class="work-shortcut" href="cases/education/#delivery">팀 운영과 인계 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="work-shortcut" href="cases/education/#review">초안 충돌 해결 <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
       </li>
       <li class="work-item work-item-blog work-brief" id="preview-blog" data-group="other">
@@ -311,7 +314,7 @@
           <figcaption class="study-caption">생활연구소 · 작업 화면<button type="button" class="zoom-hint" aria-haspopup="dialog" hidden>크게 보기</button></figcaption>
         </figure>
         <div class="work-body">
-          <p class="work-account">Python으로 AI 초안 작성부터 화면 검수까지 자동화했습니다. 검수본을 직접 확인한 뒤 티스토리에 발행합니다.</p>
+          <p class="work-account">AI 원고 제작과 화면 검사를 Python으로 연결했습니다. 예약 검수가 멈추면 초안을 보존하고 발행을 보류합니다.</p>
 
         </div>
         <div class="work-action">
@@ -325,7 +328,7 @@
         <div class="work-head" id="personal">
           <p class="work-meta"><span>2026.07 – 2026.08</span>개인 프로젝트</p>
           <h3 id="autolabel-work-title"><a href="cases/autolabel/"><span>AutoLabel 이미지 라벨링</span><span class="arrow" aria-hidden="true">↗</span></a></h3>
-          <p class="work-lead">사진마다 같은 물체에 박스를 그리는 일을 줄이고 싶었습니다.</p>
+          <p class="work-lead">새로 학습한 모델을 언제 교체해도 될까?</p>
         </div>
         <div class="demo work-study">
         <fieldset class="choice" hidden><legend>AutoLabel 검수 화면과 PCB 상세</legend><span class="axis-name" aria-hidden="true">AutoLabel 검수 화면과 PCB 상세</span><div class="choice-options"><label><input type="radio" name="sample-autolabel" value="0" checked><span>검수 화면</span></label><label><input type="radio" name="sample-autolabel" value="1"><span>결함 후보 확대</span></label></div></fieldset>
@@ -333,7 +336,7 @@
         <div class="work-stage" aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><div class="work-visual work-visual-autolabel"><div class="review-screen" data-screen="검수 화면"><img src="assets/autolabel-review.webp" alt="AutoLabel 공개 데모의 검수 목록과 PCB 결함 후보 표시" width="2120" height="1382" loading="lazy" decoding="async"></div></div></div><div class="demo-panel" data-selection="1" hidden><div class="work-visual work-crop" data-screen="결함 후보"><img src="assets/autolabel-pcb.webp" alt="PCB 결함 후보와 승인 및 거절 표시" width="1266" height="1058" loading="lazy" decoding="async"></div></div></div>
       </div>
         <div class="work-body">
-          <p class="work-account">두 모델의 예측이 다른 곳부터 검수하고, 승인한 라벨로 학습한 모델을 기존 모델과 비교하도록 만들었습니다.</p>
+          <p class="work-account">박스 검수부터 YOLO11 재학습까지 연결했습니다. 같은 사진에서 기존 모델보다 점수가 낮은 교체 후보는 채택하지 않았습니다.</p>
 
         </div>
         <div class="work-action">
@@ -347,15 +350,15 @@
         <div class="work-head">
           <p class="work-meta"><span>2026.01 – 2026.03</span>프롬프트 엔지니어</p>
           <h3 id="character-work-title"><a href="cases/character/"><span>에스파·라이즈 AI 캐릭터</span><span class="arrow" aria-hidden="true">↗</span></a></h3>
-          <p class="work-lead">같은 질문에도 멤버마다 다른 반응이 나오도록 설계했습니다.</p>
+          <p class="work-lead">금지 표현을 늘려도 캐릭터의 말투가 흔들렸습니다.</p>
         </div>
         <div class="demo work-study">
         <fieldset class="choice" hidden><legend>공식 시작 화면과 가상 캐릭터별 답변 예시</legend><span class="axis-name" aria-hidden="true">공식 시작 화면과 가상 캐릭터별 답변 예시</span><div class="choice-options"><label><input type="radio" name="sample-character" value="0" checked><span>시작 화면</span></label><label><input type="radio" name="sample-character" value="1"><span>함께하는 친구</span></label><label><input type="radio" name="sample-character" value="2"><span>차분한 친구</span></label></div></fieldset>
         <div class="study-caption" hidden><span class="study-count"></span><span class="swipe-hint">좌우로 넘기기</span><button type="button" class="zoom-hint" aria-haspopup="dialog" hidden>크게 보기</button></div>
-        <div class="work-stage" aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><div class="work-visual work-visual-character"><div class="paired"><div class="character-shot" data-screen="에스파 화면"><img src="assets/aespa-start.webp" alt="에스파 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="lazy" decoding="async"></div><div class="character-shot" data-screen="라이즈 화면"><img src="assets/riize-start.webp" alt="라이즈 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="lazy" decoding="async"></div></div></div></div><div class="demo-panel" data-selection="1" hidden><div class="quote-sketch"><span>가상 캐릭터 · 설명용 창작 예시</span><p>내일 발표인데, 또 떨리면 어떡하지?</p><div class="quote-answer"><blockquote>떨리면 <mark>나랑 같이</mark> 숨을 쉬자. 하나, 둘! 내가 <mark>응원한다구!</mark></blockquote><small>혼자 해 보라는 조언을 함께 호흡하는 제안으로 바꾸고, 장난스러운 말끝으로 응원했습니다.</small></div></div></div><div class="demo-panel" data-selection="2" hidden><div class="quote-sketch"><span>가상 캐릭터 · 설명용 창작 예시</span><p>내일 발표인데, 또 떨리면 어떡하지?</p><div class="quote-answer"><blockquote>먼저 <mark>첫 문장만</mark> 천천히 읽어&nbsp;봐. 잠깐 쉬어 가도 <mark>괜찮아.</mark></blockquote><small>막연한 격려 대신 작은 행동 하나를 짚고, 쉬어도 된다는 말로 부담을 덜었습니다.</small></div></div></div></div>
+        <div class="work-stage" aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><div class="work-visual work-visual-character"><div class="paired"><div class="character-shot" data-screen="에스파 화면"><img src="assets/aespa-start.webp" alt="에스파 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="lazy" decoding="async"></div><div class="character-shot" data-screen="라이즈 화면"><img src="assets/riize-start.webp" alt="라이즈 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="lazy" decoding="async"></div></div></div></div><div class="demo-panel" data-selection="1" hidden><div class="quote-sketch"><span>설명용 가상 대화 · 실제 서비스 대사 제외</span><p>내일 발표인데, 또 떨리면 어떡하지?</p><div class="quote-answer"><blockquote>떨리면 <mark>나랑 같이</mark> 숨을 쉬자. 하나, 둘! 내가 <mark>응원한다구!</mark></blockquote><small>혼자 해 보라는 조언을 함께 호흡하는 제안으로 바꾸고, 장난스러운 말끝으로 응원했습니다.</small></div></div></div><div class="demo-panel" data-selection="2" hidden><div class="quote-sketch"><span>설명용 가상 대화 · 실제 서비스 대사 제외</span><p>내일 발표인데, 또 떨리면 어떡하지?</p><div class="quote-answer"><blockquote>먼저 <mark>첫 문장만</mark> 천천히 읽어&nbsp;봐. 잠깐 쉬어 가도 <mark>괜찮아.</mark></blockquote><small>막연한 격려 대신 작은 행동 하나를 짚고, 쉬어도 된다는 말로 부담을 덜었습니다.</small></div></div></div></div>
       </div>
         <div class="work-body">
-          <p class="work-account">캐릭터별로 먼저 건넬 말과 말끝을 예시 문답으로 정했습니다. 두 그룹의 음성도 ElevenLabs로 제작하고 검수했습니다.</p>
+          <p class="work-account">멤버별로 먼저 건넬 말과 말끝을 정해 예시 문답으로 만들었습니다. 두 그룹의 목소리도 ElevenLabs로 제작하고 검수했습니다.</p>
 
         </div>
         <div class="work-action">
@@ -376,7 +379,7 @@
           <figcaption class="study-caption">AIVIS · 작업 화면<button type="button" class="zoom-hint" aria-haspopup="dialog" hidden>크게 보기</button></figcaption>
         </figure>
         <div class="work-body">
-          <p class="work-account">관절 위치와 자세가 이어진 시간을 함께 보고, 작업자 정보와 위험 유형을 관제 화면에 연결했습니다.</p>
+          <p class="work-account">앉거나 몸을 숙이는 순간에 오경보가 날 수 있어 자세의 지속 시간을 함께 봤습니다. 프로토타입의 판정 기준은 1초로 정했습니다.</p>
 
         </div>
         <div class="work-action">

@@ -31,7 +31,6 @@ def overview_href(section, *, base=""):
 
 def page(title, description, content, *, path="", base=""):
     detail = bool(path)
-    current_project = next((item for item in PROJECTS if item["id"] == Path(path).name), None)
     body_class = f"detail-page case-{Path(path).name}" if detail else "overview-page"
     menu = [
         f'<a href="{overview_href(section, base=base)}">{label}</a>'
@@ -63,8 +62,6 @@ def page(title, description, content, *, path="", base=""):
       <a class="brand" href="{base or "./"}" aria-label="유승원 포트폴리오 홈">
         <strong>SW</strong><span>웹 백엔드 · AI<span class="brand-long"> 서비스</span></span>
       </a>
-      {f'<strong class="mobile-title">{escape(current_project["nav_title"])}</strong>' if current_project else ""}
-      {f'<a class="mobile-return" href="{base}#preview-{Path(path).name}">← 프로젝트 목록</a>' if detail else ""}
       <nav aria-label="주 메뉴">
         {' '.join(menu)}
       </nav>
@@ -270,8 +267,8 @@ def profile():
           </figure>
           <div class="about-copy">
             <p>제가 자주 겪는 불편을<br>직접 쓸 도구로 만듭니다.</p>
-            <p>회사에서 기획 문서와 개발 티켓을 오가다 협업 도구 이음을 만들었습니다. 낚시를 갈 때 물때표와 날씨 앱을 번갈아 보던 불편은 출조 플래너 해왕을 만든 계기가 됐습니다.</p>
-            <p>지금은 이스트소프트에서 프리랜서로 웹 백엔드를 개발합니다. 팀원의 코드를 검토하고 새로 온 인턴이 첫 작업을 맡을 수 있도록 돕습니다.</p>
+            <p>회사에서는 기획서를 찾느라 티켓과 문서를 오갔고, 낚시를 갈 때는 물때표와 날씨 앱을 번갈아 열었습니다. 그렇게 협업 도구 이음과 출조 플래너 해왕을 만들었습니다.</p>
+            <p>이스트소프트에서 AI 캐릭터의 대화와 음성을 설계했고, 지금은 프리랜서로 웹 백엔드를 개발합니다. 동료의 코드를 검토하고 인턴의 첫 개발 과제를 함께 풀어갑니다.</p>
             <div class="contact-links">
               {profile_link("이메일", EMAIL, f"mailto:{EMAIL}")}
               {profile_link("GitHub", GITHUB.removeprefix("https://github.com/"), GITHUB)}
@@ -295,37 +292,37 @@ def tech_icon(key):
 
 # Each row explains the work up front. The disclosure links decisions to case sections.
 CAPABILITIES = (
-    ("웹 백엔드", (('education', '교육기관 CMS'),),
-     "운영자가 게시물과 계정을 관리할 수 있는 CMS를 개발하고 방문 통계 조회를 최적화했습니다.",
+    ("웹 백엔드", (("education", "교육기관 CMS"),),
+     "게시물과 계정을 관리하는 CMS를 개발하고, 방문 통계를 조회할 때 반복되던 쿼리를 줄였습니다.",
      (
-         ("Java", "java", "팀원 코드에서 오래된 초안이 최신 글을 덮어쓰는 오류를 찾아 고쳤습니다.", "education/#review"),
-         ("Spring", "spring", None, None),
-         ("MyBatis", None, None, None),
-         ("PostgreSQL", "postgresql", "네 기간의 종료일이 같아 기기별 마지막 방문일로 기간별 방문자 수를 계산했습니다.", "education/#query"),
+         ("Java", "초안에 변경이 반영된 경우에만 기준 버전을 갱신했습니다.", "education/#review"),
+         ("Spring", "관리자 홈만 5분간 캐시하고 상세 화면은 매번 새로 조회합니다.", "education/#cache"),
+         ("MyBatis", "네 기간의 시작일을 하나의 목록으로 전달했습니다.", "education/#mapper"),
+         ("PostgreSQL", "기기별 마지막 방문일로 네 기간의 순방문자를 한 번에 셌습니다.", "education/#query"),
      )),
-    ("AI 대화·음성", (('character', '에스파·라이즈'),),
-     "멤버별 말투와 반응을 예시 대화로 설계하고, 캐릭터마다 다른 목소리를 합성했습니다.",
+    ("AI 대화·음성", (("character", "에스파·라이즈"),),
+     "같은 질문에도 멤버의 성격이 드러나도록 캐릭터별 말투와 목소리를 설계했습니다.",
      (
-         ("프롬프트 설계", None, "금지 규칙을 늘려도 말투가 달라져, 캐릭터별로 쓸 표현과 말끝을 예시 문답에 담았습니다.", "character/#dialogue"),
-         ("ElevenLabs", None, "동물 소리와 캐릭터 음색을 조합해 멤버별 성격에 어울리는 목소리를 만들었습니다.", "character/#sound-voice"),
-         ("발음 설계", None, None, None),
-         ("응답 검수", None, None, None),
+         ("프롬프트 설계", "금지 표현을 추가해도 말투가 흔들려 상황별 예시 문답을 만들었습니다.", "character/#dialogue"),
+         ("ElevenLabs", "동물 소리와 캐릭터 음색을 섞어 두 그룹의 목소리를 합성했습니다.", "character/#sound-voice"),
+         ("발음 설계", "에스파는 뜻 없이도 감정이 전해지도록 여러 언어의 발음을 조합했습니다.", "character/#sound-wave"),
+         ("응답 검수", "수정한 질문과 기존 질문에서 반응과 말끝이 유지되는지 비교했습니다.", "character/#verification"),
      )),
-    ("컴퓨터 비전", (('autolabel', 'AutoLabel'), ('aivis', 'AIVIS')),
-     "사진에 라벨을 붙이는 도구를 만들고, 영상에서 작업자의 낙상을 감지했습니다.",
+    ("컴퓨터 비전", (("autolabel", "AutoLabel"), ("aivis", "AIVIS")),
+     "사진의 라벨을 검수하는 도구를 만들고, 영상 속 작업자의 자세로 낙상을 감지했습니다.",
      (
-         ("Python", "python", "AIVIS에서 작업자를 구분하고 보호구 미착용과 낙상을 감지하는 기능을 개발했습니다.", "aivis/#implementation"),
-         ("YOLO11", None, "AutoLabel에서 승인한 라벨로 모델을 다시 학습하고 같은 사진으로 이전 모델과 비교했습니다.", "autolabel/#implementation"),
-         ("SAM 3", None, None, None),
-         ("FastAPI", "fastapi", None, None),
+         ("Python", "AIVIS에서 낙상 후보 자세가 이어진 시간을 작업자별로 확인했습니다.", "aivis/#problem"),
+         ("YOLO11", "새로 학습한 후보를 같은 검증 사진에서 기존 모델과 비교했습니다.", "autolabel/#replacement"),
+         ("SAM 3", "Grounding DINO와 예측이 다른 부분부터 검수하도록 정렬했습니다.", "autolabel/#implementation"),
+         ("FastAPI", "모델의 원본 예측과 사람이 수정한 라벨을 따로 저장했습니다.", "autolabel/#implementation"),
      )),
-    ("웹 화면·자동화", (('handoff', '이음'), ('haewang', '해왕'), ('blog', '생활연구소')),
+    ("웹 화면·자동화", (("handoff", "이음"), ("haewang", "해왕"), ("blog", "생활연구소")),
      "기획 변경을 비교하는 화면을 만들고 블로그 원고의 PC·모바일 검사를 자동화했습니다.",
      (
-         ("React", "react", None, None),
-         ("TypeScript", "typescript", "해왕에서 일주일치 물때를 날짜별로 저장하고, 빠진 날만 다시 조회하도록 했습니다.", "haewang/#implementation"),
-         ("GitHub Actions", "githubactions", None, None),
-         ("Playwright", "playwright", "블로그 초안을 PC와 모바일 너비로 열어 표와 코드가 잘리는지 확인했습니다.", "blog/#verification"),
+         ("React", "인계 전후 달라진 표시를 누르면 해당 위치로 이동하도록 만들었습니다.", "handoff/#changes"),
+         ("TypeScript", "해왕에서 날짜별로 물때를 저장해 빠진 날만 다시 조회합니다.", "haewang/#implementation"),
+         ("GitHub Actions", "발행 도구를 배포한 뒤 공개된 파일을 검수본과 대조합니다.", "blog/#implementation"),
+         ("Playwright", "브라우저 연결이 끊겨 검수가 멈추지 않도록 전용 환경을 구성했습니다.", "blog/#implementation"),
      )),
 )
 
@@ -339,11 +336,8 @@ def skills_section():
         )
         names = []
         examples = []
-        for name, icon, decision, path in tools:
-            mark = tech_icon(icon) if icon else ""
-            names.append(f'<li>{mark}{escape(name)}</li>')
-            if not path:
-                continue
+        for name, decision, path in tools:
+            names.append(f'<li>{escape(name)}</li>')
             examples.append(f'<li><a href="cases/{path}"><strong>{escape(name)}</strong>'
                             f'<span>{escape(decision)}</span>{ARROW}</a></li>')
         rows.append(f"""
@@ -512,7 +506,7 @@ def work_visual(project):
         screens = project["screens"][:2]
         labels = ["인계 비교", *(screen[1] for screen in screens)]
         comparison = img("", "ieum-arrow.png", "인계 비교 · 도움말 버튼을 가리킨 화살표 삭제", 1280, 800)
-        views = [f'<div class="ieum-shot" data-screen="인계 비교">{comparison}</div>']
+        views = [f'<div class="ieum-shot" data-screen="인계 비교" data-focus="0.235 0.73">{comparison}</div>']
         views.extend(ieum_screen(screen, "", preview=True) for screen in screens)
     elif key == "education":
         labels = ["운영자 CMS", "웹사이트", "기존 조회", "통합 조회"]
@@ -621,6 +615,11 @@ def project_gallery():
           <h2 id="projects-title">프로젝트</h2>
           {switcher("work-filter", "프로젝트 유형 · 시작 월 기준 최신순", filters)}
         </header>
+        <nav class="work-direct" data-group="work" aria-label="실무 프로젝트 바로가기">
+          <strong>실무 사례</strong>
+          <a href="cases/education/">교육기관 CMS {ARROW}</a>
+          <a href="cases/character/">에스파·라이즈 {ARROW}</a>
+        </nav>
         <details class="project-index">
           <summary>프로젝트 바로가기</summary>
           <nav aria-label="프로젝트별 미리보기">{contents}</nav>
@@ -705,12 +704,11 @@ def cms_opening(project):
     initial, optimized, cached = (ms for _, ms in project["benchmark"])
     return f"""<div class="cms-opening">
         <div>
-          <p class="measure-label">관리자 홈 응답 시간</p>
+          <p class="measure-label">관리자 홈 응답 시간 · 로컬 비교</p>
           <p class="measure-value">{initial}<small>ms</small> → <strong>{optimized}<small>ms</small></strong></p>
-          <p class="measure-note">로컬 방문 기록 45만 건 · 5회 예열 후 30회 중앙값</p>
-          <p>{escape(project["role"])} 캐시가 적중하면 {cached}ms가 걸렸습니다.</p>
+          <p class="measure-note">방문 기록 45만 건 · 5회 예열 후 30회 중앙값</p>
+          <p>기기별 집계와 전체 순방문자 쿼리를 개선한 결과입니다. 홈 캐시가 적중한 요청은 {cached}ms가 걸렸습니다.</p>
           <a class="story-link" href="#query">기간별 집계와 SQL 보기</a>
-          <p>{escape(project["collaboration"])}</p>
           <a class="story-link" href="#review">초안 충돌 수정 전후 비교</a>
         </div>
         {education_screens()}
@@ -726,7 +724,11 @@ def chapter_opener(project, *, base):
     if key == "haewang":
         opening = fishing_tour(project, base, title)
     elif key == "education":
-        opening = title + intro + cms_opening(project)
+        opening = f"""{title}{intro}
+          <dl class="case-ownership">
+            <div><dt>직접 개발</dt><dd>{escape(project["role"])}</dd></div>
+            <div><dt>팀 운영</dt><dd>{escape(project["collaboration"])} <a href="#delivery">인계 과정 ↓</a></dd></div>
+          </dl>{cms_opening(project)}"""
     elif key == "blog":
         opening = f"""{title}
           {intro}
@@ -736,9 +738,10 @@ def chapter_opener(project, *, base):
     elif key == "handoff":
         ticket = next(screen for screen in project["screens"] if screen[0] == "ticket")
         opening = f"""{title}{intro}
+          <p class="sample-credit">아래 화면은 예시 데이터로 촬영했습니다.</p>
           <figure class="chapter-media ticket-preview">
             {ieum_screen(ticket, base, eager=True)}
-            <figcaption>인계 전후의 완료 조건 · 예시 데이터
+            <figcaption>인계 전후의 완료 조건
               <button type="button" class="zoom-hint" hidden>크게 보기</button>
             </figcaption>
           </figure>
@@ -748,8 +751,9 @@ def chapter_opener(project, *, base):
           <div class="review-opening">
             <div class="chapter-media">{review_workspace(project, base)}</div>
             <div><p>{escape(project["role"])}</p>
-              <a class="story-link" href="#implementation">모델 교체 기준</a>
-              <a class="story-link" href="#search-trial">두 검색 방식 비교</a>
+              <a class="story-link" href="#verification">설정 비교</a>
+              <a class="story-link" href="#replacement">모델 교체 판단</a>
+              <a class="story-link" href="#search-trial">검색 실험</a>
             </div>
           </div>"""
     else:
@@ -807,16 +811,18 @@ def character_dialogue(project):
             <dl class="dialogue-reason">
               <div><dt>질문 의도</dt><dd>{escape(scene["intent"])}</dd></div>
               <div><dt>말투 조정</dt><dd>{escape(answer["reason"])}</dd></div>
+              <div><dt>검수 기준</dt><dd>{escape(answer["criterion"])}</dd></div>
             </dl>
           </div>""")
     return f"""
         <figure class="dialogue demo" id="dialogue">
-          <figcaption id="dialogue-calm">상황이 바뀌어도 남는 말투 <span>{escape(example["note"])}</span></figcaption>
+          <figcaption id="dialogue-calm">같은 질문, 다른 말투 <span>{escape(example["note"])}</span></figcaption>
           <div class="dialogue-controls">
             {switcher("scene", "상황", [scene["label"] for scene in scenes])}
             {switcher("persona", "말투", personas)}
           </div>
           <div aria-live="polite" aria-atomic="true">{"".join(replies)}</div>
+          <a class="story-link" href="#verification">실제 대화·음성 검수 기준 ↓</a>
         </figure>"""
 
 
@@ -970,23 +976,15 @@ def case_figure(project, base):
         </figure>"""
     if key == "aivis":
         return """<figure class="study pose-study">
-          <figcaption>낙상 후보의 지속 시간 <span>판정 예시 · 세로선은 1초 기준</span></figcaption>
-          <div class="pose-row">
-            <svg viewBox="0 0 72 56" aria-hidden="true">
-              <path d="M7 50H65M21 47L24 30L20 18L42 20L47 34M20 18L34 31L33 47"/>
-              <circle cx="51" cy="21" r="5"/></svg>
-            <div><strong>잠깐 숙였다가 일어남</strong><span>1초 전에 후보 상태 해제</span>
-            <div class="trace" aria-hidden="true"></div></div>
-            <b>시간 초기화</b>
+          <figcaption>낙상 후보가 유지된 시간 <span>프로토타입 기준 · 예시</span></figcaption>
+          <div class="duration-test" hidden>
+            <label for="pose-time">자세 지속 시간 조절</label>
+            <output for="pose-time" id="duration-value"></output>
+            <input type="range" id="pose-time" min="0" max="2" step="0.1" value="0.7" aria-describedby="duration-rule">
+            <div class="duration-axis" aria-hidden="true"><span>0초</span><span>1초 기준</span><span>2초</span></div>
+            <p role="status"></p>
           </div>
-          <div class="pose-row sustained">
-            <svg viewBox="0 0 72 56" aria-hidden="true">
-              <path d="M7 50H65M8 43L19 36L31 41L49 39L39 45M31 41L19 43L8 39"/>
-              <circle cx="58" cy="40" r="5"/></svg>
-            <div><strong>낙상 후보 자세 유지</strong><span>1초 이상 연속 감지</span>
-            <div class="trace" aria-hidden="true"></div></div>
-            <b>낙상 판정</b>
-          </div>
+          <p id="duration-rule">1초 전에 자세가 풀리면 시간을 초기화하고, 1초 이상 계속되면 낙상으로 판정합니다.</p>
         </figure>"""
     if key == "education":
         peak = max(ms for _, ms in project["benchmark"])
@@ -1130,13 +1128,33 @@ def diagnostic_chart(diagnosis):
         </figure>"""
 
 
+def copy_check(project):
+    # Illustrations of published regression tests, not a live publishing tool.
+    cases = [
+        ("원고 수치", "100 KB", "1,100 KB", "숫자 일부만 일치합니다. 원고의 1,100은 기준값 100과 다르므로 검수를 통과하지 못합니다."),
+        ("표의 두 칸", "1020", "10  │  20", "두 칸을 이어 읽으면 1020이 됩니다. 셀 경계를 유지해 각각 다른 값으로 처리합니다."),
+    ]
+    panels = "".join(
+        f'<div class="demo-panel" data-selection="{index}"{" hidden" if index else ""}>'
+        f'<dl><div><dt>기준값</dt><dd>{expected}</dd></div><div><dt>원고에서 읽은 값</dt><dd>{actual}</dd></div></dl>'
+        f'<p>{reason}</p></div>'
+        for index, (_, expected, actual, reason) in enumerate(cases)
+    )
+    return f"""<figure class="copy-check demo">
+      <figcaption>자동 검수에서 걸러낸 예시</figcaption>
+      {switcher("copy-sample", "검사 대상", [row[0] for row in cases])}
+      <div aria-live="polite" aria-atomic="true">{panels}</div>
+      <a class="story-link" href="{escape(project["test_source"])}">수치 검증 테스트 코드 {ARROW}</a>
+    </figure>"""
+
+
 def verification_checks(project):
     if project["id"] == "character":
         rows = "".join(
             f'<div><dt><span>{escape(label)}</span>{escape(question)}</dt><dd>{escape(action)}</dd></div>'
             for label, question, action in project["checks"]
         )
-        return f"""<div class="recheck"><h3>말끝을 고친 뒤에는 이전 질문도 다시 확인했습니다.</h3>
+        return f"""<div class="recheck"><h3>말투를 고친 뒤 다른 답변도 달라졌을까?</h3>
             <div><p>{escape(project["retest"])}</p>
             <a class="chapter-proof-link" href="#dialogue">가상 예시에서 말투 비교하기 ↑</a></div>
           </div>
@@ -1145,7 +1163,18 @@ def verification_checks(project):
         f'<div><dt>{escape(label)}</dt><dd>{escape(outcome)}</dd></div>'
         for label, outcome in project["checks"]
     )
-    return f'<dl class="case-findings">{findings}</dl>'
+    results = f'<dl class="case-findings">{findings}</dl>'
+    if project["id"] == "blog":
+        return copy_check(project) + results + f'<a class="story-link" href="{escape(project["qa_source"])}">11월 23일 PC·모바일 원고 검수 기록 {ARROW}</a>'
+    if project["id"] == "autolabel":
+        return f"""<section id="replacement" class="case-study" aria-labelledby="replace-title">
+          <header class="case-section-heading">
+            <p>재학습 모델 비교 · 학습 사진 60장</p>
+            <h3 id="replace-title">새 후보를 평가하고 기존 모델을 유지했습니다</h3>
+          </header>
+          {results}
+        </section>"""
+    return results
 
 
 def trial_table(study, *, show_default=False):
@@ -1250,8 +1279,8 @@ def render_chapter(project, *, base):
         implementation += f'<details class="service-checks"><summary>배포 환경과 저장소</summary><p class="case-prose">{escape(project["environment"])}</p></details>'
     result = ""
     if note := project.get("verification_note"):
-        result += f'<p class="evidence-note">{escape(note)}</p>'
-    figure = f'<div class="result-panel">{result}</div>' if result else ""
+        result += f'<p class="case-prose">{escape(note)}</p>'
+    figure = result
     evidence = "" if project["id"] == "character" else (
         ieum_tour(project, base) if project["id"] == "handoff" else case_figure(project, base)
     )
@@ -1275,7 +1304,7 @@ def render_chapter(project, *, base):
         </section>
         {haru_renewal(base) if project["id"] == "blog" else ""}
         <section class="folio-page chapter-spread" id="verification" aria-labelledby="verification-title">
-          {section_heading("검증", project["verification_title"], "verification-title")}
+          {section_heading("배포 모델 설정 비교 · DeepPCB 500장" if project["id"] == "autolabel" else "검증", project["verification_title"], "verification-title")}
           {evidence if figure_section == "verification" else ""}{figure}
           {comparison_table(project.get("comparison"))}
           {verification_checks(project)}
@@ -1299,14 +1328,14 @@ def case_page(project, following):
         f'<section class="folio-page case-sources"><h2>공개 자료</h2><ul>{sources}</ul></section>'
         if sources else ""
     )
-    problem_label = {"education": "병목", "blog": "제작", "handoff": "기획과 화면", "haewang": "기획 의도"}.get(project_id, "문제")
-    implementation_label = {"blog": "운영", "education": "구현"}.get(project_id, "구현과 판단")
+    problem_label = {"education": "병목", "blog": "제작", "handoff": "기획", "haewang": "기획 의도"}.get(project_id, "문제")
+    implementation_label = {"blog": "운영", "education": "구현"}.get(project_id, "구현")
     # The desktop margin can point to specific comparisons within long chapters.
     landmarks = {
         "education": [("query", "통계 쿼리"), ("review", "PR 검토")],
         "character": [("voice", "음성 제작")],
         "handoff": [("changes", "인계 전후")],
-        "autolabel": [("comparison", "성능 비교"), ("search-trial", "검수 실험")],
+        "autolabel": [("comparison", "설정 비교"), ("replacement", "재학습 판단"), ("search-trial", "검색 실험")],
     }
     sublinks = "".join(
         f'<a class="case-landmark" href="#{target}">{label}</a>'
@@ -1324,6 +1353,7 @@ def case_page(project, following):
     return page(f'{project["title"]} · 유승원', project["summary"], f"""
       <div class="folio-page case-layout">
         <nav class="case-jump" aria-label="사례 탐색">
+          <a class="mobile-return" href="{base}#preview-{project_id}" aria-label="{escape(project["nav_title"])}에서 프로젝트 목록으로">← {escape("CMS" if project_id=="education" else project["nav_title"])}</a>
           <strong class="case-name">{escape(project["nav_title"])}</strong>
           <a href="#overview">개요</a>
           {'<a class="case-landmark" href="#dialogue">대화 비교</a>' if project_id == "character" else ""}

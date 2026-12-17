@@ -9,18 +9,16 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/aivis/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=d4ae2ab95f">
-  <script src="../../portfolio.js?v=3cb130c909" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=64d5f555ff">
+  <script src="../../portfolio.js?v=9d7d636f09" defer></script>
 </head>
-<body class="detail-page case-aivis" data-page-version="6cf7a79b88">
+<body class="detail-page case-aivis" data-page-version="d02ba2282b">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="../../" aria-label="유승원 포트폴리오 홈">
         <strong>SW</strong><span>웹 백엔드 · AI<span class="brand-long"> 서비스</span></span>
       </a>
-      <strong class="mobile-title">AIVIS</strong>
-      <a class="mobile-return" href="../../#preview-aivis">← 프로젝트 목록</a>
       <nav aria-label="주 메뉴">
         <a href="../../#profile">프로필</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술 스택</a> <a href="../../#projects">프로젝트</a>
       </nav>
@@ -29,11 +27,12 @@
   <main id="main">
       <div class="folio-page case-layout">
         <nav class="case-jump" aria-label="사례 탐색">
+          <a class="mobile-return" href="../../#preview-aivis" aria-label="AIVIS에서 프로젝트 목록으로">← AIVIS</a>
           <strong class="case-name">AIVIS</strong>
           <a href="#overview">개요</a>
 
           <a href="#problem">문제</a>
-          <a href="#implementation">구현과 판단</a>
+          <a href="#implementation">구현</a>
 
 
           <a href="#verification">검증</a>
@@ -67,36 +66,28 @@
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
           <header class="case-section-heading">
           <p>문제</p>
-          <h2 id="problem-title">한 장면만 보면 숙인 자세도 낙상처럼 보입니다</h2>
+          <h2 id="problem-title">앉으려는 동작도 한 장면만 보면 낙상처럼 보입니다</h2>
         </header>
-          <p class="case-prose">순간적으로 몸을 숙일 때마다 경보가 울리면 관제 담당자는 영상을 반복해서 확인해야 합니다.</p>
+          <p class="case-prose">의자에 앉거나 몸을 잠깐 숙일 때도 상체가 낮아집니다. 이런 순간을 낙상으로 잘못 알릴 수 있어 후보 자세가 이어진 시간을 함께 봤습니다.</p>
 
           <figure class="study pose-study">
-          <figcaption>낙상 후보의 지속 시간 <span>판정 예시 · 세로선은 1초 기준</span></figcaption>
-          <div class="pose-row">
-            <svg viewBox="0 0 72 56" aria-hidden="true">
-              <path d="M7 50H65M21 47L24 30L20 18L42 20L47 34M20 18L34 31L33 47"/>
-              <circle cx="51" cy="21" r="5"/></svg>
-            <div><strong>잠깐 숙였다가 일어남</strong><span>1초 전에 후보 상태 해제</span>
-            <div class="trace" aria-hidden="true"></div></div>
-            <b>시간 초기화</b>
+          <figcaption>낙상 후보가 유지된 시간 <span>프로토타입 기준 · 예시</span></figcaption>
+          <div class="duration-test" hidden>
+            <label for="pose-time">자세 지속 시간 조절</label>
+            <output for="pose-time" id="duration-value"></output>
+            <input type="range" id="pose-time" min="0" max="2" step="0.1" value="0.7" aria-describedby="duration-rule">
+            <div class="duration-axis" aria-hidden="true"><span>0초</span><span>1초 기준</span><span>2초</span></div>
+            <p role="status"></p>
           </div>
-          <div class="pose-row sustained">
-            <svg viewBox="0 0 72 56" aria-hidden="true">
-              <path d="M7 50H65M8 43L19 36L31 41L49 39L39 45M31 41L19 43L8 39"/>
-              <circle cx="58" cy="40" r="5"/></svg>
-            <div><strong>낙상 후보 자세 유지</strong><span>1초 이상 연속 감지</span>
-            <div class="trace" aria-hidden="true"></div></div>
-            <b>낙상 판정</b>
-          </div>
+          <p id="duration-rule">1초 전에 자세가 풀리면 시간을 초기화하고, 1초 이상 계속되면 낙상으로 판정합니다.</p>
         </figure>
         </section>
         <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
           <header class="case-section-heading">
           <p>구현과 판단</p>
-          <h2 id="implementation-title">같은 자세가 1초 이상 이어질 때 경보를 보냅니다</h2>
+          <h2 id="implementation-title">한 프레임에서 내린 판정을 바로 경보로 보내지 않았습니다</h2>
         </header>
-          <p class="case-prose">YOLO Pose로 얻은 관절 위치와 검출 박스의 가로세로 비율로 낙상 후보를 찾았습니다. 중간에 자세가 풀리면 시간을 다시 셉니다.</p>
+          <p class="case-prose">YOLO Pose의 관절 위치와 검출 박스 비율로 후보를 찾았습니다. 프로토타입에서는 후보 자세가 1초 이상 이어지면 낙상으로 판정하고, 중간에 자세가 풀리면 시간을 초기화했습니다.</p>
           <figure class="case-flow">
         <figcaption>팀 전체 관제 흐름</figcaption>
         <ol role="list"><li><strong>영상 입력</strong><span>카메라 프레임을 분석에 전달</span></li><li><strong>AI 분석</strong><span>작업자 식별·보호구·낙상 후보를 각각 처리</span></li><li><strong>팀 이벤트 통합</strong><span>작업자 정보와 위험 판정을 합쳐 WebSocket으로 전송</span></li><li><strong>팀 관제 화면</strong><span>MJPEG 영상과 위험 이벤트 확인</span></li></ol>
@@ -113,7 +104,7 @@
         </header>
 
 
-          <dl class="case-findings"><div><dt>통합 테스트</dt><dd>팀원들과 영상 속 작업자와 보호구 미착용·낙상 상황을 관제 화면에 표시된 작업자, 위험 유형과 대조했습니다.</dd></div><div><dt>팀 시연</dt><dd>최종 발표 환경에서 초당 30프레임을 처리했습니다. 낙상 탐지 정확도나 오탐률은 이 수치로 판단할 수 없습니다.</dd></div></dl>
+          <dl class="case-findings"><div><dt>통합 테스트</dt><dd>팀원들과 영상 속 작업자와 보호구 미착용·낙상 상황을 관제 화면에 표시된 작업자, 위험 유형과 대조했습니다.</dd></div><div><dt>팀 시연</dt><dd>최종 발표 환경에서 초당 30프레임을 처리했습니다. 1초 기준에 따른 오탐률 변화는 별도로 확인하지 못했습니다.</dd></div></dl>
 
 
         </section>

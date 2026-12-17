@@ -9,18 +9,16 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/handoff/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=d4ae2ab95f">
-  <script src="../../portfolio.js?v=3cb130c909" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=64d5f555ff">
+  <script src="../../portfolio.js?v=9d7d636f09" defer></script>
 </head>
-<body class="detail-page case-handoff" data-page-version="6cf7a79b88">
+<body class="detail-page case-handoff" data-page-version="d02ba2282b">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="../../" aria-label="유승원 포트폴리오 홈">
         <strong>SW</strong><span>웹 백엔드 · AI<span class="brand-long"> 서비스</span></span>
       </a>
-      <strong class="mobile-title">이음</strong>
-      <a class="mobile-return" href="../../#preview-handoff">← 프로젝트 목록</a>
       <nav aria-label="주 메뉴">
         <a href="../../#profile">프로필</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술 스택</a> <a href="../../#projects">프로젝트</a>
       </nav>
@@ -29,11 +27,12 @@
   <main id="main">
       <div class="folio-page case-layout">
         <nav class="case-jump" aria-label="사례 탐색">
+          <a class="mobile-return" href="../../#preview-handoff" aria-label="이음에서 프로젝트 목록으로">← 이음</a>
           <strong class="case-name">이음</strong>
           <a href="#overview">개요</a>
 
-          <a href="#problem">기획과 화면</a>
-          <a href="#implementation">구현과 판단</a>
+          <a href="#problem">기획</a>
+          <a href="#implementation">구현</a>
 
           <a class="case-landmark" href="#changes">인계 전후</a>
           <a href="#verification">검증</a>
@@ -49,14 +48,15 @@
           <a class="case-return" href="../../#preview-handoff">← 프로젝트 목록</a>
         </div>
         <h1 class="chapter-title" id="chapter-title">이음 · 기획과 개발을 잇는 작업공간</h1>
-      <p class="chapter-meta"><span>개인 프로젝트 · 기획·개발</span><span>2026.11 – 2026.12</span></p><p class="case-intro">회사에서 개발 티켓을 받을 때마다 기획 문서와 화면 설계를 따로 찾았습니다. 티켓 한 장에서 세 자료를 함께 보려고 이음을 직접 기획하고 개발했습니다.</p>
+      <p class="chapter-meta"><span>개인 프로젝트 · 기획·개발</span><span>2026.11 – 2026.12</span></p><p class="case-intro">회사에서 티켓을 받을 때마다 기획 문서와 화면 설계를 따로 찾았습니다. 세 자료를 연결하고 인계 후 달라진 부분까지 한눈에 보려고 이음을 만들었습니다.</p>
+          <p class="sample-credit">아래 화면은 예시 데이터로 촬영했습니다.</p>
           <figure class="chapter-media ticket-preview">
             <div class="ieum-shot ieum-ticket" data-mobile="../../assets/ieum-ticket-mobile.webp" data-screen="인계 비교"><picture><source media="(max-width: 760px)" srcset="../../assets/ieum-ticket-mobile.webp"><img src="../../assets/ieum-ticket.webp" alt="초대 링크 진입 화면의 인계 당시와 현재 완료 기준 비교" width="1360" height="850" loading="eager" decoding="async"></picture></div>
-            <figcaption>인계 전후의 완료 조건 · 예시 데이터
+            <figcaption>인계 전후의 완료 조건
               <button type="button" class="zoom-hint" hidden>크게 보기</button>
             </figcaption>
           </figure>
-          <p class="story-note">티켓에서 원래 요청과 달라진 조건을 비교할 수 있습니다. <a class="story-link" href="#changes">인계 전후 비교</a></p>
+          <p class="story-note">인계 당시의 화면과 지금 화면을 나란히 놓고 바뀐 표시를 비교합니다. <a class="story-link" href="#changes">인계 전후 비교</a></p>
         <div class="case-stack"><h2>사용 기술</h2><ul class="tags" aria-label="사용 기술"><li>React</li><li>TypeScript</li><li>Excalidraw</li><li>BlockNote</li><li>Node.js</li><li>Express</li><li>SQLite</li></ul></div>
 
       </header>
@@ -112,7 +112,7 @@
               </div>
             </figure></div>
           <p class="case-prose">달라진 표시를 누르면 해당 위치가 열립니다. 화살표 삭제와 버튼 삭제를 혼동하지 않도록 티켓의 완료 조건도 함께 보여줍니다.</p>
-          <p class="evidence-note">샘플 계정으로 검증한 화면입니다. 실제 팀의 사용 효과는 측정하지 않았습니다.</p>
+          <p class="evidence-note">예시 데이터로 확인한 동작입니다. 실제 팀의 사용 효과는 측정하지 않았습니다.</p>
 
         </section>
 

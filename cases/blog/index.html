@@ -9,18 +9,16 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/blog/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=d4ae2ab95f">
-  <script src="../../portfolio.js?v=3cb130c909" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=64d5f555ff">
+  <script src="../../portfolio.js?v=9d7d636f09" defer></script>
 </head>
-<body class="detail-page case-blog" data-page-version="6cf7a79b88">
+<body class="detail-page case-blog" data-page-version="d02ba2282b">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="../../" aria-label="유승원 포트폴리오 홈">
         <strong>SW</strong><span>웹 백엔드 · AI<span class="brand-long"> 서비스</span></span>
       </a>
-      <strong class="mobile-title">생활연구소</strong>
-      <a class="mobile-return" href="../../#preview-blog">← 프로젝트 목록</a>
       <nav aria-label="주 메뉴">
         <a href="../../#profile">프로필</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술 스택</a> <a href="../../#projects">프로젝트</a>
       </nav>
@@ -29,6 +27,7 @@
   <main id="main">
       <div class="folio-page case-layout">
         <nav class="case-jump" aria-label="사례 탐색">
+          <a class="mobile-return" href="../../#preview-blog" aria-label="생활연구소에서 프로젝트 목록으로">← 생활연구소</a>
           <strong class="case-name">생활연구소</strong>
           <a href="#overview">개요</a>
 
@@ -125,11 +124,16 @@
         <section class="folio-page chapter-spread" id="verification" aria-labelledby="verification-title">
           <header class="case-section-heading">
           <p>검증</p>
-          <h2 id="verification-title">숫자 오류와 작은 화면의 잘림을 확인했습니다</h2>
+          <h2 id="verification-title">숫자가 비슷해도 다른 값이면 발행을 막습니다</h2>
         </header>
 
 
-          <dl class="case-findings"><div><dt>수치 대조</dt><dd>기준값 100을 1,100으로 바꾸자 검수에서 걸러졌습니다. 표의 두 칸에 적힌 10과 20도 1020으로 합쳐 읽지 않게 했습니다.</dd></div><div><dt>화면 검수</dt><dd>공개 홈은 320·390·768·1280px에서 가로 넘침이 없었습니다. PC와 모바일 원고에서 긴 코드는 코드 영역 안에서만 스크롤됐습니다.</dd></div></dl>
+          <figure class="copy-check demo">
+      <figcaption>자동 검수에서 걸러낸 예시</figcaption>
+      <fieldset class="choice" hidden><legend>검사 대상</legend><span class="axis-name" aria-hidden="true">검사 대상</span><div class="choice-options"><label><input type="radio" name="copy-sample" value="0" checked><span>원고 수치</span></label><label><input type="radio" name="copy-sample" value="1"><span>표의 두 칸</span></label></div></fieldset>
+      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><dl><div><dt>기준값</dt><dd>100 KB</dd></div><div><dt>원고에서 읽은 값</dt><dd>1,100 KB</dd></div></dl><p>숫자 일부만 일치합니다. 원고의 1,100은 기준값 100과 다르므로 검수를 통과하지 못합니다.</p></div><div class="demo-panel" data-selection="1" hidden><dl><div><dt>기준값</dt><dd>1020</dd></div><div><dt>원고에서 읽은 값</dt><dd>10  │  20</dd></div></dl><p>두 칸을 이어 읽으면 1020이 됩니다. 셀 경계를 유지해 각각 다른 값으로 처리합니다.</p></div></div>
+      <a class="story-link" href="https://github.com/Seung-Won-Yu/blog-writing/blob/3cf840afef832b72f56b1f24dfb8faf0842e0bcb/tests/test_writing.py#L16-L29">수치 검증 테스트 코드 <span class="arrow" aria-hidden="true">↗</span></a>
+    </figure><dl class="case-findings"><div><dt>화면 검수</dt><dd>공개 홈은 320·390·768·1280px에서 가로 넘침이 없었습니다. PC와 모바일 원고에서 긴 코드는 코드 영역 안에서만 스크롤됐습니다.</dd></div></dl><a class="story-link" href="https://github.com/Seung-Won-Yu/blog-writing/blob/3cf840afef832b72f56b1f24dfb8faf0842e0bcb/reports/editorial-runs/2026-11-23.md#L8-L11">11월 23일 PC·모바일 원고 검수 기록 <span class="arrow" aria-hidden="true">↗</span></a>
 
 
         </section>

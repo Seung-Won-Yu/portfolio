@@ -120,6 +120,26 @@ if (queryDemo) {
   updateRange();
 }
 
+// A duration example of the prototype rule, not a video or an accuracy test.
+const duration = document.querySelector("#pose-time");
+if (duration) {
+  const preview = duration.closest(".duration-test");
+  const value = preview.querySelector("output");
+  const status = preview.querySelector('[role="status"]');
+  function previewDuration() {
+    const seconds = duration.valueAsNumber;
+    const verdict = seconds >= 1 ? "낙상 판정" : "판정 대기";
+    value.textContent = seconds.toFixed(1) + "초";
+    duration.setAttribute("aria-valuetext", value.textContent + " · " + verdict);
+    if (status.textContent !== verdict) status.textContent = verdict;
+    preview.classList.toggle("detected", seconds >= 1);
+  }
+  duration.addEventListener("input", previewDuration);
+  window.addEventListener("pageshow", previewDuration);
+  preview.hidden = false;
+  previewDuration();
+}
+
 // Store only the non-default filter and preview choices in links between cases.
 const gallery = document.querySelector("#projects");
 const filter = gallery?.querySelector(".section-title fieldset");
@@ -414,8 +434,11 @@ if (viewer?.showModal) {
   function toggleScale(event) {
     if (closing || (event.target === photo && swiped)) return;
     photo.getAnimations().forEach(animation => animation.cancel());
+    // Button zoom starts on the detail being compared. Direct taps keep their own focus.
+    const focus = origin.closest("[data-screen]").dataset.focus;
     const point = event.target === photo
-      ? [event.offsetX / photo.offsetWidth, event.offsetY / photo.offsetHeight] : [];
+      ? [event.offsetX / photo.offsetWidth, event.offsetY / photo.offsetHeight]
+      : focus ? focus.split(" ").map(Number) : [];
     setScale(!frame.classList.contains("magnified"), ...point);
   }
   scaleButton.addEventListener("click", toggleScale);
@@ -612,7 +635,7 @@ function syncGalleryLinks(event) {
     if (document.getElementById(url.hash.slice(1))?.closest(".work-item[hidden]")) url.hash = "projects";
     history.replaceState(history.state, "", url);
   }
-  for (const link of gallery.querySelectorAll(".work-head a, .work-action a")) {
+  for (const link of gallery.querySelectorAll(".work-head a, .work-action a, .work-direct a")) {
     if (link.origin === location.origin) link.search = choices.toString();
   }
 }
