@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/handoff/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=a7b4692157">
-  <script src="../../portfolio.js?v=e73ee64e08" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=63d9c31f2c">
+  <script src="../../portfolio.js?v=a82f960631" defer></script>
 </head>
-<body class="detail-page case-handoff" data-page-version="380a1f167b">
+<body class="detail-page case-handoff" data-page-version="80486a89c8">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -47,16 +47,22 @@
         <div class="chapter-running-head">
           <a class="case-return" href="../../#preview-handoff">← 프로젝트 목록</a>
         </div>
-        <h1 class="chapter-title" id="chapter-title">이음 · 기획과 개발을 잇는 작업공간</h1>
-      <p class="chapter-meta"><span>개인 프로젝트 · 기획·개발</span><span>2026.11 – 2026.12</span></p><p class="case-intro">회사에서 티켓을 받을 때마다 기획 문서와 화면 설계를 따로 찾았습니다. 세 자료를 연결하고 인계 후 달라진 부분까지 한눈에 보려고 이음을 만들었습니다.</p>
-          <p class="sample-credit">아래 화면은 예시 데이터로 촬영했습니다.</p>
+        <h1 class="chapter-title" id="chapter-title">이음<span class="join"> · </span><span class="subtitle">기획과 개발을 잇는 작업공간</span></h1>
+      <p class="chapter-meta"><span>개인 프로젝트 · 기획·개발</span><span>2026.11 – 2026.12</span></p><p class="case-intro">회사에서 기획서와 화면을 찾아다니던 불편 때문에 두 자료를 개발 티켓에 연결했습니다. 원본이 바뀌어도 처음 합의한 내용을 확인할 수 있도록 인계할 때마다 별도 기록을 남겼습니다.</p>
+          <div class="handoff-opening">
+          <figure class="demo exhibit handoff-state">
+      <figcaption>초대 링크 티켓 · 예시</figcaption>
+      <fieldset class="choice" hidden><legend>초대 링크 티켓 · 예시</legend><span class="axis-name" aria-hidden="true">초대 링크 티켓 · 예시</span><div class="choice-options"><label><input type="radio" name="handoff-state" value="0"><span>인계 당시</span></label><label><input type="radio" name="handoff-state" value="1" checked><span>기획 변경 후</span></label></div></fieldset>
+      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0" hidden><strong>초대 링크로 가입</strong><p>완료 조건과 연결된 문서, 화면의 표시를 인계 시점에 함께 저장합니다.</p></div><div class="demo-panel" data-selection="1"><strong>초대 링크로 가입</strong><ins>만료 시 새 초대 요청</ins><p>조건이 추가됐으므로 기존 인계의 수령을 막고 새 인계를 기다립니다.</p></div></div>
+    </figure>
           <figure class="chapter-media ticket-preview">
             <div class="ieum-shot ieum-ticket" data-mobile="../../assets/ieum-ticket-mobile.webp" data-screen="인계 비교"><picture><source media="(max-width: 760px)" srcset="../../assets/ieum-ticket-mobile.webp"><img src="../../assets/ieum-ticket.webp" alt="초대 링크 진입 화면의 인계 당시와 현재 완료 기준 비교" width="1360" height="850" loading="eager" decoding="async"></picture></div>
-            <figcaption>인계 전후의 완료 조건
+            <figcaption>이음 실행 화면 · 예시 데이터
               <button type="button" class="zoom-hint" hidden>크게 보기</button>
             </figcaption>
           </figure>
-          <p class="story-note">인계 당시의 화면과 지금 화면을 나란히 놓고 바뀐 표시를 비교합니다. <a class="story-link" href="#changes">인계 전후 비교</a></p>
+          </div>
+          <p class="story-note">인계 후 달라진 완료 조건을 담당자에게 알리고, 변경된 표시를 누르면 원래 위치를 열도록 만들었습니다. <a class="story-link" href="#changes">인계 전후 비교</a></p>
         <div class="case-stack"><h2>사용 기술</h2><ul class="tags" aria-label="사용 기술"><li>React</li><li>TypeScript</li><li>Excalidraw</li><li>BlockNote</li><li>Node.js</li><li>Express</li><li>SQLite</li></ul></div>
 
       </header>
@@ -97,7 +103,7 @@
             <p class="case-prose">원본은 계속 편집할 수 있게 두고, 인계할 때마다 화면과 표시 위치, 완료 조건을 함께 저장했습니다.</p>
           </div>
 
-          <ul class="spread-steps" role="list"><li><h3>원문 연결</h3><p>Excalidraw 도형과 BlockNote 문단의 ID를 티켓에 저장해 해당 위치를 바로 엽니다.</p></li><li><h3>변경 구분</h3><p>같은 표시의 ID를 기준으로 비교합니다. 새 사각형이 이전 영역을 모두 포함하며 커진 경우에만 ‘범위 확대’로 표시합니다.</p></li></ul>
+          <ul class="spread-steps" role="list"><li><h3>원문 연결</h3><p>Excalidraw 도형과 BlockNote 문단의 ID를 티켓에 저장해 해당 위치를 바로 엽니다.</p></li><li><h3>변경 구분</h3><p>같은 표시의 ID를 기준으로 비교합니다. 새 사각형이 이전 영역을 모두 포함하며 커진 경우에만 ‘범위 확대’로 표시합니다.</p></li><li><h3>인계 이력</h3><p>티켓별 최신 인계와 회차별 이력을 따로 저장했습니다. 각 회차에는 당시의 완료 조건과 체크리스트, 문서와 화면의 변경 내역을 함께 남겼습니다.</p></li><li><h3>수령 시점의 확인</h3><p>서버에서 수령자가 현재 담당자인지 확인합니다. 인계 후 내용이 달라졌다면 수령 요청에 409를 반환하고 새 인계를 기다리도록 했습니다.</p></li></ul>
           <section class="case-study" id="changes" aria-labelledby="changes-title">
           <header class="case-section-heading">
             <p>이음 · 인계 화면 개선</p>

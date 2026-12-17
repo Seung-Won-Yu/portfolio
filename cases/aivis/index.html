@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/aivis/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=a7b4692157">
-  <script src="../../portfolio.js?v=e73ee64e08" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=63d9c31f2c">
+  <script src="../../portfolio.js?v=a82f960631" defer></script>
 </head>
-<body class="detail-page case-aivis" data-page-version="380a1f167b">
+<body class="detail-page case-aivis" data-page-version="80486a89c8">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -48,17 +48,26 @@
           <a class="case-return" href="../../#preview-aivis">← 프로젝트 목록</a>
         </div>
         <h1 class="chapter-title" id="chapter-title">AIVIS 산업안전 통합 관제</h1>
-      <p class="chapter-meta"><span>인공지능사관학교 6기 · 4인 팀</span><span>2025.10 – 2025.12</span></p><p class="case-intro">작업자를 식별하고 보호구 미착용과 낙상을 감지하는 산업안전 관제 시스템을 4명이 함께 만들었습니다.</p>
+      <p class="chapter-meta"><span>인공지능사관학교 6기 · 4인 팀</span><span>2025.10 – 2025.12</span></p><p class="case-intro">잠깐 앉거나 숙인 자세도 낙상처럼 보였습니다. 한 장면으로 경보를 내리지 않도록 작업자별로 자세가 1초 이상 이어지는지 확인했습니다.</p>
           <div class="report-opening">
             <div class="chapter-media"><figure class="evidence evidence-aivis">
       <div class="evidence-media" data-screen="AIVIS"><img src="../../assets/aivis-demo.webp" alt="AIVIS 팀 발표의 안전 점수, 주간 통계와 위험 이벤트 대시보드" width="804" height="486" loading="eager" decoding="async"></div>
       <figcaption><span>팀 발표 자료의 통합 관제 화면 · 이름 가림</span><a class="evidence-zoom" href="../../assets/aivis-demo.webp">이미지 크게 보기 <span class="arrow" aria-hidden="true">↗</span></a></figcaption>
     </figure></div>
-            <div>
-              <p>작업자 식별과 낙상 판단을 구현하고 보호구 탐지를 개선했습니다. 팀 대시보드와 연동하는 테스트에도 참여했습니다.</p>
+            <div><figure class="study pose-study">
+          <figcaption>낙상 후보가 유지된 시간 <span>프로토타입 기준 · 예시</span></figcaption>
+          <div class="duration-test" hidden>
+            <label for="pose-time">자세 지속 시간 조절</label>
+            <output for="pose-time" id="duration-value"></output>
+            <input type="range" id="pose-time" min="0" max="2" step="0.1" value="0.7" aria-describedby="duration-rule">
+            <div class="duration-axis" aria-hidden="true"><span>0초</span><span>1초 기준</span><span>2초</span></div>
+            <p role="status"></p>
+          </div>
+          <p id="duration-rule">1초 전에 자세가 풀리면 시간을 초기화하고, 1초 이상 계속되면 낙상으로 판정합니다.</p>
+        </figure>
               <a class="story-link" href="#problem">낙상 판단 기준</a>
             </div>
-          </div>
+          </div><p class="story-note">작업자 식별과 낙상 판단을 구현하고 보호구 중복 검출을 줄이는 로직을 수정했습니다. 팀원들과 영상 속 상황이 관제 화면에 정확히 표시되는지 대조했습니다.</p>
         <div class="case-stack"><h2>사용 기술</h2><ul class="tags" aria-label="사용 기술"><li>Python</li><li>AdaFace</li><li>FAISS</li><li>YOLO</li><li>YOLO Pose</li></ul></div>
         <nav class="case-evidence-links" aria-label="대표 공개 자료"><a href="https://github.com/Ihan0316/AIVIS">팀 저장소 <span class="arrow" aria-hidden="true">↗</span></a></nav>
       </header>
@@ -72,17 +81,7 @@
             <p class="case-prose">의자에 앉거나 몸을 잠깐 숙일 때도 상체가 낮아집니다. 이런 순간을 낙상으로 잘못 알릴 수 있어 후보 자세가 이어진 시간을 함께 봤습니다.</p>
           </div>
 
-          <figure class="study pose-study">
-          <figcaption>낙상 후보가 유지된 시간 <span>프로토타입 기준 · 예시</span></figcaption>
-          <div class="duration-test" hidden>
-            <label for="pose-time">자세 지속 시간 조절</label>
-            <output for="pose-time" id="duration-value"></output>
-            <input type="range" id="pose-time" min="0" max="2" step="0.1" value="0.7" aria-describedby="duration-rule">
-            <div class="duration-axis" aria-hidden="true"><span>0초</span><span>1초 기준</span><span>2초</span></div>
-            <p role="status"></p>
-          </div>
-          <p id="duration-rule">1초 전에 자세가 풀리면 시간을 초기화하고, 1초 이상 계속되면 낙상으로 판정합니다.</p>
-        </figure>
+
         </section>
         <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
           <div class="chapter-argument">
@@ -108,7 +107,7 @@
         </header>
 
 
-          <dl class="case-findings"><div><dt>통합 테스트</dt><dd>팀원들과 영상 속 작업자와 보호구 미착용·낙상 상황을 관제 화면에 표시된 작업자, 위험 유형과 대조했습니다.</dd></div><div><dt>팀 시연</dt><dd>최종 발표 환경에서 초당 30프레임을 처리했습니다. 1초 기준에 따른 오탐률 변화는 별도로 확인하지 못했습니다.</dd></div></dl>
+          <dl class="case-findings"><div><dt>통합 테스트</dt><dd>팀원들과 영상 속 작업자와 보호구 미착용·낙상 상황을 관제 화면에 표시된 작업자, 위험 유형과 대조했습니다.</dd></div><div><dt>팀 시연</dt><dd>최종 발표 환경에서 초당 30프레임을 처리했습니다. 1초 기준에 따른 오탐률 변화는 별도로 확인하지 못했습니다.</dd></div></dl><p class="field-note">아래 공개 코드는 낙상 후보의 자세와 지속 시간 판정에 해당합니다.</p>
 
 
         </section>

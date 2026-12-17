@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/haewang/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=a7b4692157">
-  <script src="../../portfolio.js?v=e73ee64e08" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=63d9c31f2c">
+  <script src="../../portfolio.js?v=a82f960631" defer></script>
 </head>
-<body class="detail-page case-haewang" data-page-version="380a1f167b">
+<body class="detail-page case-haewang" data-page-version="80486a89c8">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -47,13 +47,20 @@
         <div class="chapter-running-head">
           <a class="case-return" href="../../#preview-haewang">← 프로젝트 목록</a>
         </div>
-        <div class="demo sea-tour chapter-media">
-      <div class="sea-story">
-        <h1 class="chapter-title" id="chapter-title">해왕 · 낚시 출조 플래너</h1>
+        <h1 class="chapter-title" id="chapter-title">해왕<span class="join"> · </span><span class="subtitle">낚시 출조 플래너</span></h1>
       <p class="chapter-meta"><span>개인 프로젝트 · 기획·개발·운영</span><span>2026.10 – 진행 중</span></p>
+      <div class="shore" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 760px)" srcset="../../assets/blue-hour-small.webp" width="1830" height="900">
+          <img src="../../assets/blue-hour.webp" width="4800" height="900" alt="" fetchpriority="high">
+        </picture>
+        <canvas></canvas>
+      </div>
+      <div class="demo sea-tour chapter-media">
+      <div class="sea-story">
         <p class="case-intro">낚시를 갈 때마다 물때표와 날씨 앱을 오갔습니다. 낚시할 시간만 골라 날짜별 조건을 비교하고 그 자리에서 계획을 저장할 수 있게 만들었습니다.</p>
+        <p class="sea-proof">일주일치 예보를 받다가 하루가 빠져도 다른 날은 그대로 비교할 수 있게 <a href="#implementation">빠진 하루만 다시 요청합니다.</a></p>
         <a class="service-link" href="https://haewang.141.147.162.50.sslip.io/">해왕 열기 <span class="arrow" aria-hidden="true">↗</span></a>
-        <p class="sea-proof">일주일치 물때 중 6일만 받아 왔다면 <a href="#implementation">빠진 하루만 다시 요청합니다.</a></p>
         <fieldset class="choice" hidden><legend>출조 준비 화면</legend><span class="axis-name" aria-hidden="true">출조 준비 화면</span><div class="choice-options"><label><input type="radio" name="outing" value="0"><span>장소 검색</span></label><label><input type="radio" name="outing" value="1" checked><span>물때와 바람</span></label><label><input type="radio" name="outing" value="2"><span>주간 비교</span></label><label><input type="radio" name="outing" value="3"><span>출조 계획</span></label></div></fieldset>
         <p class="sea-caption" aria-live="polite">제주 · 12월 16일 오후 5시의 물때와 바람</p>
       </div>
@@ -85,11 +92,12 @@
         </header>
             <p class="case-prose">날짜별로 결과를 저장해 이미 받은 예보를 다시 불러오지 않도록 했습니다. 호출 한도에 걸렸을 때는 한도의 종류에 따라 재시도 여부를 나눴습니다.</p>
           </div>
-          <figure class="case-flow">
-        <figcaption>주간 물때 조회 테스트 · 하루치 응답이 누락된 경우</figcaption>
-        <ol role="list"><li><strong>7일 조회</strong><span>6일 성공, 1일 실패</span></li><li><strong>다시 열기</strong><span>추가 요청 0건</span></li><li><strong>재시도</strong><span>빠진 하루만 1건 요청</span></li></ol>
-      </figure>
-          <ul class="spread-steps" role="list"><li><h3>응답 구분</h3><p>좌표와 기간, 계정별로 결과를 5분간 보관합니다. 비교 창을 닫으면 이전 요청을 취소해 늦은 응답이 새 화면을 덮지 않게 했습니다.</p></li><li><h3>재시도 조건</h3><p>분당 한도에 걸리면 서버가 안내한 시간만큼 기다렸다가 한 번 더 요청합니다. 일일 한도를 다 썼거나 제공 기관에 자료가 없으면 자동 재시도를 멈춥니다.</p></li><li><h3>예보 변경</h3><p>계획을 저장할 때 예보도 남깁니다. 새 예보와 관측 기준항이 다르면 물때를 비교할 수 없는 이유를 표시합니다.</p></li></ul><details class="service-checks"><summary>배포 환경과 저장소</summary><p class="case-prose">Oracle Cloud에서 Docker로 운영합니다. Caddy로 HTTPS를 적용하고 출조 기록은 SQLite에 저장합니다.</p></details>
+          <figure class="demo exhibit tide-retry">
+      <figcaption>넷째 날 물때가 빠진 경우 · 테스트 재구성</figcaption>
+      <fieldset class="choice" hidden><legend>넷째 날 물때가 빠진 경우 · 테스트 재구성</legend><span class="axis-name" aria-hidden="true">넷째 날 물때가 빠진 경우 · 테스트 재구성</span><div class="choice-options"><label><input type="radio" name="tide-retry" value="0" checked><span>7일 조회</span></label><label><input type="radio" name="tide-retry" value="1"><span>다시 열기</span></label><label><input type="radio" name="tide-retry" value="2"><span>재시도</span></label></div></fieldset>
+      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><ol role="list"><li>1일차<b>수신</b></li><li>2일차<b>수신</b></li><li>3일차<b>수신</b></li><li>4일차<b>누락</b></li><li>5일차<b>수신</b></li><li>6일차<b>수신</b></li><li>7일차<b>수신</b></li></ol><strong>누적 요청 7회</strong><p>6일 성공, 1일 실패</p></div><div class="demo-panel" data-selection="1" hidden><ol role="list"><li>1일차<b>보관</b></li><li>2일차<b>보관</b></li><li>3일차<b>보관</b></li><li>4일차<b>누락</b></li><li>5일차<b>보관</b></li><li>6일차<b>보관</b></li><li>7일차<b>보관</b></li></ol><strong>누적 요청 7회</strong><p>추가 요청 0건</p></div><div class="demo-panel" data-selection="2" hidden><ol role="list"><li>1일차<b>보관</b></li><li>2일차<b>보관</b></li><li>3일차<b>보관</b></li><li>4일차<b>재조회</b></li><li>5일차<b>보관</b></li><li>6일차<b>보관</b></li><li>7일차<b>보관</b></li></ol><strong>누적 요청 8회</strong><p>빠진 하루만 1건 요청</p></div></div>
+    </figure>
+          <ul class="spread-steps" role="list"><li><h3>응답 구분</h3><p>좌표와 기간, 계정별로 결과를 5분간 보관합니다. 비교 창을 닫으면 이전 요청을 취소해 늦은 응답이 새 화면을 덮지 않게 했습니다.</p></li><li><h3>서버의 중복 호출 방지</h3><p>같은 기준항과 날짜의 물때 요청이 동시에 들어오면 이미 진행 중인 요청의 결과를 공유합니다. 서버를 재시작해도 다시 쓸 수 있도록 가공한 예측값과 만료 시각을 SQLite에 저장합니다.</p></li><li><h3>재시도 조건</h3><p>분당 한도에 걸리면 서버가 안내한 시간만큼 기다렸다가 한 번 더 요청합니다. 일일 한도를 다 썼거나 제공 기관에 자료가 없으면 자동 재시도를 멈춥니다.</p></li><li><h3>예보 변경</h3><p>계획을 저장할 때 예보도 남깁니다. 새 예보와 관측 기준항이 다르면 물때를 비교할 수 없는 이유를 표시합니다.</p></li></ul><details class="service-checks"><summary>배포 환경과 저장소</summary><p class="case-prose">Oracle Cloud에서 Docker로 운영합니다. Caddy로 HTTPS를 적용하고 출조 기록은 SQLite에 저장합니다.</p></details>
 
 
         </section>

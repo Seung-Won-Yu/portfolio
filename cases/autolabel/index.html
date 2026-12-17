@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/autolabel/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=a7b4692157">
-  <script src="../../portfolio.js?v=e73ee64e08" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=63d9c31f2c">
+  <script src="../../portfolio.js?v=a82f960631" defer></script>
 </head>
-<body class="detail-page case-autolabel" data-page-version="380a1f167b">
+<body class="detail-page case-autolabel" data-page-version="80486a89c8">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -48,7 +48,7 @@
           <a class="case-return" href="../../#preview-autolabel">← 프로젝트 목록</a>
         </div>
         <h1 class="chapter-title" id="chapter-title">AutoLabel 이미지 라벨링</h1>
-      <p class="chapter-meta"><span>개인 프로젝트</span><span>2026.07 – 2026.08 · 2026.12 검수 실험</span></p><p class="case-intro">개인 Mac에서 쓰는 이미지 라벨링 도구입니다. 사진마다 박스를 다시 그리는 대신 모델의 예측을 고치고, 승인한 라벨로 다음 사진에 쓸 모델을 학습합니다.</p>
+      <p class="chapter-meta"><span>개인 프로젝트</span><span>2026.07 – 2026.08 · 2026.12 검수 실험</span></p><p class="case-intro">사진마다 박스를 그리는 수고를 줄이려고 개인 Mac에서 검수와 재학습을 연결했습니다. 새 모델이 같은 검증 사진에서 기존 모델보다 낮은 점수를 받아 교체를 보류했습니다.</p>
           <div class="review-opening">
             <div class="chapter-media"><fieldset class="review-switch workspace" aria-label="AutoLabel 검수 화면">
       <input type="radio" name="workspace" id="full" checked>
@@ -64,12 +64,18 @@
         <figcaption>초록색 ✓는 승인, 빨간색 ×는 거절한 후보입니다.</figcaption>
       </figure>
     </fieldset></div>
-            <div><p>Grounding DINO의 예측에 필요하면 SAM 3의 결과를 합칩니다. 두 모델이 다르게 판단한 영역부터 검수하고 승인한 라벨로 YOLO11을 다시 학습하도록 구현했습니다.</p>
-              <a class="story-link" href="#verification">설정 비교</a>
+            <div><figure class="demo exhibit detector-settings">
+      <figcaption>DeepPCB 500장 · 설정 비교</figcaption>
+      <fieldset class="choice" hidden><legend>DeepPCB 500장 · 설정 비교</legend><span class="axis-name" aria-hidden="true">DeepPCB 500장 · 설정 비교</span><div class="choice-options"><label><input type="radio" name="detector-settings" value="0" checked><span>0.30</span></label><label><input type="radio" name="detector-settings" value="1"><span>0.10</span></label><label><input type="radio" name="detector-settings" value="2"><span>0.10 + TTA</span></label></div></fieldset>
+      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><dl><div><dt>정밀도</dt><dd><i style="--value:62.9%"></i>62.9%</dd></div><div><dt>재현율</dt><dd><i style="--value:30.1%"></i>30.1%</dd></div></dl><p>검수 후보 <b>1,501개</b></p></div><div class="demo-panel" data-selection="1" hidden><dl><div><dt>정밀도</dt><dd><i style="--value:42.0%"></i>42.0%</dd></div><div><dt>재현율</dt><dd><i style="--value:46.7%"></i>46.7%</dd></div></dl><p>검수 후보 <b>3,495개</b></p></div><div class="demo-panel" data-selection="2" hidden><dl><div><dt>정밀도</dt><dd><i style="--value:35.4%"></i>35.4%</dd></div><div><dt>재현율</dt><dd><i style="--value:51.2%"></i>51.2%</dd></div></dl><p>검수 후보 <b>4,539개</b></p></div></div>
+    </figure>
+              <nav class="evidence-paths" aria-label="모델 평가 사례">
+              <a class="story-link" href="#verification">누락과 오탐</a>
               <a class="story-link" href="#replacement">모델 교체 판단</a>
               <a class="story-link" href="#search-trial">검색 실험</a>
+              </nav>
             </div>
-          </div>
+          </div><p class="story-note">Grounding DINO의 예측에 필요하면 SAM 3의 결과를 합치고, 두 모델이 다르게 본 영역부터 검수하도록 만들었습니다. 승인한 라벨만 YOLO11 학습에 씁니다.</p>
         <div class="case-stack"><h2>사용 기술</h2><ul class="tags" aria-label="사용 기술"><li>React</li><li>Konva</li><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Grounding DINO</li><li>SAM 3</li><li>YOLO11</li></ul></div>
         <nav class="case-evidence-links" aria-label="대표 공개 자료"><a href="https://seung-won-yu.github.io/autolabel/">공개 데모 <span class="arrow" aria-hidden="true">↗</span></a><a href="https://github.com/Seung-Won-Yu/autolabel">저장소 <span class="arrow" aria-hidden="true">↗</span></a></nav>
       </header>

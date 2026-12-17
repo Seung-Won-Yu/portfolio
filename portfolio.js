@@ -142,7 +142,7 @@ if (duration) {
 
 // Store only the non-default filter and preview choices in links between cases.
 const gallery = document.querySelector("#projects");
-const filter = gallery?.querySelector(".section-title fieldset");
+const filter = gallery?.querySelector(".project-tools fieldset");
 const groups = ["all", "work", "other"];
 const params = currentUrl.searchParams;
 if (filter) {
@@ -720,7 +720,7 @@ if (context && "IntersectionObserver" in window) {
     previous = lastInput;
     frame = requestAnimationFrame(draw);
   }
-  const respond = event => reflect(event.clientX / water.clientWidth);
+  const respond = event => reflect((event.clientX - water.getBoundingClientRect().left) / water.clientWidth);
   shore.addEventListener("pointermove", respond, {passive: true});
   shore.addEventListener("pointerdown", respond, {passive: true});
   new IntersectionObserver(([entry]) => {
@@ -734,6 +734,7 @@ if (context && "IntersectionObserver" in window) {
 // Keep one chronological index for wide screens and the compact disclosure.
 if (gallery) {
   const index = gallery.querySelector(".project-index");
+  const tools = gallery.querySelector(".project-tools");
   const summary = index.querySelector("summary");
   const label = summary.querySelector(".current-project");
   const wide = matchMedia("(min-width: 901px)");
@@ -745,7 +746,7 @@ if (gallery) {
     queued = false;
     const box = gallery.getBoundingClientRect();
     if (box.top > innerHeight || box.bottom < 0) return;
-    const edge = Math.max(index.getBoundingClientRect().bottom + 30, innerHeight * .43);
+    const edge = Math.max(tools.getBoundingClientRect().bottom + 30, innerHeight * .43);
     let current;
     for (const entry of links) {
       if (entry.item.hidden) continue;
@@ -795,7 +796,18 @@ if (gallery) {
   window.addEventListener("scroll", scheduleMark, {passive: true});
   window.addEventListener("resize", scheduleMark);
   window.addEventListener("pageshow", layoutIndex);
-  filter.addEventListener("change", scheduleMark);
+  filter.addEventListener("change", () => {
+    // A filter can now be changed from any project in the sticky index.
+    collapse();
+    const first = gallery.querySelector(".work-item:not([hidden])");
+    if (first.getBoundingClientRect().top < tools.getBoundingClientRect().bottom) {
+      first.scrollIntoView({block: "start"});
+      const url = new URL(location.href);
+      url.hash = "projects";
+      history.replaceState(history.state, "", url);
+    }
+    scheduleMark();
+  });
   new ResizeObserver(scheduleMark).observe(gallery);
   layoutIndex();
 }

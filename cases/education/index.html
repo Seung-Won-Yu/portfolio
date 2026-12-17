@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcfbf8">
-  <meta name="description" content="교육기관 소개 사이트와 통합 CMS를 팀과 함께 만들었습니다. 기획과 개발을 총괄하고 PR 병합 기준을 정해 서버 인계까지 맡았습니다.">
+  <meta name="description" content="팀원 8명과 함께 웹사이트와 CMS를 만들며 통계 집계와 게시물 충돌 처리를 개선했습니다. 티켓을 배분하고 PR 병합과 서버 인계를 맡았습니다.">
   <title>교육기관 웹사이트 및 통합 CMS · 유승원</title>
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=a7b4692157">
-  <script src="../../portfolio.js?v=e73ee64e08" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=63d9c31f2c">
+  <script src="../../portfolio.js?v=a82f960631" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="380a1f167b">
+<body class="detail-page case-education" data-page-version="80486a89c8">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -48,18 +48,17 @@
           <a class="case-return" href="../../#preview-education">← 프로젝트 목록</a>
         </div>
         <h1 class="chapter-title" id="chapter-title">교육기관 웹사이트 및 통합 CMS</h1>
-      <p class="chapter-meta"><span class="chapter-position">PMO · 기획·개발 총괄</span><span>이스트소프트 · 프리랜서</span><span>2026.09 – 2026.12</span></p><p class="case-intro">팀원 8명과 함께 지원자용 웹사이트와 운영자용 CMS를 만들었습니다.</p>
-          <dl class="case-ownership">
-            <div><dt>직접 개발</dt><dd>방문 통계 쿼리와 홈 캐시를 구현하고, PR 검토 중 발견한 게시물 덮어쓰기 오류를 고쳤습니다.</dd></div>
-            <div><dt>팀 운영</dt><dd>티켓을 배분하고 PR 병합을 최종 승인했습니다. 팀과 재배포를 검증한 뒤 서버를 인계했습니다. <a href="#delivery">인계 과정 ↓</a></dd></div>
-          </dl><div class="cms-opening">
+      <p class="chapter-meta"><span class="chapter-position">웹 백엔드 · PR 검토</span><span>이스트소프트 · 프리랜서</span><span>2026.09 – 2026.12</span></p><p class="case-intro">관리자 홈에서 같은 방문 기록을 네 번 읽고 있었습니다. 네 기간의 종료일이 같다는 점에 착안해 마지막 방문일로 한 번에 집계했습니다.</p><div class="cms-opening">
         <div>
           <p class="measure-label">관리자 홈 응답 시간 · 로컬 비교</p>
           <p class="measure-value">600<small>ms</small> → <strong>217<small>ms</small></strong></p>
           <p class="measure-note">방문 기록 45만 건 · 5회 예열 후 30회 중앙값</p>
-          <p>기기별 집계와 전체 순방문자 쿼리를 개선한 결과입니다. 홈 캐시가 적중한 요청은 14ms가 걸렸습니다.</p>
-          <a class="story-link" href="#query">기간별 집계와 SQL 보기</a>
-          <a class="story-link" href="#review">초안 충돌 수정 전후 비교</a>
+          <p>쿼리 두 개를 바꾼 효과입니다. 결과를 재사용한 캐시 적중 요청은 별도로 14ms였습니다.</p>
+          <nav class="evidence-paths" aria-label="CMS 기술 사례">
+          <a class="story-link" href="#problem">병목 분석</a>
+          <a class="story-link" href="#query">집계 SQL</a>
+          <a class="story-link" href="#review">초안 충돌 해결</a>
+          </nav>
         </div>
         <fieldset class="review-switch edu-switch" aria-label="교육기관 서비스 화면">
       <input type="radio" name="screen" id="cms" checked>
@@ -106,6 +105,10 @@
       <p>공개 준비 중인 두 화면을 가상 데이터로 재구성했습니다.</p>
     </fieldset>
       </div>
+          <dl class="case-ownership">
+            <div><dt>직접 개발</dt><dd>홈에만 5분 캐시를 적용해 상세 통계는 항상 최신으로 유지했습니다. PR을 검토하다 오래된 초안이 최신 글을 덮는 문제를 찾아 버전 갱신 조건도 고쳤습니다.</dd></div>
+            <div><dt>팀 운영</dt><dd>팀원 8명과 일하며 개발 티켓을 배분하고 병합 충돌을 해결했습니다. PR에서 발견한 문제를 작성자에게 알리고 수정한 내용을 검토한 뒤 병합을 승인했습니다. <a href="#delivery">인계 과정 ↓</a></dd></div>
+          </dl>
         <div class="case-stack"><h2>사용 기술</h2><ul class="tags" aria-label="사용 기술"><li><a href="#review">Java 17</a></li><li><a href="#cache">Spring Framework</a></li><li><a href="#mapper">MyBatis</a></li><li><a href="#query">PostgreSQL</a></li><li>JavaScript</li><li>GitHub Actions</li><li>Tomcat</li></ul></div>
 
       </header>
@@ -121,7 +124,7 @@
           <figure class="study edu-speed query-cost">
           <figcaption>초기 점검 · 홈 응답 699ms <span>로컬 테스트 · 90일간 방문 기록 45만 건</span></figcaption>
           <ul role="list"><li><span>기기별 순방문자 · 4회</span><i aria-hidden="true" style="--ratio:74.39%"></i><b>약 520ms</b></li><li><span>전체 순방문자 · 90일</span><i aria-hidden="true" style="--ratio:15.74%"></i><b>약 110ms</b></li></ul>
-          <p>초기 점검은 병목을 찾기 위한 측정입니다. <a href="#verification">개선 전후 비교</a>에는 조건별로 30회 측정한 중앙값을 썼습니다.</p>
+          <p>699ms는 느린 구간을 찾을 때 기록한 홈 응답 시간입니다. <a href="#verification">개선 효과를 비교할 때</a>는 기존 코드도 다시 측정해 30회 중앙값인 600ms를 기준으로 삼았습니다.</p>
         </figure>
 
         </section>

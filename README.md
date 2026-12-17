@@ -2,7 +2,7 @@
 
 [포트폴리오 보기](https://seung-won-yu.github.io/portfolio/) · [커리어](https://seung-won-yu.github.io/portfolio/#career) · [기술 스택](https://seung-won-yu.github.io/portfolio/#skills) · [프로젝트](https://seung-won-yu.github.io/portfolio/#projects)
 
-교육기관 웹사이트와 CMS의 기획·개발을 총괄하고 Java와 Spring으로 백엔드를 개발했습니다. 에스파·라이즈 AI 캐릭터 프로젝트에서는 멤버별 대화와 음성을 설계했습니다.
+교육기관 웹사이트와 CMS의 백엔드를 Java와 Spring으로 개발하고, 팀의 티켓 배분과 PR 검토를 맡았습니다. 에스파·라이즈 AI 캐릭터 프로젝트에서는 멤버별 대화와 음성을 설계했습니다.
 
 ## 실무 프로젝트
 

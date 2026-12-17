@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/blog/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=a7b4692157">
-  <script src="../../portfolio.js?v=e73ee64e08" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=63d9c31f2c">
+  <script src="../../portfolio.js?v=a82f960631" defer></script>
 </head>
-<body class="detail-page case-blog" data-page-version="380a1f167b">
+<body class="detail-page case-blog" data-page-version="80486a89c8">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -47,13 +47,21 @@
         <div class="chapter-running-head">
           <a class="case-return" href="../../#preview-blog">← 프로젝트 목록</a>
         </div>
-        <h1 class="chapter-title" id="chapter-title">하루의 생활연구소 · AI 콘텐츠 자동화</h1>
+        <h1 class="chapter-title" id="chapter-title">하루의 생활연구소<span class="join"> · </span><span class="subtitle">AI 콘텐츠 자동화</span></h1>
       <p class="chapter-meta"><span>개인 프로젝트 · 기획·개발·운영</span><span>2026.07 – 진행 중</span></p>
-          <p class="case-intro">생활 정보 블로그를 운영하면서 자료 조사와 원고 검수에 드는 시간을 줄이고 싶었습니다. 검색어 분석부터 AI 초안 작성, 발행 전 화면 검사까지 Python으로 연결했습니다.</p>
-          <div class="chapter-media haru-cover"><figure class="evidence evidence-blog">
+          <p class="case-intro">검색어 분석부터 AI 초안 작성과 화면 검수까지 자동화했습니다. 예약 검수가 끊기면 발행을 보류하고, 저장해 둔 초안으로 실패한 단계부터 다시 검사하게 만들었습니다.</p>
+          <div class="haru-cover">
+            <div class="chapter-media"><figure class="evidence evidence-blog">
       <div class="evidence-media" data-screen="생활연구소"><img src="../../assets/haru-home.jpg" alt="하루의 생활연구소 홈의 와이파이 특집과 주제별 추천 글" width="1280" height="860" loading="eager" decoding="async"></div>
       <figcaption><span>하루의 생활연구소 · 매거진 홈</span><a class="evidence-zoom" href="../../assets/haru-home.jpg">이미지 크게 보기 <span class="arrow" aria-hidden="true">↗</span></a></figcaption>
     </figure></div>
+            <figure class="copy-check demo" id="copy-check">
+      <figcaption>자동 검수에서 걸러낸 예시</figcaption>
+      <fieldset class="choice" hidden><legend>검사 대상</legend><span class="axis-name" aria-hidden="true">검사 대상</span><div class="choice-options"><label><input type="radio" name="copy-sample" value="0" checked><span>원고 수치</span></label><label><input type="radio" name="copy-sample" value="1"><span>표의 두 칸</span></label></div></fieldset>
+      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><dl><div><dt>기준값</dt><dd>100 KB</dd></div><div><dt>원고에서 읽은 값</dt><dd>1,100 KB</dd></div></dl><p>숫자 일부만 일치합니다. 원고의 1,100은 기준값 100과 다르므로 검수를 통과하지 못합니다.</p></div><div class="demo-panel" data-selection="1" hidden><dl><div><dt>기준값</dt><dd>1020</dd></div><div><dt>원고에서 읽은 값</dt><dd>10  │  20</dd></div></dl><p>두 칸을 이어 읽으면 1020이 됩니다. 셀 경계를 유지해 각각 다른 값으로 처리합니다.</p></div></div>
+      <a class="story-link" href="https://github.com/Seung-Won-Yu/blog-writing/blob/3cf840afef832b72f56b1f24dfb8faf0842e0bcb/tests/test_writing.py#L16-L29">수치 검증 테스트 코드 <span class="arrow" aria-hidden="true">↗</span></a>
+    </figure>
+          </div>
         <div class="case-stack"><h2>사용 기술</h2><ul class="tags" aria-label="사용 기술"><li>Python</li><li><a href="#problem">Search Console</a></li><li><a href="#verification">Playwright</a></li><li><a href="#implementation">GitHub Actions</a></li><li>GitHub Pages</li><li><a href="#renewal">JavaScript</a></li></ul></div>
         <nav class="case-evidence-links" aria-label="대표 공개 자료"><a href="https://won0322.tistory.com/">하루의 생활연구소 <span class="arrow" aria-hidden="true">↗</span></a><a href="https://seung-won-yu.github.io/blog-writing/">발행 준비 도구 <span class="arrow" aria-hidden="true">↗</span></a></nav>
       </header>
@@ -132,12 +140,7 @@
         </header>
 
 
-          <figure class="copy-check demo">
-      <figcaption>자동 검수에서 걸러낸 예시</figcaption>
-      <fieldset class="choice" hidden><legend>검사 대상</legend><span class="axis-name" aria-hidden="true">검사 대상</span><div class="choice-options"><label><input type="radio" name="copy-sample" value="0" checked><span>원고 수치</span></label><label><input type="radio" name="copy-sample" value="1"><span>표의 두 칸</span></label></div></fieldset>
-      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><dl><div><dt>기준값</dt><dd>100 KB</dd></div><div><dt>원고에서 읽은 값</dt><dd>1,100 KB</dd></div></dl><p>숫자 일부만 일치합니다. 원고의 1,100은 기준값 100과 다르므로 검수를 통과하지 못합니다.</p></div><div class="demo-panel" data-selection="1" hidden><dl><div><dt>기준값</dt><dd>1020</dd></div><div><dt>원고에서 읽은 값</dt><dd>10  │  20</dd></div></dl><p>두 칸을 이어 읽으면 1020이 됩니다. 셀 경계를 유지해 각각 다른 값으로 처리합니다.</p></div></div>
-      <a class="story-link" href="https://github.com/Seung-Won-Yu/blog-writing/blob/3cf840afef832b72f56b1f24dfb8faf0842e0bcb/tests/test_writing.py#L16-L29">수치 검증 테스트 코드 <span class="arrow" aria-hidden="true">↗</span></a>
-    </figure><dl class="case-findings"><div><dt>화면 검수</dt><dd>공개 홈은 320·390·768·1280px에서 가로 넘침이 없었습니다. PC와 모바일 원고에서 긴 코드는 코드 영역 안에서만 스크롤됐습니다.</dd></div></dl><a class="story-link" href="https://github.com/Seung-Won-Yu/blog-writing/blob/3cf840afef832b72f56b1f24dfb8faf0842e0bcb/reports/editorial-runs/2026-11-23.md#L8-L11">11월 23일 PC·모바일 원고 검수 기록 <span class="arrow" aria-hidden="true">↗</span></a>
+          <dl class="case-findings"><div><dt>화면 검수</dt><dd>공개 홈은 320·390·768·1280px에서 가로 넘침이 없었습니다. PC와 모바일 원고에서 긴 코드는 코드 영역 안에서만 스크롤됐습니다.</dd></div></dl><a class="story-link" href="#copy-check">수치 검증 예시와 테스트 코드 ↑</a><br><a class="story-link" href="https://github.com/Seung-Won-Yu/blog-writing/blob/3cf840afef832b72f56b1f24dfb8faf0842e0bcb/reports/editorial-runs/2026-11-23.md#L8-L11">11월 23일 PC·모바일 원고 검수 기록 <span class="arrow" aria-hidden="true">↗</span></a>
 
 
         </section>
