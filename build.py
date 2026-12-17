@@ -239,17 +239,14 @@ def cover():
     return f"""
       <section class="folio-page folio-cover" id="cover" aria-labelledby="cover-title">
         <div class="cover-lockup">
-          <p>{ROLE}</p>
-          <h1 id="cover-title">유승원</h1>
-          <p>직접 겪은 불편에서 시작해,<br>기획부터 개발과 운영까지 이어갑니다.</p>
+          <h1 id="cover-title" lang="en">Portfolio</h1>
+          <a href="#profile" class="byline"><strong>유승원</strong><span>{ROLE}</span></a>
         </div>
-        <div class="workbench">
-          <img src="assets/workbench.webp" alt="" width="1536" height="1024" fetchpriority="high">
-        </div>
+        <img class="cover-scene" src="assets/portfolio-scene.webp" alt="" width="2181" height="721" fetchpriority="high">
         <nav class="cover-contents" aria-label="대표 작업 바로가기">
-          <a href="?list=work#projects"><span>실무</span><strong>교육기관 CMS와 AI 캐릭터</strong>{ARROW}</a>
-          <a href="?list=other#projects"><span>개인·팀</span><strong>직접 만든 서비스와 도구</strong>{ARROW}</a>
-          <a href="./#projects"><span>전체 작업</span><strong>프로젝트 {len(PROJECTS)}개 보기</strong><span aria-hidden="true">↓</span></a>
+          <a href="cases/education/"><span>실무 · 웹 백엔드</span><strong>교육기관 웹사이트·CMS</strong>{ARROW}</a>
+          <a href="cases/character/"><span>실무 · 대화 설계와 음성 제작</span><strong>에스파·라이즈 AI 캐릭터</strong>{ARROW}</a>
+          <a href="?list=other#projects"><span>개인·팀 프로젝트</span><strong>이음과 해왕 외 {len(PROJECTS) - len(WORK_IDS) - 2}개</strong>{ARROW}</a>
         </nav>
       </section>
     """
@@ -257,23 +254,24 @@ def cover():
 
 def profile():
     return f"""
-      <div id="profile">
-        <section class="folio-page folio-about" aria-labelledby="about-title">
-          <div class="identity">
-            <h2 id="about-title">제가 만든 도구의<br>첫 사용자는 저입니다.</h2>
-            <div class="contact-links">
-              {profile_link("이메일", EMAIL, f"mailto:{EMAIL}")}
-              {profile_link("GitHub", GITHUB.removeprefix("https://github.com/"), GITHUB)}
-            </div>
-          </div>
-          <div class="about-copy">
-            <p>새 기술을 배울 때는 제가 자주 쓸 만한 도구부터 만듭니다. 직접 써 보면 처음에는 몰랐던 불편이 보이고, 그때 설계를 다시 고민합니다.</p>
-            <p>회사에서 개발 티켓 하나를 이해하려고 여러 문서를 오가다 <a href="cases/handoff/">이음</a>을 기획했습니다. 만들고 보니 링크만 모아서는 처음 합의한 내용을 알 수 없었습니다. 그래서 인계할 때 화면과 문서도 함께 남겼습니다.</p>
-            <p>주말에는 낚시를 즐깁니다. 낚시를 갈 때마다 여러 앱에서 물때와 날씨를 따로 확인하는 게 번거로웠습니다. 그래서 원하는 낚시 장소의 물때와 기온, 풍향, 풍속을 한눈에 확인하고 출조를 계획할 수 있는 <a href="cases/haewang/">해왕</a>을 직접 기획하고 개발해 운영하고 있습니다.</p>
-            <p>이스트소프트에서는 AI 캐릭터의 말투와 목소리를 설계했습니다. 지금은 웹 서비스를 개발하며 동료의 코드를 검토하고 인턴의 첫 과제를 함께 풀어갑니다.</p>
-          </div>
-        </section>
-      </div>
+      <section id="profile" class="folio-page folio-about" aria-labelledby="about-title">
+        <div class="identity">
+          <h2 id="about-title">제가 만든 도구의<br>첫 사용자는 저입니다.</h2>
+          <p>새 기술을 배울 때는 제가 자주 쓸 도구부터 만듭니다. 직접 쓰다 보면 처음 설계할 때 놓쳤던 게 보입니다.</p>
+        </div>
+        <div class="workbench">
+          {img("", "workbench.webp", "", 1536, 1024)}
+        </div>
+        <div class="about-copy">
+          <p>이스트소프트에서 <a href="cases/character/">AI 캐릭터</a>의 말투와 목소리를 설계했습니다. 지금은 <a href="cases/education/">교육기관 웹사이트와 CMS</a>를 개발하며 동료의 코드를 검토하고 인턴의 첫 과제를 함께 풀어갑니다.</p>
+          <p>개발 티켓 하나를 이해하려고 여러 문서를 오가다 <a href="cases/handoff/">이음</a>을 만들었습니다. 링크만 모아서는 처음 합의한 내용을 알 수 없어, 인계 당시의 화면과 문서도 함께 남기도록 바꿨습니다.</p>
+          <p>주말에는 낚시를 즐깁니다. 물때와 날씨를 여러 앱에서 따로 확인하는 게 번거로워 <a href="cases/haewang/">해왕</a>을 직접 기획하고 개발해 운영하고 있습니다. 낚시할 곳의 물때와 기온, 풍향, 풍속을 한눈에 보고 출조를 계획할 수 있습니다.</p>
+        </div>
+        <div class="contact-links">
+          {profile_link("이메일", EMAIL, f"mailto:{EMAIL}")}
+          {profile_link("GitHub", GITHUB.removeprefix("https://github.com/"), GITHUB)}
+        </div>
+      </section>
     """
 
 
@@ -288,37 +286,37 @@ def tech_icon(key):
     return f'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">{drawings[key]}</svg>'
 
 
-# Each row explains the work up front. The disclosure links decisions to case sections.
+# Each skill has a decision and a link to the relevant part of the project.
 CAPABILITIES = (
-    ("웹 백엔드", (("education", "교육기관 CMS"), ("haewang", "해왕 (개인)")),
+    ("웹 백엔드", "servers",
      "통계 쿼리를 최적화하고 중복 API 요청을 줄입니다.",
      (
-         ("Java", "예전 초안이 새 글을 덮어쓰지 않도록 게시본의 변경이 반영됐을 때만 버전을 갱신했습니다.", "education/#review"),
+         ("Java", "최신 글의 변경 사항을 반영한 초안만 버전을 갱신해 덮어쓰기를 막았습니다.", "education/#review"),
          ("Spring", "관리자 홈만 5분간 캐시하고 상세 화면은 매번 새로 조회합니다.", "education/#cache"),
          ("MyBatis", "같은 쿼리를 네 번 호출하던 코드를 바꿔 시작일 네 개를 한꺼번에 전달했습니다.", "education/#mapper"),
-         ("PostgreSQL", "종료일이 같은 네 기간을 기기와 방문자별 마지막 방문일로 한 번에 집계했습니다.", "education/#query"),
+         ("PostgreSQL", "기기별로 각 방문자의 마지막 방문일을 구해 네 기간의 순방문자 수를 한 번에 집계했습니다.", "education/#query"),
          ("Node.js", "같은 항구의 물때를 동시에 조회해도 날짜별로 한 번만 요청하고 결과를 공유합니다.", "haewang/#implementation"),
      )),
-    ("AI 대화·음성", (("character", "에스파·라이즈"),),
+    ("AI 대화·음성", "audio",
      "캐릭터별 대화 규칙을 설계하고 음성을 합성합니다.",
      (
-         ("프롬프트 설계", "금지 표현을 추가해도 말투가 흔들려 상황별 예시 문답을 만들었습니다.", "character/#dialogue"),
+         ("프롬프트 설계", "금지 표현을 늘려도 말투가 흔들려, 캐릭터별로 첫 반응과 말끝이 드러나는 예시 문답을 만들었습니다.", "character/#dialogue"),
          ("ElevenLabs", "동물 소리와 캐릭터 음색을 섞어 두 그룹의 목소리를 합성했습니다.", "character/#sound-voice"),
          ("발음 설계", "에스파는 뜻 없이도 감정이 전해지도록 여러 언어의 발음을 조합했습니다.", "character/#sound-wave"),
          ("응답 검수", "수정한 질문과 기존 질문에서 반응과 말끝이 유지되는지 비교했습니다.", "character/#verification"),
      )),
-    ("컴퓨터 비전", (("autolabel", "AutoLabel"), ("aivis", "AIVIS")),
+    ("컴퓨터 비전", "vision",
      "이미지 검수 도구를 만들고 영상에서 작업자의 자세를 분석합니다.",
      (
-         ("Python", "AIVIS에서 낙상 후보 자세가 이어진 시간을 작업자별로 확인했습니다.", "aivis/#problem"),
+         ("Python", "잠깐 몸을 숙인 동작을 걸러내려고 낙상 자세가 1초 이상 이어질 때만 경보를 보냈습니다.", "aivis/#problem"),
          ("YOLO11", "새로 학습한 후보를 같은 검증 사진에서 기존 모델과 비교했습니다.", "autolabel/#replacement"),
          ("SAM 3", "Grounding DINO와 예측이 다른 부분부터 검수하도록 정렬했습니다.", "autolabel/#implementation"),
          ("FastAPI", "모델의 원본 예측과 사람이 수정한 라벨을 따로 저장했습니다.", "autolabel/#implementation"),
      )),
-    ("웹 화면·자동화", (("handoff", "이음"), ("haewang", "해왕"), ("blog", "생활연구소")),
+    ("웹 화면·자동화", "web",
      "웹 화면을 구현하고 PC와 모바일 검수를 자동화합니다.",
      (
-         ("React", "인계 전후 달라진 표시를 누르면 해당 위치로 이동하도록 만들었습니다.", "handoff/#changes"),
+         ("React", "인계 후 바뀐 부분을 목록에서 선택하면 화면 속 해당 위치로 바로 이동하게 했습니다.", "handoff/#changes"),
          ("TypeScript", "일주일 중 하루의 예보만 빠졌을 때 나머지 6일은 보존하고 그날만 다시 불러옵니다.", "haewang/#implementation"),
          ("GitHub Actions", "발행 도구를 배포한 뒤 공개된 파일을 검수본과 대조합니다.", "blog/#implementation"),
          ("Playwright", "브라우저 연결이 끊겨 검수가 멈추지 않도록 전용 환경을 구성했습니다.", "blog/#implementation"),
@@ -329,92 +327,93 @@ CAPABILITIES = (
 def skills_section():
     rows = []
     labels = {p["id"]: p["nav_title"] for p in PROJECTS}
-    for section, (field, projects, summary, tools) in enumerate(CAPABILITIES):
-        references = "".join(
-            f'<a href="cases/{key}/">{escape(label)}</a>'
-            for key, label in projects
-        )
-        names = []
+    for field, plate, summary, tools in CAPABILITIES:
         examples = []
-        for name, decision, path in tools:
-            source = escape(labels[path.split("/")[0]])
-            names.append(f'<li>{escape(name)}</li>')
-            examples.append(f'<li><a href="cases/{path}"><strong>{escape(name)}</strong>'
-                            f'<span>{escape(decision)}</span><small>{source} {ARROW}</small></a></li>')
+        for index, (name, decision, path) in enumerate(tools):
+            project = path.split("/")[0]
+            category = "실무" if project in WORK_IDS else "팀" if project == "aivis" else "개인"
+            source = escape(labels[project])
+            examples.append(f'<li class="demo-panel" data-selection="{index}">'
+                            f'<a href="cases/{path}"><strong>{source} {ARROW}<small>{category}</small></strong>'
+                            f'<span class="example-tool">{escape(name)}</span>'
+                            f'<span>{escape(decision)}</span></a></li>')
+        options = [tool[0] for tool in tools]
+        controls = switcher(f"skill-{plate}", f"{field} 적용 사례", options,
+                            options.index("PostgreSQL") if plate == "servers" else 0)
         rows.append(f"""
-          <section class="capability">
-            <header><h3>{escape(field)}</h3><p class="skill-index">{references}</p></header>
+          <section class="demo capability" aria-labelledby="field-{plate}">
+            <span class="plate plate-{plate}" aria-hidden="true"></span>
             <div class="capability-work">
+              <h3 id="field-{plate}">{escape(field)}</h3>
               <p>{escape(summary)}</p>
-              <ul role="list" aria-label="사용 기술과 작업 방식">{"".join(names)}</ul>
+              {controls}
             </div>
-            <details>
-              <summary aria-label="{escape(field)} 적용 사례">적용 사례</summary>
-              <ul role="list" id="examples-{section}">{"".join(examples)}</ul>
-            </details>
+            <ul role="list" aria-live="polite" aria-atomic="true">{"".join(examples)}</ul>
           </section>""")
     return f"""
         <section class="folio-page folio-stack" id="skills" aria-labelledby="skills-title">
-          <h2 id="skills-title">기술 스택</h2>
-          <p class="skill-range">실무를 중심으로 쌓은 기술</p>
-          {"".join(rows[:2])}
-          <p class="skill-range">개인·팀 프로젝트에서 쓴 기술</p>
-          {"".join(rows[2:])}
+          <header class="section-title">
+            <h2 id="skills-title">기술 스택</h2>
+            <p>기술을 선택해 적용 사례를 확인해 보세요.</p>
+          </header>
+          {"".join(rows)}
         </section>
     """
 
 
 def experience():
     return f"""
-      <div id="career" class="folio-page career-spread">
-        <section aria-labelledby="career-title">
-          <header>
-            <h2 id="career-title">경력</h2>
-            <p class="career-lead">이스트소프트</p>
-          </header>
-          <ol role="list">
-            <li>
-              <div class="career-heading">
-                <h3>이스트랩 · 프리랜서</h3>
-                <span class="career-date">2026.03 – 현재</span>
-              </div>
-              <p><a href="cases/education/">교육기관 웹사이트·CMS 백엔드 {ARROW}</a> <span class="assignment-date">2026.09 – 2026.12</span></p>
-              <p>티켓 배분과 PR 검토 · 인턴 온보딩 · 개발팀 멘토링</p>
-            </li>
-            <li>
-              <div class="career-heading">
-                <h3>본사 선행기술팀</h3>
-                <span class="career-date">2026.01 – 2026.03</span>
-              </div>
-              <p><a href="cases/character/">에스파·라이즈 AI 캐릭터 {ARROW}</a> · 프롬프트 엔지니어</p>
-              <p>대화·음성 설계 및 검수 · <span>MWC26 현장 시연</span></p>
-            </li>
-          </ol>
-        </section>
-        <section aria-labelledby="training-title">
-          <header>
-            <h2 id="training-title">교육·수상</h2>
-            <p class="career-lead awards-total"><span>대상 <b>2</b>회</span><span>최우수상 <b>1</b>회</span></p>
-          </header>
-          <ol role="list">
-            <li>
-              <div class="career-heading">
-                <h3>인공지능사관학교 6기</h3>
-                <span class="career-date">2025.06 – 2025.12</span>
-              </div>
-              <p>컴퓨터비전 과정 수료</p>
-              <p class="career-awards"><span>광주광역시장상 <strong>대상</strong></span> <span>생성형 AI 온라인 해커톤 <strong>대상</strong></span></p>
-            </li>
-            <li>
-              <div class="career-heading">
-                <h3>스마트인재개발원</h3>
-                <span class="career-date">2024.07 – 2024.12</span>
-              </div>
-              <p>데이터디자인 엔지니어 과정 수료</p>
-              <p class="career-awards"><span>최종 프로젝트 <strong>최우수상</strong></span></p>
-            </li>
-          </ol>
-        </section>
+      <div id="career">
+        <div class="folio-page career-spread">
+          <section aria-labelledby="career-title">
+            <header>
+              <h2 id="career-title">경력</h2>
+              <p class="career-lead">이스트소프트</p>
+            </header>
+            <ol role="list">
+              <li>
+                <div class="career-heading">
+                  <h3>이스트랩 · 프리랜서</h3>
+                  <span class="career-date">2026.03 – 현재</span>
+                </div>
+                <p><a href="cases/education/">교육기관 웹사이트·CMS 백엔드 {ARROW}</a> <span class="assignment-date">2026.09 – 2026.12</span></p>
+                <p>티켓 배분과 PR 검토 · 인턴 온보딩 · 개발팀 멘토링</p>
+              </li>
+              <li>
+                <div class="career-heading">
+                  <h3>본사 선행기술팀</h3>
+                  <span class="career-date">2026.01 – 2026.03</span>
+                </div>
+                <p><a href="cases/character/">에스파·라이즈 AI 캐릭터 {ARROW}</a> · 프롬프트 엔지니어</p>
+                <p>대화·음성 설계 및 검수 · <span>MWC26 현장 시연</span></p>
+              </li>
+            </ol>
+          </section>
+          <section aria-labelledby="training-title">
+            <header>
+              <h2 id="training-title">교육·수상</h2>
+              <p class="career-lead awards-total"><span>대상 <b>2</b>회</span><span>최우수상 <b>1</b>회</span></p>
+            </header>
+            <ol role="list">
+              <li>
+                <div class="career-heading">
+                  <h3>인공지능사관학교 6기</h3>
+                  <span class="career-date">2025.06 – 2025.12</span>
+                </div>
+                <p>컴퓨터비전 과정 수료</p>
+                <p class="career-awards"><span>광주광역시장상 <strong>대상</strong></span> <span>생성형 AI 온라인 해커톤 <strong>대상</strong></span></p>
+              </li>
+              <li>
+                <div class="career-heading">
+                  <h3>스마트인재개발원</h3>
+                  <span class="career-date">2024.07 – 2024.12</span>
+                </div>
+                <p>데이터디자인 엔지니어 과정 수료</p>
+                <p class="career-awards"><span>최종 프로젝트 <strong>최우수상</strong></span></p>
+              </li>
+            </ol>
+          </section>
+        </div>
       </div>
     """
 
@@ -639,7 +638,7 @@ def project_gallery():
 def homepage():
     description = f"{ROLE} 유승원의 포트폴리오. 교육기관 CMS와 에스파·라이즈 AI 캐릭터 실무부터 직접 기획하고 운영하는 서비스까지 소개합니다."
     sections = f'<div id="all-projects">{experience()}{skills_section()}{project_gallery()}</div>'
-    return page(f"유승원 · {ROLE}", description, cover() + profile() + sections + screen_viewer())
+    return page(f"유승원 · {ROLE} 포트폴리오", description, cover() + profile() + sections + screen_viewer())
 
 
 def screen_viewer():
