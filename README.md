@@ -1,8 +1,8 @@
-# 유승원 · 웹 백엔드와 AI 서비스
+# 유승원 · 소프트웨어 개발자
 
 [포트폴리오 보기](https://seung-won-yu.github.io/portfolio/) · [커리어](https://seung-won-yu.github.io/portfolio/#career) · [기술 스택](https://seung-won-yu.github.io/portfolio/#skills) · [프로젝트](https://seung-won-yu.github.io/portfolio/#projects)
 
-교육기관 웹사이트와 CMS의 백엔드를 Java와 Spring으로 개발하고, 팀의 티켓 배분과 PR 검토를 맡았습니다. 에스파·라이즈 AI 캐릭터 프로젝트에서는 멤버별 대화와 음성을 설계했습니다.
+개발 티켓과 기획서를 오가다 협업 도구 이음을 만들었고, 낚시를 다니며 출조 플래너 해왕을 기획해 운영하고 있습니다. 이스트소프트에서는 교육기관 CMS의 백엔드 개발과 PR 검토, 에스파·라이즈 AI 캐릭터의 대화와 음성 설계를 맡았습니다.
 
 ## 실무 프로젝트
 

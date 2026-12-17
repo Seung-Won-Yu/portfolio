@@ -9,15 +9,15 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/blog/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=63d9c31f2c">
-  <script src="../../portfolio.js?v=a82f960631" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=cd38befb6e">
+  <script src="../../portfolio.js?v=f5d10309d8" defer></script>
 </head>
-<body class="detail-page case-blog" data-page-version="80486a89c8">
+<body class="detail-page case-blog" data-page-version="a015909225">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="../../" aria-label="유승원 포트폴리오 홈">
-        <strong>SW</strong><span>웹 백엔드 · AI<span class="brand-long"> 서비스</span></span>
+        <strong>SW</strong><span>유승원<span class="brand-long"> · 소프트웨어 개발자</span></span>
       </a>
       <nav aria-label="주 메뉴">
         <a href="../../#profile">프로필</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술 스택</a> <a href="../../#projects">프로젝트</a>
@@ -49,7 +49,7 @@
         </div>
         <h1 class="chapter-title" id="chapter-title">하루의 생활연구소<span class="join"> · </span><span class="subtitle">AI 콘텐츠 자동화</span></h1>
       <p class="chapter-meta"><span>개인 프로젝트 · 기획·개발·운영</span><span>2026.07 – 진행 중</span></p>
-          <p class="case-intro">검색어 분석부터 AI 초안 작성과 화면 검수까지 자동화했습니다. 예약 검수가 끊기면 발행을 보류하고, 저장해 둔 초안으로 실패한 단계부터 다시 검사하게 만들었습니다.</p>
+          <p class="case-intro">하루의 생활연구소를 운영하며 검색어 분석부터 AI 초안 작성과 화면 검수까지 자동화했습니다. 검수에 실패하면 초안을 저장하고 발행을 멈춥니다. 최종 원고는 제가 확인하고 발행합니다.</p>
           <div class="haru-cover">
             <div class="chapter-media"><figure class="evidence evidence-blog">
       <div class="evidence-media" data-screen="생활연구소"><img src="../../assets/haru-home.jpg" alt="하루의 생활연구소 홈의 와이파이 특집과 주제별 추천 글" width="1280" height="860" loading="eager" decoding="async"></div>
@@ -75,10 +75,11 @@
             <p class="case-prose">Search Console에서 독자가 검색한 질문을 기존 글과 대조합니다. 설명이 부족하면 원문을 보완하고, 다루지 않은 질문만 새 글로 씁니다.</p>
           </div>
 
-          <figure class="case-flow">
-        <figcaption>검색어에서 발행까지</figcaption>
-        <ol role="list"><li><strong>주제 선정</strong><span>검색어와 기존 글 대조</span></li><li><strong>AI 초안</strong><span>자료 조사와 집필, 이미지 생성</span></li><li><strong>자동 검수</strong><span>수치와 이미지, PC·모바일 화면 검사</span></li><li><strong>직접 발행</strong><span>Pages에서 확인 후 티스토리에 반영</span></li></ol>
-      </figure>
+          <figure class="demo exhibit editor-desk">
+      <figcaption>검색어에서 발행까지</figcaption>
+      <fieldset class="choice" hidden><legend>검색어에서 발행까지</legend><span class="axis-name" aria-hidden="true">검색어에서 발행까지</span><div class="choice-options"><label><input type="radio" name="editor-desk" value="0"><span>주제 선정</span></label><label><input type="radio" name="editor-desk" value="1"><span>AI 초안</span></label><label><input type="radio" name="editor-desk" value="2" checked><span>자동 검수</span></label><label><input type="radio" name="editor-desk" value="3"><span>직접 발행</span></label></div></fieldset>
+      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0" hidden><strong>검색어와 기존 글 대조</strong><p>Search Console 검색어를 기존 글과 대조합니다. 같은 질문을 다룬 글이 있으면 원문을 보완하고, 새로운 질문만 새 글로 넘깁니다.</p></div><div class="demo-panel" data-selection="1" hidden><strong>자료 조사와 집필, 이미지 생성</strong><p>선정한 주제를 바탕으로 AI가 자료를 조사하고 원고와 이미지를 만듭니다. 원고는 로컬에 저장해 검수가 끊겨도 다시 쓸 수 있습니다.</p></div><div class="demo-panel" data-selection="2"><strong>수치와 이미지, PC·모바일 화면 검사</strong><p>원고의 수치와 이미지를 검사하고 Playwright로 PC와 모바일 화면을 확인합니다. 실패한 원고는 발행을 보류하고 해당 검사부터 다시 시작합니다.</p></div><div class="demo-panel" data-selection="3" hidden><strong>Pages에서 확인 후 티스토리에 반영</strong><p>GitHub Actions로 발행 준비 도구를 배포합니다. 공개 파일이 검수본과 같은지 대조한 뒤 제가 직접 티스토리에 발행합니다.</p></div></div>
+    </figure>
           <div class="publish-desk">
             <div>
               <h3>새 글과 보완 원고를 한 화면에서</h3>
@@ -138,6 +139,7 @@
           <p>검증</p>
           <h2 id="verification-title">숫자가 비슷해도 다른 값이면 발행을 막습니다</h2>
         </header>
+
 
 
           <dl class="case-findings"><div><dt>화면 검수</dt><dd>공개 홈은 320·390·768·1280px에서 가로 넘침이 없었습니다. PC와 모바일 원고에서 긴 코드는 코드 영역 안에서만 스크롤됐습니다.</dd></div></dl><a class="story-link" href="#copy-check">수치 검증 예시와 테스트 코드 ↑</a><br><a class="story-link" href="https://github.com/Seung-Won-Yu/blog-writing/blob/3cf840afef832b72f56b1f24dfb8faf0842e0bcb/reports/editorial-runs/2026-11-23.md#L8-L11">11월 23일 PC·모바일 원고 검수 기록 <span class="arrow" aria-hidden="true">↗</span></a>

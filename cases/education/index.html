@@ -9,15 +9,15 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=63d9c31f2c">
-  <script src="../../portfolio.js?v=a82f960631" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=cd38befb6e">
+  <script src="../../portfolio.js?v=f5d10309d8" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="80486a89c8">
+<body class="detail-page case-education" data-page-version="a015909225">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="../../" aria-label="유승원 포트폴리오 홈">
-        <strong>SW</strong><span>웹 백엔드 · AI<span class="brand-long"> 서비스</span></span>
+        <strong>SW</strong><span>유승원<span class="brand-long"> · 소프트웨어 개발자</span></span>
       </a>
       <nav aria-label="주 메뉴">
         <a href="../../#profile">프로필</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술 스택</a> <a href="../../#projects">프로젝트</a>
@@ -48,7 +48,7 @@
           <a class="case-return" href="../../#preview-education">← 프로젝트 목록</a>
         </div>
         <h1 class="chapter-title" id="chapter-title">교육기관 웹사이트 및 통합 CMS</h1>
-      <p class="chapter-meta"><span class="chapter-position">웹 백엔드 · PR 검토</span><span>이스트소프트 · 프리랜서</span><span>2026.09 – 2026.12</span></p><p class="case-intro">관리자 홈에서 같은 방문 기록을 네 번 읽고 있었습니다. 네 기간의 종료일이 같다는 점에 착안해 마지막 방문일로 한 번에 집계했습니다.</p><div class="cms-opening">
+      <p class="chapter-meta"><span class="chapter-position">웹 백엔드 · PR 검토</span><span>이스트소프트 이스트랩 · 프리랜서</span><span>2026.09 – 2026.12</span></p><p class="case-intro">관리자 홈의 응답 시간을 나눠 재보니 기기별 방문 통계가 약 4분의 3을 차지했습니다. 네 기간의 종료일이 같아, 기기별로 각 방문자의 마지막 방문일만 구해 네 기간을 한 번에 집계했습니다.</p><div class="cms-opening">
         <div>
           <p class="measure-label">관리자 홈 응답 시간 · 로컬 비교</p>
           <p class="measure-value">600<small>ms</small> → <strong>217<small>ms</small></strong></p>
@@ -56,7 +56,7 @@
           <p>쿼리 두 개를 바꾼 효과입니다. 결과를 재사용한 캐시 적중 요청은 별도로 14ms였습니다.</p>
           <nav class="evidence-paths" aria-label="CMS 기술 사례">
           <a class="story-link" href="#problem">병목 분석</a>
-          <a class="story-link" href="#query">집계 SQL</a>
+          <a class="story-link" href="#query">조회 방식과 SQL</a>
           <a class="story-link" href="#review">초안 충돌 해결</a>
           </nav>
         </div>
@@ -106,8 +106,8 @@
     </fieldset>
       </div>
           <dl class="case-ownership">
-            <div><dt>직접 개발</dt><dd>홈에만 5분 캐시를 적용해 상세 통계는 항상 최신으로 유지했습니다. PR을 검토하다 오래된 초안이 최신 글을 덮는 문제를 찾아 버전 갱신 조건도 고쳤습니다.</dd></div>
-            <div><dt>팀 운영</dt><dd>팀원 8명과 일하며 개발 티켓을 배분하고 병합 충돌을 해결했습니다. PR에서 발견한 문제를 작성자에게 알리고 수정한 내용을 검토한 뒤 병합을 승인했습니다. <a href="#delivery">인계 과정 ↓</a></dd></div>
+            <div><dt>직접 개발</dt><dd>기기별·전체 순방문자 쿼리를 고치고 홈에만 5분 캐시를 적용했습니다. 팀원 PR에서 발견한 초안 덮어쓰기와 백업 누락도 직접 수정하고 회귀 테스트로 확인했습니다.</dd></div>
+            <div><dt>팀 운영</dt><dd>팀원 8명과 일하며 티켓을 배분하고 병합 충돌을 해결했습니다. 작성자에게 수정을 요청한 PR은 변경 내용을 다시 확인한 뒤 병합을 승인했습니다. <a href="#delivery">인계 과정 ↓</a></dd></div>
           </dl>
         <div class="case-stack"><h2>사용 기술</h2><ul class="tags" aria-label="사용 기술"><li><a href="#review">Java 17</a></li><li><a href="#cache">Spring Framework</a></li><li><a href="#mapper">MyBatis</a></li><li><a href="#query">PostgreSQL</a></li><li>JavaScript</li><li>GitHub Actions</li><li>Tomcat</li></ul></div>
 
@@ -137,9 +137,15 @@
             <p class="case-prose">7일, 14일, 30일, 90일 모두 조회 종료일이 같았습니다. 기기와 방문자별로 마지막 방문일을 구하면 각 기간의 시작일과 비교하는 것만으로 집계할 수 있습니다.</p>
           </div>
           <ol class="query-route" id="mapper" aria-label="기기별 순방문자 집계 과정"><li><span>MyBatis</span><strong>시작일을 한 번에 전달</strong><p>네 시작일을 목록으로 넘기고, 시작일마다 집계 열을 하나씩 만들었습니다.</p></li><li><span>PostgreSQL</span><strong>마지막 방문일로 집계</strong><p>기기와 방문자별로 마지막 방문일을 구해 각 시작일 이후의 방문자를 셌습니다.</p></li><li><span>Java</span><strong>기간별 결과로 변환</strong><p>시작일을 넘긴 순서대로 결과 열을 읽어 기간별 PC·모바일 방문자 수로 나눴습니다.</p></li></ol>
+          <div id="query">
+            <figure class="demo exhibit query-plan">
+      <figcaption>조회 방식 비교 · 같은 결과, 다른 조회 횟수</figcaption>
+      <fieldset class="choice" hidden><legend>조회 방식 비교 · 같은 결과, 다른 조회 횟수</legend><span class="axis-name" aria-hidden="true">조회 방식 비교 · 같은 결과, 다른 조회 횟수</span><div class="choice-options"><label><input type="radio" name="query-plan" value="0"><span>기존 조회</span></label><label><input type="radio" name="query-plan" value="1" checked><span>통합 조회</span></label></div></fieldset>
+      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0" hidden><div class="periods"><span>7일</span><span>14일</span><span>30일</span><span>90일</span></div><p><strong>기기별 집계 4회</strong> 시작일만 바꿔 기간마다 같은 방문 기록을 읽었습니다.</p></div><div class="demo-panel" data-selection="1"><div class="periods"><span>7일</span><span>14일</span><span>30일</span><span>90일</span></div><p><strong>기기별 집계 1회</strong> 기기와 방문자별로 마지막 방문일을 구하고 네 시작일과 비교했습니다.</p></div></div>
+    </figure>
 
-        <figure class="study demo visit-demo" id="query">
-          <figcaption>한 번의 조회로 얻은 네 기간의 결과 <span>가상 데이터 · 기기별 순방문자</span></figcaption>
+        <figure class="study demo visit-demo">
+          <figcaption>두 방식의 집계 결과 <span>가상 데이터 · 기기별 순방문자</span></figcaption>
           <p class="visit-hint" hidden>기간이나 숫자를 눌러 집계에 포함된 방문자를 확인하세요.</p>
           <table class="visit-table">
             <caption class="sr-only">조회 기간별 순방문자 수와 집계 대상 선택</caption>
@@ -209,6 +215,7 @@ GROUP BY device;</code></pre>
             <p>가상 테이블을 사용한 PostgreSQL 예시입니다. 먼저 90일로 범위를 좁혀서 마지막 열은 그룹별 전체 행을 셉니다.</p>
           </details>
         </figure>
+          </div>
           <aside class="overall-count"><h3>전체 순방문자 집계도 바꾼 이유</h3>
             <p class="case-prose">전체 순방문자는 기기와 관계없이 한 명으로 셉니다. 방문자 ID를 먼저 중복 제거하고 행을 세도록 바꿔 PostgreSQL이 해시 집계도 선택할 수 있게 했습니다.</p>
           </aside>
@@ -254,6 +261,7 @@ GROUP BY device;</code></pre>
           <ul role="list"><li><span>기존 집계</span><i aria-hidden="true" style="--ratio:100.00%"></i><b>600ms</b></li><li><span>쿼리 개선</span><i aria-hidden="true" style="--ratio:36.17%"></i><b>217ms</b></li><li><span>캐시 적중</span><i aria-hidden="true" style="--ratio:2.33%"></i><b>14ms</b></li></ul>
           <p>같은 PostgreSQL 테스트 데이터에서 조건별로 5회씩 예열했습니다. 캐시를 갱신하는 요청은 약 220ms가 걸렸습니다.</p>
         </figure>
+
 
           <dl class="case-findings"><div><dt>집계 정확도</dt><dd>시작일과 그 전날, 기록이 없는 기간까지 대조했습니다. 기간 순서를 바꿔도 기존 쿼리와 방문자 수가 같았습니다.</dd></div><div><dt>통계 갱신</dt><dd>새 방문은 상세 화면에 즉시 반영됐습니다. 홈은 캐시가 만료된 뒤 첫 요청에서 수치와 기준 시각을 함께 갱신했습니다.</dd></div></dl>
 

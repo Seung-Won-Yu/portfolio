@@ -128,7 +128,8 @@ if (duration) {
   const status = preview.querySelector('[role="status"]');
   function previewDuration() {
     const seconds = duration.valueAsNumber;
-    const verdict = seconds >= 1 ? "낙상 판정" : "판정 대기";
+    const verdict = seconds >= 1 ? "낙상 판정" : "판정까지 " + (1 - seconds).toFixed(1) + "초";
+    duration.style.setProperty("--elapsed", (seconds / Number(duration.max) * 100) + "%");
     value.textContent = seconds.toFixed(1) + "초";
     duration.setAttribute("aria-valuetext", value.textContent + " · " + verdict);
     if (status.textContent !== verdict) status.textContent = verdict;
@@ -355,6 +356,32 @@ function projectDeck(stage, inputs, panels) {
   return slide;
 }
 
+// Preserve the unchanged question and answer when switching only the persona.
+function showDifference(demo, previous, next, input) {
+  if (!allowMotion.matches || !next.animate) return;
+  if (demo.id === "dialogue") {
+    const selector = input.name === "scene" ? ".dialogue-question, .responses > div:first-child, .dialogue-reason > div:first-child" : "";
+    if (selector) {
+      next.querySelectorAll(selector).forEach(node => node.animate({opacity: [.48, 1]}, {duration: 180}));
+    }
+    next.querySelectorAll("mark").forEach((mark, i) => {
+      mark.animate({backgroundSize: ["0% 100%", "100% 100%"]},
+        {duration: 290, delay: i * 70, easing: settle, fill: "backwards"});
+    });
+    next.querySelectorAll(".responses > div:last-child, .dialogue-reason > div:not(:first-child)").forEach(node => {
+      node.animate({opacity: [.32, 1], transform: ["translateY(3px)", "none"]}, {duration: 235, easing: settle});
+    });
+  }
+  if (demo.matches(".search-cost, .detector-settings")) {
+    const earlier = previous.querySelectorAll("i");
+    next.querySelectorAll("i").forEach((bar, i) => {
+      const ratio = parseFloat(earlier[i].style.getPropertyValue("--value")) / parseFloat(bar.style.getPropertyValue("--value"));
+      if (Number.isFinite(ratio)) bar.animate({transform: ["scaleX(" + ratio + ")", "none"], transformOrigin: ["left", "left"]},
+        {duration: 330, easing: settle, pseudoElement: "::after"});
+    });
+  }
+}
+
 // State keys follow the order of the selected radio groups, e.g. scene 2, persona 1.
 for (const demo of document.querySelectorAll(".demo")) {
   const inputs = demo.querySelectorAll('input[type="radio"]');
@@ -374,8 +401,9 @@ for (const demo of document.querySelectorAll(".demo")) {
       panel.hidden = i !== to;
       panel.inert = panel.hidden;
     });
-    if (switchPreview && event?.type === "change" && from >= 0 && to >= 0 && from !== to) {
-      switchPreview(from, to);
+    if (event?.type === "change" && from >= 0 && to >= 0 && from !== to) {
+      if (switchPreview) switchPreview(from, to);
+      else showDifference(demo, panels[from], panels[to], event.target);
     }
     if (seaCaption) seaCaption.textContent = panels[to].dataset.caption;
     if (caption) {
