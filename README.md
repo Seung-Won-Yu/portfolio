@@ -10,7 +10,7 @@
 
 - [통계 쿼리 개선](https://seung-won-yu.github.io/portfolio/cases/education/#query) · 기기별 조회를 4회에서 1회로 줄이고 전체 순방문자 집계도 개선했습니다. [로컬 방문 기록 45만 건에서 홈 응답 중앙값이 600ms에서 217ms로 줄었습니다.](https://seung-won-yu.github.io/portfolio/cases/education/#verification)
 - [PR 검토와 회귀 테스트](https://seung-won-yu.github.io/portfolio/cases/education/#review) · 오래된 초안이 최신 글을 덮어쓰는 오류와 백업 누락을 찾아 고쳤습니다.
-- [팀 운영과 서버 인계](https://seung-won-yu.github.io/portfolio/cases/education/#delivery) · 작업을 분담하고 병합 기준을 정했습니다. 팀과 함께 재배포를 검증한 뒤 서버와 운영 문서를 인계했습니다.
+- [팀 운영과 서버 인계](https://seung-won-yu.github.io/portfolio/cases/education/#delivery) · 재배포가 멈춘 원인을 추적해 임시 작업 경로를 복사 대상 밖으로 옮겼습니다. 팀과 함께 설치 2회와 재배포 5회를 확인했습니다.
 
 ### 에스파·라이즈 AI 캐릭터
 

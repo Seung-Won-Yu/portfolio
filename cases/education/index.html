@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=cd38befb6e">
-  <script src="../../portfolio.js?v=f5d10309d8" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=57503b2d53">
+  <script src="../../portfolio.js?v=06ac1e040c" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="a015909225">
+<body class="detail-page case-education" data-page-version="00540db2c3">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -27,7 +27,8 @@
   <main id="main">
       <div class="folio-page case-layout">
         <nav class="case-jump" aria-label="사례 탐색">
-          <a class="mobile-return" href="../../#preview-education" aria-label="교육기관 CMS에서 프로젝트 목록으로">← CMS</a>
+          <a class="mobile-return" href="../../#preview-education" aria-label="교육기관 CMS에서 프로젝트 목록으로">← 목록</a>
+          <a class="mobile-author" href="../../#profile" aria-label="유승원 프로필">유승원</a>
           <strong class="case-name">교육기관 CMS</strong>
           <a href="#overview">개요</a>
 
@@ -36,7 +37,7 @@
 
           <a class="case-landmark" href="#query">통계 쿼리</a><a class="case-landmark" href="#review">PR 검토</a>
           <a href="#verification">검증</a>
-          <a href="#delivery">팀 운영</a>
+          <a href="#delivery">배포</a>
 
         </nav>
         <div class="case-content">
@@ -107,7 +108,7 @@
       </div>
           <dl class="case-ownership">
             <div><dt>직접 개발</dt><dd>기기별·전체 순방문자 쿼리를 고치고 홈에만 5분 캐시를 적용했습니다. 팀원 PR에서 발견한 초안 덮어쓰기와 백업 누락도 직접 수정하고 회귀 테스트로 확인했습니다.</dd></div>
-            <div><dt>팀 운영</dt><dd>팀원 8명과 일하며 티켓을 배분하고 병합 충돌을 해결했습니다. 작성자에게 수정을 요청한 PR은 변경 내용을 다시 확인한 뒤 병합을 승인했습니다. <a href="#delivery">인계 과정 ↓</a></dd></div>
+            <div><dt>팀 운영</dt><dd>팀원 8명과 일하며 티켓을 배분하고 병합 충돌을 해결했습니다. 작성자에게 수정을 요청한 PR은 변경 내용을 다시 확인한 뒤 병합을 승인했습니다. <a href="#delivery">재배포 장애 해결 ↓</a></dd></div>
           </dl>
         <div class="case-stack"><h2>사용 기술</h2><ul class="tags" aria-label="사용 기술"><li><a href="#review">Java 17</a></li><li><a href="#cache">Spring Framework</a></li><li><a href="#mapper">MyBatis</a></li><li><a href="#query">PostgreSQL</a></li><li>JavaScript</li><li>GitHub Actions</li><li>Tomcat</li></ul></div>
 
@@ -139,9 +140,15 @@
           <ol class="query-route" id="mapper" aria-label="기기별 순방문자 집계 과정"><li><span>MyBatis</span><strong>시작일을 한 번에 전달</strong><p>네 시작일을 목록으로 넘기고, 시작일마다 집계 열을 하나씩 만들었습니다.</p></li><li><span>PostgreSQL</span><strong>마지막 방문일로 집계</strong><p>기기와 방문자별로 마지막 방문일을 구해 각 시작일 이후의 방문자를 셌습니다.</p></li><li><span>Java</span><strong>기간별 결과로 변환</strong><p>시작일을 넘긴 순서대로 결과 열을 읽어 기간별 PC·모바일 방문자 수로 나눴습니다.</p></li></ol>
           <div id="query">
             <figure class="demo exhibit query-plan">
-      <figcaption>조회 방식 비교 · 같은 결과, 다른 조회 횟수</figcaption>
-      <fieldset class="choice" hidden><legend>조회 방식 비교 · 같은 결과, 다른 조회 횟수</legend><span class="axis-name" aria-hidden="true">조회 방식 비교 · 같은 결과, 다른 조회 횟수</span><div class="choice-options"><label><input type="radio" name="query-plan" value="0"><span>기존 조회</span></label><label><input type="radio" name="query-plan" value="1" checked><span>통합 조회</span></label></div></fieldset>
-      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0" hidden><div class="periods"><span>7일</span><span>14일</span><span>30일</span><span>90일</span></div><p><strong>기기별 집계 4회</strong> 시작일만 바꿔 기간마다 같은 방문 기록을 읽었습니다.</p></div><div class="demo-panel" data-selection="1"><div class="periods"><span>7일</span><span>14일</span><span>30일</span><span>90일</span></div><p><strong>기기별 집계 1회</strong> 기기와 방문자별로 마지막 방문일을 구하고 네 시작일과 비교했습니다.</p></div></div>
+      <figcaption>CMS 방문 통계 · 기기별 조회 횟수</figcaption>
+      <fieldset class="choice" hidden><legend>CMS 방문 통계 · 기기별 조회 횟수</legend><span class="axis-name" aria-hidden="true">CMS 방문 통계 · 기기별 조회 횟수</span><div class="choice-options"><label><input type="radio" name="query-plan" value="0"><span>기존 조회</span></label><label><input type="radio" name="query-plan" value="1" checked><span>통합 조회</span></label></div></fieldset>
+      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0" hidden><div class="query-count">
+            <p>기기별 집계 <b>4회</b></p>
+            <div><div class="periods"><span>7일</span><span>14일</span><span>30일</span><span>90일</span></div><p>시작일만 바꿔 기간마다 같은 방문 기록을 읽었습니다.</p></div>
+          </div></div><div class="demo-panel" data-selection="1"><div class="query-count">
+            <p>기기별 집계 <b>1회</b></p>
+            <div><div class="periods"><span>7일</span><span>14일</span><span>30일</span><span>90일</span></div><p>기기와 방문자별로 마지막 방문일을 구하고 네 시작일과 비교했습니다.</p></div>
+          </div></div></div>
     </figure>
 
         <figure class="study demo visit-demo">
@@ -281,10 +288,16 @@ GROUP BY device;</code></pre>
         </section>
         <section id="delivery" class="chapter-spread" aria-labelledby="delivery-title">
         <header class="case-section-heading">
-          <p>팀 운영과 서버 인계</p>
-          <h2 id="delivery-title">티켓 배분부터 서버 인계까지</h2>
+          <p>재배포 장애와 팀 운영</p>
+          <h2 id="delivery-title">CMS 재배포는 왜 중간에 멈췄을까?</h2>
         </header>
-        <ul class="spread-steps" role="list"><li><h3>티켓 배분</h3><p>Notion에서 티켓과 PR을 연결했습니다. 같은 파일에서 충돌이 반복되자 파일별로 수정 담당자를 한 명씩 정하고 검토자를 따로 배정했습니다.</p></li><li><h3>병합 기준</h3><p>게시물이 없는 목록이 중간에 잘려도 서버는 정상 응답을 보냈습니다. 병합 전에는 화면 끝과 서버 로그를 확인하고, 병합 후에는 QA 서버에서 다시 점검했습니다.</p></li><li><h3>서버 인계</h3><p>재배포 중 CMS가 멈춘 원인은 복사 대상 안에 생긴 임시 파일이었습니다. 팀에서 작업 경로를 분리하고 설치 2회와 재배포 5회를 확인한 뒤 서버를 인계했습니다.</p></li></ul>
+        <p class="case-prose">재배포가 멈춘 원인을 찾으려고 복사 대상과 임시 파일 생성 경로를 대조했습니다. 복사할 폴더 안에 임시 파일이 생기고 있어, 임시 작업 경로를 그 폴더 밖으로 옮겼습니다.</p>
+        <figure class="demo exhibit deploy-layout">
+      <figcaption>배포 작업 경로 · 구조 예시</figcaption>
+      <fieldset class="choice" hidden><legend>배포 작업 경로 · 구조 예시</legend><span class="axis-name" aria-hidden="true">배포 작업 경로 · 구조 예시</span><div class="choice-options"><label><input type="radio" name="deploy-layout" value="0"><span>수정 전</span></label><label><input type="radio" name="deploy-layout" value="1" checked><span>수정 후</span></label></div></fieldset>
+      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0" hidden><div class="path-diagram"><div>복사 대상<span>서비스 파일</span><span class="temporary">임시 작업 파일</span></div><strong>임시 파일도 복사 대상에 포함</strong></div></div><div class="demo-panel" data-selection="1"><div class="path-diagram"><div>복사 대상<span>서비스 파일</span></div><div>별도 작업 경로<span class="temporary">임시 작업 파일</span></div></div></div></div>
+    </figure>
+        <ul class="spread-steps" role="list"><li><h3>팀 검증과 인계</h3><p>수정 후 팀과 함께 신규 설치 2회와 재배포 5회가 정상적으로 끝나는지 확인하고 서버와 운영 문서를 인계했습니다.</p></li><li><h3>티켓 배분</h3><p>Notion에서 티켓과 PR을 연결했습니다. 같은 파일에서 충돌이 반복되자 파일별로 수정 담당자를 한 명씩 정하고 검토자를 따로 배정했습니다.</p></li><li><h3>병합 기준</h3><p>게시물이 없는 목록이 중간에 잘려도 서버는 정상 응답을 보냈습니다. 병합 전에는 화면 끝과 서버 로그를 확인하고, 병합 후에는 QA 서버에서 다시 점검했습니다.</p></li></ul>
       </section>
       </article>
 

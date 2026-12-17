@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/handoff/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=cd38befb6e">
-  <script src="../../portfolio.js?v=f5d10309d8" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=57503b2d53">
+  <script src="../../portfolio.js?v=06ac1e040c" defer></script>
 </head>
-<body class="detail-page case-handoff" data-page-version="a015909225">
+<body class="detail-page case-handoff" data-page-version="00540db2c3">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -27,7 +27,8 @@
   <main id="main">
       <div class="folio-page case-layout">
         <nav class="case-jump" aria-label="사례 탐색">
-          <a class="mobile-return" href="../../#preview-handoff" aria-label="이음에서 프로젝트 목록으로">← 이음</a>
+          <a class="mobile-return" href="../../#preview-handoff" aria-label="이음에서 프로젝트 목록으로">← 목록</a>
+          <a class="mobile-author" href="../../#profile" aria-label="유승원 프로필">유승원</a>
           <strong class="case-name">이음</strong>
           <a href="#overview">개요</a>
 
@@ -103,7 +104,7 @@
             <p class="case-prose">원본은 계속 편집할 수 있게 두고, 인계할 때마다 화면과 표시 위치, 완료 조건을 함께 저장했습니다.</p>
           </div>
 
-          <ul class="spread-steps" role="list"><li><h3>원문 연결</h3><p>Excalidraw 도형과 BlockNote 문단의 ID를 티켓에 저장해 해당 위치를 바로 엽니다.</p></li><li><h3>변경 구분</h3><p>같은 표시의 ID를 기준으로 비교합니다. 새 사각형이 이전 영역을 모두 포함하며 커진 경우에만 ‘범위 확대’로 표시합니다.</p></li><li><h3>인계 이력</h3><p>티켓별 최신 인계와 회차별 이력을 따로 저장했습니다. 각 회차에는 당시의 완료 조건과 체크리스트, 문서와 화면의 변경 내역을 함께 남겼습니다.</p></li><li><h3>수령 시점의 확인</h3><p>서버에서 수령자가 현재 담당자인지 확인합니다. 인계 후 내용이 달라졌다면 수령 요청에 409를 반환하고 새 인계를 기다리도록 했습니다.</p></li></ul>
+          <ul class="spread-steps" role="list"><li><h3>원문 연결</h3><p>Excalidraw 도형과 BlockNote 문단의 ID를 티켓에 저장해 해당 위치를 바로 엽니다.</p></li><li><h3>변경 구분</h3><p>같은 표시의 ID를 기준으로 비교합니다. 새 사각형이 이전 영역을 모두 포함하며 커진 경우에만 ‘범위 확대’로 표시합니다.</p></li><li><h3>인계 이력</h3><p>티켓별 최신 인계와 회차별 이력을 따로 저장했습니다. 각 회차에는 당시의 완료 조건과 체크리스트, 문서와 화면의 변경 내역을 함께 남겼습니다.</p></li><li><h3>수령 직전 확인</h3><p>확인과 저장 사이에 다른 쓰기가 끼어들지 않도록 SQLite에서 쓰기 트랜잭션을 먼저 시작합니다. 현재 담당자와 인계 회차, 화면을 열 때 받은 토큰을 다시 확인한 뒤 수령을 기록합니다.</p></li></ul>
           <section class="case-study" id="changes" aria-labelledby="changes-title">
           <header class="case-section-heading">
             <p>이음 · 인계 화면 개선</p>
@@ -140,7 +141,7 @@
 
 
 
-          <dl class="case-findings"><div><dt>수령 충돌</dt><dd>인계 후 화면의 화살표를 옮기고 이전 회차를 수령해 봤습니다. 서버는 요청을 거부했고(HTTP 409), 원래 표시 위치는 인계 기록에 남았습니다. 화면 표시와 인계에 관한 자동 테스트 8개가 통과했습니다.</dd></div><div><dt>기록 보존</dt><dd>자료를 수정해 다시 인계하고 서버를 재시작해도 이전 회차의 표시와 위치가 남았습니다.</dd></div><div><dt>모바일 편집</dt><dd>320×660px에서 보조 메뉴를 접어 보드 시작점을 912px에서 507px로 올렸습니다. 문서와 보드 모두 첫 화면에 보였습니다.</dd></div></dl>
+          <dl class="case-findings"><div><dt>변경 후 수령</dt><dd>화살표 위치를 먼저 바꾼 뒤 이전 회차의 수령을 요청하자 서버가 거절했습니다(HTTP 409). 원래 위치는 기록에 남았습니다. 화면 표시와 인계 테스트 8개를 통과했습니다.</dd></div><div><dt>기록 보존</dt><dd>자료를 수정해 다시 인계하고 서버를 재시작해도 이전 회차의 표시와 위치가 남았습니다.</dd></div><div><dt>모바일 편집</dt><dd>320×660px에서 보조 메뉴를 접어 보드 시작점을 912px에서 507px로 올렸습니다. 문서와 보드 모두 첫 화면에 보였습니다.</dd></div></dl>
 
 
         </section>

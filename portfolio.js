@@ -141,6 +141,38 @@ if (duration) {
   previewDuration();
 }
 
+// Keep the full list in the native disclosure when scripting is unavailable.
+for (const row of document.querySelectorAll(".capability")) {
+  const details = row.querySelector("details");
+  const examples = details.querySelector("ul");
+  const items = [...examples.children];
+  let current = 0;
+  const buttons = [...row.querySelectorAll(".capability-work li")].map((name, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name.textContent;
+    button.setAttribute("aria-controls", examples.id);
+    name.replaceChildren(button);
+    button.addEventListener("click", () => {
+      const same = index === current;
+      current = index;
+      details.open = !details.open || !same;
+      updateSkill();
+    });
+    return button;
+  });
+  function updateSkill() {
+    buttons.forEach((button, index) => {
+      button.setAttribute("aria-expanded", String(details.open && current === index));
+      items[index].hidden = index !== current;
+    });
+  }
+  examples.setAttribute("aria-live", "polite");
+  examples.setAttribute("aria-atomic", "true");
+  details.addEventListener("toggle", updateSkill);
+  updateSkill();
+}
+
 // Store only the non-default filter and preview choices in links between cases.
 const gallery = document.querySelector("#projects");
 const filter = gallery?.querySelector(".project-tools fieldset");

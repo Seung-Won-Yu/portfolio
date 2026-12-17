@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/aivis/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=cd38befb6e">
-  <script src="../../portfolio.js?v=f5d10309d8" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=57503b2d53">
+  <script src="../../portfolio.js?v=06ac1e040c" defer></script>
 </head>
-<body class="detail-page case-aivis" data-page-version="a015909225">
+<body class="detail-page case-aivis" data-page-version="00540db2c3">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -27,7 +27,8 @@
   <main id="main">
       <div class="folio-page case-layout">
         <nav class="case-jump" aria-label="사례 탐색">
-          <a class="mobile-return" href="../../#preview-aivis" aria-label="AIVIS에서 프로젝트 목록으로">← AIVIS</a>
+          <a class="mobile-return" href="../../#preview-aivis" aria-label="AIVIS에서 프로젝트 목록으로">← 목록</a>
+          <a class="mobile-author" href="../../#profile" aria-label="유승원 프로필">유승원</a>
           <strong class="case-name">AIVIS</strong>
           <a href="#overview">개요</a>
 
@@ -48,7 +49,7 @@
           <a class="case-return" href="../../#preview-aivis">← 프로젝트 목록</a>
         </div>
         <h1 class="chapter-title" id="chapter-title">AIVIS 산업안전 통합 관제</h1>
-      <p class="chapter-meta"><span>인공지능사관학교 6기 · 4인 팀</span><span>2025.10 – 2025.12</span></p><p class="case-intro">잠깐 앉거나 숙일 때도 자세가 낙상처럼 보였습니다. 작업자별로 자세가 이어진 시간을 추적하고, 프로토타입에서는 1초를 경보 기준으로 정했습니다.</p>
+      <p class="chapter-meta"><span>인공지능사관학교 6기 · 4인 팀</span><span>2025.10 – 2025.12</span></p><p class="case-intro">앉거나 허리를 숙인 순간에도 낙상과 비슷한 자세가 나왔습니다. 한 장면만 보고 경보가 울리지 않도록 작업자별로 자세가 이어진 시간을 쟀습니다.</p>
           <div class="report-opening">
             <div class="chapter-media"><figure class="evidence evidence-aivis">
       <div class="evidence-media" data-screen="AIVIS"><img src="../../assets/aivis-demo.webp" alt="AIVIS 팀 발표의 안전 점수, 주간 통계와 위험 이벤트 대시보드" width="804" height="486" loading="eager" decoding="async"></div>
@@ -89,7 +90,7 @@
           <p>구현과 판단</p>
           <h2 id="implementation-title">한 프레임에서 내린 판정을 바로 경보로 보내지 않았습니다</h2>
         </header>
-            <p class="case-prose">YOLO Pose의 관절 위치와 검출 박스 비율로 후보를 찾았습니다. 프로토타입에서는 후보 자세가 1초 이상 이어지면 낙상으로 판정하고, 중간에 자세가 풀리면 시간을 초기화했습니다.</p>
+            <p class="case-prose">YOLO Pose의 관절 위치와 검출 박스 비율로 후보를 찾았습니다. 짧게 숙이는 동작을 걸러내려고 시제품의 경보 기준을 1초로 정했습니다. 그 전에 자세가 풀리면 시간을 다시 셉니다.</p>
           </div>
           <figure class="case-flow">
         <figcaption>팀 전체 관제 흐름</figcaption>
