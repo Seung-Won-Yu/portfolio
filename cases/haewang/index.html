@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/haewang/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=0c6ce4819c">
+  <link rel="stylesheet" href="../../styles.css?v=ee2e467646">
   <script src="../../portfolio.js?v=f5d10309d8" defer></script>
 </head>
-<body class="detail-page case-haewang" data-page-version="11b05604b4">
+<body class="detail-page case-haewang" data-page-version="e49bde216c">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -28,14 +28,13 @@
       <div class="folio-page case-layout">
         <nav class="case-jump" aria-label="사례 탐색">
           <a class="mobile-return" href="../../#preview-haewang" aria-label="해왕에서 프로젝트 목록으로">← 목록</a>
-          <a class="mobile-author" href="../../#profile" aria-label="유승원 프로필">유승원</a>
           <strong class="case-name">해왕</strong>
           <a href="#overview">개요</a>
 
           <a href="#problem">기획 의도</a>
           <a href="#implementation">구현</a>
 
-
+          <a class="case-landmark" href="#map-domain">지도 배포</a>
           <a href="#verification">검증</a>
 
 
@@ -49,7 +48,7 @@
           <a class="case-return" href="../../#preview-haewang">← 프로젝트 목록</a>
         </div>
         <h1 class="chapter-title" id="chapter-title">해왕<span class="join"> · </span><span class="subtitle">낚시 출조 플래너</span></h1>
-      <p class="chapter-meta"><span>개인 프로젝트 · 기획·개발·운영</span><span>2026.10 – 진행 중</span></p>
+      <p class="chapter-meta"><a class="mobile-author" href="../../#profile" aria-label="유승원 프로필">유승원</a><span>개인 프로젝트 · 기획·개발·운영</span><span>2026.10 – 진행 중</span></p>
       <div class="shore" aria-hidden="true">
         <picture>
           <source media="(max-width: 760px)" srcset="../../assets/blue-hour-small.webp" width="1830" height="900">
@@ -98,8 +97,8 @@
       <fieldset class="choice" hidden><legend>넷째 날 물때가 빠진 경우 · 테스트 재구성</legend><span class="axis-name" aria-hidden="true">넷째 날 물때가 빠진 경우 · 테스트 재구성</span><div class="choice-options"><label><input type="radio" name="tide-retry" value="0" checked><span>7일 조회</span></label><label><input type="radio" name="tide-retry" value="1"><span>다시 열기</span></label><label><input type="radio" name="tide-retry" value="2"><span>재시도</span></label></div></fieldset>
       <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><ol role="list"><li>1일차<b>수신</b></li><li>2일차<b>수신</b></li><li>3일차<b>수신</b></li><li>4일차<b>누락</b></li><li>5일차<b>수신</b></li><li>6일차<b>수신</b></li><li>7일차<b>수신</b></li></ol><strong>누적 요청 7회</strong><p>6일 성공, 1일 실패</p></div><div class="demo-panel" data-selection="1" hidden><ol role="list"><li>1일차<b>보관</b></li><li>2일차<b>보관</b></li><li>3일차<b>보관</b></li><li>4일차<b>누락</b></li><li>5일차<b>보관</b></li><li>6일차<b>보관</b></li><li>7일차<b>보관</b></li></ol><strong>누적 요청 7회</strong><p>추가 요청 0건</p></div><div class="demo-panel" data-selection="2" hidden><ol role="list"><li>1일차<b>보관</b></li><li>2일차<b>보관</b></li><li>3일차<b>보관</b></li><li>4일차<b>재조회</b></li><li>5일차<b>보관</b></li><li>6일차<b>보관</b></li><li>7일차<b>보관</b></li></ol><strong>누적 요청 8회</strong><p>빠진 하루만 1건 요청</p></div></div>
     </figure>
-          <ul class="spread-steps" role="list"><li><h3>응답 구분</h3><p>좌표와 기간, 계정별로 결과를 5분간 보관합니다. 비교 창을 닫으면 이전 요청을 취소해 늦은 응답이 새 화면을 덮지 않게 했습니다.</p></li><li><h3>서버의 중복 호출 방지</h3><p>같은 기준항과 날짜의 물때 요청이 동시에 들어오면 이미 진행 중인 요청의 결과를 공유합니다. 서버를 재시작해도 다시 쓸 수 있도록 가공한 예측값과 만료 시각을 SQLite에 저장합니다.</p></li><li><h3>재시도 조건</h3><p>분당 한도에 걸리면 서버가 안내한 시간만큼 기다렸다가 한 번 더 요청합니다. 일일 한도를 다 썼거나 제공 기관에 자료가 없으면 자동 재시도를 멈춥니다.</p></li><li><h3>예보 변경</h3><p>계획을 저장할 때 예보도 남깁니다. 새 예보와 관측 기준항이 다르면 물때를 비교할 수 없는 이유를 표시합니다.</p></li></ul><aside class="deployment">
-            <h3>배포 후 지도가 열리려면 어떤 주소를 등록해야 할까?</h3><p>Oracle Cloud에 배포하면서 API마다 요청을 보내는 위치를 구분했습니다. 기온과 물때는 서버에서 조회하므로 인증키를 서버에만 뒀습니다.</p><p>브라우저에서 직접 불러오는 브이월드 지도는 키와 접속 도메인이 맞아야 했습니다. 로컬과 배포 주소를 각각 등록해 별도 키를 발급하고, 배포 파일에는 해당 도메인의 지도 키만 넣었습니다.</p>
+          <ul class="spread-steps" role="list"><li><h3>응답 구분</h3><p>좌표와 기간, 계정별로 결과를 5분간 보관합니다. 비교 창을 닫으면 이전 요청을 취소해 늦은 응답이 새 화면을 덮지 않게 했습니다.</p></li><li><h3>서버의 중복 호출 방지</h3><p>같은 기준항과 날짜의 물때 요청이 동시에 들어오면 이미 진행 중인 요청의 결과를 공유합니다. 서버를 재시작해도 다시 쓸 수 있도록 가공한 예측값과 만료 시각을 SQLite에 저장합니다.</p></li><li><h3>재시도 조건</h3><p>분당 한도에 걸리면 서버가 안내한 시간만큼 기다렸다가 한 번 더 요청합니다. 일일 한도를 다 썼거나 제공 기관에 자료가 없으면 자동 재시도를 멈춥니다.</p></li><li><h3>예보 변경</h3><p>계획을 저장할 때 예보도 남깁니다. 새 예보와 관측 기준항이 다르면 물때를 비교할 수 없는 이유를 표시합니다.</p></li></ul><aside class="deployment" id="map-domain">
+            <h3>배포 주소에 맞춰 지도 키를 분리했습니다</h3><p>Oracle Cloud에 배포할 때 어떤 주소에서 API를 호출하는지부터 확인했습니다. 기온과 물때는 서버가 요청하므로 인증키도 서버에만 보관했습니다.</p><p>브이월드 지도는 브라우저에서 바로 불러옵니다. 키에 등록한 도메인과 접속 주소가 일치해야 해서 로컬과 배포 주소를 각각 등록하고, 환경별로 해당 주소의 키만 넣었습니다.</p>
           </aside><details class="service-checks"><summary>배포 환경과 저장소</summary><p class="case-prose">Oracle Cloud에서 Docker로 운영합니다. Caddy로 HTTPS를 적용하고 출조 기록은 SQLite에 저장합니다.</p></details>
 
 

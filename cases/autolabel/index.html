@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/autolabel/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=0c6ce4819c">
+  <link rel="stylesheet" href="../../styles.css?v=ee2e467646">
   <script src="../../portfolio.js?v=f5d10309d8" defer></script>
 </head>
-<body class="detail-page case-autolabel" data-page-version="11b05604b4">
+<body class="detail-page case-autolabel" data-page-version="e49bde216c">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -28,7 +28,6 @@
       <div class="folio-page case-layout">
         <nav class="case-jump" aria-label="사례 탐색">
           <a class="mobile-return" href="../../#preview-autolabel" aria-label="AutoLabel에서 프로젝트 목록으로">← 목록</a>
-          <a class="mobile-author" href="../../#profile" aria-label="유승원 프로필">유승원</a>
           <strong class="case-name">AutoLabel</strong>
           <a href="#overview">개요</a>
 
@@ -49,7 +48,7 @@
           <a class="case-return" href="../../#preview-autolabel">← 프로젝트 목록</a>
         </div>
         <h1 class="chapter-title" id="chapter-title">AutoLabel 이미지 라벨링</h1>
-      <p class="chapter-meta"><span>개인 프로젝트</span><span>2026.07 – 2026.08 · 2026.12 검수 실험</span></p><p class="case-intro">사진마다 같은 물체에 박스를 그리는 일을 줄이고 싶었습니다. 개인 Mac에서 기존 모델의 예측을 고치고, 승인한 라벨로 전용 모델을 다시 학습할 수 있는 검수 도구를 만들었습니다.</p>
+      <p class="chapter-meta"><a class="mobile-author" href="../../#profile" aria-label="유승원 프로필">유승원</a><span>개인 프로젝트</span><span>2026.07 – 2026.08 · 2026.12 검수 실험</span></p><p class="case-intro">사진마다 같은 물체에 박스를 그리는 일을 줄이고 싶었습니다. 개인 Mac에서 기존 모델의 예측을 고치고, 승인한 라벨로 전용 모델을 다시 학습할 수 있는 검수 도구를 만들었습니다.</p>
           <div class="review-opening">
             <div class="chapter-media"><fieldset class="review-switch workspace" aria-label="AutoLabel 검수 화면">
       <input type="radio" name="workspace" id="full" checked>
@@ -237,16 +236,16 @@
       </table>
           <p class="case-prose">직접 그린 박스는 2개 줄었지만 수락이 2회 늘어 총 조작은 같았습니다. 대기 시간이 짧은 기존 검색을 기본값으로 유지했습니다.</p>
           <p class="evidence-note">M4 Pro에서 브라우저 조작을 자동화한 기록입니다. 초기 예시 작성과 검색 준비는 제외했으며 사람의 작업 시간은 측정하지 않았습니다.</p>
-          <details class="service-checks">
-            <summary>후속 실험 · 검수 이력으로 검색 방법 고르기</summary>
-            <p class="case-prose">과거 사진 전체를 다시 비교하느라 다음 사진이 늦게 떴습니다. 검수 이력을 저장하고 최근 수정한 한 장만 다시 비교했습니다.</p>
+          <details class="service-checks" id="search-history" open>
+            <summary>후속 실험 · 검수 이력을 쓰면 살펴볼 후보도 줄어들까?</summary>
+            <p class="case-prose">이번에는 맞춤 검색끼리 비교했습니다. 이전 사진 전체를 다시 비교하는 대신 검수 이력을 저장하고 최근 수정한 한 장만 다시 비교했습니다.</p>
             <table class="trial-table">
         <caption>로컬 개발판 · 묶음별 자동 검수 시간, 2회 평균</caption>
         <thead><tr><th scope="col">검수 대상</th><th scope="col">기존 맞춤</th><th scope="col">이력 활용</th></tr></thead>
         <tbody><tr><th scope="row">서명 10장</th><td>13.60초</td><td>10.15초</td></tr><tr><th scope="row">철강 10장</th><td>13.38초</td><td>10.96초</td></tr><tr><th scope="row">PCB 5장</th><td>2.29초</td><td>2.27초</td></tr></tbody>
       </table>
-            <p class="case-prose">서명 사진에서 수락은 4개로 같았지만 살펴볼 후보는 9개에서 14개로 늘어 기본값 변경을 보류했습니다.</p>
-            <p class="evidence-note">2026.12.15 · 정답 라벨을 사용한 자동 검수 기록</p>
+            <p class="case-prose">서명 10장의 자동 검수 시간은 3.45초 줄었습니다. 하지만 수락한 제안은 4개로 같고, 사람이 살펴볼 후보만 9개에서 14개로 늘어 기본값을 바꾸지 않았습니다.</p>
+            <p class="evidence-note">2026.12.15 · 정답 라벨로 검수 동작을 자동 재현한 결과입니다. 실제 사용자의 작업 시간은 측정하지 않았습니다.</p>
           </details>
         </section>
 

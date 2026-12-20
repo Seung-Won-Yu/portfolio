@@ -261,14 +261,14 @@ def profile():
     return f"""
       <section id="profile" class="folio-page folio-about" aria-labelledby="about-title">
         <div class="identity">
-          {img("", "profile-character.webp", "", 768, 768)}
+          {img("", "profile-ink.webp", "", 384, 384)}
           <div><strong>유승원</strong><p>{ROLE}</p></div>
         </div>
         <div class="about-copy">
           <h2 id="about-title">제가 만든 도구의 <span>첫 사용자는 저입니다.</span></h2>
-          <p>개발 티켓과 기획서를 한눈에 보려고 <a href="cases/handoff/">이음</a>을 만들었습니다. 직접 써 보니 문서가 바뀐 뒤에는 처음 합의한 내용을 확인하기 어려웠습니다. 그래서 인계 당시의 화면과 문서를 티켓에 함께 남기도록 바꿨습니다.</p>
-          <p>주말에 낚시를 갈 때마다 물때표와 날씨 앱을 오가는 게 번거로웠습니다. 그래서 낚시할 곳의 물때와 기온, 풍향, 풍속을 한눈에 보고 출조를 계획할 수 있는 <a href="cases/haewang/">해왕</a>을 직접 기획하고 개발해 운영하고 있습니다.</p>
-          <p>이스트소프트에서는 <a href="cases/character/">AI 캐릭터</a>의 말투와 목소리를 설계했습니다. 지금은 <a href="cases/education/">교육기관 웹사이트와 CMS</a>를 개발하며 동료의 코드를 검토하고 인턴의 첫 과제를 함께 풀어갑니다.</p>
+          <p>이스트랩에서 <a href="cases/education/">교육기관 웹사이트와 CMS</a>의 백엔드를 개발하고 동료의 코드를 검토합니다. 이전에는 이스트소프트 본사 선행기술팀에서 <a href="cases/character/">AI 캐릭터</a>의 말투와 목소리를 설계했습니다.</p>
+          <p>기획서와 개발 티켓을 한눈에 보려고 <a href="cases/handoff/">이음</a>을 만들었습니다. 직접 써 보니 문서가 바뀌면 처음 합의한 내용을 알기 어려워, 인계 당시의 화면과 문서도 티켓에 남기도록 바꿨습니다.</p>
+          <p>주말에 낚시를 갈 때마다 물때표와 날씨 앱을 번갈아 보곤 했습니다. 낚시할 곳의 물때와 기온, 풍향, 풍속을 한눈에 보려고 <a href="cases/haewang/">해왕</a>을 직접 기획하고 개발해 운영하고 있습니다.</p>
         </div>
         <div class="contact-links">
           {profile_link("이메일", EMAIL, f"mailto:{EMAIL}")}
@@ -292,37 +292,37 @@ def tech_icon(key):
 # Each skill has a decision and a link to the relevant part of the project.
 CAPABILITIES = (
     ("웹 백엔드", "servers",
-     "통계 쿼리를 최적화하고 중복 API 요청을 줄입니다.",
+     "통계 쿼리와 API 요청을 최적화합니다.",
      (
-         ("Java", "최신 글의 변경 사항을 반영한 초안만 버전을 갱신해 덮어쓰기를 막았습니다.", "education/#review"),
-         ("Spring", "관리자 홈만 5분간 캐시하고 상세 화면은 매번 새로 조회합니다.", "education/#cache"),
-         ("MyBatis", "같은 쿼리를 네 번 호출하던 코드를 바꿔 시작일 네 개를 한꺼번에 전달했습니다.", "education/#mapper"),
-         ("PostgreSQL", "기기별로 각 방문자의 마지막 방문일을 구해 네 기간의 순방문자 수를 한 번에 집계했습니다.", "education/#query"),
-         ("Node.js", "같은 항구의 물때를 동시에 조회해도 날짜별로 한 번만 요청하고 결과를 공유합니다.", "haewang/#implementation"),
+         ("Java", "최신 글을 반영한 초안만 버전을 갱신해 덮어쓰기를 막았습니다.", "education/#review"),
+         ("Spring", "관리자 홈만 5분간 캐시하고 상세 통계는 매번 새로 조회합니다.", "education/#cache"),
+         ("MyBatis", "쿼리를 네 번 호출하던 코드에서 시작일 네 개를 한 번에 넘기도록 바꿨습니다.", "education/#mapper"),
+         ("PostgreSQL", "방문자별 마지막 방문일을 기준으로 네 기간의 순방문자 수를 한 번에 구했습니다.", "education/#query"),
+         ("Node.js", "같은 항구의 물때를 동시에 조회해도 날짜별로 한 번만 요청합니다.", "haewang/#implementation"),
      )),
     ("AI 대화·음성", "audio",
-     "캐릭터별 대화 규칙을 설계하고 음성을 합성합니다.",
+     "캐릭터의 말투와 목소리를 설계합니다.",
      (
-         ("프롬프트 설계", "금지 표현을 늘려도 말투가 흔들려, 캐릭터별로 첫 반응과 말끝이 드러나는 예시 문답을 만들었습니다.", "character/#dialogue"),
+         ("프롬프트 설계", "말투가 섞이지 않도록 캐릭터별로 첫 반응과 말끝을 달리한 예시를 썼습니다.", "character/#dialogue"),
          ("ElevenLabs", "동물 소리와 캐릭터 음색을 섞어 두 그룹의 목소리를 합성했습니다.", "character/#sound-voice"),
-         ("발음 설계", "에스파는 뜻 없이도 감정이 전해지도록 여러 언어의 발음을 조합했습니다.", "character/#sound-wave"),
-         ("응답 검수", "수정한 질문과 기존 질문에서 반응과 말끝이 유지되는지 비교했습니다.", "character/#verification"),
+         ("발음 설계", "뜻 없이도 감정이 전해지도록 여러 언어의 발음을 조합했습니다.", "character/#sound-wave"),
+         ("응답 검수", "예시를 고친 뒤 기존 질문에서도 첫 반응과 말끝이 유지되는지 확인했습니다.", "character/#verification"),
      )),
     ("컴퓨터 비전", "vision",
-     "이미지 검수 도구를 만들고 영상에서 작업자의 자세를 분석합니다.",
+     "이미지 검수와 자세 분석을 자동화합니다.",
      (
-         ("Python", "잠깐 몸을 숙인 동작을 걸러내려고 낙상 자세가 1초 이상 이어질 때만 경보를 보냈습니다.", "aivis/#problem"),
-         ("YOLO11", "새로 학습한 후보를 같은 검증 사진에서 기존 모델과 비교했습니다.", "autolabel/#replacement"),
+         ("Python", "잠깐 숙인 동작을 거르려고 낙상 자세가 1초 이상 이어질 때만 경보를 보냈습니다.", "aivis/#problem"),
+         ("YOLO11", "같은 검증 사진으로 새 모델과 기존 모델의 예측을 비교했습니다.", "autolabel/#replacement"),
          ("SAM 3", "Grounding DINO와 예측이 다른 부분부터 검수하도록 정렬했습니다.", "autolabel/#implementation"),
          ("FastAPI", "모델의 원본 예측과 사람이 수정한 라벨을 따로 저장했습니다.", "autolabel/#implementation"),
      )),
     ("웹 화면·자동화", "web",
-     "웹 화면을 구현하고 PC와 모바일 검수를 자동화합니다.",
+     "웹 화면을 만들고 검수를 자동화합니다.",
      (
-         ("React", "인계 후 바뀐 부분을 목록에서 선택하면 화면 속 해당 위치로 바로 이동하게 했습니다.", "handoff/#changes"),
-         ("TypeScript", "일주일 중 하루의 예보만 빠졌을 때 나머지 6일은 보존하고 그날만 다시 불러옵니다.", "haewang/#implementation"),
+         ("React", "변경 목록에서 항목을 누르면 화면 속 해당 위치로 이동하게 했습니다.", "handoff/#changes"),
+         ("TypeScript", "일주일 중 하루치 예보가 빠지면 나머지 6일은 남기고 그날만 다시 불러옵니다.", "haewang/#implementation"),
          ("GitHub Actions", "발행 도구를 배포한 뒤 공개된 파일을 검수본과 대조합니다.", "blog/#implementation"),
-         ("Playwright", "브라우저 연결이 끊겨 검수가 멈추지 않도록 전용 환경을 구성했습니다.", "blog/#implementation"),
+         ("Playwright", "작업용 브라우저를 닫아도 예약 검사가 실행되도록 검수 환경을 분리했습니다.", "blog/#implementation"),
      )),
 )
 
@@ -347,8 +347,10 @@ def skills_section():
           <section class="demo capability" aria-labelledby="field-{plate}">
             <span class="plate plate-{plate}" aria-hidden="true"></span>
             <div class="capability-work">
-              <h3 id="field-{plate}">{escape(field)}</h3>
-              <p>{escape(summary)}</p>
+              <div class="capability-summary">
+                <h3 id="field-{plate}">{escape(field)}</h3>
+                <p>{escape(summary)}</p>
+              </div>
               {controls}
             </div>
             <ul role="list" aria-live="polite" aria-atomic="true">{"".join(examples)}</ul>
@@ -404,7 +406,7 @@ def experience():
                   <span class="career-date">2025.06 – 2025.12</span>
                 </div>
                 <p>컴퓨터비전 과정 수료</p>
-                <p class="career-awards"><span>광주광역시장상 <strong>대상</strong></span> <span>생성형 AI 온라인 해커톤 <strong>대상</strong></span></p>
+                <p class="career-awards"><span>성과발표회 <strong>대상</strong> (광주광역시장상)</span> <span>생성형 AI 온라인 해커톤 <strong>대상</strong></span></p>
               </li>
               <li>
                 <div class="career-heading">
@@ -820,7 +822,7 @@ def chapter_opener(project, *, base):
     if separator:
         heading += f'<span class="join"> · </span><span class="subtitle">{escape(subtitle)}</span>'
     title = f"""<h1 class="chapter-title" id="chapter-title">{heading}</h1>
-      <p class="chapter-meta">{position}<span>{escape(project["type"])}</span><span>{escape(project["period"])}</span></p>"""
+      <p class="chapter-meta"><a class="mobile-author" href="{base}#profile" aria-label="유승원 프로필">유승원</a>{position}<span>{escape(project["type"])}</span><span>{escape(project["period"])}</span></p>"""
     intro = f'<p class="case-intro">{escape(project["intro"])}</p>'
     if key == "haewang":
         opening = fishing_tour(project, base, title)
@@ -1301,7 +1303,7 @@ def verification_checks(project):
     )
     results = f'<dl class="case-findings">{findings}</dl>'
     if project["id"] == "blog":
-        return results + f'<a class="story-link" href="#copy-check">수치 검증 예시와 테스트 코드 ↑</a><br><a class="story-link" href="{escape(project["qa_source"])}">11월 23일 PC·모바일 원고 검수 기록 {ARROW}</a>'
+        return results + f'<a class="story-link" href="#copy-check">수치 검증 예시와 테스트 코드 ↑</a><br><a class="story-link" href="{escape(project["qa_source"])}">11월 23일자 원고 검수 기록 {ARROW}</a>'
     if project["id"] == "autolabel":
         return f"""<section id="replacement" class="case-study" aria-labelledby="replace-title">
           <header class="case-section-heading">
@@ -1356,7 +1358,7 @@ def project_study(study, base):
         evidence = trial_table(study, show_default=True)
     followup = ""
     if trial := study.get("followup"):
-        followup = f"""<details class="service-checks">
+        followup = f"""<details class="service-checks" id="search-history" open>
             <summary>{escape(trial["title"])}</summary>
             <p class="case-prose">{escape(trial["intro"])}</p>
             {trial_table(trial)}
@@ -1433,7 +1435,7 @@ def render_chapter(project, *, base):
         ], selected=1) + implementation
     if project["id"] == "haewang":
         title, server, browser = project["deployment"]
-        implementation += f"""<aside class="deployment">
+        implementation += f"""<aside class="deployment" id="map-domain">
             <h3>{escape(title)}</h3><p>{escape(server)}</p><p>{escape(browser)}</p>
           </aside>"""
         implementation += f'<details class="service-checks"><summary>배포 환경과 저장소</summary><p class="case-prose">{escape(project["environment"])}</p></details>'
@@ -1493,6 +1495,9 @@ def case_page(project, following):
         f'<section class="folio-page case-sources"><h2>공개 자료</h2><ul>{sources}</ul></section>'
         if sources else ""
     )
+    nav_title = escape(project["nav_title"])
+    if project_id == "education":
+        nav_title = '<span class="nav-prefix">교육기관 </span>CMS'
     problem_label = {"education": "병목", "blog": "제작", "handoff": "기획", "haewang": "기획 의도"}.get(project_id, "문제")
     implementation_label = {"blog": "운영", "education": "구현"}.get(project_id, "구현")
     # The desktop margin can point to specific comparisons within long chapters.
@@ -1500,6 +1505,7 @@ def case_page(project, following):
         "education": [("query", "통계 쿼리"), ("review", "PR 검토")],
         "character": [("voice", "음성 제작")],
         "handoff": [("changes", "인계 전후")],
+        "haewang": [("map-domain", "지도 배포")],
         "autolabel": [("comparison", "설정 비교"), ("replacement", "재학습 판단"), ("search-trial", "검색 실험")],
     }
     sublinks = "".join(
@@ -1519,13 +1525,12 @@ def case_page(project, following):
       <div class="folio-page case-layout">
         <nav class="case-jump" aria-label="사례 탐색">
           <a class="mobile-return" href="{base}#preview-{project_id}" aria-label="{escape(project["nav_title"])}에서 프로젝트 목록으로">← 목록</a>
-          <a class="mobile-author" href="{base}#profile" aria-label="유승원 프로필">유승원</a>
-          <strong class="case-name">{escape(project["nav_title"])}</strong>
+          <strong class="case-name">{nav_title}</strong>
           <a href="#overview">개요</a>
           {'<a class="case-landmark" href="#dialogue">대화 비교</a>' if project_id == "character" else ""}
           <a href="#problem">{problem_label}</a>
           <a href="#implementation">{implementation_label}</a>
-          {'<a href="#renewal">홈 개편</a>' if project_id == "blog" else ""}
+          {'<a href="#renewal"><span class="nav-prefix">홈&nbsp;</span>개편</a>' if project_id == "blog" else ""}
           {sublinks if project_id != "autolabel" else ""}
           <a href="#verification">검증</a>
           {'<a href="#delivery">배포</a>' if project_id == "education" else ""}
