@@ -250,7 +250,7 @@ def chapter_mark(number, label):
 
 
 def folio(number):
-    return f'<span class="folio" aria-hidden="true">{number:02} / 09</span>'
+    return f'<span class="folio" aria-hidden="true">{number:02} / 08</span>'
 
 
 def cover():
@@ -271,15 +271,19 @@ def cover():
 
 
 def profile(education):
+    resume = f'<a href="{escape(RESUME_URL)}">이력서 {INTERNAL}</a>' if RESUME_URL else ""
     before, after, _ = (value for _, value in education["benchmark"])
     return f"""
     <section id="profile" class="scene tint" aria-labelledby="about-title">
       {chapter_mark(2, "About")}
       <div class="portrait-grid grid">
-        <img class="portrait" src="assets/profile.jpg" alt="유승원" width="1086" height="1448">
-        <div class="about-copy">
+        <div class="about-heading">
           <h2 id="about-title">유승원 <span>{ROLE}</span></h2>
-          <p class="motto">제가 만든 도구의 첫 사용자는 저입니다.</p>
+          <address class="profile-links" aria-label="유승원 연락처"><a href="mailto:{EMAIL}">{EMAIL} {ARROW}</a><a href="{GITHUB}">GitHub {ARROW}</a>{resume}</address>
+        </div>
+        <img class="portrait" src="assets/sketchbook.webp" alt="노트에 물때 곡선과 앱 화면을 그리는 손" width="1122" height="1402">
+        <div class="about-copy">
+          <p class="motto">제가 만든 도구의 첫&nbsp;사용자는 저입니다.</p>
           <p>회사에서 기획서와 개발 티켓을 오가다 <a href="cases/handoff/">이음</a>을 만들기 시작했습니다. 링크만 모아서는 원본이 바뀐 뒤 처음 합의한 내용을 알기 어려웠습니다. 그래서 티켓을 넘길 때 화면과 문서의 사본을 남겼습니다.</p>
           <p>평일에는 주말에 낚시할 곳의 물때와 날씨를 미리 확인합니다. 여러 앱을 오가며 보던 물때와 기온, 풍향, 풍속을 한곳에서 비교하려고 <a href="cases/haewang/">해왕</a>을 만들어 운영하고 있습니다.</p>
           <ul class="facts">
@@ -288,7 +292,6 @@ def profile(education):
             <li><a href="cases/education/#team"><strong>팀원 8명</strong>티켓 배분과<br>PR 검토</a></li>
             <li><a href="cases/haewang/"><strong>서비스 1개</strong>직접 기획·개발·운영<br>해왕</a></li>
           </ul>
-          <div class="profile-links"><a href="mailto:{EMAIL}">{EMAIL} {ARROW}</a><a href="{GITHUB}">GitHub {ARROW}</a></div>
         </div>
       </div>
       {folio(2)}
@@ -563,7 +566,6 @@ def homepage():
     projects = {project["id"]: project for project in PROJECTS}
     title = f"유승원 · {ROLE} 포트폴리오"
     description = f"{ROLE} 유승원의 포트폴리오. 교육기관 CMS와 에스파·라이즈 AI 캐릭터 실무부터 직접 기획하고 운영하는 서비스까지 소개합니다."
-    resume = f'<a href="{escape(RESUME_URL)}">이력서 {INTERNAL}</a>' if RESUME_URL else ""
     css = sha256((ROOT / "home.css").read_bytes()).hexdigest()[:10]
     js = sha256((ROOT / "home.js").read_bytes()).hexdigest()[:10]
     return f"""<!doctype html>
@@ -597,33 +599,25 @@ def homepage():
     <div class="wrap">
       <a href="#cover" aria-label="유승원 포트폴리오 홈"><strong>SW</strong></a>
       <nav aria-label="주 메뉴">
-        <a href="#profile">소개</a>\n        <a href="#projects">프로젝트</a>
+        <a href="#profile">소개·연락</a>
+        <a href="#projects">프로젝트</a>
         <a href="#career">커리어</a>
         <a href="#skills">기술</a>
-        <a href="#contact">연락</a>
       </nav>
     </div>
   </header>
   <main id="main">
     {cover()}
-    {profile(projects["education"])}
+    <div id="contact">{profile(projects["education"])}</div>
     <div id="all-projects">{project_gallery(projects)}</div>
     {experience()}
     {skills_section()}
-    <footer id="contact" class="scene dark" aria-labelledby="contact-title">
-      {chapter_mark(9, "Contact")}
-      <div class="contact-main">
-        <h2 id="contact-title" aria-label="유승원 연락처">SW</h2>
-        <a class="contact-email" href="mailto:{EMAIL}">{EMAIL} {ARROW}</a>
-        <div class="contact-links">
-          <a href="{GITHUB}">GitHub {ARROW}</a>
-          {resume}
-          <a href="#cover">표지로 {INTERNAL}</a>
-        </div>
-      </div>
-      {folio(9)}
-    </footer>
   </main>
+  <footer class="site-end">
+    <strong>유승원</strong>
+    <a href="#contact">연락하기 {INTERNAL}</a>
+    <a href="#cover">표지로 {INTERNAL}</a>
+  </footer>
   {screen_viewer()}
 </body>
 </html>"""
