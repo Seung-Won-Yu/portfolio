@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/character/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=ee2e467646">
-  <script src="../../portfolio.js?v=f5d10309d8" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=64cb5eb9d4">
+  <script src="../../portfolio.js?v=fb7facb394" defer></script>
 </head>
-<body class="detail-page case-character" data-page-version="e49bde216c">
+<body class="detail-page case-character" data-page-version="53e41ed5f4">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -20,7 +20,7 @@
         <strong>SW</strong><span>유승원<span class="brand-long"> · 소프트웨어 개발자</span></span>
       </a>
       <nav aria-label="주 메뉴">
-        <a href="../../#profile">프로필</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술 스택</a> <a href="../../#projects">프로젝트</a>
+        <a href="../../#projects">프로젝트</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술</a> <a href="../../#contact">연락</a>
       </nav>
     </div>
   </header>
@@ -29,15 +29,7 @@
         <nav class="case-jump" aria-label="사례 탐색">
           <a class="mobile-return" href="../../#preview-character" aria-label="에스파·라이즈에서 프로젝트 목록으로">← 목록</a>
           <strong class="case-name">에스파·라이즈</strong>
-          <a href="#overview">개요</a>
-          <a class="case-landmark" href="#dialogue">대화 비교</a>
-          <a href="#problem">문제</a>
-          <a href="#implementation">구현</a>
-
-          <a class="case-landmark" href="#voice">음성 제작</a>
-          <a href="#verification">검증</a>
-
-
+          <a class="chapter-link" href="#overview">개요</a><a class="chapter-link" href="#problem">문제</a><a class="case-landmark" href="#dialogue">대화 비교</a><a class="chapter-link" href="#implementation">구현</a><a class="case-landmark" href="#voice">음성 제작</a><a class="chapter-link" href="#verification">검증</a>
         </nav>
         <div class="case-content">
 
@@ -48,8 +40,30 @@
           <a class="case-return" href="../../#preview-character">← 프로젝트 목록</a>
         </div>
         <h1 class="chapter-title" id="chapter-title">에스파·라이즈 AI 캐릭터</h1>
-      <p class="chapter-meta"><a class="mobile-author" href="../../#profile" aria-label="유승원 프로필">유승원</a><span>이스트소프트 선행기술팀 · 프롬프트 엔지니어</span><span>2026.01 – 2026.03</span></p><p class="case-intro">금지 표현을 늘려도 캐릭터끼리 말투가 섞였습니다. 그래서 멤버별로 어떤 반응을 보이고 어떻게 말을 맺을지 정하고, 상황별 예시 문답을 직접 써서 프롬프트에 넣었습니다.</p>
-          <p class="fieldwork-line"><strong>MWC26 현장 시연</strong> 두 그룹의 캐릭터 음성을 ElevenLabs로 만들고, 현장 시연에서 받은 질문을 팀에 공유했습니다.</p>
+      <p class="chapter-meta"><a class="mobile-author" href="../../#profile">유승원</a>
+      <span>이스트소프트 선행기술팀 · 프롬프트 엔지니어</span><span>2026.01 – 2026.03</span></p><div class="case-lead"><div><p class="case-intro">시즌그리팅 구매자가 에스파·라이즈 3D 캐릭터와 대화할 수 있는 서비스입니다. 같은 질문에도 멤버마다 다른 첫마디와 말끝을 설계했습니다.</p>
+      <div class="key-result">
+        <p>대화 설계와 음성 제작</p>
+        <strong>MWC26 현장 시연</strong>
+        <p>두 그룹의 캐릭터 음성을 ElevenLabs로 만들고, 현장 시연에서 받은 질문을 팀에 공유했습니다.</p>
+      </div>
+      <nav class="case-actions" aria-label="프로젝트 바로가기">
+        <a href="#dialogue">말투 비교 <span aria-hidden="true">→</span></a><a href="https://2026seasonsgreetings.com/aespa/">에스파 공개 화면 <span class="arrow" aria-hidden="true">↗</span></a><a href="https://2026seasonsgreetings.com/riize/">라이즈 공개 화면 <span class="arrow" aria-hidden="true">↗</span></a>
+      </nav></div>
+            <div class="chapter-media"><figure class="evidence evidence-character">
+      <div class="evidence-media"><div class="paired"><div class="character-shot" data-screen="에스파 화면"><img src="../../assets/aespa-start.webp" alt="에스파 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="eager" decoding="async"><span>에스파</span></div><div class="character-shot" data-screen="라이즈 화면"><img src="../../assets/riize-start.webp" alt="라이즈 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="eager" decoding="async"><span>라이즈</span></div></div></div>
+      <figcaption><span>에스파·라이즈 공식 서비스 시작 화면</span></figcaption>
+    </figure></div></div>
+        <div class="case-stack"><h2>작업 방식</h2><ul class="tags" aria-label="작업 방식"><li><a href="#implementation">페르소나 설계</a></li><li><a href="#dialogue">예시 문답 작성</a></li><li><a href="#voice">ElevenLabs 음성 합성</a></li><li><a href="#verification">응답 회귀 검수</a></li></ul></div>
+      </header>
+        <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
+          <div class="chapter-argument">
+            <header class="case-section-heading">
+          <p>문제</p>
+          <h2 id="problem-title">같은 질문에 답이 맞아도 말투가 섞였습니다</h2>
+        </header>
+            <p class="case-prose">팬을 위로하는 답이더라도 다른 캐릭터의 말끝이 나오면 다시 손봐야 했습니다. 금지 규칙을 하나씩 추가하는 방식으로는 어떤 표현을 써야 하는지 알려주기 어려웠습니다.</p>
+          </div>
 
         <figure class="dialogue demo" id="dialogue">
           <figcaption id="dialogue-calm">같은 질문, 다른 말투 <span>설명용 가상 대화 · 실제 서비스 대사 제외</span></figcaption>
@@ -139,20 +153,6 @@
           </div></div>
           <a class="story-link" href="#verification">실제 대화·음성 검수 기준 ↓</a>
         </figure>
-        <div class="case-stack"><h2>작업 방식</h2><ul class="tags" aria-label="작업 방식"><li><a href="#implementation">페르소나 설계</a></li><li><a href="#dialogue">예시 문답 작성</a></li><li><a href="#voice">ElevenLabs 음성 합성</a></li><li><a href="#verification">응답 회귀 검수</a></li></ul></div>
-        <nav class="case-evidence-links" aria-label="대표 공개 자료"><a href="https://2026seasonsgreetings.com/aespa/">에스파 공개 화면 <span class="arrow" aria-hidden="true">↗</span></a><a href="https://2026seasonsgreetings.com/riize/">라이즈 공개 화면 <span class="arrow" aria-hidden="true">↗</span></a></nav>
-      </header>
-
-        <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
-          <div class="chapter-argument">
-            <header class="case-section-heading">
-          <p>문제</p>
-          <h2 id="problem-title">같은 질문에 답이 맞아도 말투가 섞였습니다</h2>
-        </header>
-            <p class="case-prose">팬을 위로하는 답이더라도 다른 캐릭터의 말끝이 나오면 다시 손봐야 했습니다. 금지 규칙을 하나씩 추가하는 방식으로는 어떤 표현을 써야 하는지 알려주기 어려웠습니다.</p>
-          </div>
-
-
         </section>
         <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
           <div class="chapter-argument">
@@ -163,16 +163,11 @@
             <p class="case-prose">먼저 질문의 의도를 정하고 멤버의 성격에 따라 첫 반응을 달리했습니다. 이 반응을 고유한 말끝으로 마무리한 예시 문답을 프롬프트에 넣었습니다.</p>
           </div>
           <div class="voice-feature">
-        <div class="chapter-media"><figure class="evidence evidence-character">
-      <div class="evidence-media"><div class="paired"><div class="character-shot" data-screen="에스파 화면"><img src="../../assets/aespa-start.webp" alt="에스파 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="lazy" decoding="async"><span>에스파</span></div><div class="character-shot" data-screen="라이즈 화면"><img src="../../assets/riize-start.webp" alt="라이즈 캐릭터 대화 공식 시작 화면" width="780" height="1424" loading="lazy" decoding="async"><span>라이즈</span></div></div></div>
-      <figcaption><span>에스파·라이즈 공식 서비스 시작 화면</span></figcaption>
-    </figure></div>
         <div>
-          <h3 class="voice-title" id="voice">캐릭터의 목소리 만들기</h3>
+          <h3 class="voice-title" id="voice">캐릭터별 목소리 제작</h3>
           <ul class="voice-design" role="list"><li><h4 id="sound-wave">에스파의 발음 조합</h4><p>뜻이 없는 소리로 감정을 표현하려고 여러 언어에서 발음을 골라 조합했습니다.</p></li><li><h4 id="sound-voice">두 그룹의 음성 합성</h4><p>ElevenLabs에서 동물 소리와 캐릭터 음색을 조합해 각 멤버의 성격에 맞는 목소리를 만들었습니다.</p></li></ul>
         </div>
       </div>
-
 
 
         </section>
@@ -185,20 +180,18 @@
 
 
 
-          <div class="recheck"><h3>말투를 고친 뒤 다른 답변도 달라졌을까?</h3>
+          <div class="recheck"><h3>말투 수정 후 회귀 검수</h3>
             <div><p>답변이 질문 의도에 맞아도 다른 캐릭터의 말끝이 나오면 예시 문답을 고쳤습니다. 문제가 생긴 질문을 다시 넣고, 기존에 잘 답하던 질문까지 함께 확인했습니다.</p>
             <a class="chapter-proof-link" href="#dialogue">가상 예시에서 말투 비교하기 ↑</a></div>
           </div>
           <dl class="voice-criteria"><div><dt><span>질문 의도</span>팬이 원한 반응인가?</dt><dd>질문과 답변을 나란히 놓고 팬이 요청한 반응이 첫마디에 드러나는지 확인했습니다.</dd></div><div><dt><span>말끝</span>누가 말하는지 구분되는가?</dt><dd>다른 캐릭터가 그대로 해도 어색하지 않은 답변은 말끝을 고쳐 다시 시험했습니다.</dd></div><div><dt><span>발음</span>특정 단어처럼 들리는가?</dt><dd>에스파 음성에서 단어로 들리는 발음 조합을 걸러냈습니다.</dd></div><div><dt><span>감정</span>말뜻 없이도 감정이 전해지는가?</dt><dd>같은 상황의 음성을 번갈아 듣고 성격과 감정이 드러나는 음색을 골랐습니다.</dd></div></dl>
 
-
         </section>
-
       </article>
 
 
           <nav class="folio-page case-nav" aria-label="프로젝트 탐색">
-            <a href="../../#preview-character">← 프로젝트 목록</a><a class="next-case next-all" href="../aivis/"><span>다음 프로젝트</span><strong>AIVIS 산업안전 통합 관제 <span class="arrow" aria-hidden="true">↗</span></strong></a><a class="next-case" data-next="work" hidden href="../education/"><span>다음 실무 프로젝트</span><strong>교육기관 웹사이트 및 통합 CMS <span class="arrow" aria-hidden="true">↗</span></strong></a>
+            <a href="../../#preview-character">← 프로젝트 목록</a><a class="next-case next-all" href="../haewang/"><span>다음 프로젝트</span><strong>해왕 · 낚시 출조 플래너 <span aria-hidden="true">→</span></strong></a>
           </nav>
         </div>
       </div>

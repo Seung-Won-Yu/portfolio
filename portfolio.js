@@ -42,6 +42,28 @@ document.addEventListener("click", event => {
 const header = document.querySelector(".site-header");
 const caseNav = document.querySelector(".case-jump");
 const pageNav = caseNav || (document.body.classList.contains("overview-page") && header?.querySelector("nav"));
+if (caseNav) {
+  // A bookmark may target a study, its summary or a paragraph inside it.
+  function revealStudy(hash) {
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    let opened = false;
+    for (let node = target; node; node = node.parentElement) {
+      if (node.matches("details:not([open])")) {
+        node.open = true;
+        opened = true;
+      }
+    }
+    if (opened) target.scrollIntoView({block: "start", behavior: "instant"});
+  }
+  window.addEventListener("hashchange", () => revealStudy(location.hash));
+  document.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey) revealStudy(link.hash);
+  });
+  revealStudy(location.hash);
+}
+
 if (pageNav) {
   const sections = Array.from(pageNav.querySelectorAll('a[href^="#"]'), link => ({
     link,
@@ -99,6 +121,7 @@ if (pageNav) {
   window.addEventListener("resize", scheduleUpdate);
   window.addEventListener("pageshow", scheduleUpdate);
   window.addEventListener("hashchange", scheduleUpdate);
+  document.addEventListener("toggle", scheduleUpdate, true);
   updateCurrentSection();
 }
 
@@ -139,46 +162,6 @@ if (duration) {
   window.addEventListener("pageshow", previewDuration);
   preview.hidden = false;
   previewDuration();
-}
-
-// Store only the non-default filter and preview choices in links between cases.
-const gallery = document.querySelector("#projects");
-const filter = gallery?.querySelector(".project-tools fieldset");
-const groups = ["all", "work", "other"];
-const params = currentUrl.searchParams;
-if (filter) {
-  for (const input of gallery.querySelectorAll('input[type="radio"]')) {
-    const selection = input.name === "work-filter"
-      ? groups.indexOf(params.get("list")) : params.get(input.name);
-    if (selection != null && String(selection) === input.value) input.checked = true;
-  }
-} else if (caseNav) {
-  const next = document.querySelector("[data-next]");
-  const filtered = next.dataset.next === params.get("list");
-  next.hidden = !filtered;
-  const regular = document.querySelector(".next-all");
-  if (regular) regular.hidden = filtered;
-  const choices = new URLSearchParams();
-  for (const [key, value] of params) {
-    if ((key === "list" && filtered) || (/^sample-[a-z]+$/.test(key) && /^[1-9]$/.test(value))) {
-      choices.set(key, value);
-    }
-  }
-  for (const link of document.querySelectorAll(".mobile-return, .case-return, .case-nav a, .header-row nav a[href$='#projects']")) {
-    link.search = choices.toString();
-  }
-}
-
-// Carry the chosen voice through the example link, including when opened in a new tab.
-const previewVoice = document.querySelector('#preview-character .work-study');
-if (previewVoice) {
-  const link = document.querySelector('#preview-character .work-shortcut');
-  const syncExample = () => {
-    link.hash = previewVoice.querySelector("input:checked").value === "2" ? "dialogue-calm" : "dialogue";
-  };
-  previewVoice.addEventListener("change", syncExample);
-  window.addEventListener("pageshow", syncExample);
-  syncExample();
 }
 
 const dialogue = document.getElementById("dialogue");
@@ -647,59 +630,6 @@ if (viewer?.showModal) {
 }
 
 
-function syncGalleryLinks(event) {
-  const choices = new URLSearchParams();
-  const group = groups[filter.querySelector(":checked").value];
-  if (group !== "all") choices.set("list", group);
-  for (const input of gallery.querySelectorAll(".work-study input:checked")) {
-    if (input.value !== "0") choices.set(input.name, input.value);
-  }
-  if (event?.type === "change") {
-    const url = new URL(location.href);
-    for (const key of [...url.searchParams.keys()]) {
-      if (key === "list" || key.startsWith("sample-")) url.searchParams.delete(key);
-    }
-    for (const [key, value] of choices) url.searchParams.set(key, value);
-    if (document.getElementById(url.hash.slice(1))?.closest(".work-item[hidden]")) url.hash = "projects";
-    history.replaceState(history.state, "", url);
-  }
-  for (const link of gallery.querySelectorAll(".work-head a, .work-action a, .work-direct a")) {
-    if (link.origin === location.origin) link.search = choices.toString();
-  }
-}
-if (filter) {
-  const items = gallery.querySelectorAll("[data-group]");
-  function applyFilter(event) {
-    const group = groups[filter.querySelector(":checked").value];
-    for (const item of items) {
-      item.hidden = group !== "all" && group !== item.dataset.group;
-    }
-    if (event?.type === "change" && allowMotion.matches) {
-      const list = document.querySelector(".work-list");
-      list.getAnimations().forEach(animation => animation.cancel());
-      list.animate({opacity: [.55, 1], transform: ["translateY(5px)", "none"]}, {duration: 230, easing: settle});
-    }
-  }
-  function revealAnchor() {
-    const target = document.getElementById(location.hash.slice(1));
-    if (!target?.closest(".work-item[hidden]")) return;
-    filter.querySelector("input").click();
-    target.scrollIntoView();
-  }
-  gallery.addEventListener("change", syncGalleryLinks);
-  window.addEventListener("pageshow", syncGalleryLinks);
-  syncGalleryLinks();
-  filter.hidden = false;
-  filter.addEventListener("change", applyFilter);
-  window.addEventListener("hashchange", revealAnchor);
-  window.addEventListener("pageshow", event => {
-    applyFilter();
-    revealAnchor();
-    if (oldPreview && !event.persisted) document.getElementById("preview-haewang")?.scrollIntoView();
-  });
-  applyFilter();
-}
-
 // Catch light on short stretches of water. The print remains complete without motion.
 const water = document.querySelector(".shore canvas");
 const context = water?.getContext("2d");
@@ -757,85 +687,4 @@ if (context && "IntersectionObserver" in window) {
   }, {threshold: [0, .8]}).observe(shore);
   window.addEventListener("pagehide", stop);
   allowMotion.addEventListener("change", stop);
-}
-
-// Keep one chronological index for wide screens and the compact disclosure.
-if (gallery) {
-  const index = gallery.querySelector(".project-index");
-  const tools = gallery.querySelector(".project-tools");
-  const summary = index.querySelector("summary");
-  const label = summary.querySelector(".current-project");
-  const wide = matchMedia("(min-width: 901px)");
-  const links = Array.from(index.querySelectorAll("a"), link => ({
-    link, item: document.getElementById(link.hash.slice(1)),
-  }));
-  let queued = false;
-  function markProject() {
-    queued = false;
-    const box = gallery.getBoundingClientRect();
-    if (box.top > innerHeight || box.bottom < 0) return;
-    const edge = Math.max(tools.getBoundingClientRect().bottom + 30, innerHeight * .43);
-    let current;
-    for (const entry of links) {
-      if (entry.item.hidden) continue;
-      if (!current || entry.item.getBoundingClientRect().top <= edge) current = entry.link;
-    }
-    if (!current) return;
-    if (!current.hasAttribute("aria-current")) {
-      index.querySelector("[aria-current]")?.removeAttribute("aria-current");
-      current.setAttribute("aria-current", "location");
-      label.textContent = current.firstChild.textContent;
-    }
-    if (wide.matches) {
-      index.style.setProperty("--mark-left", current.offsetLeft + "px");
-      index.style.setProperty("--mark-width", current.offsetWidth);
-    }
-  }
-  function scheduleMark() {
-    if (!queued) requestAnimationFrame(markProject);
-    queued = true;
-  }
-  function layoutIndex() {
-    index.classList.toggle("wide", wide.matches);
-    index.open = wide.matches;
-    scheduleMark();
-  }
-  function collapse() {
-    if (!wide.matches && index.open) index.open = false;
-  }
-  document.addEventListener("pointerdown", event => {
-    if (!index.contains(event.target)) collapse();
-  });
-  index.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !wide.matches) {
-      collapse();
-      summary.focus({preventScroll: true});
-    }
-  });
-  index.addEventListener("click", event => {
-    const link = event.target.closest("a");
-    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    collapse();
-  });
-  document.addEventListener("focusin", event => {
-    if (!index.contains(event.target)) collapse();
-  });
-  wide.addEventListener("change", layoutIndex);
-  window.addEventListener("scroll", scheduleMark, {passive: true});
-  window.addEventListener("resize", scheduleMark);
-  window.addEventListener("pageshow", layoutIndex);
-  filter.addEventListener("change", () => {
-    // A filter can now be changed from any project in the sticky index.
-    collapse();
-    const first = gallery.querySelector(".work-item:not([hidden])");
-    if (first.getBoundingClientRect().top < tools.getBoundingClientRect().bottom) {
-      first.scrollIntoView({block: "start"});
-      const url = new URL(location.href);
-      url.hash = "projects";
-      history.replaceState(history.state, "", url);
-    }
-    scheduleMark();
-  });
-  new ResizeObserver(scheduleMark).observe(gallery);
-  layoutIndex();
 }

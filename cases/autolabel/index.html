@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/autolabel/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=ee2e467646">
-  <script src="../../portfolio.js?v=f5d10309d8" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=64cb5eb9d4">
+  <script src="../../portfolio.js?v=fb7facb394" defer></script>
 </head>
-<body class="detail-page case-autolabel" data-page-version="e49bde216c">
+<body class="detail-page case-autolabel" data-page-version="53e41ed5f4">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -20,7 +20,7 @@
         <strong>SW</strong><span>유승원<span class="brand-long"> · 소프트웨어 개발자</span></span>
       </a>
       <nav aria-label="주 메뉴">
-        <a href="../../#profile">프로필</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술 스택</a> <a href="../../#projects">프로젝트</a>
+        <a href="../../#projects">프로젝트</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술</a> <a href="../../#contact">연락</a>
       </nav>
     </div>
   </header>
@@ -29,15 +29,7 @@
         <nav class="case-jump" aria-label="사례 탐색">
           <a class="mobile-return" href="../../#preview-autolabel" aria-label="AutoLabel에서 프로젝트 목록으로">← 목록</a>
           <strong class="case-name">AutoLabel</strong>
-          <a href="#overview">개요</a>
-
-          <a href="#problem">문제</a>
-          <a href="#implementation">구현</a>
-
-
-          <a href="#verification">검증</a>
-
-          <a class="case-landmark" href="#comparison">설정 비교</a><a class="case-landmark" href="#replacement">재학습 판단</a><a class="case-landmark" href="#search-trial">검색 실험</a>
+          <a class="chapter-link" href="#overview">개요</a><a class="chapter-link" href="#problem">문제</a><a class="chapter-link" href="#implementation">구현</a><a class="chapter-link" href="#verification">검증</a><a class="case-landmark" href="#comparison">설정 비교</a><a class="case-landmark" href="#replacement">재학습 판단</a><a class="case-landmark" href="#search-trial">검색 실험</a>
         </nav>
         <div class="case-content">
 
@@ -48,8 +40,16 @@
           <a class="case-return" href="../../#preview-autolabel">← 프로젝트 목록</a>
         </div>
         <h1 class="chapter-title" id="chapter-title">AutoLabel 이미지 라벨링</h1>
-      <p class="chapter-meta"><a class="mobile-author" href="../../#profile" aria-label="유승원 프로필">유승원</a><span>개인 프로젝트</span><span>2026.07 – 2026.08 · 2026.12 검수 실험</span></p><p class="case-intro">사진마다 같은 물체에 박스를 그리는 일을 줄이고 싶었습니다. 개인 Mac에서 기존 모델의 예측을 고치고, 승인한 라벨로 전용 모델을 다시 학습할 수 있는 검수 도구를 만들었습니다.</p>
-          <div class="review-opening">
+      <p class="chapter-meta"><a class="mobile-author" href="../../#profile">유승원</a>
+      <span>개인 프로젝트</span><span>2026.07 – 2026.08</span><span>검수 실험 · 2026.12</span></p><div class="case-lead"><div><p class="case-intro">사진마다 같은 물체에 박스를 그리는 일을 줄이고 싶었습니다. 개인 Mac에서 기존 모델의 예측을 고치고, 승인한 라벨로 전용 모델을 다시 학습할 수 있는 검수 도구를 만들었습니다.</p>
+      <div class="key-result">
+        <p>DeepPCB 500장 · 표시 기준 0.30 → 0.10</p>
+        <strong>검출 1,501건 → 3,495건</strong>
+        <p>누락은 줄었지만 확인할 후보가 늘었습니다. 후보를 더 모을 때만 기준을 낮췄습니다.</p>
+      </div>
+      <nav class="case-actions" aria-label="프로젝트 바로가기">
+        <a href="#comparison">설정별 비교 <span aria-hidden="true">→</span></a><a href="https://seung-won-yu.github.io/autolabel/">공개 데모 <span class="arrow" aria-hidden="true">↗</span></a><a href="https://github.com/Seung-Won-Yu/autolabel">저장소 <span class="arrow" aria-hidden="true">↗</span></a>
+      </nav></div>
             <div class="chapter-media"><fieldset class="review-switch workspace" aria-label="AutoLabel 검수 화면">
       <input type="radio" name="workspace" id="full" checked>
       <label for="full">검수 화면</label>
@@ -63,25 +63,9 @@
         <div class="pcb-crop" data-screen="결함 후보"><img src="../../assets/autolabel-pcb.webp" alt="회로 위에 표시된 결함 후보와 승인 및 거절 표시" width="1266" height="1058" loading="lazy" decoding="async"></div>
         <figcaption>초록색 ✓는 승인, 빨간색 ×는 거절한 후보입니다.</figcaption>
       </figure>
-    </fieldset></div>
-            <div class="review-decision">
-              <p>Grounding DINO와 선택적으로 쓰는 SAM 3의 예측을 합쳐, 두 모델의 판단이 다른 영역부터 보여줬습니다. 원본과 수정본은 따로 저장하고 승인한 라벨만 YOLO11 학습에 썼습니다.</p>
-              <figure class="demo exhibit search-cost">
-      <figcaption>서명 20장 · 검수 동작 자동 재현</figcaption>
-      <fieldset class="choice" hidden><legend>서명 20장 · 검수 동작 자동 재현</legend><span class="axis-name" aria-hidden="true">서명 20장 · 검수 동작 자동 재현</span><div class="choice-options"><label><input type="radio" name="search-cost" value="0"><span>총 조작</span></label><label><input type="radio" name="search-cost" value="1" checked><span>조작과 대기</span></label></div></fieldset>
-      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0" hidden><dl aria-label="총 조작"><div><dt>기존 검색</dt><dd><i style="--value:100.00%"></i>20회</dd></div><div><dt>맞춤 검색</dt><dd><i style="--value:100.00%"></i>20회</dd></div></dl></div><div class="demo-panel" data-selection="1"><dl aria-label="조작과 대기"><div><dt>기존 검색</dt><dd><i style="--value:32.30%"></i>7.63초</dd></div><div><dt>맞춤 검색</dt><dd><i style="--value:100.00%"></i>23.62초</dd></div></dl></div></div>
-    </figure><p class="search-verdict">박스는 두 개 덜 그렸지만 수락이 두 번 늘었습니다. 조작 수가 같아 더 빠른 기존 검색을 유지했습니다.</p>
-              <nav class="evidence-paths" aria-label="모델 평가 사례">
-              <a class="story-link" href="#verification">누락과 오탐</a>
-              <a class="story-link" href="#replacement">모델 교체 판단</a>
-              <a class="story-link" href="#search-trial">검색 실험</a>
-              </nav>
-            </div>
-          </div>
+    </fieldset></div></div>
         <div class="case-stack"><h2>사용 기술</h2><ul class="tags" aria-label="사용 기술"><li>React</li><li>Konva</li><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Grounding DINO</li><li>SAM 3</li><li>YOLO11</li></ul></div>
-        <nav class="case-evidence-links" aria-label="대표 공개 자료"><a href="https://seung-won-yu.github.io/autolabel/">공개 데모 <span class="arrow" aria-hidden="true">↗</span></a><a href="https://github.com/Seung-Won-Yu/autolabel">저장소 <span class="arrow" aria-hidden="true">↗</span></a></nav>
       </header>
-
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
           <div class="chapter-argument">
             <header class="case-section-heading">
@@ -90,7 +74,6 @@
         </header>
             <p class="case-prose">초기 회로기판 결함 모델의 예측값을 열어 보니 신뢰도가 0.01대였습니다. 검수 화면에서 모든 후보가 표시 기준에 걸려 사라졌습니다.</p>
           </div>
-
           <figure class="study diagnosis">
           <figcaption>표시 후보가 0건이 된 과정 <span>후보 모델 · 2번째 에포크</span></figcaption>
           <ol role="list"><li><span>후보 모델 평가</span><strong>0.865</strong><small>mAP50</small></li><li><span>예측 신뢰도</span><strong>0.01대</strong><small>표시 기준 0.30 미만</small></li><li><span>검수 화면</span><strong>0건</strong><small>표시된 후보</small></li></ol>
@@ -131,15 +114,14 @@
         <p class="case-prose">Apple Silicon Mac 한 대에서 쓰는 1인용 웹 앱입니다. 사진과 라벨은 로컬에 저장합니다.</p>
         <dl class="runtime"><div><dt>검수와 저장</dt><dd>React·Konva로 박스와 마스크를 편집하고 FastAPI에서 원본 예측과 수정 라벨을 따로 저장합니다.</dd></div><div><dt>로컬 학습</dt><dd>Apple Silicon에서 YOLO11 학습을 별도 프로세스로 실행합니다. 추론 시 MPS를 쓸 수 없으면 CPU를 사용합니다.</dd></div><div><dt>선택 학습</dt><dd>Colab에는 승인 데이터를 직접 올리고 학습한 가중치와 성능표를 앱으로 가져옵니다.</dd></div></dl>
       </div>
-    </div><ul class="spread-steps" role="list"><li><h3>데이터 분리</h3><p>같은 영상에서 나온 프레임은 한 그룹으로 묶어 학습용과 검증용에 섞이지 않게 했습니다.</p></li><li><h3>교체 기준</h3><p>운영 F1과 mAP50이 모두 0.30 이상인 후보만 남겼습니다. 그다음 같은 검증 사진에서 mAP50이 기존 모델보다 낮으면 교체를 보류했습니다.</p></li></ul>
-
+    </div>
 
         </section>
 
         <section class="folio-page chapter-spread" id="verification" aria-labelledby="verification-title">
           <header class="case-section-heading">
           <p>배포 모델 설정 비교 · DeepPCB 500장</p>
-          <h2 id="verification-title">표시 기준을 낮추면 검수할 후보는 얼마나 늘어날까?</h2>
+          <h2 id="verification-title">표시 기준을 낮춰 누락과 오탐을 비교했습니다</h2>
         </header>
           <p class="case-prose">같은 배포 모델에서 표시 기준과 반복 추론 여부만 바꿨습니다. 학습 사진 목록이 없어 평가 사진과의 중복 여부는 확인하지 못했습니다.</p>
           <div id="comparison"><figure class="demo exhibit detector-settings">
@@ -189,7 +171,7 @@
         </table>
         </details>
         <p>0.30에서 0.10으로 낮추자 결함을 523개 더 찾았습니다. 반복 추론(TTA)을 더하면 141개를 추가로 찾지만, 정밀도는 35.4%까지 내려갑니다. 늘어난 오탐은 사람이 확인해야 합니다.</p>
-        <a class="chapter-proof-link" href="../../assets/deeppcb-results.json">설정별·결함별 평가 기록 (JSON) <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="chapter-proof-link" href="../../assets/deeppcb-results.json">설정별·결함별 평가 기록 (JSON) <span aria-hidden="true">→</span></a>
       </figure>
       <details class="case-zoom defect-totals">
         <summary id="defect-title">결함별 평가 보기 · 0.10 + TTA</summary>
@@ -216,28 +198,25 @@
           <td>80.0%</td></tr></tbody>
         </table>
       </details>
-          <section id="replacement" class="case-study" aria-labelledby="replace-title">
-          <header class="case-section-heading">
-            <p>재학습 모델 비교와 검증 기준</p>
-            <h3 id="replace-title">새 모델로 교체하기 전에 무엇을 확인했나?</h3>
-          </header>
-          <dl class="case-findings"><div><dt>교체 보류</dt><dd>사진 60장으로 학습한 후보와 기존 모델을 같은 검증 사진에서 다시 평가했습니다. 후보의 검증 점수가 낮아 기존 모델을 유지했습니다.</dd></div><div><dt>검증 표본 조정</dt><dd>별도 PCB 실험에서 300장으로 학습한 모델은 검증 사진 12장에서 mAP50 0.569로 교체 기준을 넘지 못했습니다. 같은 모델이 학습과 교체 판단에 쓰지 않은 사진에서는 0.963을 기록했습니다. 표본이 작으면 판단이 흔들릴 수 있어, 학습용 사진을 확보한 뒤 검증용으로 최소 30장을 배정하는 것을 목표로 삼았습니다.</dd></div><div><dt>자동 승인 제한</dt><dd>검증된 전용 모델만 자동 승인하도록 했습니다. 범용 모델은 신뢰도가 0.99여도 사람이 확인하도록 테스트했습니다.</dd></div></dl>
-        </section>
-          <section class="case-study" id="search-trial" aria-labelledby="search-trial-title">
-          <header class="case-section-heading">
-            <p>검색 방식 비교 · 서명 이미지 20장</p>
-            <h3 id="search-trial-title">박스를 덜 그리면 검수도 빨리 끝날까?</h3>
-          </header>
+          <details id="replacement" class="fold">
+          <summary id="replace-title">재학습 모델 교체 판단</summary>
+          <ul class="spread-steps" role="list"><li><h3>데이터 분리</h3><p>같은 영상에서 나온 프레임은 한 그룹으로 묶어 학습용과 검증용에 섞이지 않게 했습니다.</p></li><li><h3>교체 기준</h3><p>운영 F1과 mAP50이 모두 0.30 이상인 후보만 남겼습니다. 그다음 같은 검증 사진에서 mAP50이 기존 모델보다 낮으면 교체를 보류했습니다.</p></li></ul><dl class="case-findings"><div><dt>교체 보류</dt><dd>사진 60장으로 학습한 후보와 기존 모델을 같은 검증 사진에서 다시 평가했습니다. 후보의 검증 점수가 낮아 기존 모델을 유지했습니다.</dd></div><div><dt>검증 표본 조정</dt><dd>별도 PCB 실험에서 300장으로 학습한 모델은 검증 사진 12장에서 mAP50 0.569로 교체 기준을 넘지 못했습니다. 같은 모델이 학습과 교체 판단에 쓰지 않은 사진에서는 0.963을 기록했습니다. 표본이 작으면 판단이 흔들릴 수 있어, 학습용 사진을 확보한 뒤 검증용으로 최소 30장을 배정하는 것을 목표로 삼았습니다.</dd></div><div><dt>자동 승인 제한</dt><dd>검증된 전용 모델만 자동 승인하도록 했습니다. 범용 모델은 신뢰도가 0.99여도 사람이 확인하도록 테스트했습니다.</dd></div></dl>
+        </details>
+          <details class="fold" id="search-trial">
+          <summary id="search-trial-title">검색 방식에 따른 검수 시간과 조작 수</summary>
           <p class="case-prose">기존 검색과 승인 라벨을 예시로 쓰는 맞춤 검색을 비교했습니다. 같은 서명 사진에서 검수 동작을 자동으로 재현했습니다.</p>
-          <table class="trial-table">
+          <figure class="demo exhibit search-cost">
+      <figcaption>서명 20장 · 검수 동작 자동 재현</figcaption>
+      <fieldset class="choice" hidden><legend>서명 20장 · 검수 동작 자동 재현</legend><span class="axis-name" aria-hidden="true">서명 20장 · 검수 동작 자동 재현</span><div class="choice-options"><label><input type="radio" name="search-cost" value="0"><span>총 조작</span></label><label><input type="radio" name="search-cost" value="1" checked><span>조작과 대기</span></label></div></fieldset>
+      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0" hidden><dl aria-label="총 조작"><div><dt>기존 검색</dt><dd><i style="--value:100.00%"></i>20회</dd></div><div><dt>맞춤 검색</dt><dd><i style="--value:100.00%"></i>20회</dd></div></dl></div><div class="demo-panel" data-selection="1"><dl aria-label="조작과 대기"><div><dt>기존 검색</dt><dd><i style="--value:32.30%"></i>7.63초</dd></div><div><dt>맞춤 검색</dt><dd><i style="--value:100.00%"></i>23.62초</dd></div></dl></div></div>
+    </figure><p class="search-verdict">박스는 두 개 덜 그렸지만 수락이 두 번 늘었습니다. 조작 수가 같아 더 빠른 기존 검색을 유지했습니다.</p><table class="trial-table">
         <caption>문서 서명 20장 · 조건별 2회 평균</caption>
         <thead><tr><th scope="col">검수 과정</th><th scope="col">기존 검색<small>기본값 유지</small></th><th scope="col">맞춤 검색</th></tr></thead>
         <tbody><tr><th scope="row">직접 그린 박스</th><td>13개</td><td>11개</td></tr><tr><th scope="row">제안 수락</th><td>7개</td><td>9개</td></tr><tr><th scope="row">검색 대기</th><td>4.58초</td><td>20.91초</td></tr><tr><th scope="row">조작과 대기 합계</th><td>7.63초</td><td>23.62초</td></tr></tbody>
       </table>
-          <p class="case-prose">직접 그린 박스는 2개 줄었지만 수락이 2회 늘어 총 조작은 같았습니다. 대기 시간이 짧은 기존 검색을 기본값으로 유지했습니다.</p>
           <p class="evidence-note">M4 Pro에서 브라우저 조작을 자동화한 기록입니다. 초기 예시 작성과 검색 준비는 제외했으며 사람의 작업 시간은 측정하지 않았습니다.</p>
-          <details class="service-checks" id="search-history" open>
-            <summary>후속 실험 · 검수 이력을 쓰면 살펴볼 후보도 줄어들까?</summary>
+          <details class="service-checks" id="search-history">
+            <summary>후속 실험 · 검수 이력에 따른 후보 수 변화</summary>
             <p class="case-prose">이번에는 맞춤 검색끼리 비교했습니다. 이전 사진 전체를 다시 비교하는 대신 검수 이력을 저장하고 최근 수정한 한 장만 다시 비교했습니다.</p>
             <table class="trial-table">
         <caption>로컬 개발판 · 묶음별 자동 검수 시간, 2회 평균</caption>
@@ -247,15 +226,13 @@
             <p class="case-prose">서명 10장의 자동 검수 시간은 3.45초 줄었습니다. 하지만 수락한 제안은 4개로 같고, 사람이 살펴볼 후보만 9개에서 14개로 늘어 기본값을 바꾸지 않았습니다.</p>
             <p class="evidence-note">2026.12.15 · 정답 라벨로 검수 동작을 자동 재현한 결과입니다. 실제 사용자의 작업 시간은 측정하지 않았습니다.</p>
           </details>
+        </details>
         </section>
-
-        </section>
-
       </article>
 
           <section class="folio-page case-sources"><h2>공개 자료</h2><ul><li><a href="https://github.com/Seung-Won-Yu/autolabel/tree/main/release">배포 모델 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/autolabel/blob/46290b01f0c088abae25b09b3d776ff29a7fdc95/server/train.py#L62-L118">데이터 분리 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/autolabel/blob/46290b01f0c088abae25b09b3d776ff29a7fdc95/server/train_worker.py#L267-L293">교체 조건 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/autolabel/blob/main/server/ensemble.py">모델 비교 로직 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/autolabel/commit/04e7e6f1eaf08024df33c66fbc96a7619a89c726">검증 표본을 조정한 기록 <span class="arrow" aria-hidden="true">↗</span></a></li></ul></section>
           <nav class="folio-page case-nav" aria-label="프로젝트 탐색">
-            <a href="../../#preview-autolabel">← 프로젝트 목록</a><a class="next-case next-all" href="../character/"><span>다음 프로젝트</span><strong>에스파·라이즈 AI 캐릭터 <span class="arrow" aria-hidden="true">↗</span></strong></a><a class="next-case" data-next="other" hidden href="../aivis/"><span>다음 개인·팀 프로젝트</span><strong>AIVIS 산업안전 통합 관제 <span class="arrow" aria-hidden="true">↗</span></strong></a>
+            <a href="../../#preview-autolabel">← 프로젝트 목록</a><a class="next-case next-all" href="../aivis/"><span>다음 프로젝트</span><strong>AIVIS 산업안전 통합 관제 <span aria-hidden="true">→</span></strong></a>
           </nav>
         </div>
       </div>

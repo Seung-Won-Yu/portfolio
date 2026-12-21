@@ -37,7 +37,7 @@ def page(title, description, content, *, path="", base=""):
                      if detail else '<span lang="en">Portfolio</span>')
     menu = [
         f'<a href="{overview_href(section, base=base)}">{label}</a>'
-        for section, label in (("profile", "프로필"), ("career", "커리어"), ("skills", "기술 스택"), ("projects", "프로젝트"))
+        for section, label in (("projects", "프로젝트"), ("career", "커리어"), ("skills", "기술"), ("contact", "연락"))
     ]
     contacts = "" if detail else f'''<div class="footer-imprint" aria-hidden="true">SW</div>
       <div class="footer-contact">
@@ -238,23 +238,26 @@ RESUME_URL = None
 
 
 def cover(projects):
-    links = "".join(
-        f'<a href="cases/{key}/">{escape(title)} {INTERNAL}</a>'
-        for key, title in zip(FEATURED, ("교육기관 웹사이트", projects["character"]["title"], "해왕"))
-    )
+    before, after, _ = (value for _, value in projects["education"]["benchmark"])
     return f"""
-    <section id="cover" aria-labelledby="name">
+    <section id="cover" class="scene" aria-labelledby="name">
       <div class="split" id="profile">
         <div>
           <p class="role">{ROLE}</p>
           <h1 id="name">유승원</h1>
+          <p class="intro">직접 겪은 불편에서 시작해<br>서비스를 기획하고, 만들고, 운영합니다.</p>
         </div>
-        <div class="intro">
-          <p>직접 겪은 불편에서 시작해<br>서비스를 기획하고, 만들고, 운영합니다.</p>
-          <p>[지금 하는 일 문장]</p>
-        </div>
+        <nav class="showcase" aria-label="대표 프로젝트 바로가기">
+          <a href="cases/education/" aria-label="교육기관 웹사이트 · CMS 재구성 화면">{education_screens(preview=True)[0]}</a>
+          <a href="cases/character/" aria-label="에스파·라이즈 AI 캐릭터">{img("", "aespa-start.webp", "에스파", 780, 1424, eager=True)}</a>
+          <a href="cases/haewang/" aria-label="해왕">{img("", "haewang-home.png", "해왕 장소 검색", 390, 844, eager=True)}</a>
+        </nav>
       </div>
-      <nav aria-label="대표 프로젝트 바로가기">{links}</nav>
+      <ul class="highlights">
+        <li><span>관리자 홈 응답 시간 · 로컬</span><b>{before}ms → <strong>{after}ms</strong></b></li>
+        <li><span>대상</span><b>2회</b></li>
+        <li><span>운영 중인 서비스</span><b>2개</b></li>
+      </ul>
     </section>"""
 
 
@@ -290,7 +293,7 @@ def skills_section():
 
 def experience():
     return f"""
-      <div id="career">
+      <div id="career" class="scene dark">
         <div class="split career-spread">
           <section aria-labelledby="career-title">
             <header>
@@ -414,10 +417,10 @@ def featured_project(project):
     else:
         media = img("", "haewang-home.png", "장소 검색", 390, 844) + img("", "haewang-place.png", "제주 물때", 390, 844)
     return f"""
-      <article class="split feature" id="preview-{key}">
+      <article class="scene split feature" id="preview-{key}">
         <div class="copy">
-          <p class="meta"><span>{escape(project["period"])}</span><span>{escape(role)}</span></p>
-          <h3>{escape(title)}</h3>
+          <p class="meta"><b aria-hidden="true">{FEATURED.index(key) + 1:02}</b><span>{escape(project["period"])}</span><span>{escape(role)}</span></p>
+          <h2>{escape(title)}</h2>
           <p>{escape(sentence)}</p>
           <p class="finding">{finding}</p>
           <a href="cases/{key}/" aria-label="{escape(title)} 상세 보기">상세 보기 {INTERNAL}</a>
@@ -445,10 +448,8 @@ def project_gallery(projects):
             </a>
           </li>""")
     return f"""
-    <section id="projects" aria-labelledby="featured-title">
-      <h2 id="featured-title">대표 프로젝트</h2>{featured}
-    </section>
-    <section id="personal" aria-labelledby="other-title">
+    <div id="projects">{featured}</div>
+    <section id="personal" class="scene" aria-labelledby="other-title">
       <h2 id="other-title">그 외 프로젝트</h2>
       <ul>{"".join(rows)}</ul>
     </section>"""
@@ -499,20 +500,22 @@ def homepage():
       </nav>
     </div>
   </header>
-  <main class="wrap" id="main">
+  <main id="main">
     {cover(projects)}
     <div id="all-projects">{project_gallery(projects)}</div>
     {experience()}
-    {skills_section()}
-  </main>
-  <footer id="contact" class="wrap split">
-    <h2>연락</h2>
-    <div>
-      <a href="mailto:{EMAIL}">{EMAIL} {ARROW}</a>
-      <a href="{GITHUB}">GitHub {ARROW}</a>
-      {resume}
+    <div class="scene dark closing">
+      {skills_section()}
+      <footer id="contact" class="split">
+        <h2 aria-label="연락">SW</h2>
+        <div>
+          <a href="mailto:{EMAIL}">{EMAIL} {ARROW}</a>
+          <a href="{GITHUB}">GitHub {ARROW}</a>
+          {resume}
+        </div>
+      </footer>
     </div>
-  </footer>
+  </main>
 </body>
 </html>"""
 
@@ -635,7 +638,7 @@ def settings_example(project):
                         [row[1] for row in rows], panels)
 
 
-def fishing_tour(project, base, title):
+def fishing_tour(project, base, pitch):
     screens = project["screens"]
     selected = 1
     captions = project["screen_captions"]
@@ -644,21 +647,18 @@ def fishing_tour(project, base, title):
         f'{img(base, "haewang-" + key + ".png", alt, 390, 844, eager=i == selected)}</div>'
         for i, (key, label, alt) in enumerate(screens)
     )
-    return f"""{title}
+    return f"""<div class="case-lead demo sea-tour chapter-media">
+      <div class="sea-story">
+        {pitch}
+        {switcher("outing", "출조 준비 화면", [screen[1] for screen in screens], selected)}
+        <p class="sea-caption" aria-live="polite">{escape(captions[screens[selected][0]])}</p>
+      </div>
       <div class="shore" aria-hidden="true">
         <picture>
           <source media="(max-width: 760px)" srcset="{base}assets/blue-hour-small.webp" width="1830" height="900">
           <img src="{base}assets/blue-hour.webp" width="4800" height="900" alt="" fetchpriority="high">
         </picture>
         <canvas></canvas>
-      </div>
-      <div class="demo sea-tour chapter-media">
-      <div class="sea-story">
-        <p class="case-intro">{escape(project["intro"])}</p>
-        <p class="sea-proof">일주일치 예보를 받다가 하루가 빠져도 다른 날은 그대로 비교할 수 있게 <a href="#implementation">빠진 하루만 다시 요청합니다.</a></p>
-        {service_link(project)}
-        {switcher("outing", "출조 준비 화면", [screen[1] for screen in screens], selected)}
-        <p class="sea-caption" aria-live="polite">{escape(captions[screens[selected][0]])}</p>
       </div>
       <div class="work-stage" aria-live="off">{panels}</div>
       <div class="sea-credit"><span>{escape(project["caption"])}</span>
@@ -667,104 +667,89 @@ def fishing_tour(project, base, title):
     </div>"""
 
 
-def cms_opening(project):
-    initial, optimized, cached = (ms for _, ms in project["benchmark"])
-    return f"""<div class="cms-opening">
-        <div>
-          <p class="measure-label">관리자 홈 응답 시간 · 로컬 비교</p>
-          <p class="measure-value">{initial}<small>ms</small> → <strong>{optimized}<small>ms</small></strong></p>
-          <p class="measure-note">방문 기록 45만 건 · 5회 예열 후 30회 중앙값</p>
-          <p>쿼리 두 개를 바꾼 효과입니다. 결과를 재사용한 캐시 적중 요청은 별도로 {cached}ms였습니다.</p>
-          <nav class="evidence-paths" aria-label="CMS 기술 사례">
-          <a class="story-link" href="#problem">병목 분석</a>
-          <a class="story-link" href="#query">조회 방식과 SQL</a>
-          <a class="story-link" href="#review">초안 충돌 해결</a>
-          </nav>
-        </div>
-        {education_screens()}
-      </div>"""
-
-
 def chapter_opener(project, *, base):
     key = project["id"]
-    position = f'<span class="chapter-position">{escape(project["position"])}</span>' if key == "education" else ""
     name, separator, subtitle = project["title"].partition(" · ")
     heading = escape(name)
     if separator:
         heading += f'<span class="join"> · </span><span class="subtitle">{escape(subtitle)}</span>'
+    if key == "education":
+        heading += " 개발"
+    period, _, extra = project["period"].partition(" · ")
+    date = f'<span>{escape(period)}</span>'
+    if extra:
+        date += f'<span>검수 실험 · {escape(extra.split()[0])}</span>'
     title = f"""<h1 class="chapter-title" id="chapter-title">{heading}</h1>
-      <p class="chapter-meta"><a class="mobile-author" href="{base}#profile" aria-label="유승원 프로필">유승원</a>{position}<span>{escape(project["type"])}</span><span>{escape(project["period"])}</span></p>"""
-    intro = f'<p class="case-intro">{escape(project["intro"])}</p>'
-    if key == "haewang":
-        opening = fishing_tour(project, base, title)
-    elif key == "education":
-        opening = f"""{title}{intro}{cms_opening(project)}
-          <dl class="case-ownership">
-            <div><dt>직접 개발</dt><dd>{escape(project["role"])}</dd></div>
-            <div><dt>팀 운영</dt><dd>{escape(project["collaboration"])} <a href="#delivery">재배포 장애 해결 ↓</a></dd></div>
-          </dl>"""
-    elif key == "blog":
-        opening = f"""{title}
-          {intro}
-          <div class="haru-cover">
-            <div class="chapter-media">{evidence(project, base=base, eager=True)}</div>
-            {copy_check(project)}
-          </div>"""
+      <p class="chapter-meta"><a class="mobile-author" href="{base}#profile">유승원</a>
+      <span>{escape(project["type"])}</span>{date}</p>"""
+    intro = project["intro"]
+    if key == "education":
+        intro = project["summary"]
+        before, after, _ = (n for _, n in project["benchmark"])
+        result = ("관리자 홈 응답 시간", f"{before}ms → {after}ms",
+                  "로컬 방문 기록 45만 건 · 5회 예열 후 30회 중앙값", "verification", "측정 결과")
+        media = education_screens()
     elif key == "character":
-        opening = f"""{title}{intro}
-          <p class="fieldwork-line"><strong>MWC26 현장 시연</strong> {escape(project["fieldwork"])}</p>
-          {character_dialogue(project)}"""
+        intro = project["summary"] + " " + project["lead"]
+        result = ("대화 설계와 음성 제작", "MWC26 현장 시연", project["fieldwork"], "dialogue", "말투 비교")
+        media = evidence(project, base=base, eager=True)
+    elif key == "haewang":
+        intro = "평일에 토요일과 일요일의 예보를 미리 확인하며 주말 출조를 계획합니다. 물때표와 날씨 앱을 오가는 대신, 낚시할 곳의 물때와 기온, 풍향, 풍속을 한 화면에서 보려고 해왕을 만들었습니다."
+        result = ("주간 예보", "빠진 날짜만 다시 조회", "하루치 물때를 받지 못해도 나머지 여섯 날의 예보는 계속 비교할 수 있습니다.", "implementation", "재시도 예시")
     elif key == "handoff":
+        result = ("개발 중 · 테스트 결과", "이전 인계 수령 차단", "수정 위치를 바꾼 뒤 이전 버전으로 수령을 요청하자 서버가 HTTP 409로 거절했습니다.", "changes", "인계 전후 비교")
         ticket = next(screen for screen in project["screens"] if screen[0] == "ticket")
-        opening = f"""{title}{intro}
-          <div class="handoff-opening">
-          {handoff_example()}
-          <figure class="chapter-media ticket-preview">
-            {ieum_screen(ticket, base, eager=True)}
-            <figcaption>이음 실행 화면 · 예시 데이터
-              <button type="button" class="zoom-hint" hidden>크게 보기</button>
-            </figcaption>
-          </figure>
-          </div>
-          <p class="story-note">{escape(project["role"])} <a class="story-link" href="#changes">인계 전후 비교</a></p>"""
+        media = f"""<figure class="ticket-preview">
+          {ieum_screen(ticket, base, eager=True)}
+          <figcaption>이음 실행 화면 · 예시 데이터
+            <button type="button" class="zoom-hint" hidden>크게 보기</button>
+          </figcaption>
+        </figure>"""
     elif key == "autolabel":
-        opening = f"""{title}{intro}
-          <div class="review-opening">
-            <div class="chapter-media">{review_workspace(project, base)}</div>
-            <div class="review-decision">
-              <p>{escape(project["role"])}</p>
-              {search_cost(project["study"])}
-              <nav class="evidence-paths" aria-label="모델 평가 사례">
-              <a class="story-link" href="#verification">누락과 오탐</a>
-              <a class="story-link" href="#replacement">모델 교체 판단</a>
-              <a class="story-link" href="#search-trial">검색 실험</a>
-              </nav>
-            </div>
-          </div>"""
+        rows = project["comparison"]["rows"]
+        result = ("DeepPCB 500장 · 표시 기준 0.30 → 0.10",
+                  f"검출 {rows[0][-1]:,}건 → {rows[1][-1]:,}건",
+                  "누락은 줄었지만 확인할 후보가 늘었습니다. 후보를 더 모을 때만 기준을 낮췄습니다.", "comparison", "설정별 비교")
+        media = review_workspace(project, base)
+    elif key == "blog":
+        result = ("11월 23일자 원고 검수", "자동 테스트 599개 통과",
+                  "이미지 94묶음도 검사했습니다. 검수가 중단되면 초안을 남기고 실패한 단계부터 재개합니다.", "copy-check", "수치 검수 예시")
+        media = evidence(project, base=base, eager=True)
     else:
-        opening = f"""{title}{intro}
-          <div class="report-opening">
-            <div class="chapter-media">{evidence(project, base=base, eager=True)}</div>
-            <div>{case_figure(project, base)}
-              <a class="story-link" href="#problem">낙상 판단 기준</a>
-            </div>
-          </div><p class="story-note">{escape(project["role"])}</p>"""
-    stack_label = "작업 방식" if key == "character" else "사용 기술"
+        intro = project["summary"] + " " + project["role"].split(". ")[0] + "."
+        result = ("시제품 경보 기준", "낙상 자세 1초 이상", "앉거나 잠시 숙이는 동작을 구분하려고 작업자별로 자세가 이어진 시간을 쟀습니다.", "pose-demo", "시간별 판정")
+        media = evidence(project, base=base, eager=True)
+
+    label, value, note, anchor, action = result
     actions = "".join(
-        f'<a href="{escape(url)}">{escape(label)} {ARROW}</a>'
-        for label, url in project.get("links", []) if label in project.get("lead_links", [])
+        f'<a href="{escape(url)}">{escape(text)} {ARROW}</a>'
+        for text, url in project.get("links", []) if text in project.get("lead_links", [])
     )
-    sources = f'<nav class="case-evidence-links" aria-label="대표 공개 자료">{actions}</nav>' if actions else ""
+    if key == "haewang":
+        actions = service_link(project)
+    pitch = f"""<p class="case-intro">{escape(intro)}</p>
+      <div class="key-result">
+        <p>{escape(label)}</p>
+        <strong>{escape(value)}</strong>
+        <p>{escape(note)}</p>
+      </div>
+      <nav class="case-actions" aria-label="프로젝트 바로가기">
+        <a href="#{anchor}">{action} {INTERNAL}</a>{actions}
+      </nav>"""
+    if key == "haewang":
+        opening = fishing_tour(project, base, pitch)
+    else:
+        opening = f"""<div class="case-lead"><div>{pitch}</div>
+            <div class="chapter-media">{media}</div></div>"""
+    stack_label = "작업 방식" if key == "character" else "사용 기술"
     return f"""
       <header class="folio-page chapter-opener" id="overview">
         <div class="chapter-running-head">
           <a class="case-return" href="{overview_href(f'preview-{key}', base=base)}">← 프로젝트 목록</a>
         </div>
-        {opening}
+        {title}{opening}
         <div class="case-stack"><h2>{stack_label}</h2>{tags(project, stack_label)}</div>
-        {sources}
-      </header>
-    """
+      </header>"""
 
 
 def switcher(name, legend, options, selected=0):
@@ -817,9 +802,8 @@ def character_voice(project, base):
         for icon, (title, description) in zip(("wave", "voice"), project["voice_steps"])
     )
     return f"""<div class="voice-feature">
-        <div class="chapter-media">{evidence(project, base=base)}</div>
         <div>
-          <h3 class="voice-title" id="voice">캐릭터의 목소리 만들기</h3>
+          <h3 class="voice-title" id="voice">캐릭터별 목소리 제작</h3>
           <ul class="voice-design" role="list">{stages}</ul>
         </div>
       </div>"""
@@ -948,14 +932,15 @@ def case_flow(project, base):
             f'<li><span>{escape(label)}</span><strong>{escape(title)}</strong><p>{escape(body)}</p></li>'
             for label, title, body in project["route"]
         )
-        return f"""<ol class="query-route" id="mapper" aria-label="기기별 순방문자 집계 과정">{stages}</ol>
-          <div id="query">
+        return f"""<div id="query">
             {query_comparison()}
             {visit_demo()}
           </div>
-          <aside class="overall-count"><h3>전체 순방문자 집계도 바꾼 이유</h3>
+          <details class="fold" id="mapper"><summary>MyBatis 집계 과정과 캐시 갱신 조건</summary>
+          <ol class="query-route" aria-label="기기별 순방문자 집계 과정">{stages}</ol>
+          <aside class="overall-count"><h3>전체 순방문자 집계</h3>
             <p class="case-prose">{escape(project["overall_query"])}</p>
-          </aside>"""
+          </aside><div id="cache">{step_notes(project["steps"])}</div></details>"""
     items = "".join(
         f'<li><strong>{escape(title)}</strong><span>{escape(description)}</span></li>'
         for title, description in project["flow"]
@@ -1008,7 +993,7 @@ def case_figure(project, base):
         return f"""{case_flow(project, base)}
           <div class="publish-desk">
             <div>
-              <h3>새 글과 보완 원고를 한 화면에서</h3>
+              <h3>새 글과 보완 원고 관리</h3>
               <p>기존 글을 보완할 때는 원문 링크를 붙였습니다. 발행 도구에서 본문과 이미지를 확인하고 직접 티스토리에 반영합니다.</p>
               <a class="story-link" href="{escape(project["links"][1][1])}">발행 준비 도구 열기 {ARROW}</a>
             </div>
@@ -1080,7 +1065,7 @@ def comparison_table(comparison):
         </table>
         </details>
         <p>{escape(comparison["note"])}</p>
-        <a class="chapter-proof-link" href="../../assets/deeppcb-results.json">설정별·결함별 평가 기록 (JSON) {ARROW}</a>
+        <a class="chapter-proof-link" href="../../assets/deeppcb-results.json">설정별·결함별 평가 기록 (JSON) {INTERNAL}</a>
       </figure>
       {defect_breakdown()}"""
 
@@ -1112,14 +1097,16 @@ def review_example(review):
           <p class="review-outcome">{tech_icon("check")}{escape(outcome)}</p></div>"""
         for title, problem, fix, outcome in review["items"]
     )
-    return f"""<section id="review" class="review-example" aria-labelledby="review-title">
+    return f"""<section id="review" class="chapter-spread review-example" aria-labelledby="review-title">
           <header class="case-section-heading">
-            <p>팀원 PR 검토</p>
-            <h3 id="review-title">{escape(review["title"])}</h3>
+            <p>초안 충돌 · 팀원 PR 검토</p>
+            <h2 id="review-title">오래된 초안이 최신 게시물을 덮어쓰지 않도록 막았습니다</h2>
           </header>
           <p class="case-prose">{escape(review["intro"])}</p>
           {conflict_demo()}
-          <div class="review-issues">{items}</div>
+          <details class="fold"><summary>버전 갱신 조건과 백업 순서</summary>
+            <div class="review-issues">{items}</div>
+          </details>
           <p class="review-result"><b>회귀 테스트</b> {escape(review["result"])}</p>
         </section>"""
 
@@ -1163,7 +1150,7 @@ def verification_checks(project):
             f'<div><dt><span>{escape(label)}</span>{escape(question)}</dt><dd>{escape(action)}</dd></div>'
             for label, question, action in project["checks"]
         )
-        return f"""<div class="recheck"><h3>말투를 고친 뒤 다른 답변도 달라졌을까?</h3>
+        return f"""<div class="recheck"><h3>말투 수정 후 회귀 검수</h3>
             <div><p>{escape(project["retest"])}</p>
             <a class="chapter-proof-link" href="#dialogue">가상 예시에서 말투 비교하기 ↑</a></div>
           </div>
@@ -1176,13 +1163,10 @@ def verification_checks(project):
     if project["id"] == "blog":
         return results + f'<a class="story-link" href="#copy-check">수치 검증 예시와 테스트 코드 ↑</a><br><a class="story-link" href="{escape(project["qa_source"])}">11월 23일자 원고 검수 기록 {ARROW}</a>'
     if project["id"] == "autolabel":
-        return f"""<section id="replacement" class="case-study" aria-labelledby="replace-title">
-          <header class="case-section-heading">
-            <p>재학습 모델 비교와 검증 기준</p>
-            <h3 id="replace-title">새 모델로 교체하기 전에 무엇을 확인했나?</h3>
-          </header>
-          {results}
-        </section>"""
+        return f"""<details id="replacement" class="fold">
+          <summary id="replace-title">재학습 모델 교체 판단</summary>
+          {step_notes(project["steps"])}{results}
+        </details>"""
     if project["id"] == "aivis":
         return results + '<p class="field-note">아래 공개 코드는 낙상 후보의 자세와 지속 시간 판정에 해당합니다.</p>'
     return results
@@ -1229,17 +1213,25 @@ def project_study(study, base):
         evidence = trial_table(study, show_default=True)
     followup = ""
     if trial := study.get("followup"):
-        followup = f"""<details class="service-checks" id="search-history" open>
-            <summary>{escape(trial["title"])}</summary>
+        followup = f"""<details class="service-checks" id="search-history">
+            <summary>후속 실험 · 검수 이력에 따른 후보 수 변화</summary>
             <p class="case-prose">{escape(trial["intro"])}</p>
             {trial_table(trial)}
             <p class="case-prose">{escape(trial["decision"])}</p>
             <p class="evidence-note">{escape(trial["note"])}</p>
           </details>"""
+    if anchor == "search-trial":
+        return f"""<details class="fold" id="{anchor}">
+          <summary id="{anchor}-title">검색 방식에 따른 검수 시간과 조작 수</summary>
+          <p class="case-prose">{escape(study["intro"])}</p>
+          {search_cost(study)}{evidence}
+          <p class="evidence-note">{escape(study["note"])}</p>
+          {followup}
+        </details>"""
     return f"""<section class="case-study" id="{anchor}" aria-labelledby="{anchor}-title">
           <header class="case-section-heading">
             <p>{escape(study["label"])}</p>
-            <h3 id="{anchor}-title">{escape(study["title"])}</h3>
+            <h3 id="{anchor}-title">표시 삭제와 범위 확대의 구분</h3>
           </header>
           <p class="case-prose">{escape(study["intro"])}</p>
           {evidence}
@@ -1251,21 +1243,26 @@ def project_study(study, base):
 
 def delivery_section(project):
     decisions = "".join(f'<li><h3>{escape(label)}</h3><p>{escape(text)}</p></li>'
-                        for label, text in project["delivery"])
+                        for label, text in project["delivery"][1:])
     return f"""<section id="delivery" class="chapter-spread" aria-labelledby="delivery-title">
-        {section_heading("재배포 장애와 팀 운영", "CMS 재배포는 왜 중간에 멈췄을까?", "delivery-title")}
+        {section_heading("재배포 장애", "임시 파일을 복사 대상 밖으로 옮겼습니다", "delivery-title")}
         <p class="case-prose">{escape(project["deployment_issue"])}</p>
         {case_choices("deploy-layout", "배포 작업 경로 · 구조 예시", ["수정 전", "수정 후"], [
             '<div class="path-diagram"><div>복사 대상<span>서비스 파일</span><span class="temporary">임시 작업 파일</span></div><strong>임시 파일도 복사 대상에 포함</strong></div>',
             '<div class="path-diagram"><div>복사 대상<span>서비스 파일</span></div><div>별도 작업 경로<span class="temporary">임시 작업 파일</span></div></div>'
         ], selected=1)}
+        <p class="case-prose">{escape(project["delivery"][0][1])}</p>
+      </section>
+      <section id="team" class="chapter-spread" aria-labelledby="team-title">
+        {section_heading("팀 운영", "파일별로 수정 담당자와 검토자를 나눴습니다", "team-title")}
+        <p class="case-prose">{escape(project["collaboration"])}</p>
         <ul class="spread-steps" role="list">{decisions}</ul>
       </section>"""
 
 
 def haru_renewal(base):
     return f"""<section id="renewal" class="chapter-spread" aria-labelledby="renewal-title">
-        {section_heading("하루의 생활연구소", "추천 링크를 모은 글에서 주제별 홈으로", "renewal-title")}
+        {section_heading("하루의 생활연구소", "독자가 찾는 생활 주제에 맞춰 홈을 다시 구성했습니다", "renewal-title")}
         <p class="case-prose">생활비 절약과 디지털 생활 등 다섯 주제로 글을 나눴습니다. 2026년 12월 17일 기준 공개 글은 141편입니다.</p>
         <div class="haru-renewal">
           <div class="chapter-media haru-pair">
@@ -1282,7 +1279,7 @@ def haru_renewal(base):
           <div>
             <h3>한눈에 알아보는 표지</h3>
             <p>작은 목록에서도 주제가 보이도록 표지 그림의 중심과 글자 크기, 여백을 통일했습니다.</p>
-            <h3>읽던 글을 다시 찾는 방법</h3>
+            <h3>책갈피와 자동 목차</h3>
             <p>같은 브라우저에서 책갈피로 글을 다시 열 수 있습니다. 목차가 없고 소제목이 3~16개인 글에는 자동 목차를 붙였습니다.</p>
             <a class="story-link" href="https://won0322.tistory.com/">생활연구소 열기 {ARROW}</a>
           </div>
@@ -1290,66 +1287,119 @@ def haru_renewal(base):
       </section>"""
 
 
-def render_chapter(project, *, base):
-    example = labeling_example(project, base) if project["id"] == "autolabel" else ""
-    implementation = "".join(
+def step_notes(steps):
+    if not steps:
+        return ""
+    notes = "".join(
         f'<li><h3>{escape(title)}</h3><p>{escape(body)}</p></li>'
-        for title, body in project["steps"]
+        for title, body in steps
     )
-    if implementation:
-        anchor = ' id="cache"' if project["id"] == "education" else ""
-        implementation = f'<ul class="spread-steps" role="list"{anchor}>{implementation}</ul>'
+    return f'<ul class="spread-steps" role="list">{notes}</ul>'
+
+
+def education_chapter(project, base):
+    return f"""
+      <article class="folio-chapter" aria-labelledby="chapter-title">
+        {chapter_opener(project, base=base)}
+        <section id="problem" class="chapter-spread">
+          {section_heading("방문 통계", "네 기간의 방문 기록을 한 번에 집계했습니다", "problem-title")}
+          <p class="case-prose">{escape(project["problem"])}</p>
+          <div id="implementation">
+            <p class="case-prose" id="implementation-title">{escape(project["design_reason"])}</p>
+            {case_flow(project, base)}
+          </div>
+          <div id="verification">
+            <h3 id="verification-title">관리자 홈 응답 시간과 집계 정확도</h3>
+            {case_figure(project, base)}
+            <details class="fold"><summary>초기 진단과 회귀 테스트</summary>
+              {diagnostic_chart(project["diagnosis"])}
+              {verification_checks(project)}
+            </details>
+          </div>
+        </section>
+        {review_example(project["review"])}
+        {delivery_section(project)}
+        {search_demo()}
+      </article>"""
+
+
+def render_chapter(project, *, base):
+    key = project["id"]
+    if key == "education":
+        return education_chapter(project, base)
+    example = labeling_example(project, base) if key == "autolabel" else ""
+    implementation = "" if key == "autolabel" else step_notes(project["steps"])
     if project["id"] == "blog":
         implementation = case_choices("publishing", "예약 검수가 중단됐을 때", ["기존 방식", "개선 후"], [
             '<ol><li>AI 초안 작성</li><li>평소 쓰는 브라우저 연결 실패</li><li>검수 중단</li></ol><p>검수할 때마다 작업용 브라우저가 연결돼 있어야 했습니다.</p>',
             '<ol><li>초안 저장</li><li>전용 브라우저에서 재검사</li><li>직접 확인 후 발행</li></ol><p>검수에 실패하면 발행을 멈춥니다. 저장한 초안을 열어 실패한 단계부터 다시 시작합니다.</p>'
         ], selected=1) + implementation
-    if project["id"] == "haewang":
-        title, server, browser = project["deployment"]
-        implementation += f"""<aside class="deployment" id="map-domain">
-            <h3>{escape(title)}</h3><p>{escape(server)}</p><p>{escape(browser)}</p>
+    if key == "haewang":
+        _, server, browser = project["deployment"]
+        steps = project["steps"]
+        implementation = f"""
+          <details class="fold"><summary>날짜별 응답 관리와 중복 요청 방지</summary>{step_notes(steps[:2])}</details>
+          <details class="fold"><summary>재시도와 예보 변경 알림 기준</summary>{step_notes(steps[2:])}</details>
+          <aside class="deployment" id="map-domain">
+            <h3>Oracle Cloud 배포와 지도 도메인 등록</h3>
+            <p>{escape(server)}</p><p>{escape(browser)}</p>
+            <p>{escape(project["environment"])}</p>
           </aside>"""
-        implementation += f'<details class="service-checks"><summary>배포 환경과 저장소</summary><p class="case-prose">{escape(project["environment"])}</p></details>'
-    result = ""
-    if note := project.get("verification_note"):
-        result += f'<p class="case-prose">{escape(note)}</p>'
-    figure = result
-    evidence = "" if project["id"] in ("character", "aivis") else (
-        ieum_tour(project, base) if project["id"] == "handoff" else case_figure(project, base)
-    )
-    figure_section = "verification" if project["id"] == "education" else "problem"
+    if key == "handoff":
+        implementation = handoff_example() + implementation
+    if key == "aivis":
+        implementation = f'<div id="pose-demo">{case_figure(project, base)}</div>' + implementation
+    if key == "blog":
+        implementation += copy_check(project)
+    note = project.get("verification_note")
+    figure = f'<p class="case-prose">{escape(note)}</p>' if note else ""
+    if key == "character":
+        evidence = character_dialogue(project)
+    elif key == "handoff":
+        evidence = ieum_tour(project, base)
+    elif key == "aivis":
+        evidence = ""
+    else:
+        evidence = case_figure(project, base)
+    challenge = {
+        "handoff": "기획서 원본이 바뀌면 당시 합의를 확인하기 어려웠습니다",
+        "haewang": "한 장소의 물때와 바람을 날짜별로 비교했습니다",
+        "blog": "검색어를 보고 새 글과 보완할 글을 구분했습니다",
+        "aivis": "앉는 동작을 낙상으로 잘못 판단할 수 있었습니다",
+    }.get(key, project["challenge"])
+    decision = "예보가 빠진 날짜만 다시 요청했습니다" if key == "haewang" else project["decision"]
+    verification = {
+        "autolabel": "표시 기준을 낮춰 누락과 오탐을 비교했습니다",
+        "blog": "원고의 숫자가 기준값과 다르면 발행을 막았습니다",
+    }.get(key, project["verification_title"])
     return f"""
       <article class="folio-chapter" aria-labelledby="chapter-title">
         {chapter_opener(project, base=base)}
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
           <div class="chapter-argument">
-            {section_heading("제작과 발행" if project["id"] == "blog" else "기획 의도" if project["id"] in ("handoff", "haewang") else "문제", project["challenge"], "problem-title")}
+            {section_heading("제작과 발행" if project["id"] == "blog" else "기획 의도" if project["id"] in ("handoff", "haewang") else "문제", challenge, "problem-title")}
             <p class="case-prose">{escape(project["problem"])}</p>
           </div>
-          {diagnostic_chart(project["diagnosis"]) if "diagnosis" in project else ""}
-          {evidence if figure_section == "problem" else ""}
+          {evidence}
         </section>
         <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
           <div class="chapter-argument">
-            {section_heading("운영 문제" if project["id"] == "blog" else "구현과 판단", project["decision"], "implementation-title")}
+            {section_heading("운영 문제" if project["id"] == "blog" else "구현과 판단", decision, "implementation-title")}
             <p class="case-prose">{escape(project["design_reason"])}</p>
           </div>
           {case_flow(project, base) if project["id"] not in ("handoff", "blog") else ""}
           {example}{implementation}
           {project_study(project["study"], base) if project["id"] == "handoff" else ""}
-          {review_example(project.get("review"))}
         </section>
         {haru_renewal(base) if project["id"] == "blog" else ""}
         <section class="folio-page chapter-spread" id="verification" aria-labelledby="verification-title">
-          {section_heading("배포 모델 설정 비교 · DeepPCB 500장" if project["id"] == "autolabel" else "검증", project["verification_title"], "verification-title")}
-          {evidence if figure_section == "verification" else ""}{figure}
+          {section_heading("배포 모델 설정 비교 · DeepPCB 500장" if project["id"] == "autolabel" else "검증", verification, "verification-title")}
+          {figure}
           {'<div id="comparison">' + settings_example(project) + '</div>' if project["id"] == "autolabel" else ""}
           {comparison_table(project.get("comparison"))}
           {verification_checks(project)}
           {project_study(project["study"], base) if project["id"] == "autolabel" else ""}
-          {search_demo() if project["id"] == "education" else ""}
         </section>
-        {delivery_section(project) if project["id"] == "education" else ""}
       </article>
     """
 
@@ -1369,43 +1419,39 @@ def case_page(project, following):
     nav_title = escape(project["nav_title"])
     if project_id == "education":
         nav_title = '<span class="nav-prefix">교육기관 </span>CMS'
-    problem_label = {"education": "병목", "blog": "제작", "handoff": "기획", "haewang": "기획 의도"}.get(project_id, "문제")
-    implementation_label = {"blog": "운영", "education": "구현"}.get(project_id, "구현")
-    # The desktop margin can point to specific comparisons within long chapters.
-    landmarks = {
-        "education": [("query", "통계 쿼리"), ("review", "PR 검토")],
-        "character": [("voice", "음성 제작")],
-        "handoff": [("changes", "인계 전후")],
-        "haewang": [("map-domain", "지도 배포")],
-        "autolabel": [("comparison", "설정 비교"), ("replacement", "재학습 판단"), ("search-trial", "검색 실험")],
-    }
-    sublinks = "".join(
-        f'<a class="case-landmark" href="#{target}">{label}</a>'
-        for target, label in landmarks.get(project_id, [])
+    # Keep anchor order identical to the reading order for the section marker.
+    nav = [("overview", "개요", False)]
+    if project_id == "education":
+        nav += [("problem", "방문 통계", False), ("query", "쿼리 비교", True),
+                ("verification", "측정 결과", True), ("review", "초안 충돌", False),
+                ("delivery", "재배포", False), ("team", "팀 운영", False)]
+    else:
+        nav.append(("problem", {"blog": "제작", "handoff": "기획", "haewang": "기획"}.get(project_id, "문제"), False))
+        if project_id == "character":
+            nav.append(("dialogue", "대화 비교", True))
+        nav.append(("implementation", "운영" if project_id == "blog" else "구현", False))
+        extra = {"character": ("voice", "음성 제작"), "handoff": ("changes", "인계 전후"),
+                 "haewang": ("map-domain", "지도 배포"), "blog": ("renewal", "홈 개편")}
+        if project_id in extra:
+            nav.append((*extra[project_id], project_id != "blog"))
+        nav.append(("verification", "검증", False))
+        if project_id == "autolabel":
+            nav.extend([("comparison", "설정 비교", True), ("replacement", "재학습 판단", True),
+                        ("search-trial", "검색 실험", True)])
+    links = "".join(
+        f'<a class="{"case-landmark" if sub else "chapter-link"}" href="#{target}">{label}</a>'
+        for target, label, sub in nav
     )
-    group = "work" if project_id in WORK_IDS else "other"
-    # A reader who chose a subset should be able to stay in it.
-    peers = [item for item in PROJECTS if (item["id"] in WORK_IDS) == (group == "work")]
-    sibling = peers[(peers.index(project) + 1) % len(peers)]
     next_link = (
-        f'<a class="next-case next-all" href="../{following["id"]}/"><span>다음 프로젝트</span><strong>{escape(following["title"])} {ARROW}</strong></a>'
+        f'<a class="next-case next-all" href="../{following["id"]}/"><span>다음 프로젝트</span><strong>{escape(following["title"])} {INTERNAL}</strong></a>'
         if following else ""
     )
-    next_link += f'<a class="next-case" data-next="{group}" hidden href="../{sibling["id"]}/"><span>다음 {"실무" if group == "work" else "개인·팀"} 프로젝트</span><strong>{escape(sibling["title"])} {ARROW}</strong></a>'
     return page(f'{project["title"]} · 유승원', project["summary"], f"""
       <div class="folio-page case-layout">
         <nav class="case-jump" aria-label="사례 탐색">
           <a class="mobile-return" href="{base}#preview-{project_id}" aria-label="{escape(project["nav_title"])}에서 프로젝트 목록으로">← 목록</a>
           <strong class="case-name">{nav_title}</strong>
-          <a href="#overview">개요</a>
-          {'<a class="case-landmark" href="#dialogue">대화 비교</a>' if project_id == "character" else ""}
-          <a href="#problem">{problem_label}</a>
-          <a href="#implementation">{implementation_label}</a>
-          {'<a href="#renewal"><span class="nav-prefix">홈&nbsp;</span>개편</a>' if project_id == "blog" else ""}
-          {sublinks if project_id != "autolabel" else ""}
-          <a href="#verification">검증</a>
-          {'<a href="#delivery">배포</a>' if project_id == "education" else ""}
-          {sublinks if project_id == "autolabel" else ""}
+          {links}
         </nav>
         <div class="case-content">
           {render_chapter(project, base=base)}
@@ -1424,7 +1470,8 @@ def write_page(path, markup):
 
 
 def main():
-    write_page(ROOT / "index.html", homepage())
+    if "--cases-only" not in sys.argv:
+        write_page(ROOT / "index.html", homepage())
     if "--home-only" in sys.argv:
         return
     cases = ROOT / "cases"
@@ -1440,8 +1487,10 @@ def main():
         (cases / "badajari.html", "haewang/", "../"),
     ):
         write_page(old, page_redirect(target, fishing["title"], path="cases/haewang/", base=base))
-    for i, project in enumerate(PROJECTS):
-        following = PROJECTS[i + 1] if i + 1 < len(PROJECTS) else None
+    by_id = {p["id"]: p for p in PROJECTS}
+    ordered = [by_id[key] for key in FEATURED] + [p for p in PROJECTS if p["id"] not in FEATURED]
+    for i, project in enumerate(ordered):
+        following = ordered[i + 1] if i + 1 < len(ordered) else None
         project_id = project["id"]
         case_dir = cases / project_id
         case_dir.mkdir(exist_ok=True)

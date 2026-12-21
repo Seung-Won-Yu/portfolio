@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/aivis/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=ee2e467646">
-  <script src="../../portfolio.js?v=f5d10309d8" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=64cb5eb9d4">
+  <script src="../../portfolio.js?v=fb7facb394" defer></script>
 </head>
-<body class="detail-page case-aivis" data-page-version="e49bde216c">
+<body class="detail-page case-aivis" data-page-version="53e41ed5f4">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -20,7 +20,7 @@
         <strong>SW</strong><span>유승원<span class="brand-long"> · 소프트웨어 개발자</span></span>
       </a>
       <nav aria-label="주 메뉴">
-        <a href="../../#profile">프로필</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술 스택</a> <a href="../../#projects">프로젝트</a>
+        <a href="../../#projects">프로젝트</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술</a> <a href="../../#contact">연락</a>
       </nav>
     </div>
   </header>
@@ -29,15 +29,7 @@
         <nav class="case-jump" aria-label="사례 탐색">
           <a class="mobile-return" href="../../#preview-aivis" aria-label="AIVIS에서 프로젝트 목록으로">← 목록</a>
           <strong class="case-name">AIVIS</strong>
-          <a href="#overview">개요</a>
-
-          <a href="#problem">문제</a>
-          <a href="#implementation">구현</a>
-
-
-          <a href="#verification">검증</a>
-
-
+          <a class="chapter-link" href="#overview">개요</a><a class="chapter-link" href="#problem">문제</a><a class="chapter-link" href="#implementation">구현</a><a class="chapter-link" href="#verification">검증</a>
         </nav>
         <div class="case-content">
 
@@ -48,39 +40,30 @@
           <a class="case-return" href="../../#preview-aivis">← 프로젝트 목록</a>
         </div>
         <h1 class="chapter-title" id="chapter-title">AIVIS 산업안전 통합 관제</h1>
-      <p class="chapter-meta"><a class="mobile-author" href="../../#profile" aria-label="유승원 프로필">유승원</a><span>인공지능사관학교 6기 · 4인 팀</span><span>2025.10 – 2025.12</span></p><p class="case-intro">앉거나 허리를 숙인 순간에도 낙상과 비슷한 자세가 나왔습니다. 한 장면만 보고 경보가 울리지 않도록 작업자별로 자세가 이어진 시간을 쟀습니다.</p>
-          <div class="report-opening">
+      <p class="chapter-meta"><a class="mobile-author" href="../../#profile">유승원</a>
+      <span>인공지능사관학교 6기 · 4인 팀</span><span>2025.10 – 2025.12</span></p><div class="case-lead"><div><p class="case-intro">CCTV에서 작업자를 식별하고, 보호구 미착용이나 낙상을 감지하면 관제 화면에 알리는 산업안전 프로토타입입니다. 작업자 식별과 낙상 판단을 구현하고 보호구 중복 검출을 줄이는 로직을 수정했습니다.</p>
+      <div class="key-result">
+        <p>시제품 경보 기준</p>
+        <strong>낙상 자세 1초 이상</strong>
+        <p>앉거나 잠시 숙이는 동작을 구분하려고 작업자별로 자세가 이어진 시간을 쟀습니다.</p>
+      </div>
+      <nav class="case-actions" aria-label="프로젝트 바로가기">
+        <a href="#pose-demo">시간별 판정 <span aria-hidden="true">→</span></a><a href="https://github.com/Ihan0316/AIVIS">팀 저장소 <span class="arrow" aria-hidden="true">↗</span></a>
+      </nav></div>
             <div class="chapter-media"><figure class="evidence evidence-aivis">
       <div class="evidence-media" data-screen="AIVIS"><img src="../../assets/aivis-demo.webp" alt="AIVIS 팀 발표의 안전 점수, 주간 통계와 위험 이벤트 대시보드" width="804" height="486" loading="eager" decoding="async"></div>
       <figcaption><span>팀 발표 자료의 통합 관제 화면 · 이름 가림</span><a class="evidence-zoom" href="../../assets/aivis-demo.webp">이미지 크게 보기 <span class="arrow" aria-hidden="true">↗</span></a></figcaption>
-    </figure></div>
-            <div><figure class="study pose-study">
-          <figcaption>낙상 후보가 유지된 시간 <span>프로토타입 기준 · 예시</span></figcaption>
-          <div class="duration-test" hidden>
-            <label for="pose-time">자세 지속 시간 조절</label>
-            <output for="pose-time" id="duration-value"></output>
-            <input type="range" id="pose-time" min="0" max="2" step="0.1" value="0.7" aria-describedby="duration-rule">
-            <div class="duration-axis" aria-hidden="true"><span>0초</span><span>1초 기준</span><span>2초</span></div>
-            <p role="status"></p>
-          </div>
-          <p id="duration-rule">1초 전에 자세가 풀리면 시간을 초기화하고, 1초 이상 계속되면 낙상으로 판정합니다.</p>
-        </figure>
-              <a class="story-link" href="#problem">낙상 판단 기준</a>
-            </div>
-          </div><p class="story-note">작업자 식별과 낙상 판단을 구현하고 보호구 중복 검출을 줄이는 로직을 수정했습니다. 팀원들과 영상 속 상황이 관제 화면에 정확히 표시되는지 대조했습니다.</p>
+    </figure></div></div>
         <div class="case-stack"><h2>사용 기술</h2><ul class="tags" aria-label="사용 기술"><li>Python</li><li>AdaFace</li><li>FAISS</li><li>YOLO</li><li>YOLO Pose</li></ul></div>
-        <nav class="case-evidence-links" aria-label="대표 공개 자료"><a href="https://github.com/Ihan0316/AIVIS">팀 저장소 <span class="arrow" aria-hidden="true">↗</span></a></nav>
       </header>
-
         <section class="folio-page chapter-spread" id="problem" aria-labelledby="problem-title">
           <div class="chapter-argument">
             <header class="case-section-heading">
           <p>문제</p>
-          <h2 id="problem-title">앉으려는 동작도 한 장면만 보면 낙상처럼 보입니다</h2>
+          <h2 id="problem-title">앉는 동작을 낙상으로 잘못 판단할 수 있었습니다</h2>
         </header>
             <p class="case-prose">의자에 앉거나 몸을 잠깐 숙일 때도 상체가 낮아집니다. 이런 순간을 낙상으로 잘못 알릴 수 있어 후보 자세가 이어진 시간을 함께 봤습니다.</p>
           </div>
-
 
         </section>
         <section class="folio-page chapter-spread" id="implementation" aria-labelledby="implementation-title">
@@ -95,8 +78,17 @@
         <figcaption>팀 전체 관제 흐름</figcaption>
         <ol role="list"><li><strong>영상 입력</strong><span>카메라 프레임을 분석에 전달</span></li><li><strong>AI 분석</strong><span>작업자 식별·보호구·낙상 후보를 각각 처리</span></li><li><strong>팀 이벤트 통합</strong><span>작업자 정보와 위험 판정을 합쳐 WebSocket으로 전송</span></li><li><strong>팀 관제 화면</strong><span>MJPEG 영상과 위험 이벤트 확인</span></li></ol>
       </figure>
-          <ul class="spread-steps" role="list"><li><h3>작업자 식별</h3><p>얼굴을 정렬하고 AdaFace로 추출한 특징을 FAISS로 검색해 등록된 작업자와 연결했습니다.</p></li><li><h3>보호구 판별</h3><p>YOLO가 같은 안전모나 조끼를 중복 검출하면 신뢰도가 높은 결과만 남겼습니다.</p></li></ul>
-
+          <div id="pose-demo"><figure class="study pose-study">
+          <figcaption>낙상 후보가 유지된 시간 <span>프로토타입 기준 · 예시</span></figcaption>
+          <div class="duration-test" hidden>
+            <label for="pose-time">자세 지속 시간 조절</label>
+            <output for="pose-time" id="duration-value"></output>
+            <input type="range" id="pose-time" min="0" max="2" step="0.1" value="0.7" aria-describedby="duration-rule">
+            <div class="duration-axis" aria-hidden="true"><span>0초</span><span>1초 기준</span><span>2초</span></div>
+            <p role="status"></p>
+          </div>
+          <p id="duration-rule">1초 전에 자세가 풀리면 시간을 초기화하고, 1초 이상 계속되면 낙상으로 판정합니다.</p>
+        </figure></div><ul class="spread-steps" role="list"><li><h3>작업자 식별</h3><p>얼굴을 정렬하고 AdaFace로 추출한 특징을 FAISS로 검색해 등록된 작업자와 연결했습니다.</p></li><li><h3>보호구 판별</h3><p>YOLO가 같은 안전모나 조끼를 중복 검출하면 신뢰도가 높은 결과만 남겼습니다.</p></li></ul>
 
         </section>
 
@@ -110,14 +102,12 @@
 
           <dl class="case-findings"><div><dt>통합 테스트</dt><dd>팀원들과 영상에서 보호구 미착용과 낙상 장면을 찾았습니다. 관제 화면에 같은 작업자와 위험 유형이 표시되는지 대조했습니다.</dd></div><div><dt>검증 범위</dt><dd>팀 시연에서는 영상과 위험 이벤트가 함께 표시되는지 확인했습니다. 1초 기준이 오경보를 얼마나 줄였는지는 측정하지 않았습니다.</dd></div></dl><p class="field-note">아래 공개 코드는 낙상 후보의 자세와 지속 시간 판정에 해당합니다.</p>
 
-
         </section>
-
       </article>
 
           <section class="folio-page case-sources"><h2>공개 자료</h2><ul><li><a href="https://github.com/Ihan0316/AIVIS/blob/871e831ebc8f0783c5390813fa1b341ffbeaf1f2/aivis-project-mac-windows/src/backend/state.py#L244">지속 시간 설정 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Ihan0316/AIVIS/blob/871e831ebc8f0783c5390813fa1b341ffbeaf1f2/aivis-project-mac-windows/src/backend/ai_processors.py#L525-L544">자세 판정 코드 <span class="arrow" aria-hidden="true">↗</span></a></li></ul></section>
           <nav class="folio-page case-nav" aria-label="프로젝트 탐색">
-            <a href="../../#preview-aivis">← 프로젝트 목록</a><a class="next-case" data-next="other" hidden href="../handoff/"><span>다음 개인·팀 프로젝트</span><strong>이음 · 기획과 개발을 잇는 작업공간 <span class="arrow" aria-hidden="true">↗</span></strong></a>
+            <a href="../../#preview-aivis">← 프로젝트 목록</a>
           </nav>
         </div>
       </div>
