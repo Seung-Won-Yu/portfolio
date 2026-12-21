@@ -23,6 +23,12 @@ window.addEventListener("resize", markSection);
 window.addEventListener("hashchange", markSection);
 markSection();
 
+// Back can return to a scrolled page without a project fragment.
+const returning = performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+function restorePreview(id) {
+  return returning || location.hash === "#" + id;
+}
+
 // Each project has an independent, manually browsed set of views.
 for (const list of document.querySelectorAll('.gallery [role="tablist"]')) {
   const tabs = [...list.querySelectorAll('[role="tab"]')];
@@ -52,7 +58,13 @@ for (const list of document.querySelectorAll('.gallery [role="tablist"]')) {
       tabs[next].focus();
     });
   });
-  if (location.hash === "#" + id) {
+  // A named shortcut promises the decision preview. Back navigation keeps the last view.
+  const shortcut = document.querySelector(`.cover-foot a[href="#${id}"]`);
+  shortcut?.addEventListener("click", event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    selectTab(tabs[0]);
+  });
+  if (restorePreview(id)) {
     let previous;
     try { previous = sessionStorage.getItem(id); } catch { /* Keep the default tab. */ }
     const saved = tabs.find(tab => tab.id === previous);
@@ -71,7 +83,7 @@ for (const choices of document.querySelectorAll(".interactive > .options")) {
     const selected = inputs.find(input => input.checked);
     for (const panel of panels) panel.hidden = panel.dataset.option !== selected.value;
   }
-  if (location.hash === "#" + project) {
+  if (restorePreview(project)) {
     try {
       const saved = sessionStorage.getItem(key);
       const previous = inputs.find(input => input.value === saved);

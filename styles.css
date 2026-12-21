@@ -3086,6 +3086,13 @@ img { display: block; max-width: 100%; height: auto; }
   letter-spacing: -.03em; line-height: 1.35; margin-block: .4rem .6rem; font-variant-numeric: tabular-nums;
 }
 .key-result p:last-child { max-width: 42em; }
+.chapter-opener .proof-link {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px;
+  font-size: var(--small); font-weight: 700; color: var(--case-accent);
+  text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .32em;
+}
+.chapter-opener .proof-link:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.proof-link + .case-lead:not(.sea-tour) { margin-top: 1rem; }
 .case-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; margin-top: .8rem; }
 .case-actions a {
   color: var(--navy); font-size: var(--small); display: inline-flex; align-items: center;

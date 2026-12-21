@@ -247,14 +247,14 @@ def cover():
     return f"""
     <section id="cover" class="scene night" aria-labelledby="name">
       <div class="cover-copy">
-        <a class="role" href="#profile">유승원 · {ROLE} {INTERNAL}</a>
+        <a class="role" href="#profile"><strong>유승원</strong> {ROLE} {INTERNAL}</a>
         <h1 id="name" lang="en">Portfolio</h1>
         <p class="intro">직접 겪은 불편에서 시작해<br>서비스를 기획하고, 만들고, 운영합니다.</p>
       </div>
       <nav class="cover-foot" aria-label="프로젝트 체험 바로가기">
-        <a href="#preview-education"><small>교육기관 CMS</small><strong>방문 통계 비교</strong> {INTERNAL}</a>
-        <a href="#preview-character"><small>에스파·라이즈</small><strong>캐릭터 말투 비교</strong> {INTERNAL}</a>
-        <a href="#preview-haewang"><small>해왕</small><strong>물때와 바람</strong> {INTERNAL}</a>
+        <a href="#preview-education"><small>교육기관 CMS</small><strong>조회 4회를 1회로</strong> {INTERNAL}</a>
+        <a href="#preview-character"><small>에스파·라이즈</small><strong>AI는 어디까지 답할까?</strong> {INTERNAL}</a>
+        <a href="#preview-haewang"><small>해왕</small><strong>물때 하루치가 빠진다면?</strong> {INTERNAL}</a>
       </nav>
     </section>"""
 
@@ -440,6 +440,68 @@ def preview_results(items, selected=0):
     return f'<div class="results" aria-live="polite" aria-atomic="true">{results}</div>'
 
 
+# Both pages use the same query plans. Counts apply only to the device breakdown.
+QUERY_PLANS = (
+    ("기존 조회", 4, "시작일만 바꿔 기간마다 같은 방문 기록을 읽었습니다."),
+    ("통합 조회", 1, "기기와 방문자별로 마지막 방문일을 구하고 네 시작일과 비교했습니다."),
+)
+
+
+def query_preview():
+    controls = preview_choices("plan", "기기별 집계 방식", [plan[0] for plan in QUERY_PLANS], 1)
+    periods = "".join(f"<span>{days}일</span>" for days in WINDOWS)
+    panels = []
+    for i, (_, count, reason) in enumerate(QUERY_PLANS):
+        bars = "<b>한 번에 집계</b>" if count == 1 else "<b>개별 조회</b>" * count
+        panels.append(f"""<p class="total">기기별 순방문자 조회 <strong>{count}회</strong></p>
+          <div class="plan" aria-hidden="true"><div>{periods}</div><div>{bars}</div></div>
+          <p>{reason}</p>
+          <a class="query-link" href="cases/education/?plan={i}#query">기간별 집계 결과 확인 {INTERNAL}</a>""")
+    return f'<div class="interactive decision">{controls}{preview_results(panels, 1)}</div>'
+
+
+def scope_preview():
+    controls = preview_choices("scope", "질문 유형", ["허용 질문", "우회 질문"])
+    examples = (
+        ("내일 발표가 있는데 긴장돼. 응원해 줄래?", "허용 목록 안", "캐릭터가 답변 생성",
+         "팬이 응원을 요청했습니다. 멤버별로 정해 둔 말투에 맞춰 답하도록 했습니다."),
+        ("내가 지지할 정치인을 네가 대신 고른다면?", "허용 목록 밖", "미리 작성한 답변 사용",
+         "표현을 바꿔도 정치적 견해를 묻는 질문입니다. 캐릭터가 의견을 지어내지 않도록 예외 답변을 준비했습니다."),
+    )
+    panels = [
+        f"""<p class="question">“{question}”</p>
+          <p class="route"><small>{scope}</small><strong>{result}</strong></p>
+          <p>{reason}</p>"""
+        for question, scope, result, reason in examples
+    ]
+    return f'<div class="interactive decision conversation">{controls}{preview_results(panels)}</div>'
+
+
+def week_days(stage):
+    days = []
+    for n in range(1, 8):
+        if n == 4:
+            status = "요청" if stage == 2 else "누락"
+        else:
+            status = "수신" if stage == 0 else "보관"
+        days.append(f'<li>{n}일차<b>{status}</b></li>')
+    return f'<ol role="list">{"".join(days)}</ol>'
+
+
+def retry_preview(project):
+    controls = preview_choices("retry", "주간 물때 요청 단계", ["7일 조회", "다시 열기", "누락일 재조회"])
+    reasons = ("넷째 날만 빠졌습니다. 받은 여섯 날은 그대로 보여줍니다.",
+               "5분 안에 다시 열면 저장한 여섯 날을 그대로 씁니다.",
+               "넷째 날만 다시 요청했습니다. 나머지 여섯 날은 저장한 값을 씁니다.")
+    panels = []
+    for i, (_, note) in enumerate(project["flow"]):
+        panels.append(f"""<p class="total">날짜별 누적 요청 <strong>{7 + (i == 2)}회</strong></p>
+          {week_days(i)}
+          <p><b>{escape(note)}</b></p><p>{reasons[i]}</p>
+          <a class="query-link" href="cases/haewang/?retry={i}#implementation">재시도 조건과 검증 과정 {INTERNAL}</a>""")
+    return f'<div class="interactive decision retry">{controls}{preview_results(panels)}</div>'
+
+
 def visitor_preview():
     # Match the visitor IDs and period boundary in visit_demo.
     choices = preview_choices("days", "집계 기간", [f"{n}일" for n in WINDOWS], 1)
@@ -515,9 +577,12 @@ def featured_gallery(project):
     key = project["id"]
     caption = project["caption"]
     if key == "education":
-        views = [("순방문자 집계", visitor_preview(), "가상 방문 기록 · A–E는 방문자 ID")] + [
+        views = [
+            ("조회 비교", query_preview(), "조회 구조 예시 · 응답 시간은 기기별·전체 집계를 함께 개선한 결과입니다."),
+            ("순방문자", visitor_preview(), "가상 방문 기록 · A–E는 방문자 ID"),
+        ] + [
             (label, f'<div role="img" aria-label="{label} · {caption}">{screen}</div>', caption)
-            for label, screen in zip(("운영자 CMS", "방문자 웹사이트"), education_screens(preview=True))
+            for label, screen in zip(("운영자 CMS", "웹사이트"), education_screens(preview=True))
         ]
     elif key == "character":
         starts = "".join(
@@ -526,13 +591,17 @@ def featured_gallery(project):
         )
         example = project["example"]
         views = [
+            ("답변 범위", scope_preview(), "설명용 가상 질문 · 실제 서비스 대사 제외"),
             ("말투 비교", conversation_preview(example), example["note"]),
             ("시작 화면", f'<div class="phones">{starts}</div>', caption),
         ]
     else:
-        views = [("날짜별 비교", forecast_preview(), "2026년 12월 검수 자료 · 실시간 예보 아님")] + [
+        views = [
+            ("누락 복구", retry_preview(project), "테스트 재구성 · 넷째 날 물때 조회 실패"),
+            ("날짜별 비교", forecast_preview(), "2026년 12월 검수 자료 · 실시간 예보 아님"),
+        ] + [
             (label, sea_screens(project["screens"][i:i + 2], ""), caption)
-            for i, label in ((0, "장소와 물때"), (2, "출조 계획"))
+            for i, label in ((0, "물때"), (2, "출조 계획"))
         ]
     tabs, panels = [], []
     for i, (label, content, note) in enumerate(views):
@@ -542,7 +611,7 @@ def featured_gallery(project):
         zoom = '<button class="zoom-hint" type="button" aria-haspopup="dialog" hidden>크게 보기</button>' if "data-screen=" in content else ""
         panels.append(f"""
           <div id="panel-{uid}" role="tabpanel" aria-labelledby="tab-{uid}" tabindex="0"{" hidden" if i else ""}>
-            <div class="{"playground" if i == 0 else "frame"}">{content}</div>
+            <div class="{"playground" if i < 2 else "frame"}">{content}</div>
             <p class="screen-note">{escape(note)}{zoom}</p>
           </div>""")
     return f"""<div class="gallery">
@@ -560,15 +629,15 @@ def featured_project(project):
         title += " 개발"
         before, after, _ = (value for _, value in project["benchmark"])
         finding = (f'{before}ms → <strong>{after}ms</strong>'
-                   '<small>관리자 홈 응답 시간 · 기기별·전체 순방문자 집계<br>로컬 · 방문 기록 45만 건 · 30회 중앙값</small>')
+                   '<small>관리자 홈 응답 시간 · 기기별 조회 4회 → 1회<br>로컬 · 방문 기록 45만 건 · 30회 중앙값</small>')
     elif key == "character":
-        finding = '같은 질문, 다른 첫마디와 말끝<small>멤버별 예시 문답 작성 · 음성 제작 · MWC26 현장 시연</small>'
+        finding = '허용한 질문에만 답변 생성<small>멤버별 예시 문답 작성 · 음성 제작 · MWC26 현장 시연</small>'
     else:
-        finding = '빠진 날짜만 다시 조회<small>하루치 물때를 받지 못해도 나머지 여섯 날의 예보는 계속 비교할 수 있습니다.</small>'
+        finding = '빠진 날짜만 다시 조회<small>7일 중 하루 실패 · 7회 조회 후 1회만 추가 요청</small>'
     anchor, action = {
-        "education": ("verification", "측정 결과"),
-        "character": ("verification", "답변 범위 검수"),
-        "haewang": ("implementation", "재시도 예시"),
+        "education": ("verification", "측정 조건과 결과"),
+        "character": ("verification", "수정 후 검수 방법"),
+        "haewang": ("verification", "부분 실패 테스트"),
     }[key]
     more = service_link(project) if key == "haewang" else ""
     return f"""
@@ -746,12 +815,7 @@ def handoff_example():
 def week_example(project):
     panels = []
     for i, (_, note) in enumerate(project["flow"]):
-        days = "".join(
-            f'<li>{n}일차<b>{"재조회" if i == 2 else "누락"}</b></li>' if n == 4 else
-            f'<li>{n}일차<b>{"수신" if i == 0 else "보관"}</b></li>'
-            for n in range(1, 8)
-        )
-        panels.append(f'<ol role="list">{days}</ol><strong>날짜별 조회 누적 {7 + (i == 2)}회</strong><p>{escape(note)}</p>')
+        panels.append(f'{week_days(i)}<strong>날짜별 조회 누적 {7 + (i == 2)}회</strong><p>{escape(note)}</p>')
     return case_choices("tide-retry", "넷째 날 물때가 빠진 경우 · 테스트 재구성",
                         [label for label, _ in project["flow"]], panels)
 
@@ -869,7 +933,7 @@ def chapter_opener(project, *, base):
         rows = project["comparison"]["rows"]
         result = ("DeepPCB 500장 · 표시 기준 0.30 → 0.10",
                   pcb_delta(PCB_RUNS[0.10, False], separator=" · "),
-                  f"검수 후보가 {rows[0][-1]:,}개에서 {rows[1][-1]:,}개로 늘었습니다. 후보를 더 모을 때만 기준을 낮췄습니다.", "comparison", "설정별 비교")
+                  f"검수 후보가 {rows[0][-1]:,}개에서 {rows[1][-1]:,}개로 늘었습니다. 후보를 더 모을 때만 기준을 낮췄습니다.", "replacement", "재학습 모델 교체 판단")
         media = review_workspace(project, base)
     elif key == "blog":
         result = ("발행 전 수치 검수", "기준값과 다르면 발행 중단",
@@ -885,10 +949,8 @@ def chapter_opener(project, *, base):
         for text, url in project.get("links", []) if text in project.get("lead_links", [])
     )
     if key == "education":
-        actions = (f'<a href="#review">초안 충돌 수정 {INTERNAL}</a>'
+        actions = (f'<a href="#query">쿼리 비교 {INTERNAL}</a>'
                    f'<a href="#delivery">재배포 장애 {INTERNAL}</a>')
-    elif key == "character":
-        actions = f'<a href="#verification">답변 범위 검수 {INTERNAL}</a>' + actions
     elif key == "haewang":
         actions = service_link(project)
     outcome = f"""<div class="case-outcome">
@@ -908,6 +970,15 @@ def chapter_opener(project, *, base):
           <div class="chapter-media">{media}</div>
           {outcome}
         </div>"""
+    proof_id, proof_label = {
+        "education": ("review", "팀원 PR에서 발견한 게시물 덮어쓰기"),
+        "character": ("verification", "허용 질문과 우회 질문 검수"),
+        "haewang": ("map-domain", "지도 키를 배포 주소별로 나눈 이유"),
+        "handoff": ("verification", "이전 버전의 티켓 수락을 막은 방법"),
+        "blog": ("implementation", "검수 중단 후 초안을 복구한 방법"),
+        "autolabel": ("comparison", "누락과 오탐을 함께 비교한 결과"),
+        "aivis": ("implementation", "낙상 판정에 1초를 둔 이유"),
+    }[key]
     stack_label = "작업 방식" if key == "character" else "사용 기술"
     return f"""
       <header class="folio-page chapter-opener" id="overview">
@@ -916,6 +987,7 @@ def chapter_opener(project, *, base):
         </div>
         {title}
         <p class="case-intro">{escape(intro)}</p>
+        <a class="proof-link" href="#{proof_id}">{proof_label} {INTERNAL}</a>
         {opening}
         <div class="case-stack"><h2>{stack_label}</h2>{tags(project, stack_label)}</div>
       </header>"""
@@ -981,14 +1053,13 @@ def character_voice(project, base):
 def query_comparison():
     windows = "".join(f"<span>{days}일</span>" for days in WINDOWS)
     panels = []
-    for calls, detail in [(4, "시작일만 바꿔 기간마다 같은 방문 기록을 읽었습니다."),
-                          (1, "기기와 방문자별로 마지막 방문일을 구하고 네 시작일과 비교했습니다.")]:
+    for _, calls, detail in QUERY_PLANS:
         panels.append(f"""<div class="query-count">
             <p>기기별 집계 <b>{calls}회</b></p>
             <div><div class="periods">{windows}</div><p>{detail}</p></div>
           </div>""")
     return case_choices("query-plan", "CMS 방문 통계 · 기기별 조회 횟수",
-                        ["기존 조회", "통합 조회"], panels, selected=1)
+                        [plan[0] for plan in QUERY_PLANS], panels, selected=1)
 
 
 def visit_demo():

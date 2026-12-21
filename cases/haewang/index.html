@@ -9,13 +9,13 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/haewang/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=f80db199a4">
+  <link rel="stylesheet" href="../../styles.css?v=70b4485e3a">
   <link rel="stylesheet" href="../../shell.css?v=3a58081fd5">
   <link rel="stylesheet" href="../../viewer.css?v=b7082274c8">
   <script src="../../viewer.js?v=e72940a903" defer></script>
-  <script src="../../portfolio.js?v=76e3abbabd" defer></script>
+  <script src="../../portfolio.js?v=96f2e730dc" defer></script>
 </head>
-<body class="detail-page case-haewang" data-page-version="c157118f3f">
+<body class="detail-page case-haewang" data-page-version="b312c277e5">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="mast-row">
@@ -42,6 +42,7 @@
       <p class="chapter-meta"><a class="mobile-author" href="../../#profile">유승원</a>
       <span>개인 프로젝트 · 기획·개발·운영</span><span>2026.10 – 진행 중</span></p>
         <p class="case-intro">평일에 주말 출조를 계획할 때 토요일과 일요일의 예보를 비교합니다. 낚시할 곳의 물때와 기온, 풍향, 풍속을 한 화면에서 보려고 해왕을 만들어 운영하고 있습니다.</p>
+        <a class="proof-link" href="#map-domain">지도 키를 배포 주소별로 나눈 이유 <span aria-hidden="true">→</span></a>
         <div class="case-lead demo sea-tour chapter-media">
       <div class="shore" aria-hidden="true">
         <picture>
@@ -92,7 +93,7 @@
           <figure class="demo exhibit tide-retry">
       <figcaption>넷째 날 물때가 빠진 경우 · 테스트 재구성</figcaption>
       <fieldset class="choice" hidden><legend>넷째 날 물때가 빠진 경우 · 테스트 재구성</legend><span class="axis-name" aria-hidden="true">넷째 날 물때가 빠진 경우 · 테스트 재구성</span><div class="choice-options"><label><input type="radio" name="tide-retry" value="0" checked><span>7일 조회</span></label><label><input type="radio" name="tide-retry" value="1"><span>다시 열기</span></label><label><input type="radio" name="tide-retry" value="2"><span>재시도</span></label></div></fieldset>
-      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><ol role="list"><li>1일차<b>수신</b></li><li>2일차<b>수신</b></li><li>3일차<b>수신</b></li><li>4일차<b>누락</b></li><li>5일차<b>수신</b></li><li>6일차<b>수신</b></li><li>7일차<b>수신</b></li></ol><strong>날짜별 조회 누적 7회</strong><p>6일 성공, 1일 실패</p></div><div class="demo-panel" data-selection="1" hidden><ol role="list"><li>1일차<b>보관</b></li><li>2일차<b>보관</b></li><li>3일차<b>보관</b></li><li>4일차<b>누락</b></li><li>5일차<b>보관</b></li><li>6일차<b>보관</b></li><li>7일차<b>보관</b></li></ol><strong>날짜별 조회 누적 7회</strong><p>추가 요청 0건</p></div><div class="demo-panel" data-selection="2" hidden><ol role="list"><li>1일차<b>보관</b></li><li>2일차<b>보관</b></li><li>3일차<b>보관</b></li><li>4일차<b>재조회</b></li><li>5일차<b>보관</b></li><li>6일차<b>보관</b></li><li>7일차<b>보관</b></li></ol><strong>날짜별 조회 누적 8회</strong><p>빠진 하루만 1건 요청</p></div></div>
+      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><ol role="list"><li>1일차<b>수신</b></li><li>2일차<b>수신</b></li><li>3일차<b>수신</b></li><li>4일차<b>누락</b></li><li>5일차<b>수신</b></li><li>6일차<b>수신</b></li><li>7일차<b>수신</b></li></ol><strong>날짜별 조회 누적 7회</strong><p>6일 성공, 1일 실패</p></div><div class="demo-panel" data-selection="1" hidden><ol role="list"><li>1일차<b>보관</b></li><li>2일차<b>보관</b></li><li>3일차<b>보관</b></li><li>4일차<b>누락</b></li><li>5일차<b>보관</b></li><li>6일차<b>보관</b></li><li>7일차<b>보관</b></li></ol><strong>날짜별 조회 누적 7회</strong><p>추가 요청 0건</p></div><div class="demo-panel" data-selection="2" hidden><ol role="list"><li>1일차<b>보관</b></li><li>2일차<b>보관</b></li><li>3일차<b>보관</b></li><li>4일차<b>요청</b></li><li>5일차<b>보관</b></li><li>6일차<b>보관</b></li><li>7일차<b>보관</b></li></ol><strong>날짜별 조회 누적 8회</strong><p>빠진 하루만 1건 요청</p></div></div>
     </figure>
 
           <details class="fold"><summary>날짜별 응답 관리와 중복 요청 방지</summary><ul class="spread-steps" role="list"><li><h3>응답 구분</h3><p>좌표와 기간, 계정별로 결과를 5분간 보관합니다. 비교 창을 닫으면 이전 요청을 취소해 늦은 응답이 새 화면을 덮지 않게 했습니다.</p></li><li><h3>서버의 중복 호출 방지</h3><p>같은 기준항과 날짜의 물때 요청이 동시에 들어오면 이미 진행 중인 요청의 결과를 공유합니다. 서버를 재시작해도 다시 쓸 수 있도록 가공한 예측값과 만료 시각을 SQLite에 저장합니다.</p></li></ul></details>

@@ -173,6 +173,8 @@ if (duration) {
 
 // Follow the selected example into its explanation, accepting only existing options.
 for (const [parameter, selector, value] of [
+  ["plan", '.query-plan input[name="query-plan"]', input => input.value],
+  ["retry", '.tide-retry input[name="tide-retry"]', input => input.value],
   ["days", ".visit-table [data-days]", input => input.dataset.days],
   ["scene", '#dialogue input[name="scene"]', input => input.value],
 ]) {
