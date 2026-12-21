@@ -1,6 +1,7 @@
 from hashlib import sha256
 from html import escape
 import json
+import sys
 from pathlib import Path
 
 
@@ -95,13 +96,6 @@ def tags(project, label):
             content = f'<a href="#{destinations[name]}">{content}</a>'
         items.append(f"<li>{content}</li>")
     return f'<ul class="tags" aria-label="{label}">{"".join(items)}</ul>'
-
-
-def profile_link(label, value, href):
-    return f"""<a class="profile-link" href="{escape(href)}">
-      <strong>{escape(label)}</strong><span>{escape(value)}</span>
-      {ARROW}
-    </a>"""
 
 
 def img(base, filename, alt, width, height, *, eager=False):
@@ -237,45 +231,31 @@ def label_review(base):
     </fieldset>"""
 
 
-def cover():
-    return f"""
-      <section class="folio-page folio-cover" id="cover" aria-labelledby="cover-title">
-        <div class="cover-lockup">
-          <p class="cover-role">{ROLE}<span lang="en">Portfolio</span></p>
-          <h1 id="cover-title">유승원</h1>
-          <p class="cover-intro">직접 겪은 불편에서 시작해<br>서비스를 기획하고, 만들고, 운영합니다.</p>
-        </div>
-        <div class="workbench">
-          <img src="assets/workbench.webp" alt="" width="1536" height="1024" fetchpriority="high">
-        </div>
-        <nav class="cover-contents" aria-label="대표 작업 바로가기">
-          <a href="cases/education/"><span>실무<span> · 백엔드 개발</span></span><strong>교육기관 웹사이트·CMS</strong>{ARROW}</a>
-          <a href="cases/character/"><span>실무<span> · 대화 및 음성 설계</span></span><strong>에스파·라이즈 AI 캐릭터</strong>{ARROW}</a>
-          <a href="?list=other#projects"><span>개인·팀<span> 프로젝트</span></span><strong>이음과 해왕 외 {len(PROJECTS) - len(WORK_IDS) - 2}개</strong>{ARROW}</a>
-        </nav>
-      </section>
-    """
+FEATURED = ("education", "character", "haewang")
+INTERNAL = '<span aria-hidden="true">→</span>'
+# Set this to a public, site-relative path when the file is available.
+RESUME_URL = None
 
 
-def profile():
+def cover(projects):
+    links = "".join(
+        f'<a href="cases/{key}/">{escape(title)} {INTERNAL}</a>'
+        for key, title in zip(FEATURED, ("교육기관 웹사이트", projects["character"]["title"], "해왕"))
+    )
     return f"""
-      <section id="profile" class="folio-page folio-about" aria-labelledby="about-title">
-        <div class="identity">
-          {img("", "profile-ink.webp", "", 384, 384)}
-          <div><strong>유승원</strong><p>{ROLE}</p></div>
+    <section id="cover" aria-labelledby="name">
+      <div class="split" id="profile">
+        <div>
+          <p class="role">{ROLE}</p>
+          <h1 id="name">유승원</h1>
         </div>
-        <div class="about-copy">
-          <h2 id="about-title">제가 만든 도구의 <span>첫 사용자는 저입니다.</span></h2>
-          <p>이스트랩에서 <a href="cases/education/">교육기관 웹사이트와 CMS</a>의 백엔드를 개발하고 동료의 코드를 검토합니다. 이전에는 이스트소프트 본사 선행기술팀에서 <a href="cases/character/">AI 캐릭터</a>의 말투와 목소리를 설계했습니다.</p>
-          <p>기획서와 개발 티켓을 한눈에 보려고 <a href="cases/handoff/">이음</a>을 만들었습니다. 직접 써 보니 문서가 바뀌면 처음 합의한 내용을 알기 어려워, 인계 당시의 화면과 문서도 티켓에 남기도록 바꿨습니다.</p>
-          <p>주말에 낚시를 갈 때마다 물때표와 날씨 앱을 번갈아 보곤 했습니다. 낚시할 곳의 물때와 기온, 풍향, 풍속을 한눈에 보려고 <a href="cases/haewang/">해왕</a>을 직접 기획하고 개발해 운영하고 있습니다.</p>
+        <div class="intro">
+          <p>직접 겪은 불편에서 시작해<br>서비스를 기획하고, 만들고, 운영합니다.</p>
+          <p>[지금 하는 일 문장]</p>
         </div>
-        <div class="contact-links">
-          {profile_link("이메일", EMAIL, f"mailto:{EMAIL}")}
-          {profile_link("GitHub", GITHUB.removeprefix("https://github.com/"), GITHUB)}
-        </div>
-      </section>
-    """
+      </div>
+      <nav aria-label="대표 프로젝트 바로가기">{links}</nav>
+    </section>"""
 
 
 def tech_icon(key):
@@ -291,85 +271,27 @@ def tech_icon(key):
 
 # Each skill has a decision and a link to the relevant part of the project.
 CAPABILITIES = (
-    ("웹 백엔드", "servers",
-     "통계 쿼리와 API 요청을 최적화합니다.",
-     (
-         ("Java", "최신 글을 반영한 초안만 버전을 갱신해 덮어쓰기를 막았습니다.", "education/#review"),
-         ("Spring", "관리자 홈만 5분간 캐시하고 상세 통계는 매번 새로 조회합니다.", "education/#cache"),
-         ("MyBatis", "쿼리를 네 번 호출하던 코드에서 시작일 네 개를 한 번에 넘기도록 바꿨습니다.", "education/#mapper"),
-         ("PostgreSQL", "방문자별 마지막 방문일을 기준으로 네 기간의 순방문자 수를 한 번에 구했습니다.", "education/#query"),
-         ("Node.js", "같은 항구의 물때를 동시에 조회해도 날짜별로 한 번만 요청합니다.", "haewang/#implementation"),
-     )),
-    ("AI 대화·음성", "audio",
-     "캐릭터의 말투와 목소리를 설계합니다.",
-     (
-         ("프롬프트 설계", "말투가 섞이지 않도록 캐릭터별로 첫 반응과 말끝을 달리한 예시를 썼습니다.", "character/#dialogue"),
-         ("ElevenLabs", "동물 소리와 캐릭터 음색을 섞어 두 그룹의 목소리를 합성했습니다.", "character/#sound-voice"),
-         ("발음 설계", "뜻 없이도 감정이 전해지도록 여러 언어의 발음을 조합했습니다.", "character/#sound-wave"),
-         ("응답 검수", "예시를 고친 뒤 기존 질문에서도 첫 반응과 말끝이 유지되는지 확인했습니다.", "character/#verification"),
-     )),
-    ("컴퓨터 비전", "vision",
-     "이미지 검수와 자세 분석을 자동화합니다.",
-     (
-         ("Python", "잠깐 숙인 동작을 거르려고 낙상 자세가 1초 이상 이어질 때만 경보를 보냈습니다.", "aivis/#problem"),
-         ("YOLO11", "같은 검증 사진으로 새 모델과 기존 모델의 예측을 비교했습니다.", "autolabel/#replacement"),
-         ("SAM 3", "Grounding DINO와 예측이 다른 부분부터 검수하도록 정렬했습니다.", "autolabel/#implementation"),
-         ("FastAPI", "모델의 원본 예측과 사람이 수정한 라벨을 따로 저장했습니다.", "autolabel/#implementation"),
-     )),
-    ("웹 화면·자동화", "web",
-     "웹 화면을 만들고 검수를 자동화합니다.",
-     (
-         ("React", "변경 목록에서 항목을 누르면 화면 속 해당 위치로 이동하게 했습니다.", "handoff/#changes"),
-         ("TypeScript", "일주일 중 하루치 예보가 빠지면 나머지 6일은 남기고 그날만 다시 불러옵니다.", "haewang/#implementation"),
-         ("GitHub Actions", "발행 도구를 배포한 뒤 공개된 파일을 검수본과 대조합니다.", "blog/#implementation"),
-         ("Playwright", "작업용 브라우저를 닫아도 예약 검사가 실행되도록 검수 환경을 분리했습니다.", "blog/#implementation"),
-     )),
+    ("웹 백엔드", "Java · Spring · MyBatis · PostgreSQL · Node.js"),
+    ("AI 대화·음성", "프롬프트 설계 · ElevenLabs · 발음 설계 · 응답 검수"),
+    ("컴퓨터 비전", "Python · YOLO11 · SAM 3 · FastAPI"),
+    ("웹 화면·자동화", "React · TypeScript · GitHub Actions · Playwright"),
 )
 
 
 def skills_section():
-    rows = []
-    labels = {p["id"]: p["nav_title"] for p in PROJECTS}
-    for field, plate, summary, tools in CAPABILITIES:
-        examples = []
-        for index, (name, decision, path) in enumerate(tools):
-            project = path.split("/")[0]
-            category = "실무" if project in WORK_IDS else "팀" if project == "aivis" else "개인"
-            source = escape(labels[project])
-            examples.append(f'<li class="demo-panel" data-selection="{index}">'
-                            f'<a href="cases/{path}"><strong>{source} {ARROW}<small>{category}</small></strong>'
-                            f'<span class="example-tool">{escape(name)}</span>'
-                            f'<span>{escape(decision)}</span></a></li>')
-        options = [tool[0] for tool in tools]
-        controls = switcher(f"skill-{plate}", f"{field} 적용 사례", options,
-                            options.index("PostgreSQL") if plate == "servers" else 0)
-        rows.append(f"""
-          <section class="demo capability" aria-labelledby="field-{plate}">
-            <span class="plate plate-{plate}" aria-hidden="true"></span>
-            <div class="capability-work">
-              <div class="capability-summary">
-                <h3 id="field-{plate}">{escape(field)}</h3>
-                <p>{escape(summary)}</p>
-              </div>
-              {controls}
-            </div>
-            <ul role="list" aria-live="polite" aria-atomic="true">{"".join(examples)}</ul>
-          </section>""")
+    rows = "".join(f'<div class="split"><dt>{field}</dt><dd>{tools}</dd></div>'
+                   for field, tools in CAPABILITIES)
     return f"""
-        <section class="folio-page folio-stack" id="skills" aria-labelledby="skills-title">
-          <header class="section-title">
-            <h2 id="skills-title">기술 스택</h2>
-            <p>기술을 선택하면 적용 사례가 바뀝니다.</p>
-          </header>
-          {"".join(rows)}
-        </section>
-    """
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">기술 스택</h2>
+      <dl>{rows}</dl>
+    </section>"""
 
 
 def experience():
     return f"""
       <div id="career">
-        <div class="folio-page career-spread">
+        <div class="split career-spread">
           <section aria-labelledby="career-title">
             <header>
               <h2 id="career-title">경력</h2>
@@ -381,7 +303,7 @@ def experience():
                   <h3>이스트랩 · 프리랜서</h3>
                   <span class="career-date">2026.03 – 현재</span>
                 </div>
-                <p><a href="cases/education/">교육기관 웹사이트·CMS 백엔드 {ARROW}</a> <span class="assignment-date">2026.09 – 2026.12</span></p>
+                <p><a href="cases/education/">교육기관 웹사이트·CMS 백엔드 {INTERNAL}</a> <span class="assignment-date">2026.09 – 2026.12</span></p>
                 <p>티켓 배분과 PR 검토 · 인턴 온보딩 · 개발팀 멘토링</p>
               </li>
               <li>
@@ -389,7 +311,7 @@ def experience():
                   <h3>본사 선행기술팀</h3>
                   <span class="career-date">2026.01 – 2026.03</span>
                 </div>
-                <p><a href="cases/character/">에스파·라이즈 AI 캐릭터 {ARROW}</a> · 프롬프트 엔지니어</p>
+                <p><a href="cases/character/">에스파·라이즈 AI 캐릭터 {INTERNAL}</a> · 프롬프트 엔지니어</p>
                 <p>대화·음성 설계 및 검수 · <span>MWC26 현장 시연</span></p>
               </li>
             </ol>
@@ -423,23 +345,7 @@ def experience():
     """
 
 
-def query_sketch(project, combined):
-    if combined:
-        heading = "마지막 방문일로 네 기간을 한 번에 집계"
-        note = "기간별 집계와 SQL 보기"
-        target = "query"
-    else:
-        heading = "같은 방문 기록을 기간마다 다시 조회"
-        note = "기기별 조회 병목을 찾은 과정"
-        target = "problem"
-    return f"""<div class="query-sketch">
-      <strong>{heading}</strong>
-      {query_result(combined)}
-      <a href="cases/education/#{target}">{note} {ARROW}</a>
-    </div>"""
-
-
-# Use the same fictional visits in the preview and detailed SQL walkthrough.
+# Fictional visits for the detailed SQL walkthrough.
 VISITS = {"PC": {"A": [0, 3], "B": [7], "C": [30]},
           "모바일": {"A": [6], "D": [14], "E": [45]}}
 WINDOWS = (7, 14, 30, 90)
@@ -448,21 +354,6 @@ WINDOWS = (7, 14, 30, 90)
 def visit_counts():
     return {device: [sum(min(ages) < days for ages in people.values()) for days in WINDOWS]
             for device, people in VISITS.items()}
-
-
-def query_result(combined):
-    periods = "".join(f'<th scope="col">{days}일</th>' for days in WINDOWS)
-    rows = "".join(
-        f'<tr><th scope="row">{device}</th>' + "".join(f'<td>{n}명</td>' for n in counts) + '</tr>'
-        for device, counts in visit_counts().items()
-    )
-    calls = '<td colspan="4">한 번에 조회</td>' if combined else '<td>1회</td>' * len(WINDOWS)
-    return f"""<table class="query-result">
-        <caption class="sr-only">기기별 순방문자 예시와 조회 횟수</caption>
-        <thead><tr><th scope="col">예시</th>{periods}</tr></thead>
-        <tbody>{rows}</tbody>
-        <tfoot><tr><th scope="row">총 {1 if combined else 4}회</th>{calls}</tr></tfoot>
-      </table>"""
 
 
 def sample_reply(answer):
@@ -497,153 +388,133 @@ def ieum_tour(project, base):
       </div>"""
 
 
-def work_visual(project):
-    key = project["id"]
-    if key in ("blog", "aivis"):
-        image = evidence(project, base="", preview=True)
-        return f"""<figure class="work-study single-study">
-          <div class="work-still" data-screen="{escape(project['nav_title'])}">{image}</div>
-          <figcaption class="study-caption">{escape(project['nav_title'])} · 작업 화면<button type="button" class="zoom-hint" aria-haspopup="dialog" hidden>크게 보기</button></figcaption>
-        </figure>"""
-    if key == "haewang":
-        legend = "해왕 로컬 검수 화면 · 2026년 12월 15일"
-        labels = ["장소와 물때", "비교와 계획"]
-        views = [sea_screens(project["screens"][i:i + 2], "") for i in (0, 2)]
-    elif key == "handoff":
-        legend = "이음 실제 화면 · 예시 데이터"
-        screens = project["screens"][:2]
-        labels = ["인계 비교", *(screen[1] for screen in screens)]
-        comparison = img("", "ieum-arrow.png", "인계 비교 · 도움말 버튼을 가리킨 화살표 삭제", 1280, 800)
-        views = [f'<div class="ieum-shot" data-screen="인계 비교" data-focus="0.235 0.73">{comparison}</div>']
-        views.extend(ieum_screen(screen, "", preview=True) for screen in screens)
-    elif key == "education":
-        labels = ["운영자 CMS", "웹사이트", "기존 조회", "통합 조회"]
-        views = [
-            f'<div class="work-visual work-visual-education">{screen}<span>{label} · 재구성</span></div>'
-            for label, screen in zip(labels, education_screens(preview=True))
-        ]
-        views.extend(query_sketch(project, state) for state in (False, True))
-        legend = "교육기관 화면과 방문 통계 조회 방식"
-    else:
-        image = evidence(project, base="", preview=True)
-        views = [f'<div class="work-visual work-visual-{key}">{image}</div>']
-    if key == "character":
-        example = project["example"]
-        scene = example["scenes"][0]
-        labels = ["시작 화면", *example["personas"]]
-        views.extend(
-            f'<div class="quote-sketch"><span>{escape(example["note"])}</span><p>{escape(scene["question"])}</p>'
-            f'<div class="quote-answer"><blockquote>{sample_reply(answer)}</blockquote>'
-            f'<small>{escape(answer["reason"])}</small></div></div>'
-            for answer in scene["answers"]
-        )
-        legend = "공식 시작 화면과 가상 캐릭터별 답변 예시"
-    elif key == "autolabel":
-        labels = ["검수 화면", "결함 후보 확대"]
-        crop = img("", "autolabel-pcb.webp", "PCB 결함 후보와 승인 및 거절 표시", 1266, 1058)
-        views.append(f'<div class="work-visual work-crop" data-screen="결함 후보">{crop}</div>')
-        legend = "AutoLabel 검수 화면과 PCB 상세"
-    initial = 0
-    panels = "".join(
-        f'<div class="demo-panel" data-selection="{i}"{" hidden" if i != initial else ""}>{view}</div>'
-        for i, view in enumerate(views)
-    )
-    return f"""<div class="demo work-study">
-        {switcher("sample-" + key, legend, labels, initial)}
-        <div class="study-caption" hidden><span class="study-count"></span><span class="swipe-hint">좌우로 넘기기</span><button type="button" class="zoom-hint" aria-haspopup="dialog" hidden>크게 보기</button></div>
-        <div class="work-stage" aria-live="polite" aria-atomic="true">{panels}</div>
-      </div>"""
-
-
 def service_link(project):
     label, url = project["links"][0]
     return f'<a class="service-link" href="{escape(url)}">{escape(label)} {ARROW}</a>'
 
 
-def project_card(project):
+def featured_project(project):
     key = project["id"]
-    position = project.get("listing_position", project.get("position", project["type"]))
-    period = project["period"].split(" · ")[0]
-    compact = key in ("blog", "aivis", "handoff", "haewang")
-    work = escape(project["listing_role"])
-    proof = ""
+    title = project["title"]
+    role = project.get("position", project["type"])
+    sentence = project["summary"].partition(". ")[0]
+    if not sentence.endswith("."):
+        sentence += "."
+    caption = project["caption"]
+    finding = escape(project["decision"])
     if key == "education":
-        initial, optimized, cached = (ms for _, ms in project["benchmark"])
-        proof = f"""<div class="work-proof">
-            <div class="time-proof" aria-label="홈 응답 시간 비교">
-              <span>기존 <b>{initial}<small>ms</small></b></span>
-              <span>쿼리 2개 개선 <b>{optimized}<small>ms</small></b></span>
-              <span>캐시 적중 <b>{cached}<small>ms</small></b></span>
-            </div>
-            <p class="work-conditions"><span>홈 응답 · 로컬 45만 건</span> <span>5회 예열 후 30회 측정한 중앙값</span></p>
-          </div>"""
-    shortcut = ""
-    if key == "haewang":
-        shortcut = service_link(project)
-    elif "listing_case" in project:
-        text, anchor = project["listing_case"]
-        shortcut = f'<a class="work-shortcut" href="cases/{key}/#{anchor}">{escape(text)} {ARROW}</a>'
-    # Keep links to the former personal-project section pointing to AutoLabel.
-    legacy_anchor = ' id="personal"' if key == "autolabel" else ""
-    group = "work" if key in WORK_IDS else "other"
-
+        title += " 개발"
+        before, after, _ = (value for _, value in project["benchmark"])
+        finding = (f'{before}ms → <strong>{after}ms</strong>'
+                   '<small>관리자 홈 응답 시간 재측정 <span>로컬 · 방문 기록 45만 건 · 30회 중앙값</span></small>')
+        # Reuse the anonymous, fictional admin screen from the case study.
+        media = education_screens(preview=True)[0]
+    elif key == "character":
+        media = img("", "aespa-start.webp", "에스파", 780, 1424) + img("", "riize-start.webp", "라이즈", 780, 1424)
+    else:
+        media = img("", "haewang-home.png", "장소 검색", 390, 844) + img("", "haewang-place.png", "제주 물때", 390, 844)
     return f"""
-      <li class="work-item work-item-{key}{" work-brief" if compact else ""}" id="preview-{key}" data-group="{group}">
-        <div class="work-head"{legacy_anchor}>
-          <p class="work-meta"><span>{escape(period)}</span>{escape(position)}</p>
-          <h3 id="{key}-work-title"><a href="cases/{key}/"><span>{escape(project["title"])}</span>{ARROW}</a></h3>
-          <p class="work-lead">{escape(project["lead"])}</p>
+      <article class="split feature" id="preview-{key}">
+        <div class="copy">
+          <p class="meta"><span>{escape(project["period"])}</span><span>{escape(role)}</span></p>
+          <h3>{escape(title)}</h3>
+          <p>{escape(sentence)}</p>
+          <p class="finding">{finding}</p>
+          <a href="cases/{key}/" aria-label="{escape(title)} 상세 보기">상세 보기 {INTERNAL}</a>
         </div>
-        {work_visual(project)}
-        <div class="work-body">
-          <p class="work-account">{work}</p>
-          {proof}
-        </div>
-        <div class="work-action">
-          <a class="work-open" href="cases/{key}/" aria-labelledby="{key}-work-title {key}-open">
-            <span id="{key}-open">프로젝트 보기</span> <span aria-hidden="true">→</span>
-          </a>
-          {shortcut}
-        </div>
-      </li>"""
+        <figure>
+          <div class="frame" role="img" aria-label="{escape(caption)}">{media}</div>
+          <figcaption>{escape(caption)}</figcaption>
+        </figure>
+      </article>"""
 
 
-def project_gallery():
-    entries = [project_card(project) for project in PROJECTS]
-    contents = "".join(
-        f'<a href="#preview-{item["id"]}" data-group="{"work" if item["id"] in WORK_IDS else "other"}">'
-        f'{escape(item["nav_title"])}<span>{escape(item["index_role"])}</span></a>'
-        for item in PROJECTS
-    )
-    total = len(entries)
-    filters = ["전체 " + str(total), f"실무 {len(WORK_IDS)}", f"개인·팀 {total - len(WORK_IDS)}"]
+def project_gallery(projects):
+    featured = "".join(featured_project(projects[key]) for key in FEATURED)
+    rows = []
+    for project in PROJECTS:
+        key = project["id"]
+        if key in FEATURED:
+            continue
+        text = project["lead"] if key == "handoff" else project["summary"]
+        rows.append(f"""
+          <li id="preview-{key}">
+            <a class="split" href="cases/{key}/">
+              <div><h3>{escape(project["nav_title"])}</h3><span>{escape(project["period"])}</span></div>
+              <p>{escape(text)} {INTERNAL}</p>
+            </a>
+          </li>""")
     return f"""
-      <section class="folio-page project-gallery" id="projects" aria-labelledby="projects-title">
-        <header class="section-title">
-          <h2 id="projects-title">프로젝트</h2>
-
-          <nav class="work-direct" data-group="work" aria-label="실무 프로젝트 바로가기">
-            <strong>대표 실무</strong>
-            <a href="cases/education/#query">CMS 집계 4회 → 1회 {ARROW}</a>
-            <a href="cases/character/#dialogue">에스파·라이즈 말투 비교 {ARROW}</a>
-          </nav>
-        </header>
-        <div class="project-tools">
-          {switcher("work-filter", "프로젝트 유형 · 시작 월 기준 최신순", filters)}
-          <details class="project-index">
-            <summary><span class="sr-only">프로젝트 바로가기 </span><span class="current-project">목록</span></summary>
-            <nav aria-label="프로젝트별 미리보기">{contents}</nav>
-          </details>
-        </div>
-        <ol class="work-list" id="featured-title">{"".join(entries)}</ol>
-      </section>
-    """
+    <section id="projects" aria-labelledby="featured-title">
+      <h2 id="featured-title">대표 프로젝트</h2>{featured}
+    </section>
+    <section id="personal" aria-labelledby="other-title">
+      <h2 id="other-title">그 외 프로젝트</h2>
+      <ul>{"".join(rows)}</ul>
+    </section>"""
 
 
 def homepage():
+    projects = {project["id"]: project for project in PROJECTS}
+    title = f"유승원 · {ROLE} 포트폴리오"
     description = f"{ROLE} 유승원의 포트폴리오. 교육기관 CMS와 에스파·라이즈 AI 캐릭터 실무부터 직접 기획하고 운영하는 서비스까지 소개합니다."
-    sections = f'<div id="all-projects">{experience()}{skills_section()}{project_gallery()}</div>'
-    return page(f"유승원 · {ROLE} 포트폴리오", description, cover() + profile() + sections + screen_viewer())
+    resume = (f'<a href="{escape(RESUME_URL)}">이력서 {INTERNAL}</a>' if RESUME_URL else
+              '<span class="resume" aria-disabled="true">이력서</span>')
+    css = sha256((ROOT / "home.css").read_bytes()).hexdigest()[:10]
+    js = sha256((ROOT / "home.js").read_bytes()).hexdigest()[:10]
+    return f"""<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf8">
+  <meta name="description" content="{description}">
+  <title>{title}</title>
+  <link rel="canonical" href="{SITE_URL}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{description}">
+  <meta property="og:url" content="{SITE_URL}">
+  <meta property="og:image" content="{SITE_URL}assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{title}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="preload" href="assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="home.css?v={css}">
+  <script src="home.js?v={js}" defer></script>
+</head>
+<body data-page-version="{PAGE_VERSION}">
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a href="#cover" aria-label="유승원 포트폴리오 홈"><strong>SW</strong><span lang="en">Portfolio</span></a>
+      <nav aria-label="주 메뉴">
+        <a href="#projects">프로젝트</a>
+        <a href="#career">커리어</a>
+        <a href="#skills">기술</a>
+        <a href="#contact">연락</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    {cover(projects)}
+    <div id="all-projects">{project_gallery(projects)}</div>
+    {experience()}
+    {skills_section()}
+  </main>
+  <footer id="contact" class="wrap split">
+    <h2>연락</h2>
+    <div>
+      <a href="mailto:{EMAIL}">{EMAIL} {ARROW}</a>
+      <a href="{GITHUB}">GitHub {ARROW}</a>
+      {resume}
+    </div>
+  </footer>
+</body>
+</html>"""
 
 
 def screen_viewer():
@@ -1553,9 +1424,11 @@ def write_page(path, markup):
 
 
 def main():
+    write_page(ROOT / "index.html", homepage())
+    if "--home-only" in sys.argv:
+        return
     cases = ROOT / "cases"
     cases.mkdir(exist_ok=True)
-    write_page(ROOT / "index.html", homepage())
     write_page(ROOT / "skills.html", page_redirect("./#skills", "기술 스택"))
     write_page(ROOT / "projects.html", page_redirect("./#projects", "프로젝트"))
     # Keep previously shared links to the fishing app working after its rename.
