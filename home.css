@@ -23,17 +23,15 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 /* 표지 · 마무리 */
 .cover .mid,.end .mid{align-self:end;align-items:end}
 .cover .giant,.end .giant{grid-column:1/9}
-.cover .mid p,.end .mid p{grid-column:9/13;font-size:20px;font-weight:500;line-height:1.55;padding-bottom:.4em}
-.end .mid p a{display:block;border-bottom:1px solid var(--rule);padding:12px 0;transition:color .15s,border-color .15s}
-.end .mid p a:first-child{border-top:1px solid var(--rule)}
-.end .mid p a:hover{color:var(--hot);border-color:var(--hot)}
-/* 표지: 일러스트를 오른쪽 절반에 가장자리까지 채우고, 큰 글자가 그림 위로 걸침.
-   그림과 겹치는 글자는 색이 뒤집혀 보임(mix-blend-mode) */
+.cover .mid p,.contact-links{grid-column:9/13;font-size:20px;font-weight:500;line-height:1.55;padding-bottom:.4em}
+.contact-links>a,.address{display:block;border-bottom:1px solid var(--rule);padding:12px 0;transition:color .15s,border-color .15s}
+.address{border-top:1px solid var(--rule)}
+.contact-links a:hover,.address button:hover{color:var(--hot);border-color:var(--hot)}
+/* 표지 제목은 그림의 왼쪽 경계 안에서 끝난다. */
 .cover{position:relative;overflow:hidden}
 .cover .art{position:absolute;top:0;right:0;width:50vw;height:100%;max-width:none;object-fit:cover;object-position:50% 60%}
 .cover .small,.cover .mid{position:relative}
-.cover .giant{grid-column:1/-1;font-size:clamp(64px,15vw,290px)}
-.cover .giant span{mix-blend-mode:difference}
+.cover .giant{grid-column:1/7;font-size:min(9.5vw,10.4vw - 10px,200px)}
 .cover .mid p{grid-column:1/5;padding-bottom:0;margin-bottom:32px}
 
 /* 그 외 프로젝트: 카드 대신 큰 이름이 줄지어 선 목록. 네 줄이 화면 높이를 나눠 가짐 */
@@ -72,15 +70,18 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
  }
 }
 .say-big span{display:block}
-/* 상세 보기: 밑줄이 왼쪽에서 다시 그어짐 */
-.go{border-bottom:0;background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;transition:color .15s,background-size .3s}
-.go:hover{background-size:0 2px;background-position:100% 100%}
 
-/* 600 대 217 막대: 숫자와 함께 줄어듦 */
+
+
+/* 수치는 고정하고 집계 전후의 비율만 움직인다. */
+@media(prefers-reduced-motion:no-preference){
+ .p-media.on .bars i.now{animation:measure .9s var(--ease)}
+ @keyframes measure{from{width:100%}}
+}
 .bars{align-self:stretch;margin-bottom:auto;display:grid;gap:12px;font-size:15px;font-weight:500;color:var(--soft)}
-.bars div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px}
+.bars div{display:grid;grid-template-columns:1fr 4em;justify-items:stretch;text-align:right;font-variant-numeric:tabular-nums;align-items:center;gap:16px}
 .bars i{display:block;height:6px;background:var(--rule)}
-.bars i.now{background:var(--hot);width:36.2%}
+.bars i.now{background:var(--hot);width:calc(100% * 217 / 600)}
 /* 정보 장면(소개, 목록, 경력)은 화면 높이에 맞추지 않고 내용만큼만 차지 */
 .about,.career,.list{min-height:0;padding-top:96px;padding-bottom:96px;row-gap:64px}
 .list .row{flex:none;padding:40px 0}
@@ -91,7 +92,7 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 /* 표지 그림이 마우스를 따라 조금 움직임 */
 .cover .art{transform:scale(1.05) translate(var(--mx,0),var(--my,0));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 /* 목록: 마우스를 올리면 큰 화면이 커서를 따라옴 */
-.peek{position:fixed;left:0;top:0;width:min(30vw,460px);aspect-ratio:4/3;z-index:7;pointer-events:none;opacity:0;transform:translate(var(--px,0),var(--py,0)) scale(.9);transition:opacity .25s,scale .25s;overflow:hidden}
+.peek{position:fixed;left:0;top:0;width:var(--peek-width);aspect-ratio:4/3;z-index:7;pointer-events:none;opacity:0;transform:translate(var(--px,0),var(--py,0)) scale(.9);transition:opacity .25s,scale .25s;overflow:hidden}
 .peek.on{opacity:1}
 .peek img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:top left;opacity:0;transition:opacity .25s}
 .peek img.on{opacity:1}
@@ -130,7 +131,7 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 .cover{padding-bottom:72px}
 .p-item .col-text{min-height:0;align-self:stretch}
 .p-item>.small:first-child{margin-bottom:24px}
-.p-item>.small:last-child{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);max-width:28em}
+.p-item>.small:last-child{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);max-width:28em}
 .p-item .say.push{margin-top:24px}
 /* 무대 화면: 지나간 것은 위로, 다음 것은 아래에서 */
 .p-media.past{transform:translateY(-56px)}
@@ -139,7 +140,7 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 /* 목록: 올린 줄만 남기고 나머지는 흐리게 */
 @media(hover:hover) and (pointer:fine){
  .list .row{transition:opacity .25s}
- .list .mid:hover .row:not(:hover){opacity:.32}
+ .list .mid:has(.row:hover) .row:not(:hover){opacity:.64}
 }
 /* 소개 그림: 들어올 때 위에서 아래로 열림 */
 @media(prefers-reduced-motion:no-preference){
@@ -164,9 +165,9 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 .say-big{font-size:clamp(40px,9vw,168px);font-weight:800;letter-spacing:-.055em;line-height:1.04}
 
 /* 소개 */
-.about .col-pic{grid-column:1/6;order:-1}
+.about .col-pic{grid-column:1/6;order:-1;position:relative}
 .about .col-text{grid-column:7/13}
-.about img{width:100%;height:min(64vh,640px);object-fit:cover}
+.about img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
 .about h2+p{margin-top:24px}
 .about .lead{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.4;margin:24px 0 16px}
 .about .col-text p:not(.lead){color:var(--mute);max-width:34em}
@@ -175,7 +176,7 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 .stats strong{display:block;white-space:nowrap;font-size:24px;line-height:36px;color:var(--navy);font-weight:700;letter-spacing:-.02em}
 /* 프로젝트 */
 
-.go{align-self:flex-start;margin-top:24px;font-weight:700;border-bottom:2px solid currentColor;padding-bottom:4px;transition:color .15s}
+.go{font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .go:hover{color:var(--hot)}
 .pic{display:flex;justify-content:flex-end;align-items:flex-end;gap:var(--gap);height:min(64vh,680px)}
 .pic img{height:100%;width:auto}
@@ -203,11 +204,11 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 
  .push{margin-top:24px}
  .stats{grid-template-columns:1fr 1fr}
- .about img{height:auto;aspect-ratio:1/1}
+ .about img{position:static;height:auto;aspect-ratio:4/3;object-position:50% 40%}
  .pic{height:auto;justify-content:flex-start}.pic img{height:auto;width:calc(50% - 12px)}
  .small{flex-direction:column;gap:0}.cover .small,.end .small{flex-direction:row}
  .small nav{display:none}
- .cover .giant,.end .giant,.cover .mid p,.end .mid p{grid-column:1/-1}
+ .cover .giant,.end .giant,.cover .mid p,.contact-links{grid-column:1/-1}
  .cover .mid,.end .mid{align-self:end}
  .giant{font-size:clamp(56px,17vw,120px)}
  .say-big{font-size:11vw}
@@ -217,7 +218,7 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
  .p-media .pic .phone img{width:100%;height:auto;border-radius:20px}
 
  .p-media .pic{gap:24px}.p-media .pic .phone:nth-child(2){margin-bottom:0}
- .p-item>.small:last-child{margin-top:24px}
+ .p-item>.small:last-child{margin-top:16px;padding-top:8px}
  .about,.career,.list{padding-top:var(--edge);padding-bottom:var(--edge);row-gap:32px}
  .list .row{padding:16px 0}
  .scene.end{position:relative}
@@ -227,7 +228,7 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
  .p-media .pic img{border-radius:8px}
  .projects{grid-template-columns:1fr}
  .p-text,.p-stage{display:contents}
- .p-item{min-height:0;padding:var(--edge) var(--side);row-gap:24px}
+ .p-item{min-height:0;padding:var(--edge) var(--side) 24px;row-gap:0}
  .p-item .col-text{min-height:0}
  .p-item:nth-child(1){order:1}.p-item:nth-child(2){order:3}.p-item:nth-child(3){order:5}
  .p-media{position:static;opacity:1;transform:none;background:var(--navy);color:var(--paper);padding:32px var(--side);row-gap:24px}
@@ -304,4 +305,37 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
  .projects :is(.p-media,.p-item):nth-child(2){--pair:2}
  .projects :is(.p-media,.p-item):nth-child(3){--pair:3}
  .scene.end{position:relative;bottom:auto}
+}
+
+.about .lead{max-width:21em;text-wrap:balance}
+.about .col-text p+p{margin-top:16px}
+.about p a,.paths a:last-child:hover{text-decoration:underline;text-underline-offset:4px;color:var(--navy)}
+.about p a:hover,.paths a:hover,.contact-links a:hover{color:var(--hot)}
+.paths{display:flex;gap:8px 24px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.paths a{display:inline-flex;align-items:center;min-height:44px;gap:8px}
+.paths a:last-child{font-size:15px;color:var(--mute)}
+.address,.contact-links>a{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.address button,.copy-status{font-size:15px}
+.address button{min-height:40px;text-decoration:underline;text-underline-offset:4px}
+.contact-links{position:relative}
+.copy-status{position:absolute;top:100%;left:0;color:var(--soft)}
+.row{scroll-margin-top:30svh}
+@media(min-width:861px){
+ .contact-links{grid-column:8/13}
+ .end .giant{grid-column:1/8}
+ .about .col-text{padding:16px 0}
+ .about .col-pic{max-height:720px}
+}
+@media(max-width:860px){
+ .about .lead{font-size:20px}
+ .about p a{position:relative}
+ .about p a:after{content:"";position:absolute;inset:-6px -2px}
+ .p-item>.small:first-child{margin-bottom:16px}
+ .p-item .say.push{margin-top:16px}
+ .paths{gap:0 16px;font-size:16px}
+ .contact-links{font-size:18px;min-width:0}
+ .end .mid{row-gap:32px}
+ .p-item{scroll-margin-top:72px}
+ .p-media{padding-block:24px;row-gap:16px}
+ .bars{margin-bottom:32px}
 }

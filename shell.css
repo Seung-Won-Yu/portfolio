@@ -41,16 +41,16 @@ i.dot{font-style:normal;color:var(--hot)}
 .top a:hover{color:var(--hot)}
 .top:has(:focus-visible){transform:none}
 .top nav a,.foot a,.end .small a{min-height:32px}
+.top.scrolled{background:var(--paper)}
+.top.scrolled.over-dark{background:var(--navy)}
+.top.scrolled.over-hot{background:var(--hot)}
+.top.scrolled.over-hot a:hover{color:var(--paper)}
 @media(max-width:860px){
  .top{gap:8px;padding:20px var(--side);font-size:14px;justify-content:space-between}
  .top>a{white-space:nowrap}
  .top>a span{display:none}
  .top nav{gap:clamp(8px,3vw,14px);flex-wrap:wrap;justify-content:flex-end}
  .top nav a{white-space:nowrap}
- .top.scrolled{background:var(--paper)}
- .top.scrolled.over-dark{background:var(--navy)}
- .top.scrolled.over-hot{background:var(--hot)}
- .top.scrolled.over-hot a:hover{color:var(--paper)}
 }
 @media(max-width:355px){
  .detail-page .top{font-size:13px}

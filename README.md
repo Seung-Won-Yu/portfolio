@@ -21,7 +21,7 @@
 
 - [이음](https://seung-won-yu.github.io/portfolio/cases/handoff/) · 대시보드에서 먼저 확인할 일을 골라 티켓의 완료 기준과 연결 문단을 열고, [전달한 스크린샷의 변경 지점](https://seung-won-yu.github.io/portfolio/cases/handoff/#changes)을 회차별로 비교하는 협업 도구
 - [해왕](https://seung-won-yu.github.io/portfolio/cases/haewang/) · 낚시를 다니며 물때표와 날씨 앱을 오가던 불편에서 출발해, 주간 물때 비교, 저장한 예보와 최신 예보의 비교, 출조 계획·조과 기록을 직접 기획하고 개발한 모바일 웹 앱 · [Oracle Cloud 운영판 열기](https://haewang.141.147.162.50.sslip.io/)
-- [하루의 생활연구소 · AI 블로그 자동화](https://seung-won-yu.github.io/portfolio/cases/blog/) · [하루의 생활연구소](https://won0322.tistory.com/)의 검색어 분석, AI 원고 제작, 비교 수치 검사와 Playwright 화면 검수를 자동화했습니다. 발행 도구에서 새 원고와 기존 글 보완을 구분해 직접 발행합니다.
+- [생활연구소 · AI 블로그 자동화](https://seung-won-yu.github.io/portfolio/cases/blog/) · 독자가 검색한 질문을 자동으로 모아 AI와 함께 [하루의 생활연구소](https://won0322.tistory.com/)에 글을 씁니다.
 - [AutoLabel](https://seung-won-yu.github.io/portfolio/cases/autolabel/) · 이미지 검수와 모델 재학습을 연결한 로컬 웹 앱 · [맞춤 검색을 기본값으로 채택하지 않은 이유](https://seung-won-yu.github.io/portfolio/cases/autolabel/#search-trial)
 - [AIVIS](https://seung-won-yu.github.io/portfolio/cases/aivis/) · 작업자 식별과 보호구 미착용, 낙상 탐지를 담당한 산업안전 관제 팀 프로젝트
 

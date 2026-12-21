@@ -9,28 +9,32 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/aivis/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=da401a4e3f">
-  <link rel="stylesheet" href="../../shell.css?v=5035d928eb">
-  <script src="../../shell.js?v=49cb661f2f" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=fdf0db273f">
+  <link rel="stylesheet" href="../../shell.css?v=81ae455e65">
+  <script src="../../shell.js?v=a0ae2a5300" defer></script>
   <link rel="stylesheet" href="../../viewer.css?v=c4ae2b520a">
   <script src="../../viewer.js?v=02ac82309d" defer></script>
-  <script src="../../portfolio.js?v=2237282084" defer></script>
+  <script src="../../portfolio.js?v=d3c3b7d826" defer></script>
 </head>
-<body class="detail-page case-aivis" data-page-version="8e70e133af">
+<body class="detail-page case-aivis" data-page-version="dd7f614f8d">
   <a class="skip" href="#main">본문으로 이동</a>
   <main id="main">
-    <header class="top light"><a href="../../#work">유승원<span>, 프로젝트 목록</span></a><nav><a href="#problem">문제</a><a href="#implementation">구현</a><a href="#verification">검증</a></nav></header>
+    <header class="top light"><a href="../../#preview-aivis">유승원<span>, 프로젝트 목록</span></a><nav><a href="#problem">문제</a><a href="#implementation">구현</a><a href="#verification">검증</a></nav></header>
     <section class="hero dark" id="top">
       <p class="lead">산업안전 관제 시제품에서 작업자 식별과 낙상 판정을 구현하고 보호구 중복 검출을 줄이는 로직을 수정했습니다. 앉거나 몸을 숙이는 순간을 낙상으로 오인하지 않도록 자세가 이어진 시간을 함께 봤습니다.</p>
       <h1>AIVIS 산업안전 통합 관제<i class="dot">.</i></h1>
-      <div class="facts"><div><strong>인공지능사관학교 6기</strong>4인 팀</div><div><strong>2025.10 – 2025.12</strong>기간</div><div><strong>1초 이상</strong>낙상 자세</div><div><strong>작업자 식별</strong>보호구 중복 검출</div></div>
+      <nav class="jump" aria-label="사례 바로가기"><a href="#pose-demo">낙상 판정 시간 조절 <span aria-hidden="true">↓</span></a><a href="#film">시연 영상 보기 <span aria-hidden="true">↓</span></a></nav>
+      <div class="facts"><div><strong>인공지능사관학교 6기</strong>4인 팀</div><div><strong>2025.10–2025.12</strong>기간</div><div><strong>1초 이상</strong>낙상 자세</div><div><strong>작업자 식별</strong>보호구 중복 검출</div></div>
     </section><section class="sec" id="problem" aria-labelledby="problem-title">
       <div class="head"><span>문제</span><h2 id="problem-title">앉는 동작을 낙상으로 잘못 판단할 수 있었습니다</h2></div>
       <div class="body"><p>의자에 앉거나 몸을 잠깐 숙일 때도 상체가 낮아집니다. 이런 순간을 낙상으로 잘못 알릴 수 있어 후보 자세가 이어진 시간을 함께 봤습니다.</p><div class="case-lead">
-          <div class="chapter-media"><figure class="evidence evidence-aivis">
-      <div class="evidence-media" data-screen="AIVIS"><img src="../../assets/aivis-demo.webp" alt="AIVIS 팀 발표의 안전 점수, 주간 통계와 위험 이벤트 대시보드" width="804" height="486" loading="eager" decoding="async"></div>
-      <figcaption><span>팀 발표 자료의 통합 관제 화면 · 이름 가림</span><a class="evidence-zoom" href="../../assets/aivis-demo.webp">이미지 크게 보기 <span class="arrow" aria-hidden="true">↗</span></a></figcaption>
-    </figure></div>
+          <div class="chapter-media"><figure class="fall-film" id="film">
+          <video controls playsinline muted preload="metadata" width="892" height="670"
+            aria-label="AIVIS 낙상 관제 시연" aria-describedby="film-note" poster="../../assets/aivis-poster.jpg" src="../../assets/aivis-fall.mp4"></video>
+          <figcaption id="film-note">팀 시연 영상 · 무음, 얼굴과 이름 가림
+            <span>작업자가 넘어지면 관제 화면의 감지 영역이 초록색에서 빨간색으로 바뀝니다.</span>
+          </figcaption>
+        </figure></div>
           <div class="case-outcome">
       <div class="key-result">
         <p>시제품 경보 기준</p>
@@ -38,7 +42,7 @@
         <p>잠깐 숙이는 동작을 걸러내려고 정한 기준입니다. 시연에서는 경보 동작을 확인했고 오경보 감소율은 측정하지 않았습니다.</p>
       </div>
       <nav class="case-actions" aria-label="프로젝트 바로가기">
-        <a href="#pose-demo">시간별 판정 <span aria-hidden="true">→</span></a><a href="https://github.com/Ihan0316/AIVIS">팀 저장소 <span class="arrow" aria-hidden="true">↗</span></a>
+        <a href="#pose-demo">시간별 판정 <span aria-hidden="true">→</span></a>
       </nav>
     </div>
         </div></div>
@@ -55,17 +59,23 @@
             <input type="range" id="pose-time" min="0" max="2" step="0.1" value="0.7" aria-describedby="duration-rule">
             <div class="duration-axis" aria-hidden="true"><span>0초</span><span>1초 기준</span><span>2초</span></div>
             <p role="status"></p>
+            <div class="actions"><button type="button" data-seconds="0.9">0.9초</button>
+              <button type="button" data-seconds="1">1초</button>
+              <button type="button" data-seconds="0">자세 풀기</button></div>
           </div>
           <p id="duration-rule">1초 전에 자세가 풀리면 시간을 초기화하고, 1초 이상 계속되면 낙상으로 판정합니다.</p>
         </figure></div><ul class="spread-steps" role="list"><li><h3>작업자 식별</h3><p>얼굴을 정렬하고 AdaFace로 추출한 특징을 FAISS로 검색해 등록된 작업자와 연결했습니다.</p></li><li><h3>보호구 판별</h3><p>YOLO가 같은 안전모나 조끼를 중복 검출하면 신뢰도가 높은 결과만 남겼습니다.</p></li></ul></div>
     </section><section class="sec" id="verification" aria-labelledby="verification-title">
       <div class="head"><span>검증</span><h2 id="verification-title">카메라 영상과 관제 이벤트를 대조했습니다</h2></div>
-      <div class="body"><dl class="case-findings"><div><dt>통합 테스트</dt><dd>팀원들과 영상에서 보호구 미착용과 낙상 장면을 찾았습니다. 관제 화면에 같은 작업자와 위험 유형이 표시되는지 대조했습니다.</dd></div><div><dt>검증 범위</dt><dd>팀 시연에서는 영상과 위험 이벤트가 함께 표시되는지 확인했습니다. 1초 기준이 오경보를 얼마나 줄였는지는 측정하지 않았습니다.</dd></div></dl><p class="field-note">아래 공개 코드는 낙상 후보의 자세와 지속 시간 판정에 해당합니다.</p><h3>공개 자료</h3><ul class="sources"><li><a href="https://github.com/Ihan0316/AIVIS/blob/871e831ebc8f0783c5390813fa1b341ffbeaf1f2/aivis-project-mac-windows/src/backend/state.py#L244">지속 시간 설정 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Ihan0316/AIVIS/blob/871e831ebc8f0783c5390813fa1b341ffbeaf1f2/aivis-project-mac-windows/src/backend/frame_processor.py#L1588-L1592">시간 계산에 쓰는 좌표 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Ihan0316/AIVIS/blob/871e831ebc8f0783c5390813fa1b341ffbeaf1f2/aivis-project-mac-windows/src/backend/frame_processor.py#L2993-L3007">낙상 판정 호출부 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Ihan0316/AIVIS/blob/871e831ebc8f0783c5390813fa1b341ffbeaf1f2/aivis-project-mac-windows/src/backend/ai_processors.py#L525-L544">자세 판정 코드 <span class="arrow" aria-hidden="true">↗</span></a></li></ul><ul class="tags" aria-label="사용 기술"><li>Python</li><li>AdaFace</li><li>FAISS</li><li>YOLO</li><li>YOLO Pose</li></ul></div>
+      <div class="body"><dl class="case-findings"><div><dt>통합 테스트</dt><dd>팀원들과 영상에서 보호구 미착용과 낙상 장면을 찾았습니다. 관제 화면에 같은 작업자와 위험 유형이 표시되는지 대조했습니다.</dd></div><div><dt>검증 범위</dt><dd>팀 시연에서는 영상과 위험 이벤트가 함께 표시되는지 확인했습니다. 1초 기준이 오경보를 얼마나 줄였는지는 측정하지 않았습니다.</dd></div></dl><figure class="evidence evidence-aivis">
+      <div class="evidence-media" data-screen="AIVIS"><img src="../../assets/aivis-demo.webp" alt="AIVIS 팀 발표의 안전 점수, 주간 통계와 위험 이벤트 대시보드" width="2280" height="1392" loading="lazy" decoding="async"></div>
+      <figcaption><span>팀 발표 자료의 통합 관제 화면 · 이름 가림</span><a class="evidence-zoom" href="../../assets/aivis-demo.webp">이미지 크게 보기 <span class="arrow" aria-hidden="true">↗</span></a></figcaption>
+    </figure><ul class="tags" aria-label="사용 기술"><li>Python</li><li>AdaFace</li><li>FAISS</li><li>YOLO</li><li>YOLO Pose</li></ul></div>
     </section>
     <section class="next dark" id="next">
       <span>다음 프로젝트</span>
       <h2><a href="../education/">교육기관 웹사이트 및 통합 CMS<i class="dot">.</i></a></h2>
-      <div class="foot"><a href="../../#work">프로젝트 목록</a><a href="#top">맨 위로</a></div>
+      <div class="foot"><a href="../../#preview-aivis">프로젝트 목록</a><a href="#top">맨 위로</a></div>
     </section>
     <div class="progress" aria-hidden="true"></div>
     <dialog class="screen-viewer" aria-labelledby="screen-name">

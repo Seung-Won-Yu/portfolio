@@ -3,7 +3,7 @@ const aliases = {
   profile: 'about', skills: 'career', projects: 'work', 'all-projects': 'work',
   cover: 'top', overview: 'top', review: 'draft', delivery: 'deploy',
   'preview-badajari': 'preview-haewang', 'query-plan': 'implementation',
-  conflict: 'draft', problem: 'stats'
+  conflict: 'draft', problem: 'stats', 'copy-check': 'implementation', verification: 'renewal'
 };
 const hash = location.hash.slice(1);
 if (!document.getElementById(hash) && Object.hasOwn(aliases, hash)) {
@@ -16,7 +16,7 @@ if (!document.getElementById(hash) && Object.hasOwn(aliases, hash)) {
 
 const menu = document.querySelector('.top');
 const sections = [...menu.querySelectorAll('nav a')].map(a => [a, document.querySelector(a.hash)]);
-const lastSection = document.querySelector('#career, #verification.sec, #team');
+const lastSection = document.querySelector('#career') || sections.at(-1)[1];
 let lastScroll = scrollY;
 function updateMenu() {
   const y = scrollY;
@@ -25,7 +25,7 @@ function updateMenu() {
   // A hidden header is transformed off-screen. Sample its resting position.
   const sampleY = menu.offsetHeight / 2;
   menu.classList.toggle('scrolled', y > 0);
-  const compact = innerWidth <= 860;
+  const compact = innerWidth <= 860 || y > 0;
   let tone;
   for (const a of menu.querySelectorAll('a')) {
     const r = a.getBoundingClientRect();

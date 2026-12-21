@@ -18,14 +18,16 @@
 
 <section class="scene about" id="about">
   <div class="mid">
-    <div class="col-pic"><img src="assets/sketchbook.webp" width="1122" height="1402" alt="노트에 물때 곡선과 앱 화면을 그리는 손"></div>
+    <div class="col-pic"><img src="assets/code-review.webp" width="1122" height="1402" loading="lazy" alt="동료와 화면을 보며 코드를 검토하는 두 개발자의 일러스트"></div>
     <div class="col-text">
       <h2>유승원</h2>
-      <p>회사에서 기획서와 개발 티켓을 오가다 이음을 만들기 시작했습니다. 링크만 모아서는 원본이 바뀐 뒤 처음 합의한 내용을 알기 어려웠습니다. 그래서 티켓을 넘길 때 화면과 문서의 사본을 남겼습니다.</p>
-      <p>평일에는 주말에 낚시할 곳의 물때와 날씨를 미리 확인합니다. 여러 앱을 오가며 보던 정보를 한곳에서 비교하려고 해왕을 만들어 운영하고 있습니다.</p>
+      <p class="lead">전기·태양광 현장에서 일하다 소프트웨어 개발자가 됐습니다.</p>
+      <p>제가 자주 겪는 불편을 직접 풀어 봅니다. 주말에 낚시 갈 곳을 정하려고 여러 앱을 오가다 물때와 날씨를 한눈에 비교하는 <a href="cases/haewang/">해왕</a>을 만들어 운영하고 있습니다.</p>
+      <p>팀에서는 누가 무엇을 고치고, 어디까지 확인할지 먼저 정합니다. <a href="cases/education/#team">교육기관 웹사이트</a>를 만들 때는 같은 파일에서 충돌이 반복돼 수정 담당자와 검토자를 나눴습니다. 인턴에게는 첫 과제의 방향을 잡아 주고 코드를 함께 검토했습니다.</p>
+      <p>기획서가 바뀌면 처음 합의한 내용을 찾기 힘들었던 경험은 지금 개발 중인 협업 도구 <a href="cases/handoff/">이음</a>의 출발점이 됐습니다.</p>
       <div class="stats push">
         <div><strong>대상 2회</strong>최우수상 1회</div>
-        <div><strong>600 → 217</strong>응답 시간, ms</div>
+        <div><strong>600 → 217</strong>CMS 응답 시간, ms</div>
         <div><strong>팀원 8명</strong>티켓 배분, PR 검토</div>
         <div><strong>서비스 1개</strong>기획, 개발, 운영</div>
       </div>
@@ -38,27 +40,27 @@
     <article id="preview-education" class="p-item">
       <div class="small"><span>교육기관 웹사이트 및 통합 CMS</span></div>
       <div class="col-text">
-      <h2>조회 네 번을 한 번으로</h2>
-      <p class="say push">관리자 홈이 느려 집계별로 시간을 쟀습니다. 네 기간의 종료일이 같아서 방문자별 마지막 방문일을 한 번 구해 네 기간에 모두 썼습니다.</p>
-      <a class="go" href="cases/education/">상세 보기</a>
+      <h2><a href="cases/education/">조회 네 번을<br>한 번으로</a></h2>
+      <p class="say push">관리자 홈을 열 때 같은 방문 기록을 네 번 읽고 있었습니다. 집계 기간은 달랐지만, 네 기간 모두 끝나는 날은 같았습니다.</p>
+      <div class="paths"><a class="go" href="cases/education/#implementation">두 조회 방식 비교 <span aria-hidden="true">→</span></a><a href="cases/education/" aria-label="조회 네 번을 한 번으로 사례 전체 보기">사례 전체 보기</a></div>
     </div>
-      <div class="small"><span>웹 백엔드, PR 검토</span></div>
+      <div class="small"><span>웹 백엔드 · 팀원 8명과 협업 · 티켓 배분과 PR 검토</span></div>
     </article>
     <article id="preview-character" class="p-item">
       <div class="small"><span>에스파·라이즈 AI 캐릭터</span></div>
       <div class="col-text">
-      <h2>허용한 질문에만 답변 생성</h2>
-      <p class="say push">정치적 견해를 돌려 물어도 캐릭터가 답했습니다. 그래서 팬과 나눌 질문과 예외 답변을 직접 쓰고, 허용한 질문에만 답을 생성하도록 프롬프트를 설계했습니다.</p>
-      <a class="go" href="cases/character/">상세 보기</a>
+      <h2><a href="cases/character/">같은 질문을<br>돌려 묻는다면?</a></h2>
+      <p class="say push">정치적 견해를 묻는 질문을 살짝 바꾸자 캐릭터가 답했습니다. 저는 팬과 나눌 질문의 범위를 정하고, 범위를 벗어날 때 쓸 답변을 직접 작성했습니다.</p>
+      <div class="paths"><a class="go" href="cases/character/#question-route">질문별 답변 방식 보기 <span aria-hidden="true">→</span></a><a href="cases/character/" aria-label="같은 질문을 돌려 묻는다면? 사례 전체 보기">사례 전체 보기</a></div>
     </div>
       <div class="small"><span>프롬프트 엔지니어</span></div>
     </article>
     <article id="preview-haewang" class="p-item">
       <div class="small"><span>해왕, 낚시 출조 플래너</span></div>
       <div class="col-text">
-      <h2>빠진 날짜만 다시 조회</h2>
-      <p class="say push">하루치 물때가 빠져도 나머지 여섯 날은 비교할 수 있도록 날짜별로 결과를 저장했습니다. 화면과 API를 직접 만들고 Oracle Cloud에서 운영하고 있습니다.</p>
-      <a class="go" href="cases/haewang/">상세 보기</a>
+      <h2><a href="cases/haewang/">하루치 예보만<br>빠졌다면?</a></h2>
+      <p class="say push">주말 출조를 앞두고 물때를 확인하는데 하루치가 비어 있다면, 이미 받은 여섯 날의 예보까지 다시 불러와야 할까요?</p>
+      <div class="paths"><a class="go" href="cases/haewang/#retry-demo">빠진 하루만 다시 요청하기 <span aria-hidden="true">→</span></a><a href="cases/haewang/" aria-label="하루치 예보만 빠졌다면? 사례 전체 보기">사례 전체 보기</a></div>
     </div>
       <div class="small"><span>개인 프로젝트, 기획·개발·운영</span></div>
     </article>
@@ -85,10 +87,10 @@
 <section class="scene list">
   <div class="small"><span>그 외 프로젝트</span></div>
   <div class="mid">
-    <a id="preview-handoff" class="row" href="cases/handoff/"><strong>이음</strong><span>바뀐 기획으로 작업을 시작하지 않게 인계 버전 확인</span><img src="assets/ieum-team.webp" alt=""></a>
-    <a id="preview-blog" class="row" href="cases/blog/"><strong>생활연구소</strong><span>블로그 자동화 · 멈춘 예약 검수를 실패한 검사부터 다시 실행</span><img src="assets/haru-publish.jpg" alt=""></a>
-    <a id="preview-autolabel" class="row" href="cases/autolabel/"><strong>AutoLabel</strong><span>누락 523개 감소, 오탐 1,471개 증가</span><img src="assets/autolabel-review.webp" alt=""></a>
-    <a id="preview-aivis" class="row" href="cases/aivis/"><strong>AIVIS</strong><span>낙상 자세가 1초 이상 이어지는지 확인</span><img src="assets/aivis-demo.webp" alt=""></a>
+    <a id="preview-handoff" class="row" href="cases/handoff/"><strong>이음</strong><span>기획서가 바뀌면 이미 넘긴 티켓은 어떻게 될까?</span><img src="assets/ieum-team.webp" alt=""></a>
+    <a id="preview-blog" class="row" href="cases/blog/"><strong>생활연구소</strong><span>독자가 검색한 질문을 자동으로 모아 AI와 함께 글을 씁니다.</span><img src="assets/haru-home.jpg" alt=""></a>
+    <a id="preview-autolabel" class="row" href="cases/autolabel/"><strong>AutoLabel</strong><span>결함을 523개 더 찾고도 기본 설정을 유지한 이유</span><img src="assets/autolabel-review.webp" alt=""></a>
+    <a id="preview-aivis" class="row" href="cases/aivis/"><strong>AIVIS</strong><span>잠깐 앉는 동작을 낙상과 구분하는 1초</span><img src="assets/aivis-demo.webp" alt=""></a>
   </div>
 </section>
 
@@ -101,7 +103,7 @@
     </div>
     <div class="col-pic rows">
       <div><span>2026.03 – 현재</span><div><strong>이스트소프트 이스트랩, 프리랜서</strong><p>교육기관 웹사이트와 CMS 백엔드. 티켓 배분, 인턴 온보딩, PR 검토.</p></div></div>
-      <div><span>2026.01 – 2026.03</span><div><strong>이스트소프트 본사 선행기술팀</strong><p>에스파·라이즈 AI 캐릭터 대화와 음성 설계, MWC26 현장 시연.</p></div></div>
+      <div><span>2026.01 – 2026.03</span><div><strong>이스트소프트 AI사업본부 선행기술팀</strong><p>에스파·라이즈 AI 캐릭터 대화와 음성 설계, MWC26 현장 시연.</p></div></div>
       <div><span>2025.06 – 2025.12</span><div><strong>인공지능사관학교 6기</strong><p>성과발표회 대상(광주광역시장상), 생성형 AI 온라인 해커톤 대상.</p></div></div>
       <div><span>2024.07 – 2024.12</span><div><strong>스마트인재개발원</strong><p>데이터디자인 엔지니어 과정. 최종 프로젝트 최우수상.</p></div></div>
     </div>
@@ -111,7 +113,11 @@
 <!-- Target the natural start of the sticky footer. -->
 <div id="contact" tabindex="-1"></div>
 <section class="scene dark end">
-  <div class="mid"><h2 class="giant">연락하기<i>.</i></h2><p><a href="mailto:{EMAIL}">이메일</a><a href="{GITHUB}">GitHub</a></p></div>
+  <div class="mid"><h2 class="giant">연락하기<i>.</i></h2><div class="contact-links">
+    <div class="address"><a href="mailto:{EMAIL}">{EMAIL}</a><button type="button" id="copy-email" hidden aria-label="이메일 주소 복사">복사</button></div>
+    <a href="{GITHUB}">GitHub <span aria-hidden="true">↗</span></a>
+    <span role="status" class="copy-status"></span>
+  </div></div>
   <div class="small"><span>2026</span><a href="#top">맨 위로</a></div>
 </section>
 </main>

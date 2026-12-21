@@ -74,7 +74,7 @@ if (duration) {
   const status = preview.querySelector('[role="status"]');
   function previewDuration() {
     const seconds = duration.valueAsNumber;
-    const verdict = seconds >= 1 ? "낙상 판정" : "판정까지 " + (1 - seconds).toFixed(1) + "초";
+    const verdict = seconds === 0 ? "자세 해제 · 시간 초기화" : seconds >= 1 ? "낙상 판정" : "판정까지 " + (1 - seconds).toFixed(1) + "초";
     duration.style.setProperty("--elapsed", (seconds / Number(duration.max) * 100) + "%");
     value.textContent = seconds.toFixed(1) + "초";
     duration.setAttribute("aria-valuetext", value.textContent + " · " + verdict);
@@ -83,6 +83,12 @@ if (duration) {
   }
   duration.addEventListener("input", previewDuration);
   window.addEventListener("pageshow", previewDuration);
+  preview.querySelectorAll('[data-seconds]').forEach(button => {
+    button.addEventListener('click', () => {
+      duration.value = button.dataset.seconds;
+      previewDuration();
+    });
+  });
   preview.hidden = false;
   previewDuration();
 }
@@ -90,7 +96,6 @@ if (duration) {
 // Follow the selected example into its explanation, accepting only existing options.
 for (const [parameter, selector, value] of [
   ["plan", '.query-plan input[name="query-plan"]', input => input.value],
-  ["retry", '.tide-retry input[name="tide-retry"]', input => input.value],
   ["days", ".visit-table [data-days]", input => input.dataset.days],
   ["scene", '#dialogue input[name="scene"]', input => input.value],
 ]) {
@@ -129,6 +134,15 @@ for (const demo of document.querySelectorAll(".demo")) {
     if (table) {
       const column = selected[0].closest("th").cellIndex;
       const days = Number(selected[0].dataset.days);
+      const output = document.querySelector(".query-summary");
+      if (output) {
+        const counts = Array.from(table.tBodies[0].rows, row =>
+          row.cells[0].textContent + " " + row.cells[column].textContent);
+        output.textContent = "최근 " + days + "일 순방문자 · " + counts.join(" · ") + " (예시)";
+        document.querySelectorAll("[data-window]").forEach(button => {
+          button.setAttribute("aria-pressed", button.dataset.window === String(days));
+        });
+      }
       const timeline = demo.querySelector(".visit-range");
       timeline.style.setProperty("--range", days / 90);
       for (const record of timeline.querySelectorAll("[data-age]")) {
@@ -145,8 +159,13 @@ for (const demo of document.querySelectorAll(".demo")) {
   demo.querySelectorAll(".choice, .visit-hint, input[hidden]").forEach(el => { el.hidden = false; });
 }
 
+// Both views use the same visit table, including keyboard selections.
+for (const button of document.querySelectorAll("[data-window]")) {
+  button.addEventListener("click", () => document.getElementById("period-" + button.dataset.window).click());
+}
+
 // Manual choices always win, including keyboard changes before the first crossing.
-const comparisons = document.querySelectorAll('.fig[data-auto], .publishing, .handoff-state, [data-aligned-shots]');
+const comparisons = document.querySelectorAll('.fig[data-auto], .handoff-state, [data-aligned-shots]');
 for (const figure of comparisons) {
   const touch = () => { figure.dataset.manual = 'true'; };
   figure.addEventListener('change', touch);
@@ -185,4 +204,59 @@ if ('IntersectionObserver' in window && CSS.supports('animation-timeline:view()'
   addEventListener('resize', observe);
   calm.addEventListener('change', observe);
   observe();
+}
+
+// Local simulations use the same decision boundaries as the examples in the text.
+const week = document.querySelector('.week');
+if (week) {
+  const days = [...week.querySelectorAll('[data-day]')];
+  const retry = week.querySelector('[data-retry]');
+  const reopen = week.querySelector('[data-reopen]');
+  const total = week.querySelector('[role=status] strong');
+  const explanation = week.querySelector('[role=status] p');
+  let missing = days.find(button => button.matches('[aria-pressed=true]'));
+  function showWeek(day, stage) {
+    missing = day;
+    for (const button of days) {
+      button.setAttribute('aria-pressed', button === day);
+      button.querySelector('b').textContent = button === day
+        ? (stage === 'retry' ? '재요청' : '누락')
+        : (stage === 'first' ? '수신' : '보관');
+    }
+    retry.disabled = stage === 'retry';
+    reopen.disabled = stage !== 'first';
+    total.textContent = stage === 'retry' ? '누적 8회 · 추가 요청 1회' : '누적 7회 · 추가 요청 0회';
+    explanation.textContent = {
+      first: day.dataset.day + '일차 물때만 누락됐습니다. 다른 여섯 날은 비교할 수 있습니다.',
+      reopen: '화면을 다시 열어도 저장된 여섯 날을 그대로 보여 줍니다.',
+      retry: day.dataset.day + '일차만 다시 요청했습니다. 다른 날은 저장된 결과를 썼습니다.'
+    }[stage];
+  }
+  days.forEach(day => day.addEventListener('click', () => showWeek(day, 'first')));
+  reopen.addEventListener('click', () => showWeek(missing, 'reopen'));
+  retry.addEventListener('click', () => showWeek(missing, 'retry'));
+  const initial = days[Number(currentUrl.searchParams.get('day')) - 1] || missing;
+  showWeek(initial, ['first', 'reopen', 'retry'][currentUrl.searchParams.get('retry')] || 'first');
+  week.hidden = false;
+}
+
+// Keep the before/after screenshots registered to the same origin when flipping.
+const compare = document.querySelector('.change-compare');
+if (compare) {
+  const toggle = compare.querySelector('.layout-toggle');
+  const actions = compare.querySelector('.actions');
+  const shots = compare.querySelectorAll('.change-pair figure');
+  const choices = actions.querySelectorAll('button');
+  function showChange(single, index) {
+    actions.hidden = !single;
+    toggle.setAttribute('aria-pressed', single);
+    toggle.textContent = single ? '두 화면 나란히 보기' : '같은 위치에서 비교';
+    shots.forEach((shot, i) => {
+      choices[i].setAttribute('aria-pressed', i === index);
+      shot.hidden = single && i !== index;
+    });
+  }
+  toggle.addEventListener('click', () => showChange(actions.hidden, 0));
+  choices.forEach((button, i) => button.addEventListener('click', () => showChange(true, i)));
+  toggle.hidden = false;
 }

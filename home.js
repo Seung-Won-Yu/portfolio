@@ -18,20 +18,6 @@
 })();
 
 
-// 600에서 217로 한 번만 내려가는 숫자
-(function(){
-  var el=document.getElementById('ms');
-  if(!CSS.supports('animation-timeline:view()')||!el||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
-  var bar=document.getElementById('bar');
-  new IntersectionObserver(function(es,o){
-    if(!es[0].isIntersecting)return;o.disconnect();
-    var t0=performance.now(),d=1400;
-    (function f(t){var p=Math.max(0,Math.min(1,(t-t0)/d)),e=1-Math.pow(1-p,3);
-      var v=600-(600-217)*e;el.textContent=Math.round(v);if(bar)bar.style.width=(v/6)+'%';if(p<1)requestAnimationFrame(f)})(t0);
-  },{threshold:.6}).observe(el);
-})();
-
-
 // 왼쪽 글이 화면 가운데를 지날 때 오른쪽 무대의 화면을 바꿈
 (function(){
   var it=[].slice.call(document.querySelectorAll('.p-item')),md=[].slice.call(document.querySelectorAll('.p-media'));
@@ -61,7 +47,7 @@ cover.addEventListener('pointermove', event => {
 const peek = document.querySelector('.peek');
 const rows = [...document.querySelectorAll('.row')];
 const previews = rows.map(row => peek.appendChild(row.querySelector('img').cloneNode()));
-let x, y, tx, ty, frame;
+let x, y, tx, ty, frame, leftLimit, rightLimit;
 function follow() {
   x += (tx - x) * .16;
   y += (ty - y) * .16;
@@ -72,7 +58,7 @@ function follow() {
 function move(event) {
   if (!finePointer.matches) return;
   const w = peek.offsetWidth, h = peek.offsetHeight;
-  tx = event.clientX + 28 + w < innerWidth ? event.clientX + 28 : event.clientX - w - 28;
+  tx = Math.max(leftLimit, Math.min(rightLimit - w, event.clientX - w/2));
   ty = Math.max(0, Math.min(innerHeight - h, event.clientY - h/2));
   if (!peek.classList.contains('on')) { x = tx; y = ty; }
   if (!frame) follow();
@@ -80,6 +66,13 @@ function move(event) {
 rows.forEach((row, index) => {
   row.addEventListener('pointerenter', event => {
     if (!finePointer.matches) return;
+    // Stay in the gap between the project name and its description.
+    const name = document.createRange();
+    name.selectNodeContents(row.querySelector('strong'));
+    leftLimit = name.getBoundingClientRect().right + 40;
+    rightLimit = row.querySelector('span').getBoundingClientRect().left - 24;
+    if (rightLimit - leftLimit < 96) return;
+    peek.style.setProperty('--peek-width', Math.min(rightLimit - leftLimit, 460) + 'px');
     move(event);
     previews.forEach((image, i) => image.classList.toggle('on', i === index));
     peek.classList.add('on');
@@ -88,3 +81,23 @@ rows.forEach((row, index) => {
   row.addEventListener('pointermove', move);
 });
 finePointer.addEventListener('change', () => peek.classList.remove('on'));
+
+const copyEmail = document.getElementById('copy-email');
+const address = document.querySelector('.address a');
+const copyStatus = document.querySelector('.copy-status');
+if (navigator.clipboard?.writeText) {
+  copyEmail.hidden = false;
+  let dismiss;
+  copyEmail.addEventListener('click', async () => {
+    clearTimeout(dismiss);
+    try {
+      await navigator.clipboard.writeText(address.textContent);
+      copyStatus.textContent = '이메일 주소를 복사했습니다.';
+    } catch {
+      const selection = window.getSelection();
+      selection.selectAllChildren(address);
+      copyStatus.textContent = '선택된 주소를 직접 복사해 주세요.';
+    }
+    dismiss = setTimeout(() => { copyStatus.textContent = ''; }, 3500);
+  });
+}
