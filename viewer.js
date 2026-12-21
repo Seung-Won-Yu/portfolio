@@ -192,7 +192,7 @@ if (viewer?.showModal) {
     photo.addEventListener(name, endSwipe);
   }
   photo.addEventListener("dragstart", event => event.preventDefault());
-  for (const study of document.querySelectorAll(".work-study, .chapter-media, .ieum-tour, .change-pair, .pin-diff, .label-example, .gallery [role=tabpanel]")) {
+  for (const study of document.querySelectorAll(".work-study, .chapter-media, .body > .evidence, .ieum-tour, .change-pair, .pin-diff, .label-example, .gallery [role=tabpanel]")) {
     const shots = [...study.querySelectorAll("[data-screen] > img, [data-screen] > picture > img")];
     if (!shots.length) continue;
     const hint = study.querySelector(".ieum-note span");

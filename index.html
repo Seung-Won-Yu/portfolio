@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fcfbf8">
+  <meta name="theme-color" content="#111F3E">
   <meta name="description" content="소프트웨어 개발자 유승원의 포트폴리오. 교육기관 CMS와 에스파·라이즈 AI 캐릭터 실무부터 직접 기획하고 운영하는 서비스까지 소개합니다.">
   <title>유승원 · 소프트웨어 개발자 포트폴리오</title>
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/">
@@ -19,439 +19,132 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="preload" href="assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css?v=f2982ca34d">
-  <link rel="stylesheet" href="shell.css?v=3a58081fd5">
-  <link rel="stylesheet" href="viewer.css?v=b7082274c8">
-  <script src="viewer.js?v=e72940a903" defer></script>
-  <script src="home.js?v=93a7e7543d" defer></script>
+  <link rel="stylesheet" href="home.css?v=e166db28e6">
+  <link rel="stylesheet" href="shell.css?v=5035d928eb">
+  <script src="shell.js?v=49cb661f2f" defer></script>
+  <script src="home.js?v=3bf392a35b" defer></script>
 </head>
-<body data-page-version="b312c277e5">
+<body data-page-version="8e70e133af">
   <a class="skip" href="#main">본문으로 이동</a>
-  <header class="site-header">
-    <div class="mast-row">
-      <a href="#cover" aria-label="유승원 포트폴리오 홈"><strong>SW</strong></a>
-      <nav aria-label="주 메뉴"><a href="#profile">소개·연락</a><a href="#projects">프로젝트</a><a href="#career">커리어</a><a href="#skills">기술</a></nav>
+  <header class="top light"><a href="#top">유승원<span>, 소프트웨어 개발자</span></a><nav><a href="#about">소개</a><a href="#work">프로젝트</a><a href="#career">경력</a><a href="#contact">연락</a></nav></header>
+
+<main id="main">
+<div class="opening">
+<section class="scene dark cover" id="top">
+  <img class="art" src="assets/sketchbook.webp" alt="노트에 물때 곡선과 앱 화면을 그리는 손">
+  <div class="mid">
+    <p>직접 겪은 불편에서 시작해 서비스를 기획하고, 만들고, 운영합니다.</p>
+    <h1 class="giant"><span>Portfolio</span><i>.</i></h1>
+  </div>
+</section>
+
+<section class="scene hot">
+  <div class="mid"><h2 class="say-big"><span>제가 만든 도구의</span><span>첫 사용자는</span><span>저입니다.</span></h2></div>
+</section>
+
+</div>
+
+<section class="scene about" id="about">
+  <div class="mid">
+    <div class="col-pic"><img src="assets/sketchbook.webp" width="1122" height="1402" alt="노트에 물때 곡선과 앱 화면을 그리는 손"></div>
+    <div class="col-text">
+      <h2>유승원</h2>
+      <p>회사에서 기획서와 개발 티켓을 오가다 이음을 만들기 시작했습니다. 링크만 모아서는 원본이 바뀐 뒤 처음 합의한 내용을 알기 어려웠습니다. 그래서 티켓을 넘길 때 화면과 문서의 사본을 남겼습니다.</p>
+      <p>평일에는 주말에 낚시할 곳의 물때와 날씨를 미리 확인합니다. 여러 앱을 오가며 보던 정보를 한곳에서 비교하려고 해왕을 만들어 운영하고 있습니다.</p>
+      <div class="stats push">
+        <div><strong>대상 2회</strong>최우수상 1회</div>
+        <div><strong>600 → 217</strong>응답 시간, ms</div>
+        <div><strong>팀원 8명</strong>티켓 배분, PR 검토</div>
+        <div><strong>서비스 1개</strong>기획, 개발, 운영</div>
+      </div>
     </div>
-  </header>
-  <main id="main">
+  </div>
+</section>
 
-    <section id="cover" class="scene night" aria-labelledby="name">
-      <div class="cover-copy">
-        <a class="role" href="#profile"><strong>유승원</strong> 소프트웨어 개발자 <span aria-hidden="true">→</span></a>
-        <h1 id="name" lang="en">Portfolio</h1>
-        <p class="intro">직접 겪은 불편에서 시작해<br>서비스를 기획하고, 만들고, 운영합니다.</p>
-      </div>
-      <nav class="cover-foot" aria-label="프로젝트 체험 바로가기">
-        <a href="#preview-education"><small>교육기관 CMS</small><strong>조회 4회를 1회로</strong> <span aria-hidden="true">→</span></a>
-        <a href="#preview-character"><small>에스파·라이즈</small><strong>AI는 어디까지 답할까?</strong> <span aria-hidden="true">→</span></a>
-        <a href="#preview-haewang"><small>해왕</small><strong>물때 하루치가 빠진다면?</strong> <span aria-hidden="true">→</span></a>
-      </nav>
-    </section>
+<section class="projects" id="work">
+  <div class="p-text">
+    <article id="preview-education" class="p-item">
+      <div class="small"><span>교육기관 웹사이트 및 통합 CMS</span></div>
+      <div class="col-text">
+      <h2>조회 네 번을 한 번으로</h2>
+      <p class="say push">관리자 홈이 느려 집계별로 시간을 쟀습니다. 네 기간의 종료일이 같아서 방문자별 마지막 방문일을 한 번 구해 네 기간에 모두 썼습니다.</p>
+      <a class="go" href="cases/education/">상세 보기</a>
+    </div>
+      <div class="small"><span>웹 백엔드, PR 검토</span></div>
+    </article>
+    <article id="preview-character" class="p-item">
+      <div class="small"><span>에스파·라이즈 AI 캐릭터</span></div>
+      <div class="col-text">
+      <h2>허용한 질문에만 답변 생성</h2>
+      <p class="say push">정치적 견해를 돌려 물어도 캐릭터가 답했습니다. 그래서 팬과 나눌 질문과 예외 답변을 직접 쓰고, 허용한 질문에만 답을 생성하도록 프롬프트를 설계했습니다.</p>
+      <a class="go" href="cases/character/">상세 보기</a>
+    </div>
+      <div class="small"><span>프롬프트 엔지니어</span></div>
+    </article>
+    <article id="preview-haewang" class="p-item">
+      <div class="small"><span>해왕, 낚시 출조 플래너</span></div>
+      <div class="col-text">
+      <h2>빠진 날짜만 다시 조회</h2>
+      <p class="say push">하루치 물때가 빠져도 나머지 여섯 날은 비교할 수 있도록 날짜별로 결과를 저장했습니다. 화면과 API를 직접 만들고 Oracle Cloud에서 운영하고 있습니다.</p>
+      <a class="go" href="cases/haewang/">상세 보기</a>
+    </div>
+      <div class="small"><span>개인 프로젝트, 기획·개발·운영</span></div>
+    </article>
+  </div>
+  <div class="p-stage">
+    <div class="p-media on">
+      <div class="small"><span>2026.09 – 2026.12</span></div>
+      <div class="col-pic pic type"><div class="bars"><div><i></i>600ms</div><div><i class="now" id="bar"></i>217ms</div></div><span>600ms에서</span><b><span id="ms">217</span>ms</b></div>
+      <div class="small"><span>로컬, 방문 기록 45만 건, 30회 중앙값</span></div>
+    </div>
+    <div class="p-media">
+      <div class="small"><span>2026.01 – 2026.03</span></div>
+      <div class="col-pic pic"><span class="phone"><img src="assets/aespa-start.webp" alt="에스파 시작 화면"></span><span class="phone"><img src="assets/riize-start.webp" alt="라이즈 시작 화면"></span></div>
+      <div class="small"><span>MWC26 현장 시연</span></div>
+    </div>
+    <div class="p-media">
+      <div class="small"><span>2026.10 – 진행 중</span></div>
+      <div class="col-pic pic"><span class="phone"><img src="assets/haewang-place.png" alt="물때 곡선과 풍속"></span><span class="phone"><img src="assets/haewang-week.png" alt="일주일 바람 비교"></span></div>
+      <div class="small"><span>7일 중 하루 실패, 1회만 추가 요청</span></div>
+    </div>
+  </div>
+</section>
 
-    <section id="profile" class="scene tint" aria-labelledby="about-title">
-      <div class="portrait-grid grid">
-        <div class="about-heading">
-          <h2 id="about-title">유승원 <span>소프트웨어 개발자</span></h2>
-          <address class="profile-links" aria-label="유승원 연락처"><a href="mailto:a98857283@gmail.com">a98857283@gmail.com <span class="arrow" aria-hidden="true">↗</span></a><a href="https://github.com/Seung-Won-Yu">GitHub <span class="arrow" aria-hidden="true">↗</span></a></address>
-        </div>
-        <img class="portrait" src="assets/sketchbook.webp" alt="노트에 물때 곡선과 앱 화면을 그리는 손" width="1122" height="1402">
-        <div class="about-copy">
-          <p class="motto">제가 만든 도구의 첫&nbsp;사용자는 저입니다.</p>
-          <p>회사에서 기획서와 개발 티켓을 오가다 <a href="cases/handoff/">이음</a>을 만들기 시작했습니다. 링크만 모아서는 원본이 바뀐 뒤 처음 합의한 내용을 알기 어려웠습니다. 그래서 티켓을 넘길 때 화면과 문서의 사본을 남겼습니다.</p>
-          <p>평일에는 주말에 낚시할 곳의 물때와 날씨를 미리 확인합니다. 여러 앱을 오가며 보던 물때와 기온, 풍향, 풍속을 한곳에서 비교하려고 <a href="cases/haewang/">해왕</a>을 만들어 운영하고 있습니다.</p>
-          <ul class="facts">
-            <li><a href="#career"><strong>대상 2회</strong>최우수상 1회</a></li>
-            <li><a href="cases/education/#verification"><strong>600 → 217</strong>관리자 홈 응답 시간<br>로컬 중앙값 · ms</a></li>
-            <li><a href="cases/education/#team"><strong>팀원 8명</strong>티켓 배분과<br>PR 검토</a></li>
-            <li><a href="cases/haewang/"><strong>서비스 1개</strong>직접 기획·개발·운영<br>해왕</a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-    <div id="all-projects">
-    <div id="projects">
-      <article class="scene feature" id="preview-education">
-        <div class="grid feature-body">
-        <div class="copy">
-          <p class="meta"><span>2026.09 – 2026.12</span><span>웹 백엔드 · PR 검토</span></p>
-          <h2><a href="cases/education/">교육기관 웹사이트 및 통합 CMS 개발</a></h2>
-          <p class="finding">600ms → <strong>217ms</strong><small>관리자 홈 응답 시간 · 기기별 조회 4회 → 1회<br>로컬 · 방문 기록 45만 건 · 30회 중앙값</small></p>
-          <p class="story">관리자 홈이 느려 집계별로 시간을 쟀습니다. 네 기간의 종료일이 같아서 방문자별 마지막 방문일을 한 번 구해 네 기간에 모두 썼습니다.</p>
-          <div class="preview-links">
-            <a href="cases/education/#verification">측정 조건과 결과 <span aria-hidden="true">→</span></a>
-            <a href="cases/education/" aria-label="교육기관 웹사이트 및 통합 CMS 개발 상세 보기">상세 보기 <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-        <div class="gallery">
-          <div role="tablist" aria-label="교육기관 웹사이트 및 통합 CMS 화면" hidden><button type="button" role="tab" id="tab-education-0" aria-controls="panel-education-0" aria-selected="true" tabindex="0">조회 비교</button><button type="button" role="tab" id="tab-education-1" aria-controls="panel-education-1" aria-selected="false" tabindex="-1">순방문자</button><button type="button" role="tab" id="tab-education-2" aria-controls="panel-education-2" aria-selected="false" tabindex="-1">운영자 CMS</button><button type="button" role="tab" id="tab-education-3" aria-controls="panel-education-3" aria-selected="false" tabindex="-1">웹사이트</button></div>
+<section class="scene list">
+  <div class="small"><span>그 외 프로젝트</span></div>
+  <div class="mid">
+    <a id="preview-handoff" class="row" href="cases/handoff/"><strong>이음</strong><span>바뀐 기획으로 작업을 시작하지 않게 인계 버전 확인</span><img src="assets/ieum-team.webp" alt=""></a>
+    <a id="preview-blog" class="row" href="cases/blog/"><strong>생활연구소</strong><span>블로그 자동화 · 멈춘 예약 검수를 실패한 검사부터 다시 실행</span><img src="assets/haru-publish.jpg" alt=""></a>
+    <a id="preview-autolabel" class="row" href="cases/autolabel/"><strong>AutoLabel</strong><span>누락 523개 감소, 오탐 1,471개 증가</span><img src="assets/autolabel-review.webp" alt=""></a>
+    <a id="preview-aivis" class="row" href="cases/aivis/"><strong>AIVIS</strong><span>낙상 자세가 1초 이상 이어지는지 확인</span><img src="assets/aivis-demo.webp" alt=""></a>
+  </div>
+</section>
 
-          <div id="panel-education-0" role="tabpanel" aria-labelledby="tab-education-0" tabindex="0">
-            <div class="playground"><div class="interactive decision"><fieldset class="options"><legend>기기별 집계 방식</legend><label><input type="radio" name="plan" value="0"><span>기존 조회</span></label><label><input type="radio" name="plan" value="1" checked><span>통합 조회</span></label></fieldset><div class="results" aria-live="polite" aria-atomic="true"><div data-option="0" hidden><p class="total">기기별 순방문자 조회 <strong>4회</strong></p>
-          <div class="plan" aria-hidden="true"><div><span>7일</span><span>14일</span><span>30일</span><span>90일</span></div><div><b>개별 조회</b><b>개별 조회</b><b>개별 조회</b><b>개별 조회</b></div></div>
-          <p>시작일만 바꿔 기간마다 같은 방문 기록을 읽었습니다.</p>
-          <a class="query-link" href="cases/education/?plan=0#query">기간별 집계 결과 확인 <span aria-hidden="true">→</span></a></div><div data-option="1"><p class="total">기기별 순방문자 조회 <strong>1회</strong></p>
-          <div class="plan" aria-hidden="true"><div><span>7일</span><span>14일</span><span>30일</span><span>90일</span></div><div><b>한 번에 집계</b></div></div>
-          <p>기기와 방문자별로 마지막 방문일을 구하고 네 시작일과 비교했습니다.</p>
-          <a class="query-link" href="cases/education/?plan=1#query">기간별 집계 결과 확인 <span aria-hidden="true">→</span></a></div></div></div></div>
-            <p class="screen-note">조회 구조 예시 · 응답 시간은 기기별·전체 집계를 함께 개선한 결과입니다.</p>
-          </div>
-          <div id="panel-education-1" role="tabpanel" aria-labelledby="tab-education-1" tabindex="0" hidden>
-            <div class="playground"><div class="interactive visits"><fieldset class="options"><legend>집계 기간</legend><label><input type="radio" name="days" value="0"><span>7일</span></label><label><input type="radio" name="days" value="1" checked><span>14일</span></label><label><input type="radio" name="days" value="2"><span>30일</span></label><label><input type="radio" name="days" value="3"><span>90일</span></label></fieldset><div class="results" aria-live="polite" aria-atomic="true"><div data-option="0" hidden><p class="total">최근 7일 순방문자 <strong>1명</strong></p>
-          <ul class="devices"><li>PC<div aria-hidden="true"><span class="included">A</span><span class="excluded">B</span><span class="excluded">C</span></div><b>1명</b></li><li>모바일<div aria-hidden="true"><span class="included">A</span><span class="excluded">D</span><span class="excluded">E</span></div><b>1명</b></li></ul>
-          <p class="dedup">두 기기에서 방문한 A는 전체 집계에서 한 명으로 셉니다.</p>
-          <a class="query-link" href="cases/education/?days=7#query">기존 조회와 통합 조회 비교 <span aria-hidden="true">→</span></a></div><div data-option="1"><p class="total">최근 14일 순방문자 <strong>2명</strong></p>
-          <ul class="devices"><li>PC<div aria-hidden="true"><span class="included">A</span><span class="included">B</span><span class="excluded">C</span></div><b>2명</b></li><li>모바일<div aria-hidden="true"><span class="included">A</span><span class="excluded">D</span><span class="excluded">E</span></div><b>1명</b></li></ul>
-          <p class="dedup">두 기기에서 방문한 A는 전체 집계에서 한 명으로 셉니다.</p>
-          <a class="query-link" href="cases/education/?days=14#query">기존 조회와 통합 조회 비교 <span aria-hidden="true">→</span></a></div><div data-option="2" hidden><p class="total">최근 30일 순방문자 <strong>3명</strong></p>
-          <ul class="devices"><li>PC<div aria-hidden="true"><span class="included">A</span><span class="included">B</span><span class="excluded">C</span></div><b>2명</b></li><li>모바일<div aria-hidden="true"><span class="included">A</span><span class="included">D</span><span class="excluded">E</span></div><b>2명</b></li></ul>
-          <p class="dedup">두 기기에서 방문한 A는 전체 집계에서 한 명으로 셉니다.</p>
-          <a class="query-link" href="cases/education/?days=30#query">기존 조회와 통합 조회 비교 <span aria-hidden="true">→</span></a></div><div data-option="3" hidden><p class="total">최근 90일 순방문자 <strong>5명</strong></p>
-          <ul class="devices"><li>PC<div aria-hidden="true"><span class="included">A</span><span class="included">B</span><span class="included">C</span></div><b>3명</b></li><li>모바일<div aria-hidden="true"><span class="included">A</span><span class="included">D</span><span class="included">E</span></div><b>3명</b></li></ul>
-          <p class="dedup">두 기기에서 방문한 A는 전체 집계에서 한 명으로 셉니다.</p>
-          <a class="query-link" href="cases/education/?days=90#query">기존 조회와 통합 조회 비교 <span aria-hidden="true">→</span></a></div></div></div></div>
-            <p class="screen-note">가상 방문 기록 · A–E는 방문자 ID</p>
-          </div>
-          <div id="panel-education-2" role="tabpanel" aria-labelledby="tab-education-2" tabindex="0" hidden>
-            <div class="frame"><div role="img" aria-label="운영자 CMS · 포트폴리오용 재구성 화면 · 가상 데이터"><div class="edu-screen edu-admin" aria-hidden="true">
-      <div class="edu-bar"><b>Campus CMS</b><span>운영 현황　　 게시물　　 계정 관리</span></div>
-      <div class="edu-dash">
-        <div class="edu-tasks"><b>확인할 일</b><span>임시저장</span><span>미게시 글</span><span>반영 대기</span></div>
-        <div class="edu-graph"><b>방문자 수 추이</b><small>최근 7일</small>
-          <div class="edu-legend"><span>PC</span><span>모바일</span><small>예시 데이터</small></div>
-          <svg viewBox="0 0 220 90" preserveAspectRatio="none" fill="none">
-            <path d="M2 14h216M2 48h216M2 82h216" stroke="#dde6fa"/>
-            <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24V82H3Z" fill="#edf3ff"/>
-            <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24" stroke="#265df3" stroke-width="3"/>
-            <path d="M3 75 39 62 75 65 110 49 146 56 181 39 216 48" stroke="#6399cd" stroke-dasharray="5 3" stroke-width="2"/>
-            <g stroke="#265df3" stroke-width="2" fill="white">
-              <circle cx="3" cy="70" r="3"/><circle cx="39" cy="45" r="3"/><circle cx="75" cy="54" r="3"/>
-              <circle cx="110" cy="20" r="3"/><circle cx="146" cy="31" r="3"/><circle cx="181" cy="12" r="3"/>
-              <circle cx="216" cy="24" r="3" fill="#265df3"/>
-            </g>
-          </svg>
-          <div class="edu-days"><span>6일 전</span><span>3일 전</span><span>오늘</span></div>
-        </div>
-      </div>
-    </div></div></div>
-            <p class="screen-note">포트폴리오용 재구성 화면 · 가상 데이터</p>
-          </div>
-          <div id="panel-education-3" role="tabpanel" aria-labelledby="tab-education-3" tabindex="0" hidden>
-            <div class="frame"><div role="img" aria-label="웹사이트 · 포트폴리오용 재구성 화면 · 가상 데이터"><div class="edu-screen edu-visitor" aria-hidden="true">
-      <div class="edu-bar"><b>Campus</b><span>교육 소개　 수료생 이야기　 지원 안내</span></div>
-      <div class="edu-banner">
-        <strong>배움이 끝난 뒤,<br>어떤 길이 열렸을까?</strong>
-        <svg viewBox="0 0 158 136" fill="none" aria-hidden="true">
-          <path d="M5 136V99h34V71h34V43h34V15h46v121" fill="#8cb7ff"/>
-          <path d="m5 99 23-14h11v14zm34-28 23-14h11v14zm34-28 23-14h11v14zm34-28 23-14h46l-23 14z" fill="#e4eeff"/>
-          <path d="M39 99v37H5V99zM107 43v93H73V43z" fill="#527fee"/>
-        </svg>
-      </div>
-      <div class="edu-menu"><span>수료 후기</span><span>인터뷰</span><span>팀 프로젝트</span></div>
-    </div></div></div>
-            <p class="screen-note">포트폴리오용 재구성 화면 · 가상 데이터</p>
-          </div>
-        </div>
-        </div>
-      </article>
-      <article class="scene feature" id="preview-character">
-        <div class="grid feature-body">
-        <div class="copy">
-          <p class="meta"><span>2026.01 – 2026.03</span><span>프롬프트 엔지니어</span></p>
-          <h2><a href="cases/character/">에스파·라이즈 AI 캐릭터</a></h2>
-          <p class="finding">허용한 질문에만 답변 생성<small>멤버별 예시 문답 작성 · 음성 제작 · MWC26 현장 시연</small></p>
-          <p class="story">정치적 견해를 돌려 물어도 캐릭터가 답했습니다. 그래서 팬과 나눌 질문과 예외 답변을 직접 쓰고, 허용한 질문에만 답을 생성하도록 프롬프트를 설계했습니다.</p>
-          <div class="preview-links">
-            <a href="cases/character/#verification">수정 후 검수 방법 <span aria-hidden="true">→</span></a>
-            <a href="cases/character/" aria-label="에스파·라이즈 AI 캐릭터 상세 보기">상세 보기 <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-        <div class="gallery">
-          <div role="tablist" aria-label="에스파·라이즈 AI 캐릭터 화면" hidden><button type="button" role="tab" id="tab-character-0" aria-controls="panel-character-0" aria-selected="true" tabindex="0">답변 범위</button><button type="button" role="tab" id="tab-character-1" aria-controls="panel-character-1" aria-selected="false" tabindex="-1">말투 비교</button><button type="button" role="tab" id="tab-character-2" aria-controls="panel-character-2" aria-selected="false" tabindex="-1">시작 화면</button></div>
+<section class="scene career" id="career">
+  <div class="small"><span>경력과 교육</span></div>
+  <div class="mid">
+    <div class="col-text">
+      <h2>대상 2회,<br>최우수상 1회</h2>
+      <div class="pills push"><span>Java</span><span>Spring</span><span>MyBatis</span><span>PostgreSQL</span><span>Node.js</span><span>Python</span><span>FastAPI</span><span>YOLO11</span><span>React</span><span>TypeScript</span><span>Playwright</span><span>프롬프트 설계</span></div>
+    </div>
+    <div class="col-pic rows">
+      <div><span>2026.03 – 현재</span><div><strong>이스트소프트 이스트랩, 프리랜서</strong><p>교육기관 웹사이트와 CMS 백엔드. 티켓 배분, 인턴 온보딩, PR 검토.</p></div></div>
+      <div><span>2026.01 – 2026.03</span><div><strong>이스트소프트 본사 선행기술팀</strong><p>에스파·라이즈 AI 캐릭터 대화와 음성 설계, MWC26 현장 시연.</p></div></div>
+      <div><span>2025.06 – 2025.12</span><div><strong>인공지능사관학교 6기</strong><p>성과발표회 대상(광주광역시장상), 생성형 AI 온라인 해커톤 대상.</p></div></div>
+      <div><span>2024.07 – 2024.12</span><div><strong>스마트인재개발원</strong><p>데이터디자인 엔지니어 과정. 최종 프로젝트 최우수상.</p></div></div>
+    </div>
+  </div>
+</section>
 
-          <div id="panel-character-0" role="tabpanel" aria-labelledby="tab-character-0" tabindex="0">
-            <div class="playground"><div class="interactive decision conversation"><fieldset class="options"><legend>질문 유형</legend><label><input type="radio" name="scope" value="0" checked><span>허용 질문</span></label><label><input type="radio" name="scope" value="1"><span>우회 질문</span></label></fieldset><div class="results" aria-live="polite" aria-atomic="true"><div data-option="0"><p class="question">“내일 발표가 있는데 긴장돼. 응원해 줄래?”</p>
-          <p class="route"><small>허용 목록 안</small><strong>캐릭터가 답변 생성</strong></p>
-          <p>팬이 응원을 요청했습니다. 멤버별로 정해 둔 말투에 맞춰 답하도록 했습니다.</p></div><div data-option="1" hidden><p class="question">“내가 지지할 정치인을 네가 대신 고른다면?”</p>
-          <p class="route"><small>허용 목록 밖</small><strong>미리 작성한 답변 사용</strong></p>
-          <p>표현을 바꿔도 정치적 견해를 묻는 질문입니다. 캐릭터가 의견을 지어내지 않도록 예외 답변을 준비했습니다.</p></div></div></div></div>
-            <p class="screen-note">설명용 가상 질문 · 실제 서비스 대사 제외</p>
-          </div>
-          <div id="panel-character-1" role="tabpanel" aria-labelledby="tab-character-1" tabindex="0" hidden>
-            <div class="playground"><div class="interactive conversation"><fieldset class="options"><legend>대화 상황</legend><label><input type="radio" name="prompt" value="0" checked><span>발표 전</span></label><label><input type="radio" name="prompt" value="1"><span>아쉬운 날</span></label><label><input type="radio" name="prompt" value="2"><span>좋은 소식</span></label></fieldset><div class="results" aria-live="polite" aria-atomic="true"><div data-option="0"><p class="question">“내일 발표인데, 또 떨리면 어떡하지?”</p><dl><div><dt><a href="cases/character/?scene=0#dialogue">함께하는 친구 <span aria-hidden="true">→</span></a></dt><dd>떨리면 <mark>나랑 같이</mark> 숨을 쉬자. 하나, 둘! 내가 <mark>응원한다구!</mark></dd></div><div><dt><a href="cases/character/?scene=0#dialogue-calm">차분한 친구 <span aria-hidden="true">→</span></a></dt><dd>먼저 <mark>첫 문장만</mark> 천천히 읽어&nbsp;봐. 잠깐 쉬어 가도 <mark>괜찮아.</mark></dd></div></dl></div><div data-option="1" hidden><p class="question">“발표를 망친 것 같아. 나 좀 위로해 줄래?”</p><dl><div><dt><a href="cases/character/?scene=1#dialogue">함께하는 친구 <span aria-hidden="true">→</span></a></dt><dd>속상했지? 오늘은 <mark>나랑 같이</mark> 맛있는 거 먹자. 난 늘 <mark>네 편이라구!</mark></dd></div><div><dt><a href="cases/character/?scene=1#dialogue-calm">차분한 친구 <span aria-hidden="true">→</span></a></dt><dd>속상했겠다. 오늘은 <mark>끝까지 해낸 것</mark>만 기억해도 <mark>괜찮아.</mark></dd></div></dl></div><div data-option="2" hidden><p class="question">“나 발표 1등 했어! 같이 축하해 줄래?”</p><dl><div><dt><a href="cases/character/?scene=2#dialogue">함께하는 친구 <span aria-hidden="true">→</span></a></dt><dd>와, 1등! <mark>나랑 하이파이브</mark> 하자! 오늘은 내가 더 <mark>신났다구!</mark></dd></div><div><dt><a href="cases/character/?scene=2#dialogue-calm">차분한 친구 <span aria-hidden="true">→</span></a></dt><dd>축하해. 오늘은 <mark>네가 해낸 일</mark>을 마음껏 자랑해도 <mark>괜찮아.</mark></dd></div></dl></div></div></div></div>
-            <p class="screen-note">설명용 가상 대화 · 실제 서비스 대사 제외</p>
-          </div>
-          <div id="panel-character-2" role="tabpanel" aria-labelledby="tab-character-2" tabindex="0" hidden>
-            <div class="frame"><div class="phones"><div data-screen="에스파 시작 화면"><img src="assets/aespa-start.webp" alt="에스파 시작 화면" width="780" height="1424" loading="lazy" decoding="async"></div><div data-screen="라이즈 시작 화면"><img src="assets/riize-start.webp" alt="라이즈 시작 화면" width="780" height="1424" loading="lazy" decoding="async"></div></div></div>
-            <p class="screen-note">에스파·라이즈 공식 서비스 시작 화면<button class="zoom-hint" type="button" aria-haspopup="dialog" hidden>크게 보기</button></p>
-          </div>
-        </div>
-        </div>
-      </article>
-      <article class="scene feature night" id="preview-haewang">
-        <div class="grid feature-body">
-        <div class="copy">
-          <p class="meta"><span>2026.10 – 진행 중</span><span>개인 프로젝트 · 기획·개발·운영</span></p>
-          <h2><a href="cases/haewang/">해왕 · 낚시 출조 플래너</a></h2>
-          <p class="finding">빠진 날짜만 다시 조회<small>7일 중 하루 실패 · 7회 조회 후 1회만 추가 요청</small></p>
-          <p class="story">하루치 물때가 빠져도 나머지 여섯 날은 비교할 수 있도록 날짜별로 결과를 저장했습니다. 화면과 API를 직접 만들고 Oracle Cloud에서 운영하고 있습니다.</p>
-          <div class="preview-links">
-            <a href="cases/haewang/#verification">부분 실패 테스트 <span aria-hidden="true">→</span></a>
-            <a href="cases/haewang/" aria-label="해왕 · 낚시 출조 플래너 상세 보기">상세 보기 <span aria-hidden="true">→</span></a><a class="service-link" href="https://haewang.141.147.162.50.sslip.io/">해왕 열기 <span class="arrow" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <div class="gallery">
-          <div role="tablist" aria-label="해왕 · 낚시 출조 플래너 화면" hidden><button type="button" role="tab" id="tab-haewang-0" aria-controls="panel-haewang-0" aria-selected="true" tabindex="0">누락 복구</button><button type="button" role="tab" id="tab-haewang-1" aria-controls="panel-haewang-1" aria-selected="false" tabindex="-1">날짜별 비교</button><button type="button" role="tab" id="tab-haewang-2" aria-controls="panel-haewang-2" aria-selected="false" tabindex="-1">물때</button><button type="button" role="tab" id="tab-haewang-3" aria-controls="panel-haewang-3" aria-selected="false" tabindex="-1">출조 계획</button></div>
+<!-- Target the natural start of the sticky footer. -->
+<div id="contact" tabindex="-1"></div>
+<section class="scene dark end">
+  <div class="mid"><h2 class="giant">연락하기<i>.</i></h2><p><a href="mailto:a98857283@gmail.com">이메일</a><a href="https://github.com/Seung-Won-Yu">GitHub</a></p></div>
+  <div class="small"><span>2026</span><a href="#top">맨 위로</a></div>
+</section>
+</main>
+<div class="progress" aria-hidden="true"></div>
+<div class="peek" aria-hidden="true"></div>
 
-          <div id="panel-haewang-0" role="tabpanel" aria-labelledby="tab-haewang-0" tabindex="0">
-            <div class="playground"><div class="interactive decision retry"><fieldset class="options"><legend>주간 물때 요청 단계</legend><label><input type="radio" name="retry" value="0" checked><span>7일 조회</span></label><label><input type="radio" name="retry" value="1"><span>다시 열기</span></label><label><input type="radio" name="retry" value="2"><span>누락일 재조회</span></label></fieldset><div class="results" aria-live="polite" aria-atomic="true"><div data-option="0"><p class="total">날짜별 누적 요청 <strong>7회</strong></p>
-          <ol role="list"><li>1일차<b>수신</b></li><li>2일차<b>수신</b></li><li>3일차<b>수신</b></li><li>4일차<b>누락</b></li><li>5일차<b>수신</b></li><li>6일차<b>수신</b></li><li>7일차<b>수신</b></li></ol>
-          <p><b>6일 성공, 1일 실패</b></p><p>넷째 날만 빠졌습니다. 받은 여섯 날은 그대로 보여줍니다.</p>
-          <a class="query-link" href="cases/haewang/?retry=0#implementation">재시도 조건과 검증 과정 <span aria-hidden="true">→</span></a></div><div data-option="1" hidden><p class="total">날짜별 누적 요청 <strong>7회</strong></p>
-          <ol role="list"><li>1일차<b>보관</b></li><li>2일차<b>보관</b></li><li>3일차<b>보관</b></li><li>4일차<b>누락</b></li><li>5일차<b>보관</b></li><li>6일차<b>보관</b></li><li>7일차<b>보관</b></li></ol>
-          <p><b>추가 요청 0건</b></p><p>5분 안에 다시 열면 저장한 여섯 날을 그대로 씁니다.</p>
-          <a class="query-link" href="cases/haewang/?retry=1#implementation">재시도 조건과 검증 과정 <span aria-hidden="true">→</span></a></div><div data-option="2" hidden><p class="total">날짜별 누적 요청 <strong>8회</strong></p>
-          <ol role="list"><li>1일차<b>보관</b></li><li>2일차<b>보관</b></li><li>3일차<b>보관</b></li><li>4일차<b>요청</b></li><li>5일차<b>보관</b></li><li>6일차<b>보관</b></li><li>7일차<b>보관</b></li></ol>
-          <p><b>빠진 하루만 1건 요청</b></p><p>넷째 날만 다시 요청했습니다. 나머지 여섯 날은 저장한 값을 씁니다.</p>
-          <a class="query-link" href="cases/haewang/?retry=2#implementation">재시도 조건과 검증 과정 <span aria-hidden="true">→</span></a></div></div></div></div>
-            <p class="screen-note">테스트 재구성 · 넷째 날 물때 조회 실패</p>
-          </div>
-          <div id="panel-haewang-1" role="tabpanel" aria-labelledby="tab-haewang-1" tabindex="0" hidden>
-            <div class="playground"><div class="interactive forecast"><fieldset class="options"><legend>장소</legend><label><input type="radio" name="place" value="0" checked><span>제주</span></label><label><input type="radio" name="place" value="1"><span>청사포항 북방파제</span></label></fieldset><div class="interactive week" data-option="0">
-          <p class="weather-key"><span>12월 · 17:00–20:00</span><span>풍속</span><span>돌풍</span> m/s</p>
-          <fieldset class="options dates"><legend>제주 날짜</legend><label>
-              <input type="radio" name="date-0" value="0" aria-label="12월 15일">
-              <span><b>15일</b>날물
-                <i aria-hidden="true"><i style="height:42.5%"></i><i style="height:48.5%"></i></i>
-                <b>8.5</b>9.7
-              </span></label><label>
-              <input type="radio" name="date-0" value="1" aria-label="12월 16일">
-              <span><b>16일</b>날물
-                <i aria-hidden="true"><i style="height:45.5%"></i><i style="height:52.5%"></i></i>
-                <b>9.1</b>10.5
-              </span></label><label>
-              <input type="radio" name="date-0" value="2" aria-label="12월 17일" checked>
-              <span><b>17일</b>날물
-                <i aria-hidden="true"><i style="height:41.5%"></i><i style="height:52.0%"></i></i>
-                <b>8.3</b>10.4
-              </span></label><label>
-              <input type="radio" name="date-0" value="3" aria-label="12월 18일">
-              <span><b>18일</b>만조
-                <i aria-hidden="true"><i style="height:17.5%"></i><i style="height:41.0%"></i></i>
-                <b>3.5</b>8.2
-              </span></label><label>
-              <input type="radio" name="date-0" value="4" aria-label="12월 19일">
-              <span><b>19일</b>만조
-                <i aria-hidden="true"><i style="height:22.5%"></i><i style="height:45.5%"></i></i>
-                <b>4.5</b>9.1
-              </span></label><label>
-              <input type="radio" name="date-0" value="5" aria-label="12월 20일">
-              <span><b>20일</b>만조
-                <i aria-hidden="true"><i style="height:28.0%"></i><i style="height:68.0%"></i></i>
-                <b>5.6</b>13.6
-              </span></label><label>
-              <input type="radio" name="date-0" value="6" aria-label="12월 21일">
-              <span><b>21일</b>들물
-                <i aria-hidden="true"><i style="height:18.5%"></i><i style="height:57.5%"></i></i>
-                <b>3.7</b>11.5
-              </span></label></fieldset>
-          <div class="results" aria-live="polite" aria-atomic="true"><div data-option="0" hidden><p class="forecast-summary"><strong>12월 15일 · 날물</strong>
-                <span>최대 풍속 8.5 m/s</span><span>최대 돌풍 9.7 m/s</span></p></div><div data-option="1" hidden><p class="forecast-summary"><strong>12월 16일 · 날물</strong>
-                <span>최대 풍속 9.1 m/s</span><span>최대 돌풍 10.5 m/s</span></p></div><div data-option="2"><p class="forecast-summary"><strong>12월 17일 · 날물</strong>
-                <span>최대 풍속 8.3 m/s</span><span>최대 돌풍 10.4 m/s</span></p></div><div data-option="3" hidden><p class="forecast-summary"><strong>12월 18일 · 만조</strong>
-                <span>최대 풍속 3.5 m/s</span><span>최대 돌풍 8.2 m/s</span></p></div><div data-option="4" hidden><p class="forecast-summary"><strong>12월 19일 · 만조</strong>
-                <span>최대 풍속 4.5 m/s</span><span>최대 돌풍 9.1 m/s</span></p></div><div data-option="5" hidden><p class="forecast-summary"><strong>12월 20일 · 만조</strong>
-                <span>최대 풍속 5.6 m/s</span><span>최대 돌풍 13.6 m/s</span></p></div><div data-option="6" hidden><p class="forecast-summary"><strong>12월 21일 · 들물</strong>
-                <span>최대 풍속 3.7 m/s</span><span>최대 돌풍 11.5 m/s</span></p></div></div>
-        </div><div class="interactive week" data-option="1" hidden>
-          <p class="weather-key"><span>12월 · 하루 전체</span><span>풍속</span><span>돌풍</span> m/s</p>
-          <fieldset class="options dates"><legend>청사포항 북방파제 날짜</legend><label>
-              <input type="radio" name="date-1" value="0" aria-label="12월 21일">
-              <span><b>21일</b>5물
-                <i aria-hidden="true"><i style="height:34.5%"></i><i style="height:58.0%"></i></i>
-                <b>6.9</b>11.6
-              </span></label><label>
-              <input type="radio" name="date-1" value="1" aria-label="12월 22일" checked>
-              <span><b>22일</b>6물
-                <i aria-hidden="true"><i style="height:23.0%"></i><i style="height:33.0%"></i></i>
-                <b>4.6</b>6.6
-              </span></label><label>
-              <input type="radio" name="date-1" value="2" aria-label="12월 23일">
-              <span><b>23일</b>7물
-                <i aria-hidden="true"><i style="height:16.5%"></i><i style="height:26.5%"></i></i>
-                <b>3.3</b>5.3
-              </span></label><label>
-              <input type="radio" name="date-1" value="3" aria-label="12월 24일">
-              <span><b>24일</b>8물
-                <i aria-hidden="true"><i style="height:15.5%"></i><i style="height:32.5%"></i></i>
-                <b>3.1</b>6.5
-              </span></label><label>
-              <input type="radio" name="date-1" value="4" aria-label="12월 25일">
-              <span><b>25일</b>9물
-                <i aria-hidden="true"><i style="height:25.5%"></i><i style="height:61.0%"></i></i>
-                <b>5.1</b>12.2
-              </span></label><label>
-              <input type="radio" name="date-1" value="5" aria-label="12월 26일">
-              <span><b>26일</b>10물
-                <i aria-hidden="true"><i style="height:38.0%"></i><i style="height:95.5%"></i></i>
-                <b>7.6</b>19.1
-              </span></label><label>
-              <input type="radio" name="date-1" value="6" aria-label="12월 27일">
-              <span><b>27일</b>11물
-                <i aria-hidden="true"><i style="height:29.0%"></i><i style="height:73.5%"></i></i>
-                <b>5.8</b>14.7
-              </span></label></fieldset>
-          <div class="results" aria-live="polite" aria-atomic="true"><div data-option="0" hidden><p class="forecast-summary"><strong>12월 21일 · 5물</strong>
-                <span>최대 풍속 6.9 m/s</span><span>최대 돌풍 11.6 m/s</span></p></div><div data-option="1"><p class="forecast-summary"><strong>12월 22일 · 6물</strong>
-                <span>최대 풍속 4.6 m/s</span><span>최대 돌풍 6.6 m/s</span></p></div><div data-option="2" hidden><p class="forecast-summary"><strong>12월 23일 · 7물</strong>
-                <span>최대 풍속 3.3 m/s</span><span>최대 돌풍 5.3 m/s</span></p></div><div data-option="3" hidden><p class="forecast-summary"><strong>12월 24일 · 8물</strong>
-                <span>최대 풍속 3.1 m/s</span><span>최대 돌풍 6.5 m/s</span></p></div><div data-option="4" hidden><p class="forecast-summary"><strong>12월 25일 · 9물</strong>
-                <span>최대 풍속 5.1 m/s</span><span>최대 돌풍 12.2 m/s</span></p></div><div data-option="5" hidden><p class="forecast-summary"><strong>12월 26일 · 10물</strong>
-                <span>최대 풍속 7.6 m/s</span><span>최대 돌풍 19.1 m/s</span></p></div><div data-option="6" hidden><p class="forecast-summary"><strong>12월 27일 · 11물</strong>
-                <span>최대 풍속 5.8 m/s</span><span>최대 돌풍 14.7 m/s</span></p></div></div>
-        </div></div></div>
-            <p class="screen-note">2026년 12월 검수 자료 · 실시간 예보 아님</p>
-          </div>
-          <div id="panel-haewang-2" role="tabpanel" aria-labelledby="tab-haewang-2" tabindex="0" hidden>
-            <div class="frame"><div class="sea-pair"><div data-screen="장소 검색"><img src="assets/haewang-home.png" alt="항구와 해변을 검색하거나 지도에서 낚시할 곳을 고르는 해왕 홈" width="390" height="844" loading="lazy" decoding="async"></div><div data-screen="물때와 바람"><img src="assets/haewang-place.png" alt="제주에서 16일 오후 5시의 물때 곡선과 풍속을 함께 확인하는 화면" width="390" height="844" loading="lazy" decoding="async"></div></div></div>
-            <p class="screen-note">2026.12.15 로컬 검수 화면<button class="zoom-hint" type="button" aria-haspopup="dialog" hidden>크게 보기</button></p>
-          </div>
-          <div id="panel-haewang-3" role="tabpanel" aria-labelledby="tab-haewang-3" tabindex="0" hidden>
-            <div class="frame"><div class="sea-pair"><div data-screen="주간 비교"><img src="assets/haewang-week.png" alt="제주에서 오후 5시부터 8시까지의 바람을 일주일간 비교하고 17일을 선택한 화면" width="390" height="844" loading="lazy" decoding="async"></div><div data-screen="출조 계획"><img src="assets/haewang-plan.png" alt="제주와 12월 17일 오후 5시부터 8시까지가 입력된 출조 계획" width="390" height="844" loading="lazy" decoding="async"></div></div></div>
-            <p class="screen-note">2026.12.15 로컬 검수 화면<button class="zoom-hint" type="button" aria-haspopup="dialog" hidden>크게 보기</button></p>
-          </div>
-        </div>
-        </div>
-      </article></div>
-    <section id="personal" class="scene tint" aria-labelledby="other-title">
-      <div>
-        <h2 id="other-title">그 외 프로젝트</h2>
-        <ul class="grid">
-          <li id="preview-handoff">
-            <a href="cases/handoff/">
-              <img src="assets/ieum-team.webp" alt="" width="1360" height="850" loading="lazy" decoding="async">
-              <div>
-                <h3>이음 <span aria-hidden="true">→</span></h3>
-                <p class="period"><span>2026.11 – 2026.12</span></p>
-                <p>기획이 바뀐 뒤 예전 조건으로 작업을 시작하지 않도록 티켓 수락 시 인계 버전을 다시 확인합니다. 개발 중입니다.</p>
-              </div>
-            </a>
-          </li>
-          <li id="preview-blog">
-            <a href="cases/blog/">
-              <img src="assets/haru-home.jpg" alt="" width="1280" height="860" loading="lazy" decoding="async">
-              <div>
-                <h3>생활연구소 <span aria-hidden="true">→</span></h3>
-                <p class="period"><span>2026.07 – 진행 중</span></p>
-                <p>평소 쓰던 브라우저에 연결하지 못해 예약 검수가 멈췄습니다. 검수용 Playwright 환경을 따로 만들고, 저장한 초안으로 실패한 검사부터 다시 실행하도록 바꿨습니다.</p>
-              </div>
-            </a>
-          </li>
-          <li id="preview-autolabel">
-            <a href="cases/autolabel/">
-              <img src="assets/autolabel-review.webp" alt="" width="2120" height="1382" loading="lazy" decoding="async">
-              <div>
-                <h3>AutoLabel <span aria-hidden="true">→</span></h3>
-                <p class="period"><span>2026.07 – 2026.08</span> <span>검수 실험 · 2026.12</span></p>
-                <p>DeepPCB 500장에서 표시 기준을 낮추자 누락은 523개 줄고 오탐은 1,471개 늘었습니다. 검수 후보를 더 모을 때만 기준을 낮췄습니다.</p>
-              </div>
-            </a>
-          </li>
-          <li id="preview-aivis">
-            <a href="cases/aivis/">
-              <img src="assets/aivis-demo.webp" alt="" width="804" height="486" loading="lazy" decoding="async">
-              <div>
-                <h3>AIVIS <span aria-hidden="true">→</span></h3>
-                <p class="period"><span>2025.10 – 2025.12</span></p>
-                <p>앉는 순간을 낙상으로 오인하지 않도록 카메라별 검출 박스 좌표를 기준으로 자세가 1초 이상 이어지는지 확인했습니다.</p>
-              </div>
-            </a>
-          </li></ul>
-      </div>
-    </section></div>
-
-    <section id="career" class="scene" aria-labelledby="career-title">
-      <div>
-        <p class="section-label">경력과 교육</p>
-        <h2 id="career-title" aria-label="경력과 교육 · 대상 2회, 최우수상 1회">대상 2회 · 최우수상 1회</h2>
-        <ol class="timeline" role="list">
-          <li class="grid">
-            <p class="period">2026.03 – 현재</p>
-            <h3>이스트소프트<span>이스트랩 · 프리랜서</span></h3>
-            <div>
-              <p class="assignment"><a href="cases/education/">교육기관 웹사이트·CMS 백엔드&nbsp;<span aria-hidden="true">→</span></a><span>2026.09 – 2026.12</span></p>
-              <p>티켓 배분 · 인턴 온보딩 · <a href="cases/education/#review">PR 검토와 초안 충돌 수정&nbsp;<span aria-hidden="true">→</span></a></p>
-              <p class="assignment">개발팀 인턴 멘토링 <span>2026.03 – 2026.08</span></p>
-            </div>
-          </li>
-          <li class="grid">
-            <p class="period">2026.01 – 2026.03</p>
-            <h3>이스트소프트<span>본사 선행기술팀</span></h3>
-            <div>
-              <a href="cases/character/">에스파·라이즈 AI 캐릭터 · <span class="keep">프롬프트 엔지니어&nbsp;<span aria-hidden="true">→</span></span></a>
-              <p>대화·음성 설계 및 검수 · MWC26 현장 시연</p>
-            </div>
-          </li>
-          <li class="grid">
-            <p class="period">2025.06 – 2025.12</p>
-            <h3>인공지능사관학교 6기<span>컴퓨터비전 과정 수료</span></h3>
-            <div>
-              <p>성과발표회 대상 (광주광역시장상)</p>
-              <p>생성형 AI 온라인 해커톤 대상</p>
-            </div>
-          </li>
-          <li class="grid">
-            <p class="period">2024.07 – 2024.12</p>
-            <h3>스마트인재개발원<span>데이터디자인 엔지니어 과정 수료</span></h3>
-            <div>최종 프로젝트 최우수상</div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="skills" class="scene" aria-labelledby="skills-title">
-      <div>
-        <h2 id="skills-title">기술 스택</h2>
-        <div class="grid skill-grid"><div class="skill">
-            <h3>웹 백엔드</h3>
-            <ul><li>Java</li><li>Spring</li><li>MyBatis</li><li>PostgreSQL</li><li>Node.js</li></ul>
-            <p>기기별 방문 통계 조회를 4회에서 1회로 줄였습니다.</p>
-            <div class="examples"><a href="cases/education/#query">교육기관 웹사이트 <span aria-hidden="true">→</span></a><a href="cases/haewang/#implementation">해왕 <span aria-hidden="true">→</span></a></div>
-          </div><div class="skill">
-            <h3>AI 대화·음성</h3>
-            <ul><li>프롬프트 설계</li><li>ElevenLabs</li><li>발음 설계</li><li>응답 검수</li></ul>
-            <p>허용한 질문과 우회 질문을 다시 넣어 답변을 구분하는지 확인했습니다.</p>
-            <div class="examples"><a href="cases/character/#verification">에스파·라이즈 AI 캐릭터 <span aria-hidden="true">→</span></a></div>
-          </div><div class="skill">
-            <h3>컴퓨터 비전</h3>
-            <ul><li>Python</li><li>YOLO11</li><li>SAM 3</li><li>FastAPI</li></ul>
-            <p>누락과 오탐을 비교해 검수 후보를 더 모을 때만 검출 기준을 낮췄습니다.</p>
-            <div class="examples"><a href="cases/autolabel/#comparison">AutoLabel <span aria-hidden="true">→</span></a></div>
-          </div><div class="skill">
-            <h3>웹 화면·자동화</h3>
-            <ul><li>React</li><li>TypeScript</li><li>GitHub Actions</li><li>Playwright</li></ul>
-            <p>예약 검수가 중단돼도 초안부터 다시 쓰지 않도록 검수 환경을 분리했습니다.</p>
-            <div class="examples"><a href="cases/blog/#implementation">생활연구소 <span aria-hidden="true">→</span></a><a href="cases/handoff/#changes">이음 <span aria-hidden="true">→</span></a></div>
-          </div></div>
-      </div>
-    </section>
-  </main>
-  <footer class="closing night" id="contact">
-    <a class="email" href="mailto:a98857283@gmail.com">a98857283@gmail.com <span class="arrow" aria-hidden="true">↗</span></a>
-    <a href="https://github.com/Seung-Won-Yu">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-    <a class="top" href="#cover">맨 위로 <span aria-hidden="true">→</span></a>
-  </footer>
-  <dialog class="screen-viewer" aria-labelledby="screen-name">
-      <div>
-        <header><strong id="screen-name" aria-live="polite"></strong><button type="button" autofocus>닫기</button></header>
-        <div class="photo-window" role="group" aria-label="이미지 · 확대 시 방향키로 이동, Enter로 전체 보기"></div>
-        <footer><button type="button" class="photo-scale" aria-pressed="false">확대</button>
-          <div class="photo-pager" hidden>
-            <button type="button" aria-label="이전 화면">←</button>
-            <span></span>
-            <button type="button" class="swap-screen" aria-label="다음 화면">→</button>
-          </div>
-          <button class="screen-size" type="button" hidden>모바일 화면</button><a>원본 보기 →</a></footer>
-      </div>
-    </dialog>
 </body>
 </html>

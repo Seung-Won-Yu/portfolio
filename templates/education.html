@@ -1,0 +1,90 @@
+<section class="hero dark" id="top">
+  <p class="lead">관리자 홈의 병목을 찾아 통계 쿼리를 고쳤습니다. 팀원의 PR을 검토하다가 예전 초안을 게시하면 새 항목이 사라지는 문제를 재현하고 직접 수정했습니다. 팀원 8명과 함께 웹사이트와 CMS를 개발하며 티켓 배분과 서버 인계도 맡았습니다.</p>
+  <h1>교육기관 웹사이트 및 통합 CMS 개발<i class="dot">.</i></h1>
+  <div class="facts">
+    <div><strong>이스트소프트 이스트랩</strong>프리랜서</div>
+    <div><strong>2026.09 – 2026.12</strong>기간</div>
+    <div><strong>600 → 217ms</strong>관리자 홈 응답 시간</div>
+    <div><strong>팀원 8명</strong>티켓 배분, PR 검토, 서버 인계</div>
+  </div>
+</section>
+
+<section class="sec" id="stats">
+  <div class="head"><span>방문 통계</span><h2>네 기간의 방문 기록을 한 번에 집계했습니다</h2></div>
+  <div class="body">
+    <p>관리자 홈 API를 집계별로 나눠 시간을 쟀습니다. 응답 시간의 약 4분의 3을 차지한 기기별 쿼리는 기간만 바꿔 같은 기록을 네 번 읽고 있었습니다.</p>
+    <p>7일, 14일, 30일, 90일 모두 조회 종료일이 같았습니다. 기기와 방문자별로 마지막 방문일을 구하면 각 기간의 시작일과 비교하는 것만으로 집계할 수 있습니다.</p>
+    {screens}
+    <figure class="fig" id="implementation" data-state="a" data-auto>
+      <div class="fig-top"><span>기기별 조회 횟수</span><div class="sw"><button data-set="a" aria-pressed="true">기존 조회</button><button data-set="b" aria-pressed="false">통합 조회</button></div></div>
+      <div class="q">
+        <div class="q-rows">
+          <div class="q-row"><span>7일</span><i style="--w:7.8%"></i></div>
+          <div class="q-row"><span>14일</span><i style="--w:15.6%"></i></div>
+          <div class="q-row"><span>30일</span><i style="--w:33.3%"></i></div>
+          <div class="q-row"><span>90일</span><i style="--w:100%"></i></div>
+          <div class="q-row one"><span>통합</span><i></i></div>
+        </div>
+        <div class="q-n"><span data-when="a">4</span><span data-when="b">1</span><small>회</small></div>
+      </div>
+      <figcaption><span data-when="a">기간만 바꿔 같은 기록을 네 번 읽었습니다. 네 기간은 모두 오늘에서 끝납니다.</span><span data-when="b">기기와 방문자별로 마지막 방문일을 한 번 구하고 네 시작일과 비교했습니다.</span></figcaption>
+    </figure>
+    {flow}
+    <h3 id="verification">관리자 홈 응답 시간 재측정</h3>
+    <div class="ms">
+      <div><span>기존 집계</span><i style="--w:100%"></i><b>600ms</b></div>
+      <div class="now"><span>쿼리 개선</span><i style="--w:36.2%"></i><b>217ms</b></div>
+      <div><span>캐시 적중</span><i style="--w:2.3%"></i><b>14ms</b></div>
+    </div>
+    <p>기기별 조회를 4회에서 1회로 줄이고 전체 순방문자 집계도 바꾼 뒤 217ms를 측정했습니다. 같은 PostgreSQL 테스트 데이터에서 조건별로 5회씩 예열했습니다. 캐시를 갱신하는 요청은 약 220ms가 걸렸습니다.</p>
+    <p class="note">로컬, 방문 기록 45만 건, 30회 중앙값</p>
+    <details><summary>초기 진단과 회귀 테스트</summary>{checks}</details>
+  </div>
+</section>
+
+<section class="sec dark" id="draft">
+  <div class="head"><span>초안 충돌, 팀원 PR 검토</span><h2>오래된 초안이 최신 게시물을 덮어쓰지 않도록 막았습니다</h2></div>
+  <div class="body">
+    <p>팀원 PR을 검토하며 게시물에 항목을 추가한 뒤 예전 초안을 게시해 봤습니다. 초안에는 새 항목이 없었지만 기준 버전이 최신이라 게시가 허용됐고, 새 항목이 사라졌습니다.</p>
+    <figure class="fig" data-state="a" data-auto>
+      <div class="fig-top"><span>게시본에만 새 항목이 추가된 경우</span><div class="sw"><button data-set="a" aria-pressed="true">수정 전</button><button data-set="b" aria-pressed="false">수정 후</button></div></div>
+      <div class="pair">
+        <div class="box"><span>게시본</span><strong>v2, 새 항목 추가</strong></div>
+        <div class="box"><span>초안 기준</span><strong><span data-when="a">최신으로 처리</span><span data-when="b">v1, 이전 기준 유지</span></strong></div>
+      </div>
+      <div class="verdict"><span data-when="a">일반 게시. 새 항목이 사라짐</span><span data-when="b">충돌 감지. 게시 중단</span></div>
+      <figcaption><span data-when="a">초안에는 새 항목이 없는데도 게시가 허용됐습니다.</span><span data-when="b">초안에서 해당 영역을 지워 새 항목을 넣지 못하면 기준을 v1로 유지합니다. 게시본 v2와 다르므로 게시를 멈추고 새 항목을 보호합니다.</span></figcaption>
+    </figure>
+    <p>두 오류를 재현한 회귀 테스트가 수정 전에는 모두 실패했고 수정 후에는 모두 통과했습니다.</p>
+    {review}
+  </div>
+</section>
+
+<section class="sec" id="deploy">
+  <div class="head"><span>재배포 장애</span><h2>임시 파일을 복사 대상 밖으로 옮겼습니다</h2></div>
+  <div class="body">
+    <p>재배포가 멈춘 원인을 찾으려고 복사 대상과 임시 파일 생성 경로를 대조했습니다. 복사할 폴더 안에 임시 파일이 생기고 있어, 임시 작업 경로를 그 폴더 밖으로 옮겼습니다.</p>
+    <figure class="fig" data-state="a" data-auto>
+      <div class="fig-top"><span>배포 작업 경로</span><div class="sw"><button data-set="a" aria-pressed="true">수정 전</button><button data-set="b" aria-pressed="false">수정 후</button></div></div>
+      <div class="pair">
+        <div class="box home"><span>복사 대상</span><div class="chips"><span class="chip">서비스 파일</span><span class="chip tmp">임시 작업 파일</span></div></div>
+        <div class="box away"><span>별도 작업 경로</span><div class="chips"><span class="chip tmp">임시 작업 파일</span></div></div>
+      </div>
+      <figcaption><span data-when="a">복사할 폴더 안에 임시 파일이 생기고 있었습니다.</span><span data-when="b">임시 작업 경로를 복사 대상 밖으로 옮겼습니다.</span></figcaption>
+    </figure>
+    <p>수정 후 팀과 함께 신규 설치 2회와 재배포 5회가 정상적으로 끝나는지 확인하고 서버와 운영 문서를 인계했습니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="team">
+  <div class="head"><span>팀 운영</span><h2>파일별로 수정 담당자와 검토자를 나눴습니다</h2></div>
+  <div class="body">
+    <p>팀원 8명과 일하며 티켓을 배분하고 병합 충돌을 해결했습니다. 작성자에게 수정을 요청한 PR은 변경 내용을 다시 확인한 뒤 병합을 승인했습니다.</p>
+    <h3>티켓 배분</h3>
+    <p>Notion에서 티켓과 PR을 연결했습니다. 같은 파일에서 충돌이 반복되자 파일별로 수정 담당자를 한 명씩 정하고 검토자를 따로 배정했습니다.</p>
+    <h3>병합 기준</h3>
+    <p>게시물이 없는 목록이 중간에 잘려도 서버는 정상 응답을 보냈습니다. 병합 전에는 화면 끝과 서버 로그를 확인하고, 병합 후에는 QA 서버에서 다시 점검했습니다.</p>
+    {search}
+    <div class="pills"><span>Java 17</span><span>Spring Framework</span><span>MyBatis</span><span>PostgreSQL</span><span>JavaScript</span><span>GitHub Actions</span><span>Tomcat</span></div>
+  </div>
+</section>

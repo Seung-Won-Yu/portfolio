@@ -1,71 +1,63 @@
-/* Page palette and grid, shared by the index and every case. */
-:root {
-  --paper: #fcfbf8;
-  --apricot: #fbe6c2;
-  --night: #111f3e;
-  --navy: var(--night);
-  --orange: #dc5219;
-  --content: 1184px;
-  --inset: max(10%, (100% - var(--content)) / 2);
-  --mast: 64px;
-  --nav-gap: 48px;
-  --nav-size: 15px;
-  --logo-size: clamp(21px, 1.7vw, 24px);
-  --result-size: min(4vw, 60px);
+@font-face {
+  font-family: "Wanted Sans";
+  src: url("assets/fonts/WantedSansVariable.woff2") format("woff2");
+  font-weight: 400 1000;
+  font-display: swap;
 }
-@media (max-height: 800px), (max-width: 1120px) {
-  :root { --nav-gap: 32px; }
+
+
+/* 메인 시안과 같은 색, 같은 여백, 같은 12칸 */
+:root{--paper:#FCFBF8;--navy:#111F3E;--mute:#4D5667;--line:#DAD7CE;--hot:#DC5219;--soft:#9AA6C0;--rule:#3A4A70;--side:clamp(24px,7vw,136px);--gap:24px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@view-transition{navigation:auto}
+body{background:var(--paper);color:var(--navy);font-family:"Wanted Sans",-apple-system,sans-serif;font-size:18px;line-height:1.7;letter-spacing:-.008em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--hot);outline-offset:4px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+p{text-wrap:pretty}
+h1,h2{text-wrap:balance}
+::selection{background:var(--hot);color:var(--paper)}
+.dark{background-color:var(--navy);color:var(--paper)}
+.dark,.hot,.p-stage{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+i.dot{font-style:normal;color:var(--hot)}
+
+/* 고정 메뉴와 진행선: 메인과 같음 */
+.top{position:fixed;top:0;left:0;right:0;z-index:8;display:flex;gap:64px;padding:32px var(--side);font-size:15px;font-weight:500;line-height:24px;color:var(--navy);pointer-events:none;transition:transform .4s var(--ease),color .2s}
+.top a{pointer-events:auto;transition:color .15s}
+.top>a{font-weight:700}
+.top nav{display:flex;gap:32px}
+.top nav a{position:relative;padding:4px 0}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease)}
+.top nav a:hover::after,.top nav a[aria-current]::after{transform:scaleX(1)}
+.top.light{color:var(--paper)}
+.top.hide{transform:translateY(-100%)}
+.progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--hot);transform:scaleX(0);transform-origin:0 50%;z-index:9}
+
+[hidden]{display:none!important}
+.skip{position:fixed;top:0;left:var(--side);transform:translateY(-100%);z-index:10;background:var(--paper);padding:8px}
+.skip:focus{transform:none}
+.top a.light{color:var(--paper)}
+.top a:hover{color:var(--hot)}
+.top:has(:focus-visible){transform:none}
+.top nav a,.foot a,.end .small a{min-height:32px}
+@media(max-width:860px){
+ .top{gap:8px;padding:20px var(--side);font-size:14px;justify-content:space-between}
+ .top>a{white-space:nowrap}
+ .top>a span{display:none}
+ .top nav{gap:clamp(8px,3vw,14px);flex-wrap:wrap;justify-content:flex-end}
+ .top nav a{white-space:nowrap}
+ .top.scrolled{background:var(--paper)}
+ .top.scrolled.over-dark{background:var(--navy)}
+ .top.scrolled.over-hot{background:var(--hot)}
+ .top.scrolled.over-hot a:hover{color:var(--paper)}
 }
-@media (max-width: 1120px) {
-  :root { --inset: 8%; --logo-size: 22px; }
+@media(max-width:355px){
+ .detail-page .top{font-size:13px}
+ .detail-page .top nav{gap:8px}
 }
-@media (max-width: 820px) {
-  :root {
-    --inset: max(7%, (100% - 640px) / 2);
-    --mast: 56px;
-    --nav-gap: 16px;
-    --logo-size: min(6.6vw, 22px);
-    --nav-size: 14px;
-    --result-size: min(10vw, 60px);
-  }
-}
-@media (max-width: 380px) {
-  :root { --nav-gap: 8px; }
-}
-.site-header {
-  position: sticky; top: 0; z-index: 5; height: var(--mast);
-  background: var(--paper); color: var(--navy); border-bottom: 1px solid #cccdd0;
-}
-.site-header .mast-row, .mast-row nav, .mast-row a { display: flex; align-items: center; }
-.mast-row { height: 100%; margin-inline: var(--inset); justify-content: space-between; }
-.mast-row strong { font-size: var(--logo-size); letter-spacing: -.055em; }
-.mast-row nav { gap: var(--nav-gap); }
-.mast-row a {
-  position: relative; min-height: 48px; font-size: var(--nav-size);
-  color: inherit; font-weight: 550; text-decoration: none; white-space: nowrap;
-}
-.mast-row [aria-current]::after {
-  content: ""; width: 8px; height: 8px; background: var(--orange); position: absolute; bottom: 0; left: 0;
-}
-.night {
-  color: var(--paper); background: var(--navy);
-  --ink: var(--paper); --muted: #d2d8e4;
-}
-.closing {
-  padding: 32px var(--inset); display: flex; align-items: center;
-  gap: 8px var(--nav-gap); flex-wrap: wrap; font-size: var(--nav-size);
-}
-.closing a {
-  display: inline-flex; align-items: center; min-height: 44px; gap: 8px;
-  color: inherit; text-decoration: none; font-weight: 550;
-}
-.closing .email { font-size: var(--logo-size); letter-spacing: -.025em; }
-.closing .email .arrow { font-size: var(--nav-size); }
-.closing .top { margin-left: auto; }
-.mast-row a:is(:hover,:focus-visible), .closing a:is(:hover,:focus-visible) {
-  text-decoration: underline; text-underline-offset: .24em;
-}
-.night :focus-visible { outline-color: var(--paper); }
-@media (max-width: 600px) {
-  .closing .email { flex-basis: 100%; }
+@media(prefers-reduced-motion:reduce){
+ @view-transition{navigation:none}
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important;animation:none!important}
 }
