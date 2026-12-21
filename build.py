@@ -39,7 +39,7 @@ def page(title, description, content, *, path="", base=""):
         f'<a href="{overview_href(section, base=base)}">{label}</a>'
         for section, label in (("projects", "프로젝트"), ("career", "커리어"), ("skills", "기술"), ("contact", "연락"))
     ]
-    contacts = "" if detail else f'''<div class="footer-imprint" aria-hidden="true">SW</div>
+    contacts = f'<a class="footer-name" href="{base}#contact">연락하기 {INTERNAL}</a>' if detail else f'''<div class="footer-imprint" aria-hidden="true">SW</div>
       <div class="footer-contact">
         <a href="mailto:{EMAIL}">{EMAIL} {ARROW}</a>
         <a href="{GITHUB}">GitHub {ARROW}</a>
@@ -258,8 +258,9 @@ def profile():
     <section id="profile" class="scene wrap" aria-labelledby="about-title">
       <div class="about-copy">
         <h2 id="about-title">제가 만든 도구의 <span>첫 사용자는 저입니다.</span></h2>
-        <p>기획서와 개발 티켓을 한눈에 보려고 <a href="cases/handoff/">이음</a>을 만들었습니다. 직접 써 보니 문서가 바뀌면 처음 합의한 내용을 알기 어려워, 인계 당시의 화면과 문서도 티켓에 남기도록 바꿨습니다.</p>
-        <p>낚시할 곳의 물때와 기온, 풍향, 풍속을 한눈에 보려고 <a href="cases/haewang/">해왕</a>을 직접 기획하고 개발해 운영하고 있습니다.</p>
+        <p>기획서와 개발 티켓을 한눈에 보려고 <span><a href="cases/handoff/">이음</a>을</span> 만들었습니다. 직접 써 보니 문서가 바뀌면 처음 합의한 내용을 알기 어려워, 인계 당시의 화면과 문서도 티켓에 남기도록 바꿨습니다.</p>
+        <p>낚시할 곳의 물때와 기온, 풍향, 풍속을 한눈에 보려고 <span><a href="cases/haewang/">해왕</a>을</span> 직접 기획하고 개발해 운영하고 있습니다.</p>
+        <p><span><a href="cases/education/#review">교육기관 CMS</a>에서는</span> 팀원의 코드를 검토하다 예전 초안을 게시하면 새 항목이 사라지는 문제를 발견해, 초안의 기준 버전을 갱신하는 조건을 고쳤습니다.</p>
       </div>
     </section>"""
 
@@ -419,8 +420,8 @@ def featured_gallery(project):
         for label, answer in zip(example["personas"], scene["answers"]):
             dialogue = f"""<div class="sample">
               <p>{escape(scene["question"])}</p>
-              <blockquote>{sample_reply(answer)}</blockquote>
-              <small>{escape(answer["reason"])}</small>
+              <div><small>수정 전</small><p>{escape(scene["before"])}</p></div>
+              <div><small>수정 후</small><blockquote>{sample_reply(answer)}</blockquote></div>
             </div>"""
             views.append((label, dialogue, example["note"]))
     else:
@@ -451,12 +452,15 @@ def featured_project(project):
     sentence = project["summary"].partition(". ")[0]
     if not sentence.endswith("."):
         sentence += "."
-    finding = escape(project["decision"])
     if key == "education":
         title += " 개발"
         before, after, _ = (value for _, value in project["benchmark"])
         finding = (f'{before}ms → <strong>{after}ms</strong>'
-                   '<small>관리자 홈 응답 시간 재측정 <span>로컬 · 방문 기록 45만 건 · 30회 중앙값</span></small>')
+                   '<small>관리자 홈 응답 시간 · 기기별 조회 4회 → 1회<br>로컬 · 방문 기록 45만 건 · 30회 중앙값</small>')
+    elif key == "character":
+        finding = '같은 질문, 다른 첫마디와 말끝<small>대화 설계와 음성 제작 · MWC26 현장 시연</small>'
+    else:
+        finding = '빠진 날짜만 다시 조회<small>하루치 물때를 받지 못해도 나머지 여섯 날의 예보는 계속 비교할 수 있습니다.</small>'
     return f"""
       <article class="scene wrap split feature" id="preview-{key}">
         <div class="copy">
@@ -470,6 +474,15 @@ def featured_project(project):
       </article>"""
 
 
+def project_dates(project):
+    period, _, extra = project["period"].partition(" · ")
+    date = f'<span>{escape(period)}</span>'
+    if extra:
+        month, _, label = extra.partition(" ")
+        date += f'<span>{escape(label)} · {escape(month)}</span>'
+    return date
+
+
 def project_gallery(projects):
     featured = "".join(featured_project(projects[key]) for key in FEATURED)
     rows = []
@@ -481,7 +494,7 @@ def project_gallery(projects):
         rows.append(f"""
           <li id="preview-{key}">
             <a class="split" href="cases/{key}/">
-              <div><h3>{escape(project["nav_title"])}</h3><span>{escape(project["period"])}</span></div>
+              <div><h3>{escape(project["nav_title"])}</h3><span>{project_dates(project)}</span></div>
               <p>{escape(text)} {INTERNAL}</p>
             </a>
           </li>""")
@@ -497,8 +510,7 @@ def homepage():
     projects = {project["id"]: project for project in PROJECTS}
     title = f"유승원 · {ROLE} 포트폴리오"
     description = f"{ROLE} 유승원의 포트폴리오. 교육기관 CMS와 에스파·라이즈 AI 캐릭터 실무부터 직접 기획하고 운영하는 서비스까지 소개합니다."
-    resume = (f'<a href="{escape(RESUME_URL)}">이력서 {INTERNAL}</a>' if RESUME_URL else
-              '<span class="resume" aria-disabled="true">이력서</span>')
+    resume = f'<a href="{escape(RESUME_URL)}">이력서 {INTERNAL}</a>' if RESUME_URL else ""
     css = sha256((ROOT / "home.css").read_bytes()).hexdigest()[:10]
     js = sha256((ROOT / "home.js").read_bytes()).hexdigest()[:10]
     return f"""<!doctype html>
@@ -653,18 +665,24 @@ def search_cost(study):
         '<p class="search-verdict">박스는 두 개 덜 그렸지만 수락이 두 번 늘었습니다. 조작 수가 같아 더 빠른 기존 검색을 유지했습니다.</p>')
 
 
+PCB_RUNS = {(r["conf"], r["tta"]): r for r in json.loads(PCB_RESULTS)["runs"]}
+
+
+def pcb_delta(run, separator=" · "):
+    baseline = PCB_RUNS[0.30, False]
+    if run is baseline:
+        return "기본 설정 · 비교 기준"
+    missed = baseline["missing"] - run["missing"]
+    extra = run["extra"] - baseline["extra"]
+    return f"누락 {missed:,}개 감소{separator}오탐 {extra:,}개 증가"
+
+
 def settings_example(project):
     rows = project["comparison"]["rows"]
     panels = []
-    runs = {(r["conf"], r["tta"]): r for r in json.loads(PCB_RESULTS)["runs"]}
-    baseline = runs[0.30, False]
     for _, setting, precision, recall, count in rows:
-        run = runs[float(setting.split()[0]), "TTA" in setting]
+        run = PCB_RUNS[float(setting.split()[0]), "TTA" in setting]
         assert (precision, recall, count) == (f"{run['precision']:.1%}", f"{run['recall']:.1%}", run["detections"])
-        missed = baseline["missing"] - run["missing"]
-        extra = run["extra"] - baseline["extra"]
-        delta = (f'누락 {missed:,}개 감소 · 오탐 {extra:,}개 증가' if run is not baseline
-                 else '기본 설정 · 비교 기준')
         gauges = "".join(
             f'<div><dt>{label}</dt><dd><i style="--value:{percent}"></i>{percent}</dd></div>'
             for label, percent in (("정밀도", precision), ("재현율", recall))
@@ -675,9 +693,9 @@ def settings_example(project):
                 <p>누락<b>{run['missing']:,}개</b></p>
                 <p>오탐<b>{run['extra']:,}개</b></p>
               </div>
-              <p class="pcb-delta">{delta}</p>""")
+              <p class="pcb-delta">{pcb_delta(run)}</p>""")
     return case_choices("detector-settings", "기본값 0.30과 비교 · 같은 사진 500장",
-                        [row[1] for row in rows], panels)
+                        [row[1] for row in rows], panels, selected=1)
 
 
 def fishing_tour(project, base, outcome):
@@ -717,13 +735,9 @@ def chapter_opener(project, *, base):
         heading += f'<span class="join"> · </span><span class="subtitle">{escape(subtitle)}</span>'
     if key == "education":
         heading += " 개발"
-    period, _, extra = project["period"].partition(" · ")
-    date = f'<span>{escape(period)}</span>'
-    if extra:
-        date += f'<span>검수 실험 · {escape(extra.split()[0])}</span>'
     title = f"""<h1 class="chapter-title" id="chapter-title">{heading}</h1>
       <p class="chapter-meta"><a class="mobile-author" href="{base}#profile">유승원</a>
-      <span>{escape(project["type"])}</span>{date}</p>"""
+      <span>{escape(project["type"])}</span>{project_dates(project)}</p>"""
     intro = project["intro"]
     if key == "education":
         intro = project["summary"]
@@ -750,12 +764,12 @@ def chapter_opener(project, *, base):
     elif key == "autolabel":
         rows = project["comparison"]["rows"]
         result = ("DeepPCB 500장 · 표시 기준 0.30 → 0.10",
-                  f"검출 {rows[0][-1]:,}건 → {rows[1][-1]:,}건",
-                  "누락은 줄었지만 확인할 후보가 늘었습니다. 후보를 더 모을 때만 기준을 낮췄습니다.", "comparison", "설정별 비교")
+                  pcb_delta(PCB_RUNS[0.10, False], separator="\n"),
+                  f"검수 후보가 {rows[0][-1]:,}개에서 {rows[1][-1]:,}개로 늘었습니다. 후보를 더 모을 때만 기준을 낮췄습니다.", "comparison", "설정별 비교")
         media = review_workspace(project, base)
     elif key == "blog":
-        result = ("11월 23일자 원고 검수", "자동 테스트 599개 통과",
-                  "이미지 94묶음도 검사했습니다. 검수가 중단되면 초안을 남기고 실패한 단계부터 재개합니다.", "copy-check", "수치 검수 예시")
+        result = ("11월 23일자 원고 검수", "100 KB와 1,100 KB 구분",
+                  "숫자의 일부만 일치하면 검수를 통과하지 못합니다. 자동 테스트 599개를 통과했고 이미지 94묶음을 검사했습니다.", "copy-check", "수치 검수 예시")
         media = evidence(project, base=base, eager=True)
     else:
         intro = project["summary"] + " " + project["role"].split(". ")[0] + "."
@@ -767,7 +781,10 @@ def chapter_opener(project, *, base):
         f'<a href="{escape(url)}">{escape(text)} {ARROW}</a>'
         for text, url in project.get("links", []) if text in project.get("lead_links", [])
     )
-    if key == "haewang":
+    if key == "education":
+        actions = (f'<a href="#review">초안 충돌 수정 {INTERNAL}</a>'
+                   f'<a href="#delivery">재배포 장애 {INTERNAL}</a>')
+    elif key == "haewang":
         actions = service_link(project)
     outcome = f"""<div class="case-outcome">
       <div class="key-result">
@@ -1071,7 +1088,7 @@ def search_demo():
 
 
 def defect_breakdown():
-    run = next(r for r in json.loads(PCB_RESULTS)["runs"] if r["tta"] and r["conf"] == 0.10)
+    run = PCB_RUNS[0.10, True]
     rows = "".join(
         f"""<tr><th scope="row">{escape(name)}</th>
           <td>{item['ground_truth']:,}</td>
@@ -1106,7 +1123,7 @@ def comparison_table(comparison):
           <p>{escape(comparison["title"])}</p>
           <p>{escape(comparison["context"])}</p>
         </figcaption>
-        <details><summary>세 설정의 수치 한눈에 보기</summary>
+        <details open><summary>세 설정의 수치 한눈에 보기</summary>
         <table aria-labelledby="comparison-title">
           <thead><tr><th scope="col">설정</th><th scope="col">정밀도</th><th scope="col">재현율</th><th scope="col">검수 후보</th></tr></thead>
           <tbody>{rows}</tbody>
@@ -1209,7 +1226,7 @@ def verification_checks(project):
     )
     results = f'<dl class="case-findings">{findings}</dl>'
     if project["id"] == "blog":
-        return results + f'<a class="story-link" href="#copy-check">수치 검증 예시와 테스트 코드 {INTERNAL}</a><br><a class="story-link" href="{escape(project["qa_source"])}">11월 23일자 원고 검수 기록 {ARROW}</a>'
+        return results + f'<a class="story-link" href="{escape(project["qa_source"])}">11월 23일자 원고 검수 기록 {ARROW}</a>'
     if project["id"] == "autolabel":
         return f"""<details id="replacement" class="fold">
           <summary id="replace-title">재학습 모델 교체 판단</summary>
@@ -1397,8 +1414,6 @@ def render_chapter(project, *, base):
         implementation = handoff_example() + implementation
     if key == "aivis":
         implementation = f'<div id="pose-demo">{case_figure(project, base)}</div>' + implementation
-    if key == "blog":
-        implementation += copy_check(project)
     note = project.get("verification_note")
     figure = f'<p class="case-prose">{escape(note)}</p>' if note else ""
     if key == "character":
@@ -1443,6 +1458,7 @@ def render_chapter(project, *, base):
         <section class="folio-page chapter-spread" id="verification" aria-labelledby="verification-title">
           {section_heading("배포 모델 설정 비교 · DeepPCB 500장" if project["id"] == "autolabel" else "검증", verification, "verification-title")}
           {figure}
+          {copy_check(project) if key == "blog" else ""}
           {'<div id="comparison">' + settings_example(project) + '</div>' if project["id"] == "autolabel" else ""}
           {comparison_table(project.get("comparison"))}
           {verification_checks(project)}

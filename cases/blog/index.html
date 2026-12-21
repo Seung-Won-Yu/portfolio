@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/blog/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=852b9dc975">
-  <script src="../../portfolio.js?v=fb7facb394" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=b0bb1ef7f1">
+  <script src="../../portfolio.js?v=3c3ae8af85" defer></script>
 </head>
-<body class="detail-page case-blog" data-page-version="7bb167159e">
+<body class="detail-page case-blog" data-page-version="e1bab4b194">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -51,8 +51,8 @@
           <div class="case-outcome">
       <div class="key-result">
         <p>11월 23일자 원고 검수</p>
-        <strong>자동 테스트 599개 통과</strong>
-        <p>이미지 94묶음도 검사했습니다. 검수가 중단되면 초안을 남기고 실패한 단계부터 재개합니다.</p>
+        <strong>100 KB와 1,100 KB 구분</strong>
+        <p>숫자의 일부만 일치하면 검수를 통과하지 못합니다. 자동 테스트 599개를 통과했고 이미지 94묶음을 검사했습니다.</p>
       </div>
       <nav class="case-actions" aria-label="프로젝트 바로가기">
         <a href="#copy-check">수치 검수 예시 <span aria-hidden="true">→</span></a><a href="https://won0322.tistory.com/">하루의 생활연구소 <span class="arrow" aria-hidden="true">↗</span></a><a href="https://seung-won-yu.github.io/blog-writing/">발행 준비 도구 <span class="arrow" aria-hidden="true">↗</span></a>
@@ -101,12 +101,7 @@
       <figcaption>예약 검수가 중단됐을 때</figcaption>
       <fieldset class="choice" hidden><legend>예약 검수가 중단됐을 때</legend><span class="axis-name" aria-hidden="true">예약 검수가 중단됐을 때</span><div class="choice-options"><label><input type="radio" name="publishing" value="0"><span>기존 방식</span></label><label><input type="radio" name="publishing" value="1" checked><span>개선 후</span></label></div></fieldset>
       <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0" hidden><ol><li>AI 초안 작성</li><li>평소 쓰는 브라우저 연결 실패</li><li>검수 중단</li></ol><p>검수할 때마다 작업용 브라우저가 연결돼 있어야 했습니다.</p></div><div class="demo-panel" data-selection="1"><ol><li>초안 저장</li><li>전용 브라우저에서 재검사</li><li>직접 확인 후 발행</li></ol><p>검수에 실패하면 발행을 멈춥니다. 저장한 초안을 열어 실패한 단계부터 다시 시작합니다.</p></div></div>
-    </figure><ul class="spread-steps" role="list"><li><h3>수집 실패</h3><p>전날의 글감이 오늘의 후보로 남지 않도록 수집 날짜와 건수를 먼저 검사합니다.</p></li><li><h3>배포 확인</h3><p>GitHub Actions로 배포한 뒤 공개된 HTML과 이미지를 검수한 파일과 대조합니다.</p></li></ul><figure class="copy-check demo" id="copy-check">
-      <figcaption>자동 검수에서 걸러낸 예시</figcaption>
-      <fieldset class="choice" hidden><legend>검사 대상</legend><span class="axis-name" aria-hidden="true">검사 대상</span><div class="choice-options"><label><input type="radio" name="copy-sample" value="0" checked><span>원고 수치</span></label><label><input type="radio" name="copy-sample" value="1"><span>표의 두 칸</span></label></div></fieldset>
-      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><dl><div><dt>기준값</dt><dd>100 KB</dd></div><div><dt>원고에서 읽은 값</dt><dd>1,100 KB</dd></div></dl><p>숫자 일부만 일치합니다. 원고의 1,100은 기준값 100과 다르므로 검수를 통과하지 못합니다.</p></div><div class="demo-panel" data-selection="1" hidden><dl><div><dt>기준값</dt><dd>1020</dd></div><div><dt>원고에서 읽은 값</dt><dd>10  │  20</dd></div></dl><p>두 칸을 이어 읽으면 1020이 됩니다. 셀 경계를 유지해 각각 다른 값으로 처리합니다.</p></div></div>
-      <a class="story-link" href="https://github.com/Seung-Won-Yu/blog-writing/blob/3cf840afef832b72f56b1f24dfb8faf0842e0bcb/tests/test_writing.py#L16-L29">수치 검증 테스트 코드 <span class="arrow" aria-hidden="true">↗</span></a>
-    </figure>
+    </figure><ul class="spread-steps" role="list"><li><h3>수집 실패</h3><p>전날의 글감이 오늘의 후보로 남지 않도록 수집 날짜와 건수를 먼저 검사합니다.</p></li><li><h3>배포 확인</h3><p>GitHub Actions로 배포한 뒤 공개된 HTML과 이미지를 검수한 파일과 대조합니다.</p></li></ul>
 
         </section>
         <section id="renewal" class="chapter-spread" aria-labelledby="renewal-title">
@@ -142,9 +137,15 @@
           <h2 id="verification-title">원고의 숫자가 기준값과 다르면 발행을 막았습니다</h2>
         </header>
 
+          <figure class="copy-check demo" id="copy-check">
+      <figcaption>자동 검수에서 걸러낸 예시</figcaption>
+      <fieldset class="choice" hidden><legend>검사 대상</legend><span class="axis-name" aria-hidden="true">검사 대상</span><div class="choice-options"><label><input type="radio" name="copy-sample" value="0" checked><span>원고 수치</span></label><label><input type="radio" name="copy-sample" value="1"><span>표의 두 칸</span></label></div></fieldset>
+      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><dl><div><dt>기준값</dt><dd>100 KB</dd></div><div><dt>원고에서 읽은 값</dt><dd>1,100 KB</dd></div></dl><p>숫자 일부만 일치합니다. 원고의 1,100은 기준값 100과 다르므로 검수를 통과하지 못합니다.</p></div><div class="demo-panel" data-selection="1" hidden><dl><div><dt>기준값</dt><dd>1020</dd></div><div><dt>원고에서 읽은 값</dt><dd>10  │  20</dd></div></dl><p>두 칸을 이어 읽으면 1020이 됩니다. 셀 경계를 유지해 각각 다른 값으로 처리합니다.</p></div></div>
+      <a class="story-link" href="https://github.com/Seung-Won-Yu/blog-writing/blob/3cf840afef832b72f56b1f24dfb8faf0842e0bcb/tests/test_writing.py#L16-L29">수치 검증 테스트 코드 <span class="arrow" aria-hidden="true">↗</span></a>
+    </figure>
 
 
-          <dl class="case-findings"><div><dt>자동 검사</dt><dd>11월 23일자 원고를 26일에 검수했습니다. 전체 테스트 599개가 통과했고, 이미지 94묶음에서도 오류가 나오지 않았습니다.</dd></div><div><dt>원고 화면</dt><dd>PC(1280px)와 모바일(390px)에서 표의 머리글과 본문 열이 맞았습니다. 긴 코드는 코드 영역 안에서만 가로로 스크롤됐습니다.</dd></div><div><dt>공개 홈</dt><dd>320·390·768·1280px에서 페이지가 화면 너비를 넘지 않았습니다.</dd></div></dl><a class="story-link" href="#copy-check">수치 검증 예시와 테스트 코드 <span aria-hidden="true">→</span></a><br><a class="story-link" href="https://github.com/Seung-Won-Yu/blog-writing/blob/3cf840afef832b72f56b1f24dfb8faf0842e0bcb/reports/editorial-runs/2026-11-23.md#L3-L11">11월 23일자 원고 검수 기록 <span class="arrow" aria-hidden="true">↗</span></a>
+          <dl class="case-findings"><div><dt>자동 검사</dt><dd>11월 23일자 원고를 26일에 검수했습니다. 전체 테스트 599개가 통과했고, 이미지 94묶음에서도 오류가 나오지 않았습니다.</dd></div><div><dt>원고 화면</dt><dd>PC(1280px)와 모바일(390px)에서 표의 머리글과 본문 열이 맞았습니다. 긴 코드는 코드 영역 안에서만 가로로 스크롤됐습니다.</dd></div><div><dt>공개 홈</dt><dd>320·390·768·1280px에서 페이지가 화면 너비를 넘지 않았습니다.</dd></div></dl><a class="story-link" href="https://github.com/Seung-Won-Yu/blog-writing/blob/3cf840afef832b72f56b1f24dfb8faf0842e0bcb/reports/editorial-runs/2026-11-23.md#L3-L11">11월 23일자 원고 검수 기록 <span class="arrow" aria-hidden="true">↗</span></a>
 
         </section>
       </article>
@@ -170,7 +171,7 @@
     </dialog>
     </main>
   <footer class="site-footer">
-    <div class="wrap footer-row">
+    <div class="wrap footer-row"><a class="footer-name" href="../../#contact">연락하기 <span aria-hidden="true">→</span></a>
       <a class="footer-name" href="../../#cover">포트폴리오 표지</a>
     </div>
   </footer>

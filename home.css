@@ -133,6 +133,7 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 5p
 .about-copy h2 { color: var(--navy); }
 .about-copy h2 span { display: inline-block; }
 .about-copy p { text-wrap: balance; }
+.about-copy p span { white-space: nowrap; }
 .about-copy p + p { margin-top: var(--space); }
 .about-copy a {
   color: var(--navy); font-weight: var(--bold);
@@ -156,8 +157,7 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 5p
 .finding { font-weight: var(--bold); margin-block: var(--block); text-wrap: balance; }
 #preview-education .finding { font-size: var(--metric); line-height: 1.15; letter-spacing: -.045em; }
 .finding strong { color: var(--orange); }
-.finding small { display: block; margin-top: 12px; line-height: 1.6; letter-spacing: 0; }
-.finding small span { display: inline-block; margin-left: 12px; }
+.finding small { display: block; margin-top: 12px; line-height: 1.6; letter-spacing: 0; max-width: 28em; }
 .copy a, #personal p, #contact a { display: flex; align-items: center; gap: 12px; min-height: 44px; }
 .copy a { width: fit-content; padding: 8px var(--row); gap: var(--block); border: 1px solid var(--accent); border-radius: var(--small); }
 .copy a:hover { color: var(--paper); background: var(--navy); border-color: var(--navy); text-decoration: none; }
@@ -174,9 +174,7 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 5p
 .gallery [aria-selected="true"] { font-weight: var(--bold); border-color: var(--accent); color: var(--navy); }
 .frame { display: grid; aspect-ratio: 11 / 10; grid-template-rows: 1fr; }
 .frame :is(.phones, .sea-pair) { display: flex; align-items: center; justify-content: space-evenly; }
-.frame img { display: block; width: 48cqi; height: auto; border-radius: var(--large); }
-.phones { gap: 4cqi; }
-.sea-pair img { width: 42cqi; }
+.frame img { display: block; width: 42cqi; height: auto; border-radius: var(--large); }
 .screen-note { margin-top: 12px; text-align: center; }
 .sample {
   display: grid; align-content: center; gap: 5cqi; padding: 6cqi;
@@ -184,13 +182,14 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 5p
 }
 .sample blockquote { font-size: var(--item); margin: 0; text-wrap: pretty; }
 .sample mark { background: transparent; color: inherit; font-weight: var(--bold); }
-.sample small { border-top: 1px solid var(--rule); padding-top: 4cqi; }
+.sample > div { border-top: 1px solid var(--rule); padding-top: 3cqi; }
+.sample small { display: block; margin-bottom: 1cqi; }
 @container (max-width: 460px) {
   .meta { column-gap: 8px; }
   .meta b { padding-right: 8px; }
   .gallery button { font-size: var(--caption); }
   .sample blockquote { font-size: var(--body); }
-  .finding small span { display: block; margin: 0; }
+  .sample { gap: 3cqi; padding: 4cqi; line-height: 1.4; }
 }
 
 /* Anonymous CMS and visitor examples shared with the case study. */
@@ -226,7 +225,7 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 5p
 }
 @container (max-width: 310px) {
   .edu-legend small { display: none; }
-  .sample { padding: 4cqi; gap: 3cqi; }
+  .sample { padding: 3cqi; gap: 2cqi; }
   .gallery [role="tablist"]:not([hidden]) { gap: 3cqi; }
 }
 
@@ -234,6 +233,7 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 5p
 #personal li + li, .career-spread li, dl > div + div { border-top: 1px solid var(--rule); }
 #personal a { align-items: center; font-weight: var(--regular); }
 #personal a div { display: grid; grid-template-columns: 43% 1fr; align-items: center; gap: 8px; }
+#personal span > span { display: block; }
 #personal p { justify-content: space-between; color: var(--muted); text-wrap: balance; }
 #personal p span { color: var(--navy); }
 #personal a:hover { text-decoration: none; }
@@ -268,7 +268,7 @@ dd { color: var(--muted); text-wrap: balance; }
 }
 #contact .contact-email {
   width: fit-content; font-size: var(--heading); line-height: 1.22;
-  letter-spacing: -.04em; gap: .35em;
+  letter-spacing: -.04em; gap: .35em; white-space: nowrap;
 }
 .contact-email .arrow { font-size: var(--item); }
 .contact-links {
@@ -276,7 +276,6 @@ dd { color: var(--muted); text-wrap: balance; }
   border-top: 1px solid var(--rule); padding-top: var(--space);
 }
 .contact-links a:last-child { margin-left: auto; }
-.resume { color: var(--muted); }
 
 @media (max-width: 960px) {
   .career-heading { flex-direction: column; }
@@ -300,9 +299,16 @@ dd { color: var(--muted); text-wrap: balance; }
   #personal a div { grid-template-columns: 1fr; gap: 4px; }
   #personal p { margin-top: 8px; min-height: 0; }
   .career-spread { row-gap: var(--section); }
+  .about-copy a, .career-spread a {
+    display: inline-block; line-height: 44px; margin-block: -8px;
+  }
+  .about-copy a { padding-inline: 9px; margin-inline: -9px; }
   dl > div { row-gap: 4px; }
   .contact-links { gap: var(--space); }
   #contact .contact-links a { gap: 6px; }
+}
+@media (max-width: 420px) {
+  #contact .contact-email { font-size: var(--item); }
 }
 @media (max-width: 360px) {
   dd { font-size: var(--caption); }

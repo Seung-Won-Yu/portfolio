@@ -12,7 +12,11 @@ function markSection() {
   targets.forEach((section, index) => {
     if (section.getBoundingClientRect().top <= line) active = index;
   });
-  if (atBottom) active = location.hash === "#skills" ? menu.length - 2 : menu.length - 1;
+  if (atBottom) {
+    // On tall screens both anchors may lead to the same scroll position.
+    const skillsVisible = targets.at(-2).getBoundingClientRect().top >= document.querySelector(".site-header").offsetHeight - 1;
+    active = location.hash === "#skills" && skillsVisible ? menu.length - 2 : menu.length - 1;
+  }
   menu.forEach((link, index) => {
     if (index === active) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");

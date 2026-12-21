@@ -384,7 +384,7 @@ for (const demo of document.querySelectorAll(".demo")) {
       panel.hidden = i !== to;
       panel.inert = panel.hidden;
     });
-    if (event?.type === "change" && from >= 0 && to >= 0 && from !== to) {
+    if (event?.type === "change" && !document.querySelector(".screen-viewer[open]") && from >= 0 && to >= 0 && from !== to) {
       if (switchPreview) switchPreview(from, to);
       else showDifference(demo, panels[from], panels[to], event.target);
     }
@@ -473,7 +473,7 @@ if (viewer?.showModal) {
     for (const bar of viewer.querySelectorAll("header, footer")) {
       bar.animate({opacity: out ? [1, 0] : [0, 1]}, {duration: out ? 150 : 260, fill: "both", delay: out ? 0 : 80});
     }
-    // The alternate AutoLabel crop may not be the selected thumbnail.
+    // A thumbnail can be outside the viewport when the viewer closes.
     if (out && (small.bottom < 0 || small.top > innerHeight || origin.closest("[hidden]"))) {
       return photo.animate({opacity: [1, 0]}, options);
     }
@@ -529,6 +529,15 @@ if (viewer?.showModal) {
     if (closing || pager.hidden) return;
     photo.getAnimations().forEach(a => a.cancel());
     show(collection, (position + direction + collection.length) % collection.length);
+    // Leave the underlying tab and its caption on the last image viewed.
+    const panel = origin.closest(".demo-panel");
+    const control = panel
+      ? panel.closest(".demo").querySelector(`.choice input[value="${panel.dataset.selection}"]`)
+      : origin.closest(".review-switch")?.querySelectorAll('input[type="radio"]')[position];
+    if (control && !control.checked) {
+      control.checked = true;
+      control.dispatchEvent(new Event("change", {bubbles: true}));
+    }
     if (allowMotion.matches && photo.animate) {
       photo.animate([{opacity: .48, transform: "translateX(" + direction * 18 + "px)"},
         {opacity: 1, transform: "none"}], {duration: 235, easing: settle});
@@ -620,6 +629,12 @@ if (viewer?.showModal) {
     });
   }
   close.addEventListener("click", dismiss);
+  viewer.addEventListener("close", () => {
+    // Native focus restoration fails when the original panel is now hidden.
+    if (!viewer.open && (document.activeElement === document.body || viewer.contains(document.activeElement))) {
+      origin.closest("[data-screen]").querySelector(".screen-expand")?.focus({preventScroll: true});
+    }
+  });
   viewer.addEventListener("cancel", e => {
     e.preventDefault();
     dismiss();

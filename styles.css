@@ -3204,6 +3204,7 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
   display: block; font-size: var(--heading); text-wrap: balance; color: var(--case-accent); font-weight: 700;
   letter-spacing: -.03em; line-height: 1.35; margin-block: .4rem .6rem; font-variant-numeric: tabular-nums;
 }
+.case-autolabel .key-result strong { white-space: pre-line; }
 .case-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; margin-top: .8rem; }
 .case-actions a {
   color: var(--navy); font-size: var(--small); display: inline-flex; align-items: center;
@@ -3301,6 +3302,11 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
   .chapter-meta { font-size: var(--small); }
   .chapter-meta span { text-wrap: balance; }
   .case-lead { margin-top: 1.25rem; }
+  :is(.case-haewang, .case-handoff) .case-lead .case-outcome {
+    order: -1;
+    margin-top: 0;
+  }
+  .case-haewang .case-lead.sea-tour { margin-top: 1.25rem; }
   .key-result strong { font-size: var(--item); }
   .case-actions { margin-top: .5rem; gap: 0 1rem; }
   .chapter-spread .spread-steps, .voice-feature .voice-design, .chapter-spread .case-findings { grid-template-columns: minmax(0,1fr); }

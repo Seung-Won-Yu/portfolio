@@ -19,10 +19,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="preload" href="assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css?v=0186d95a01">
-  <script src="home.js?v=bf5743b3eb" defer></script>
+  <link rel="stylesheet" href="home.css?v=7d4c8491c8">
+  <script src="home.js?v=9f9701ed08" defer></script>
 </head>
-<body data-page-version="7bb167159e">
+<body data-page-version="e1bab4b194">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap">
@@ -53,8 +53,9 @@
     <section id="profile" class="scene wrap" aria-labelledby="about-title">
       <div class="about-copy">
         <h2 id="about-title">제가 만든 도구의 <span>첫 사용자는 저입니다.</span></h2>
-        <p>기획서와 개발 티켓을 한눈에 보려고 <a href="cases/handoff/">이음</a>을 만들었습니다. 직접 써 보니 문서가 바뀌면 처음 합의한 내용을 알기 어려워, 인계 당시의 화면과 문서도 티켓에 남기도록 바꿨습니다.</p>
-        <p>낚시할 곳의 물때와 기온, 풍향, 풍속을 한눈에 보려고 <a href="cases/haewang/">해왕</a>을 직접 기획하고 개발해 운영하고 있습니다.</p>
+        <p>기획서와 개발 티켓을 한눈에 보려고 <span><a href="cases/handoff/">이음</a>을</span> 만들었습니다. 직접 써 보니 문서가 바뀌면 처음 합의한 내용을 알기 어려워, 인계 당시의 화면과 문서도 티켓에 남기도록 바꿨습니다.</p>
+        <p>낚시할 곳의 물때와 기온, 풍향, 풍속을 한눈에 보려고 <span><a href="cases/haewang/">해왕</a>을</span> 직접 기획하고 개발해 운영하고 있습니다.</p>
+        <p><span><a href="cases/education/#review">교육기관 CMS</a>에서는</span> 팀원의 코드를 검토하다 예전 초안을 게시하면 새 항목이 사라지는 문제를 발견해, 초안의 기준 버전을 갱신하는 조건을 고쳤습니다.</p>
       </div>
     </section>
     <div id="all-projects">
@@ -64,7 +65,7 @@
           <p class="meta"><b aria-hidden="true">01</b><span>2026.09 – 2026.12</span><span>웹 백엔드 · PR 검토</span></p>
           <h2>교육기관 웹사이트 및 통합 CMS 개발</h2>
           <p>팀원 8명과 함께 웹사이트와 CMS를 만들며 통계 집계와 게시물 충돌 처리를 개선했습니다.</p>
-          <p class="finding">600ms → <strong>217ms</strong><small>관리자 홈 응답 시간 재측정 <span>로컬 · 방문 기록 45만 건 · 30회 중앙값</span></small></p>
+          <p class="finding">600ms → <strong>217ms</strong><small>관리자 홈 응답 시간 · 기기별 조회 4회 → 1회<br>로컬 · 방문 기록 45만 건 · 30회 중앙값</small></p>
           <a href="cases/education/" aria-label="교육기관 웹사이트 및 통합 CMS 개발 상세 보기">상세 보기 <span aria-hidden="true">→</span></a>
         </div>
         <div class="gallery">
@@ -116,7 +117,7 @@
           <p class="meta"><b aria-hidden="true">02</b><span>2026.01 – 2026.03</span><span>프롬프트 엔지니어</span></p>
           <h2>에스파·라이즈 AI 캐릭터</h2>
           <p>시즌그리팅 구매자가 에스파·라이즈 3D 캐릭터와 대화할 수 있는 서비스입니다.</p>
-          <p class="finding">상황마다 허용할 반응과 말끝을 짝지었습니다</p>
+          <p class="finding">같은 질문, 다른 첫마디와 말끝<small>대화 설계와 음성 제작 · MWC26 현장 시연</small></p>
           <a href="cases/character/" aria-label="에스파·라이즈 AI 캐릭터 상세 보기">상세 보기 <span aria-hidden="true">→</span></a>
         </div>
         <div class="gallery">
@@ -129,16 +130,16 @@
           <div id="panel-character-1" role="tabpanel" aria-labelledby="tab-character-1" tabindex="0" hidden>
             <div class="frame"><div class="sample">
               <p>내일 발표인데, 또 떨리면 어떡하지?</p>
-              <blockquote>떨리면 <mark>나랑 같이</mark> 숨을 쉬자. 하나, 둘! 내가 <mark>응원한다구!</mark></blockquote>
-              <small>수정 전 답도 호흡을 권하지만 누구의 말인지 구분하기 어렵습니다. 함께 숨을 세고 ‘~다구!’로 응원하게 했습니다.</small>
+              <div><small>수정 전</small><p>떨리면 천천히 숨을 쉬어 봐. 잘할 수 있어!</p></div>
+              <div><small>수정 후</small><blockquote>떨리면 <mark>나랑 같이</mark> 숨을 쉬자. 하나, 둘! 내가 <mark>응원한다구!</mark></blockquote></div>
             </div></div>
             <p class="screen-note">설명용 가상 대화 · 실제 서비스 대사 제외</p>
           </div>
           <div id="panel-character-2" role="tabpanel" aria-labelledby="tab-character-2" tabindex="0" hidden>
             <div class="frame"><div class="sample">
               <p>내일 발표인데, 또 떨리면 어떡하지?</p>
-              <blockquote>먼저 <mark>첫 문장만</mark> 천천히 읽어&nbsp;봐. 잠깐 쉬어 가도 <mark>괜찮아.</mark></blockquote>
-              <small>“잘할 수 있어”만으로는 이 친구의 차분함이 드러나지 않습니다. 첫 문장에만 집중하게 하고 쉬어도 된다고 안심시켰습니다.</small>
+              <div><small>수정 전</small><p>떨리면 천천히 숨을 쉬어 봐. 잘할 수 있어!</p></div>
+              <div><small>수정 후</small><blockquote>먼저 <mark>첫 문장만</mark> 천천히 읽어&nbsp;봐. 잠깐 쉬어 가도 <mark>괜찮아.</mark></blockquote></div>
             </div></div>
             <p class="screen-note">설명용 가상 대화 · 실제 서비스 대사 제외</p>
           </div>
@@ -149,7 +150,7 @@
           <p class="meta"><b aria-hidden="true">03</b><span>2026.10 – 진행 중</span><span>개인 프로젝트 · 기획·개발·운영</span></p>
           <h2>해왕 · 낚시 출조 플래너</h2>
           <p>낚시할 곳의 물때와 기온, 풍향, 풍속을 확인하고 출조를 계획하는 모바일 웹 앱입니다.</p>
-          <p class="finding">하루치가 빠져도 나머지 여섯 날은 남깁니다</p>
+          <p class="finding">빠진 날짜만 다시 조회<small>하루치 물때를 받지 못해도 나머지 여섯 날의 예보는 계속 비교할 수 있습니다.</small></p>
           <a href="cases/haewang/" aria-label="해왕 · 낚시 출조 플래너 상세 보기">상세 보기 <span aria-hidden="true">→</span></a>
         </div>
         <div class="gallery">
@@ -170,25 +171,25 @@
       <ul>
           <li id="preview-handoff">
             <a class="split" href="cases/handoff/">
-              <div><h3>이음</h3><span>2026.11 – 2026.12</span></div>
+              <div><h3>이음</h3><span><span>2026.11 – 2026.12</span></span></div>
               <p>기획서가 바뀌어도 처음 합의한 조건을 남겼습니다. <span aria-hidden="true">→</span></p>
             </a>
           </li>
           <li id="preview-blog">
             <a class="split" href="cases/blog/">
-              <div><h3>생활연구소</h3><span>2026.07 – 진행 중</span></div>
+              <div><h3>생활연구소</h3><span><span>2026.07 – 진행 중</span></span></div>
               <p>하루의 생활연구소에서 검색어 분석부터 AI 원고 제작, 발행 전 검수와 기존 글 개선까지 연결했습니다. <span aria-hidden="true">→</span></p>
             </a>
           </li>
           <li id="preview-autolabel">
             <a class="split" href="cases/autolabel/">
-              <div><h3>AutoLabel</h3><span>2026.07 – 2026.08 · 2026.12 검수 실험</span></div>
+              <div><h3>AutoLabel</h3><span><span>2026.07 – 2026.08</span><span>검수 실험 · 2026.12</span></span></div>
               <p>Mac에서 사진을 검수하고 승인한 라벨로 전용 모델을 학습해 다음 사진에 적용하는 도구입니다. <span aria-hidden="true">→</span></p>
             </a>
           </li>
           <li id="preview-aivis">
             <a class="split" href="cases/aivis/">
-              <div><h3>AIVIS</h3><span>2025.10 – 2025.12</span></div>
+              <div><h3>AIVIS</h3><span><span>2025.10 – 2025.12</span></span></div>
               <p>CCTV에서 작업자를 식별하고, 보호구 미착용이나 낙상을 감지하면 관제 화면에 알리는 산업안전 프로토타입입니다. <span aria-hidden="true">→</span></p>
             </a>
           </li></ul>
@@ -262,7 +263,7 @@
       </div>
       <div class="contact-links">
         <a href="https://github.com/Seung-Won-Yu">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-        <span class="resume" aria-disabled="true">이력서</span>
+
         <a href="#cover">맨 위로 <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
