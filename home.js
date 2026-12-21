@@ -55,3 +55,15 @@ for (const list of document.querySelectorAll('.gallery [role="tablist"]')) {
   });
   list.hidden = false;
 }
+
+// Keep content visible without JS, and never reanimate a scene on return.
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      reveal.unobserve(entry.target);
+      entry.target.classList.add("enter");
+    }
+  });
+  document.querySelectorAll(".scene > :nth-child(2)").forEach(body => reveal.observe(body));
+}

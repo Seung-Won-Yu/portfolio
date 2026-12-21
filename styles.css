@@ -2912,18 +2912,14 @@ img { display: block; max-width: 100%; height: auto; }
 .query-plan strong { color:var(--navy); font-weight: 700; margin-right:.5rem; }
 .visit-demo .visit-hint { margin-top:0; }
 
-/* The two rows on the right are at y=284 and 338 in the 390×844 capture. */
-.change-pair:has(+ .pin-diff input:checked) figure:last-child .change-shot::after {
-  content:""; position:absolute; pointer-events:none; z-index:1;
-  inset:35% 10% auto; height:22%; border-left:3px solid var(--case-accent);
-  background:color-mix(in srgb,var(--case-accent) 8%,transparent);
-}
-.change-pair:has(+ .pin-diff input[value="1"]:checked) figure:last-child .change-shot::after { transform:translateY(100%); }
-.pin-diff { margin-bottom:1.4rem; }
-.pin-diff .demo-panel { max-width:39rem; }
-@media(prefers-reduced-motion:no-preference) {
-  .change-shot::after { transition: transform .28s cubic-bezier(.2,.75,.18,1); }
-}
+/* Crop the comparison and summary to the relevant annotations. */
+.pin-diff { margin-bottom: 1.4rem; }
+.pin-diff .demo-panel { max-width: 39rem; }
+.pin-example { position: relative; margin-bottom: 1rem; }
+.pin-example img { display: block; width: 100%; aspect-ratio: 3 / 1; object-fit: cover; }
+.arrow-detail img { object-position: center 83%; }
+.box-detail { max-width: 24rem; }
+.box-detail img { object-position: center 38%; }
 .fieldwork-line { margin-top:1rem; color:var(--muted); font-size:var(--small); line-height:1.7; max-width:46rem; }
 .fieldwork-line strong { display:inline-block; color:var(--case-accent); margin-right:.55rem; }
 .dialogue-sheet mark { background:linear-gradient(transparent 84%,#ead5e6 84%) no-repeat; }
@@ -3064,6 +3060,9 @@ img { display: block; max-width: 100%; height: auto; }
   margin-top: 2rem;
 }
 .case-outcome { min-width: 0; width: 100%; }
+@media (min-width: 1001px) {
+  .case-lead:not(.sea-tour) > .case-outcome { grid-area: 1 / 2; }
+}
 .case-outcome .service-link { margin: 0; }
 .case-lead .ticket-preview, .case-lead .evidence { margin: 0; }
 .case-lead .chapter-media { width: 100%; }
@@ -3164,7 +3163,6 @@ img { display: block; max-width: 100%; height: auto; }
 }
 @media (max-width: 1000px) {
   .case-lead { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.5rem; }
-  .case-lead .case-outcome { order: -1; }
   .case-lead.sea-tour { margin-top: 0; gap: 0; }
   .case-lead.sea-tour .work-stage { width: min(52%, 13rem); margin-top: -4rem; }
   .case-lead.sea-tour .case-outcome { grid-area: auto; margin-top: 0; }

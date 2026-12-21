@@ -1,7 +1,8 @@
 // Enlarge the selected image without losing the reader's position in the case list.
 const viewer = document.querySelector(".screen-viewer");
 if (viewer?.showModal) {
-  const allowMotion = matchMedia("(prefers-reduced-motion: no-preference)");
+  const allowMotion = matchMedia(document.body.classList.contains("detail-page")
+    ? "(prefers-reduced-motion: no-preference)" : "not all");
   const settle = "cubic-bezier(.2,.75,.18,1)";
   const title = viewer.querySelector("strong");
   const photo = viewer.querySelector("img");
@@ -87,8 +88,8 @@ if (viewer?.showModal) {
   // Keep the chosen viewport while browsing other screens in the same project.
   const size = viewer.querySelector(".screen-size");
   let mobile;
-  function displayPhoto() {
-    setScale(false);
+  function displayPhoto(keepView = false) {
+    if (!keepView) setScale(false);
     const screen = origin.closest("[data-screen]").dataset;
     const alternate = screen.mobile;
     const compact = mobile && alternate;
@@ -107,11 +108,11 @@ if (viewer?.showModal) {
     mobile = !mobile;
     displayPhoto();
   });
-  function show(shots, index) {
+  function show(shots, index, keepView = false) {
     collection = shots;
     position = index;
     origin = shots[index];
-    displayPhoto();
+    displayPhoto(keepView);
     pager.hidden = shots.length < 2;
     count.textContent = (index + 1) + " / " + shots.length;
   }
@@ -119,7 +120,9 @@ if (viewer?.showModal) {
   function step(direction) {
     if (closing || pager.hidden) return;
     photo.getAnimations().forEach(a => a.cancel());
-    show(collection, (position + direction + collection.length) % collection.length);
+    // Aligned before/after frames have identical dimensions. Keep the same viewport.
+    const keepView = frame.classList.contains("magnified") && !!origin.closest("[data-aligned-shots]");
+    show(collection, (position + direction + collection.length) % collection.length, keepView);
     // Leave the underlying tab and its caption on the last image viewed.
     const panel = origin.closest(".demo-panel");
     const control = panel
@@ -129,7 +132,7 @@ if (viewer?.showModal) {
       control.checked = true;
       control.dispatchEvent(new Event("change", {bubbles: true}));
     }
-    if (allowMotion.matches && photo.animate) {
+    if (!keepView && allowMotion.matches && photo.animate) {
       photo.animate([{opacity: .48, transform: "translateX(" + direction * 18 + "px)"},
         {opacity: 1, transform: "none"}], {duration: 235, easing: settle});
     }
@@ -187,7 +190,7 @@ if (viewer?.showModal) {
     photo.addEventListener(name, endSwipe);
   }
   photo.addEventListener("dragstart", event => event.preventDefault());
-  for (const study of document.querySelectorAll(".work-study, .chapter-media, .ieum-tour, .change-pair, .label-example, .gallery [role=tabpanel]")) {
+  for (const study of document.querySelectorAll(".work-study, .chapter-media, .ieum-tour, .change-pair, .pin-diff, .label-example, .gallery [role=tabpanel]")) {
     const shots = [...study.querySelectorAll("[data-screen] > img, [data-screen] > picture > img")];
     if (!shots.length) continue;
     const hint = study.querySelector(".ieum-note span");
@@ -195,7 +198,7 @@ if (viewer?.showModal) {
     const zoomHint = study.querySelector(".zoom-hint");
     zoomHint?.addEventListener("click", () => {
       const panel = study.querySelector(".demo-panel:not([hidden])") || study;
-      panel.querySelector(".screen-expand")?.click();
+      [...panel.querySelectorAll(".screen-expand")].find(button => button.getClientRects().length)?.click();
     });
     shots.forEach((shot, index) => {
       const trigger = document.createElement("button");

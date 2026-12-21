@@ -224,7 +224,7 @@ def review_workspace(project, base):
 def label_review(base):
     before = img(base, "autolabel-before.webp", "강아지 전체와 앞부분에 겹친 두 상자와 축구공 상자", 1536, 1024)
     after = img(base, "autolabel-after.webp", "중복을 제거해 강아지와 축구공에 하나씩 남은 상자", 1536, 1024)
-    return f"""<fieldset class="review-switch" aria-label="중복 검출 검수 예시">
+    return f"""<fieldset class="review-switch" data-aligned-shots aria-label="중복 검출 검수 예시">
       <input type="radio" name="review" id="before" checked>
       <label for="before">검수 전 · 3개</label>
       <input type="radio" name="review" id="after">
@@ -245,31 +245,53 @@ INTERNAL = '<span aria-hidden="true">→</span>'
 RESUME_URL = None
 
 
+def chapter_mark(number, label):
+    return f'<p class="chapter-mark" lang="en">{number:02} — {label}</p>'
+
+
+def folio(number):
+    return f'<span class="folio" aria-hidden="true">{number:02} / 09</span>'
+
+
 def cover():
     return f"""
     <section id="cover" class="scene" aria-labelledby="name">
+      {chapter_mark(1, "Cover")}
       <div class="cover-copy">
-        <p class="cover-label" lang="en">Portfolio</p>
-        <h1 id="name">유승원</h1>
-        <p class="role">{ROLE}</p>
+        <h1 id="name" lang="en">Portfolio</h1>
         <p class="intro">직접 겪은 불편에서 시작해<br>서비스를 기획하고, 만들고, 운영합니다.</p>
+        <p class="role">유승원 · {ROLE}</p>
       </div>
       <div class="cover-foot">
         <span>2026</span>
         <a href="#profile">아래로 <span aria-hidden="true">↓</span></a>
+        {folio(1)}
       </div>
     </section>"""
 
 
-def profile():
-    return """
-    <section id="profile" class="scene wrap" aria-labelledby="about-title">
-      <div class="about-copy">
-        <h2 id="about-title">제가 만든 도구의 <span>첫 사용자는 저입니다.</span></h2>
-        <p>회사에서 기획서와 개발 티켓을 오가다 <span><a href="cases/handoff/">이음</a>을</span> 만들었습니다. 문서가 바뀌어도 처음 합의한 내용을 볼 수 있도록 인계 당시의 화면과 문서를 티켓에 남겼습니다.</p>
-        <p><span><a href="cases/education/#review">교육기관 CMS</a>에서는</span> 팀원의 코드를 검토하다 예전 초안을 게시하면 새 항목이 사라지는 문제를 발견했습니다. 변경 내용이 초안에도 반영된 경우에만 기준 버전을 갱신하도록 고쳤습니다.</p>
-        <p>평일에는 주말에 낚시할 곳의 물때와 기온, 풍향, 풍속을 미리 확인합니다. 이 정보를 한 화면에서 보려고 <span><a href="cases/haewang/">해왕</a>을</span> 직접 기획하고 개발해 운영하고 있습니다.</p>
+def profile(education):
+    before, after, _ = (value for _, value in education["benchmark"])
+    return f"""
+    <section id="profile" class="scene tint" aria-labelledby="about-title">
+      {chapter_mark(2, "About")}
+      <div class="portrait-grid grid">
+        <img class="portrait" src="assets/profile.jpg" alt="유승원" width="1086" height="1448">
+        <div class="about-copy">
+          <h2 id="about-title">유승원 <span>{ROLE}</span></h2>
+          <p class="motto">제가 만든 도구의 첫 사용자는 저입니다.</p>
+          <p>회사에서 기획서와 개발 티켓을 오가다 <a href="cases/handoff/">이음</a>을 만들기 시작했습니다. 링크만 모아서는 원본이 바뀐 뒤 처음 합의한 내용을 알기 어려웠습니다. 그래서 티켓을 넘길 때 화면과 문서의 사본을 남겼습니다.</p>
+          <p>평일에는 주말에 낚시할 곳의 물때와 날씨를 미리 확인합니다. 여러 앱을 오가며 보던 물때와 기온, 풍향, 풍속을 한곳에서 비교하려고 <a href="cases/haewang/">해왕</a>을 만들어 운영하고 있습니다.</p>
+          <ul class="facts">
+            <li><a href="#career"><strong>대상 2회</strong>최우수상 1회</a></li>
+            <li><a href="cases/education/#verification"><strong>{before} → {after}</strong>관리자 홈 응답 시간<br>로컬 중앙값 · ms</a></li>
+            <li><a href="cases/education/#team"><strong>팀원 8명</strong>티켓 배분과<br>PR 검토</a></li>
+            <li><a href="cases/haewang/"><strong>서비스 1개</strong>직접 기획·개발·운영<br>해왕</a></li>
+          </ul>
+          <div class="profile-links"><a href="mailto:{EMAIL}">{EMAIL} {ARROW}</a><a href="{GITHUB}">GitHub {ARROW}</a></div>
+        </div>
       </div>
+      {folio(2)}
     </section>"""
 
 
@@ -284,84 +306,86 @@ def tech_icon(key):
     return f'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">{drawings[key]}</svg>'
 
 
-# Each skill has a decision and a link to the relevant part of the project.
+# Keep the examples tied to the technologies actually used in each project.
 CAPABILITIES = (
-    ("웹 백엔드", "Java · Spring · MyBatis · PostgreSQL · Node.js"),
-    ("AI 대화·음성", "프롬프트 설계 · ElevenLabs · 발음 설계 · 응답 검수"),
-    ("컴퓨터 비전", "Python · YOLO11 · SAM 3 · FastAPI"),
-    ("웹 화면·자동화", "React · TypeScript · GitHub Actions · Playwright"),
+    ("웹 백엔드", ("Java", "Spring", "MyBatis", "PostgreSQL", "Node.js"),
+     "기기별 방문 통계 조회를 4회에서 1회로 줄였습니다.",
+     (("education/#query", "교육기관 웹사이트"), ("haewang/#implementation", "해왕"))),
+    ("AI 대화·음성", ("프롬프트 설계", "ElevenLabs", "발음 설계", "응답 검수"),
+     "허용한 질문과 우회 질문을 다시 넣어 답변을 구분하는지 확인했습니다.",
+     (("character/#verification", "에스파·라이즈 AI 캐릭터"),)),
+    ("컴퓨터 비전", ("Python", "YOLO11", "SAM 3", "FastAPI"),
+     "누락과 오탐을 비교해 검수 후보를 더 모을 때만 검출 기준을 낮췄습니다.",
+     (("autolabel/#comparison", "AutoLabel"),)),
+    ("웹 화면·자동화", ("React", "TypeScript", "GitHub Actions", "Playwright"),
+     "예약 검수가 중단돼도 초안부터 다시 쓰지 않도록 검수 환경을 분리했습니다.",
+     (("blog/#implementation", "생활연구소"), ("handoff/#changes", "이음"))),
 )
 
 
 def skills_section():
-    # Allow lines to break between tools, keeping names like GitHub Actions together.
-    rows = []
-    for field, tools in CAPABILITIES:
-        names = "&nbsp;· ".join(escape(name).replace(" ", "&nbsp;") for name in tools.split(" · "))
-        rows.append(f'<div class="split"><dt>{escape(field)}</dt><dd>{names}</dd></div>')
+    columns = []
+    for field, tools, decision, examples in CAPABILITIES:
+        names = "".join(f'<li>{escape(tool)}</li>' for tool in tools)
+        links = "".join(f'<a href="cases/{target}">{escape(name)} {INTERNAL}</a>' for target, name in examples)
+        columns.append(f"""<div class="skill">
+            <h3>{escape(field)}</h3>
+            <ul>{names}</ul>
+            <p>{escape(decision)}</p>
+            <div class="examples">{links}</div>
+          </div>""")
     return f"""
-    <section id="skills" class="scene wrap" aria-labelledby="skills-title">
-      <h2 id="skills-title">기술 스택</h2>
-      <dl>{"".join(rows)}</dl>
+    <section id="skills" class="scene tint" aria-labelledby="skills-title">
+      {chapter_mark(8, "Skills")}
+      <div>
+        <h2 id="skills-title">기술 스택</h2>
+        <div class="grid skill-grid">{"".join(columns)}</div>
+      </div>
+      {folio(8)}
     </section>"""
 
 
 def experience():
     return f"""
-      <div id="career" class="scene wrap">
-        <div class="split career-spread">
-          <section aria-labelledby="career-title">
-            <header>
-              <h2 id="career-title">경력</h2>
-              <p class="career-lead">이스트소프트</p>
-            </header>
-            <ol role="list">
-              <li>
-                <div class="career-heading">
-                  <h3>이스트랩 · 프리랜서</h3>
-                  <span class="career-date">2026.03 – 현재</span>
-                </div>
-                <p class="assignment"><a href="cases/education/">교육기관 웹사이트·CMS 백엔드 {INTERNAL}</a> <span class="assignment-date">2026.09 – 2026.12</span></p>
-                <p>티켓 배분과 PR 검토 · 인턴 온보딩</p>
-                <p class="assignment">개발팀 인턴 멘토링 <span class="assignment-date">2026.03 – 2026.08</span></p>
-              </li>
-              <li>
-                <div class="career-heading">
-                  <h3>본사 선행기술팀</h3>
-                  <span class="career-date">2026.01 – 2026.03</span>
-                </div>
-                <p><a href="cases/character/">에스파·라이즈 AI 캐릭터 · 프롬프트 엔지니어 {INTERNAL}</a></p>
-                <p>대화·음성 설계 및 검수 · <span>MWC26 현장 시연</span></p>
-              </li>
-            </ol>
-          </section>
-          <section aria-labelledby="training-title">
-            <header>
-              <h2 id="training-title">교육·수상</h2>
-              <p class="career-lead awards-total"><span>대상 2회</span><span>최우수상 1회</span></p>
-            </header>
-            <ol role="list">
-              <li>
-                <div class="career-heading">
-                  <h3>인공지능사관학교 6기</h3>
-                  <span class="career-date">2025.06 – 2025.12</span>
-                </div>
-                <p>컴퓨터비전 과정 수료</p>
-                <p class="career-awards"><span>성과발표회 <strong>대상</strong> (광주광역시장상)</span> <span>생성형 AI 온라인 해커톤 <strong>대상</strong></span></p>
-              </li>
-              <li>
-                <div class="career-heading">
-                  <h3>스마트인재개발원</h3>
-                  <span class="career-date">2024.07 – 2024.12</span>
-                </div>
-                <p>데이터디자인 엔지니어 과정 수료</p>
-                <p class="career-awards"><span>최종 프로젝트 <strong>최우수상</strong></span></p>
-              </li>
-            </ol>
-          </section>
-        </div>
+    <section id="career" class="scene" aria-labelledby="career-title">
+      {chapter_mark(7, "Career")}
+      <div>
+        <h2 id="career-title" aria-label="경력과 교육 · 대상 2회, 최우수상 1회">대상 2회 · 최우수상 1회</h2>
+        <ol class="timeline" role="list">
+          <li class="grid">
+            <p class="period">2026.03 – 현재</p>
+            <h3>이스트소프트<span>이스트랩 · 프리랜서</span></h3>
+            <div>
+              <p class="assignment"><a href="cases/education/">교육기관 웹사이트·CMS 백엔드&nbsp;{INTERNAL}</a><span>2026.09 – 2026.12</span></p>
+              <p>티켓 배분 · 인턴 온보딩 · <a href="cases/education/#review">PR 검토와 초안 충돌 수정&nbsp;{INTERNAL}</a></p>
+              <p class="assignment">개발팀 인턴 멘토링 <span>2026.03 – 2026.08</span></p>
+            </div>
+          </li>
+          <li class="grid">
+            <p class="period">2026.01 – 2026.03</p>
+            <h3>이스트소프트<span>본사 선행기술팀</span></h3>
+            <div>
+              <a href="cases/character/">에스파·라이즈 AI 캐릭터 · 프롬프트 엔지니어&nbsp;{INTERNAL}</a>
+              <p>대화·음성 설계 및 검수 · MWC26 현장 시연</p>
+            </div>
+          </li>
+          <li class="grid">
+            <p class="period">2025.06 – 2025.12</p>
+            <h3>인공지능사관학교 6기<span>컴퓨터비전 과정 수료</span></h3>
+            <div>
+              <p>성과발표회 대상 (광주광역시장상)</p>
+              <p>생성형 AI 온라인 해커톤 대상</p>
+            </div>
+          </li>
+          <li class="grid">
+            <p class="period">2024.07 – 2024.12</p>
+            <h3>스마트인재개발원<span>데이터디자인 엔지니어 과정 수료</span></h3>
+            <div>최종 프로젝트 최우수상</div>
+          </li>
+        </ol>
       </div>
-    """
+      {folio(7)}
+    </section>"""
 
 
 # Fictional visits for the detailed SQL walkthrough.
@@ -425,21 +449,20 @@ def featured_gallery(project):
             f'<div data-screen="{name} 시작 화면">{img("", slug + "-start.webp", name + " 시작 화면", 780, 1424)}</div>'
             for slug, name in (("aespa", "에스파"), ("riize", "라이즈"))
         )
-        views = []
         example = project["example"]
         scene = example["scenes"][0]
-        for label, answer in zip(example["personas"], scene["answers"]):
-            dialogue = f"""<div class="sample">
-              <p>{escape(scene["question"])}</p>
-              <div><small>수정 전</small><p>{escape(scene["before"])}</p></div>
-              <div><small>수정 후</small><blockquote>{sample_reply(answer)}</blockquote></div>
-            </div>"""
-            views.append((label, dialogue, example["note"]))
+        replies = "".join(
+            f'<div><a href="cases/character/#{anchor}">{escape(label)} {INTERNAL}</a>'
+            f'<blockquote>{sample_reply(answer)}</blockquote></div>'
+            for anchor, label, answer in zip(("dialogue", "dialogue-calm"), example["personas"], scene["answers"])
+        )
+        dialogue = f'<div class="sample"><p>“{escape(scene["question"])}”</p>{replies}</div>'
+        views = [("말투 비교", dialogue, example["note"])]
         views.append(("시작 화면", f'<div class="phones">{starts}</div>', caption))
     else:
         views = [
             (label, sea_screens(project["screens"][i:i + 2], ""), caption)
-            for i, label in ((0, "장소와 물때"), (2, "주간 비교와 출조 계획"))
+            for i, label in ((0, "물때와 바람"), (2, "주간 비교"))
         ]
     tabs, panels = [], []
     for i, (label, content, note) in enumerate(views):
@@ -467,13 +490,16 @@ def featured_project(project):
         title += " 개발"
         before, after, _ = (value for _, value in project["benchmark"])
         finding = (f'{before}ms → <strong>{after}ms</strong>'
-                   '<small>관리자 홈 응답 시간 · 기기별 통계와 전체 순방문자 집계 개선<br>로컬 · 방문 기록 45만 건 · 30회 중앙값</small>')
+                   '<small>관리자 홈 응답 시간 · 기기별·전체 순방문자 집계<br>로컬 · 방문 기록 45만 건 · 30회 중앙값</small>')
     elif key == "character":
         finding = '같은 질문, 다른 첫마디와 말끝<small>멤버별 예시 문답 작성 · 음성 제작 · MWC26 현장 시연</small>'
     else:
         finding = '빠진 날짜만 다시 조회<small>하루치 물때를 받지 못해도 나머지 여섯 날의 예보는 계속 비교할 수 있습니다.</small>'
+    number = FEATURED.index(key) + 3
     return f"""
-      <article class="scene wrap split feature" id="preview-{key}">
+      <article class="scene feature{' tint' if number % 2 == 0 else ''}" id="preview-{key}">
+        {chapter_mark(number, "Projects")}
+        <div class="grid feature-body">
         <div class="copy">
           <p class="meta"><b aria-hidden="true">{FEATURED.index(key) + 1:02}</b><span>{escape(project["period"])}</span><span>{escape(role)}</span></p>
           <h2>{escape(title)}</h2>
@@ -482,6 +508,8 @@ def featured_project(project):
           <a href="cases/{key}/" aria-label="{escape(title)} 상세 보기">상세 보기 {INTERNAL}</a>
         </div>
         {featured_gallery(project)}
+        </div>
+        {folio(number)}
       </article>"""
 
 
@@ -497,23 +525,37 @@ def project_dates(project):
 def project_gallery(projects):
     featured = "".join(featured_project(projects[key]) for key in FEATURED)
     rows = []
+    thumbnails = {
+        "handoff": ("ieum-team.webp", 1360, 850),
+        "blog": ("haru-home.jpg", 1280, 860),
+        "autolabel": ("autolabel-pcb.webp", 1266, 1058),
+        "aivis": ("aivis-demo.webp", 804, 486),
+    }
     for project in PROJECTS:
         key = project["id"]
         if key in FEATURED:
             continue
-        text = project["card"]
+        filename, width, height = thumbnails[key]
         rows.append(f"""
           <li id="preview-{key}">
-            <a class="split" href="cases/{key}/">
-              <div><h3>{escape(project["nav_title"])}</h3><span>{project_dates(project)}</span></div>
-              <p>{escape(text)} {INTERNAL}</p>
+            <a href="cases/{key}/">
+              {img("", filename, "", width, height)}
+              <div>
+                <h3>{escape(project["nav_title"])} {INTERNAL}</h3>
+                <p class="period">{project_dates(project)}</p>
+                <p>{escape(project["card"])}</p>
+              </div>
             </a>
           </li>""")
     return f"""
     <div id="projects">{featured}</div>
-    <section id="personal" class="scene wrap" aria-labelledby="other-title">
-      <h2 id="other-title">그 외 프로젝트</h2>
-      <ul>{"".join(rows)}</ul>
+    <section id="personal" class="scene tint" aria-labelledby="other-title">
+      {chapter_mark(6, "More projects")}
+      <div>
+        <h2 id="other-title">그 외 프로젝트</h2>
+        <ul class="grid">{"".join(rows)}</ul>
+      </div>
+      {folio(6)}
     </section>"""
 
 
@@ -555,7 +597,7 @@ def homepage():
     <div class="wrap">
       <a href="#cover" aria-label="유승원 포트폴리오 홈"><strong>SW</strong></a>
       <nav aria-label="주 메뉴">
-        <a href="#projects">프로젝트</a>
+        <a href="#profile">소개</a>\n        <a href="#projects">프로젝트</a>
         <a href="#career">커리어</a>
         <a href="#skills">기술</a>
         <a href="#contact">연락</a>
@@ -564,22 +606,22 @@ def homepage():
   </header>
   <main id="main">
     {cover()}
-    {profile()}
+    {profile(projects["education"])}
     <div id="all-projects">{project_gallery(projects)}</div>
     {experience()}
     {skills_section()}
     <footer id="contact" class="scene dark" aria-labelledby="contact-title">
-      <div class="split contact-main">
-        <h2 id="contact-title" aria-label="연락">SW</h2>
-        <div class="contact-copy">
-          <a class="contact-email" href="mailto:{EMAIL}">{EMAIL} {ARROW}</a>
+      {chapter_mark(9, "Contact")}
+      <div class="contact-main">
+        <h2 id="contact-title" aria-label="유승원 연락처">SW</h2>
+        <a class="contact-email" href="mailto:{EMAIL}">{EMAIL} {ARROW}</a>
+        <div class="contact-links">
+          <a href="{GITHUB}">GitHub {ARROW}</a>
+          {resume}
+          <a href="#cover">표지로 {INTERNAL}</a>
         </div>
       </div>
-      <div class="contact-links">
-        <a href="{GITHUB}">GitHub {ARROW}</a>
-        {resume}
-        <a href="#cover">맨 위로 <span aria-hidden="true">↑</span></a>
-      </div>
+      {folio(9)}
     </footer>
   </main>
   {screen_viewer()}
@@ -721,6 +763,7 @@ def fishing_tour(project, base, outcome):
         for i, (key, label, alt) in enumerate(screens)
     )
     return f"""<div class="case-lead demo sea-tour chapter-media">
+      {outcome}
       <div class="shore" aria-hidden="true">
         <picture>
           <source media="(max-width: 760px)" srcset="{base}assets/blue-hour-small.webp" width="1830" height="900">
@@ -736,7 +779,6 @@ def fishing_tour(project, base, outcome):
       <div class="sea-credit"><span>{escape(project["caption"])}</span>
         <button type="button" class="zoom-hint" hidden>크게 보기</button>
       </div>
-      {outcome}
     </div>"""
 
 
@@ -763,7 +805,7 @@ def chapter_opener(project, *, base):
     elif key == "haewang":
         result = ("주간 예보", "빠진 날짜만 다시 조회", "하루치 물때를 받지 못해도 나머지 여섯 날의 예보는 계속 비교할 수 있습니다.", "implementation", "재시도 예시")
     elif key == "handoff":
-        result = ("개발 중 · 테스트 결과", "변경 전 티켓 수락 차단", "수정 위치가 바뀐 뒤 예전 버전의 티켓을 수락해 봤습니다. 서버가 버전 충돌을 감지해 HTTP 409로 거절했습니다.", "changes", "인계 전후 비교")
+        result = ("개발 중 · 테스트 결과", "변경 전 티켓 수락 차단", "수정 위치가 바뀐 뒤 예전 버전의 티켓을 수락해 봤습니다. 서버가 버전 충돌을 감지해 HTTP 409로 거절했습니다.", "implementation", "인계 전후 비교")
         ticket = next(screen for screen in project["screens"] if screen[0] == "ticket")
         media = f"""<figure class="ticket-preview">
           {ieum_screen(ticket, base, eager=True)}
@@ -793,6 +835,8 @@ def chapter_opener(project, *, base):
     if key == "education":
         actions = (f'<a href="#review">초안 충돌 수정 {INTERNAL}</a>'
                    f'<a href="#delivery">재배포 장애 {INTERNAL}</a>')
+    elif key == "character":
+        actions = f'<a href="#verification">답변 범위 검수 {INTERNAL}</a>' + actions
     elif key == "haewang":
         actions = service_link(project)
     outcome = f"""<div class="case-outcome">
@@ -809,8 +853,8 @@ def chapter_opener(project, *, base):
         opening = fishing_tour(project, base, outcome)
     else:
         opening = f"""<div class="case-lead">
-          <div class="chapter-media">{media}</div>
           {outcome}
+          <div class="chapter-media">{media}</div>
         </div>"""
     stack_label = "작업 방식" if key == "character" else "사용 기술"
     return f"""
@@ -1224,7 +1268,10 @@ def verification_checks(project):
             f'<div><dt><span>{escape(label)}</span>{escape(question)}</dt><dd>{escape(action)}</dd></div>'
             for label, question, action in project["checks"]
         )
-        return f"""<div class="recheck"><h3>말투 수정 후 회귀 검수</h3>
+        return f"""<div class="recheck"><h3>답변 범위 검수</h3>
+            <p>{escape(project["scope_test"])}</p>
+          </div>
+          <div class="recheck"><h3>말투 수정 후 회귀 검수</h3>
             <div><p>{escape(project["retest"])}</p>
             <a class="chapter-proof-link" href="#dialogue">가상 예시에서 말투 비교하기 {INTERNAL}</a></div>
           </div>
@@ -1262,11 +1309,15 @@ def trial_table(study, *, show_default=False):
       </table>"""
 
 
-def change_focus():
-    return case_choices("pin-diff", "개선 후 화면에서 변경 위치 찾기",
+def change_focus(base):
+    arrow = img(base, "ieum-arrow.png", "인계 1회차와 2회차 모두 도움말 버튼이 남고 화살표만 사라진 화면", 1280, 800)
+    box = img(base, "ieum-summary-after.png", "이메일 입력 영역의 네모가 범위 확대로 분류된 변경 요약", 390, 844)
+    return case_choices("pin-diff", "변경 표시별 비교 예시",
         ["화살표 삭제", "네모 범위 확대"], [
-            "<p>도움말 버튼을 가리키던 화살표가 사라졌습니다. 버튼 자체를 삭제할지는 티켓의 완료 조건에서 확인합니다.</p>",
-            "<p>이메일 입력란을 감싼 네모의 범위가 넓어졌습니다. 수정할 영역을 다시 찾지 않도록 해당 표시로 연결했습니다.</p>",
+            f'<div class="pin-example arrow-detail" data-screen="도움말 버튼 · 두 회차 비교">{arrow}</div>'
+            '<p>두 화면 모두 도움말 버튼이 남아 있습니다. 두 번째 인계에서 사라진 건 버튼을 가리키던 화살표입니다.</p>',
+            f'<div class="pin-example box-detail" data-screen="이메일 입력 영역 · 변경 요약" data-focus="0.5 0.43">{box}</div>'
+            '<p>이메일 입력란을 표시한 네모가 커졌습니다. 새 네모가 기존 영역을 전부 포함할 때만 ‘범위 확대’로 분류했습니다.</p>',
         ])
 
 
@@ -1282,7 +1333,7 @@ def project_study(study, base):
             </figure>"""
             for version, label, description, alt in study["images"]
         )
-        evidence = f'<div class="change-pair">{screens}</div>{change_focus()}'
+        evidence = f'<div class="change-pair">{screens}</div>{change_focus(base)}'
     else:
         evidence = trial_table(study, show_default=True)
     followup = ""
@@ -1503,7 +1554,7 @@ def case_page(project, following):
         if project_id == "character":
             nav.append(("dialogue", "대화 비교", True))
         nav.append(("implementation", "운영" if project_id == "blog" else "구현", False))
-        extra = {"character": ("voice", "음성 제작"), "handoff": ("changes", "인계 전후"),
+        extra = {"character": ("voice", "음성 제작"), "handoff": ("changes", "표시 변경"),
                  "haewang": ("map-domain", "지도 배포"), "blog": ("renewal", "홈 개편")}
         if project_id in extra:
             nav.append((*extra[project_id], project_id != "blog"))

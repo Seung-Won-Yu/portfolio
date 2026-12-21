@@ -9,12 +9,12 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/handoff/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=edf6db5a39">
+  <link rel="stylesheet" href="../../styles.css?v=61f430660b">
   <link rel="stylesheet" href="../../viewer.css?v=b7082274c8">
-  <script src="../../viewer.js?v=0963baa364" defer></script>
+  <script src="../../viewer.js?v=2769244874" defer></script>
   <script src="../../portfolio.js?v=b9d672f548" defer></script>
 </head>
-<body class="detail-page case-handoff" data-page-version="110995e658">
+<body class="detail-page case-handoff" data-page-version="2751032990">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -31,7 +31,7 @@
         <nav class="case-jump" aria-label="사례 탐색">
           <a class="mobile-return" href="../../#preview-handoff" aria-label="이음에서 프로젝트 목록으로">← 목록</a>
           <strong class="case-name">이음</strong>
-          <a class="chapter-link" href="#overview">개요</a><a class="chapter-link" href="#problem">기획</a><a class="chapter-link" href="#implementation">구현</a><a class="case-landmark" href="#changes">인계 전후</a><a class="chapter-link" href="#verification">검증</a>
+          <a class="chapter-link" href="#overview">개요</a><a class="chapter-link" href="#problem">기획</a><a class="chapter-link" href="#implementation">구현</a><a class="case-landmark" href="#changes">표시 변경</a><a class="chapter-link" href="#verification">검증</a>
         </nav>
         <div class="case-content">
 
@@ -46,12 +46,6 @@
       <span>개인 프로젝트 · 기획·개발</span><span>2026.11 – 2026.12</span></p>
         <p class="case-intro">회사에서 개발 티켓 하나를 이해하려고 여러 문서를 오갔습니다. 기획서와 화면을 연결해 보니 원본이 바뀌면 처음 합의한 내용을 알기 어려웠습니다. 그래서 티켓을 넘길 때마다 사본을 저장했습니다.</p>
         <div class="case-lead">
-          <div class="chapter-media"><figure class="ticket-preview">
-          <div class="ieum-shot ieum-ticket" data-mobile="../../assets/ieum-ticket-mobile.webp" data-screen="인계 비교"><picture><source media="(max-width: 760px)" srcset="../../assets/ieum-ticket-mobile.webp"><img src="../../assets/ieum-ticket.webp" alt="초대 링크 진입 화면의 인계 당시와 현재 완료 기준 비교" width="1360" height="850" loading="eager" decoding="async"></picture></div>
-          <figcaption>이음 실행 화면 · 예시 데이터
-            <button type="button" class="zoom-hint" hidden>크게 보기</button>
-          </figcaption>
-        </figure></div>
           <div class="case-outcome">
       <div class="key-result">
         <p>개발 중 · 테스트 결과</p>
@@ -59,9 +53,15 @@
         <p>수정 위치가 바뀐 뒤 예전 버전의 티켓을 수락해 봤습니다. 서버가 버전 충돌을 감지해 HTTP 409로 거절했습니다.</p>
       </div>
       <nav class="case-actions" aria-label="프로젝트 바로가기">
-        <a href="#changes">인계 전후 비교 <span aria-hidden="true">→</span></a>
+        <a href="#implementation">인계 전후 비교 <span aria-hidden="true">→</span></a>
       </nav>
     </div>
+          <div class="chapter-media"><figure class="ticket-preview">
+          <div class="ieum-shot ieum-ticket" data-mobile="../../assets/ieum-ticket-mobile.webp" data-screen="인계 비교"><picture><source media="(max-width: 760px)" srcset="../../assets/ieum-ticket-mobile.webp"><img src="../../assets/ieum-ticket.webp" alt="초대 링크 진입 화면의 인계 당시와 현재 완료 기준 비교" width="1360" height="850" loading="eager" decoding="async"></picture></div>
+          <figcaption>이음 실행 화면 · 예시 데이터
+            <button type="button" class="zoom-hint" hidden>크게 보기</button>
+          </figcaption>
+        </figure></div>
         </div>
         <div class="case-stack"><h2>사용 기술</h2><ul class="tags" aria-label="사용 기술"><li>React</li><li>TypeScript</li><li>Excalidraw</li><li>BlockNote</li><li>Node.js</li><li>Express</li><li>SQLite</li></ul></div>
       </header>
@@ -122,11 +122,11 @@
                 <img src="../../assets/ieum-summary-after.png" alt="개선 후 · 화살표 삭제와 네모 범위 확대" width="390" height="844" loading="lazy" decoding="async">
               </div>
             </figure></div><figure class="demo exhibit pin-diff">
-      <figcaption>개선 후 화면에서 변경 위치 찾기</figcaption>
-      <fieldset class="choice" hidden><legend>개선 후 화면에서 변경 위치 찾기</legend><span class="axis-name" aria-hidden="true">개선 후 화면에서 변경 위치 찾기</span><div class="choice-options"><label><input type="radio" name="pin-diff" value="0" checked><span>화살표 삭제</span></label><label><input type="radio" name="pin-diff" value="1"><span>네모 범위 확대</span></label></div></fieldset>
-      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><p>도움말 버튼을 가리키던 화살표가 사라졌습니다. 버튼 자체를 삭제할지는 티켓의 완료 조건에서 확인합니다.</p></div><div class="demo-panel" data-selection="1" hidden><p>이메일 입력란을 감싼 네모의 범위가 넓어졌습니다. 수정할 영역을 다시 찾지 않도록 해당 표시로 연결했습니다.</p></div></div>
+      <figcaption>변경 표시별 비교 예시</figcaption>
+      <fieldset class="choice" hidden><legend>변경 표시별 비교 예시</legend><span class="axis-name" aria-hidden="true">변경 표시별 비교 예시</span><div class="choice-options"><label><input type="radio" name="pin-diff" value="0" checked><span>화살표 삭제</span></label><label><input type="radio" name="pin-diff" value="1"><span>네모 범위 확대</span></label></div></fieldset>
+      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><div class="pin-example arrow-detail" data-screen="도움말 버튼 · 두 회차 비교"><img src="../../assets/ieum-arrow.png" alt="인계 1회차와 2회차 모두 도움말 버튼이 남고 화살표만 사라진 화면" width="1280" height="800" loading="lazy" decoding="async"></div><p>두 화면 모두 도움말 버튼이 남아 있습니다. 두 번째 인계에서 사라진 건 버튼을 가리키던 화살표입니다.</p></div><div class="demo-panel" data-selection="1" hidden><div class="pin-example box-detail" data-screen="이메일 입력 영역 · 변경 요약" data-focus="0.5 0.43"><img src="../../assets/ieum-summary-after.png" alt="이메일 입력 영역의 네모가 범위 확대로 분류된 변경 요약" width="390" height="844" loading="lazy" decoding="async"></div><p>이메일 입력란을 표시한 네모가 커졌습니다. 새 네모가 기존 영역을 전부 포함할 때만 ‘범위 확대’로 분류했습니다.</p></div></div>
     </figure>
-          <p class="case-prose">달라진 표시를 누르면 해당 위치가 열립니다. 화살표 삭제와 버튼 삭제를 혼동하지 않도록 티켓의 완료 조건도 함께 보여줍니다.</p>
+          <p class="case-prose">이음에서 변경 항목을 선택하면 해당 위치가 열리도록 만들었습니다. 표시가 사라져도 버튼 자체를 지울지는 티켓의 완료 조건에서 확인할 수 있습니다.</p>
           <p class="evidence-note">예시 데이터로 확인한 동작입니다. 실제 팀의 사용 효과는 측정하지 않았습니다.</p>
 
         </section>
