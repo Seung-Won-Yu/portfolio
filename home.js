@@ -4,6 +4,7 @@ if (legacy) location.replace(`cases/${legacy[1]}/#${legacy[2]}${legacy[3] || ""}
 if (location.hash === "#preview-badajari") location.replace("#preview-haewang");
 
 const menu = [...document.querySelectorAll(".site-header nav a")];
+const contact = document.querySelector("#contact");
 const targets = menu.map(link => document.querySelector(link.hash));
 function markSection() {
   const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
@@ -12,7 +13,7 @@ function markSection() {
   targets.forEach((section, index) => {
     if (section.getBoundingClientRect().top <= line) active = index;
   });
-  if (atBottom) active = menu.length - 1;
+  if (atBottom || contact.getBoundingClientRect().top <= line) active = 0;
   menu.forEach((link, index) => {
     if (index === active) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
@@ -26,7 +27,9 @@ markSection();
 // Each project has an independent, manually browsed set of views.
 for (const list of document.querySelectorAll('.gallery [role="tablist"]')) {
   const tabs = [...list.querySelectorAll('[role="tab"]')];
+  const id = list.closest("article").id;
   function selectTab(active) {
+    try { sessionStorage.setItem(id, active.id); } catch { /* Storage is optional. */ }
     for (const tab of tabs) {
       const selected = tab === active;
       tab.setAttribute("aria-selected", String(selected));
@@ -37,6 +40,7 @@ for (const list of document.querySelectorAll('.gallery [role="tablist"]')) {
   tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => selectTab(tab));
     tab.addEventListener("keydown", event => {
+      if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
       const next = {
         ArrowLeft: (index + tabs.length - 1) % tabs.length,
         ArrowRight: (index + 1) % tabs.length,
@@ -49,6 +53,12 @@ for (const list of document.querySelectorAll('.gallery [role="tablist"]')) {
       tabs[next].focus();
     });
   });
+  if (location.hash === "#" + id) {
+    let previous;
+    try { previous = sessionStorage.getItem(id); } catch { /* Keep the default tab. */ }
+    const saved = tabs.find(tab => tab.id === previous);
+    if (saved) selectTab(saved);
+  }
   list.hidden = false;
 }
 
@@ -61,5 +71,5 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
       entry.target.classList.add("enter");
     }
   });
-  document.querySelectorAll(".scene > :nth-child(2)").forEach(body => reveal.observe(body));
+  document.querySelectorAll(".scene:not(#cover) > :nth-child(2)").forEach(body => reveal.observe(body));
 }

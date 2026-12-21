@@ -14,6 +14,7 @@ ROLE = "소프트웨어 개발자"
 GITHUB = "https://github.com/Seung-Won-Yu"
 SITE_URL = "https://seung-won-yu.github.io/portfolio/"
 EMAIL = "a98857283@gmail.com"
+SHELL_VERSION = sha256((ROOT / "shell.css").read_bytes()).hexdigest()[:10]
 STYLE_VERSION = sha256((ROOT / "styles.css").read_bytes()).hexdigest()[:10]
 SCRIPT_VERSION = sha256((ROOT / "portfolio.js").read_bytes()).hexdigest()[:10]
 VIEWER_CSS = sha256((ROOT / "viewer.css").read_bytes()).hexdigest()[:10]
@@ -23,7 +24,7 @@ PAGE_VERSION = sha256(
     Path(__file__).read_bytes()
     + (ROOT / "projects.json").read_bytes()
     + PCB_RESULTS
-    + f"{STYLE_VERSION}:{SCRIPT_VERSION}:{VIEWER_CSS}:{VIEWER_JS}".encode()
+    + f"{SHELL_VERSION}:{STYLE_VERSION}:{SCRIPT_VERSION}:{VIEWER_CSS}:{VIEWER_JS}".encode()
 ).hexdigest()[:10]
 ARROW = '<span class="arrow" aria-hidden="true">↗</span>'
 
@@ -37,20 +38,33 @@ def viewer_assets(base=""):
   <script src="{base}viewer.js?v={VIEWER_JS}" defer></script>"""
 
 
-def page(title, description, content, *, path="", base=""):
-    detail = bool(path)
-    body_class = f"detail-page case-{Path(path).name}" if detail else "overview-page"
-    brand_caption = (f'<span>유승원<span class="brand-long"> · {ROLE}</span></span>'
-                     if detail else '<span lang="en">Portfolio</span>')
-    menu = [
-        f'<a href="{overview_href(section, base=base)}">{label}</a>'
-        for section, label in (("projects", "프로젝트"), ("career", "커리어"), ("skills", "기술"), ("contact", "연락"))
-    ]
-    contacts = f'<a class="footer-name" href="{base}#contact">연락하기 {INTERNAL}</a>' if detail else f'''<div class="footer-imprint" aria-hidden="true">SW</div>
-      <div class="footer-contact">
-        <a href="mailto:{EMAIL}">{EMAIL} {ARROW}</a>
-        <a href="{GITHUB}">GitHub {ARROW}</a>
-      </div>'''
+def masthead(base=""):
+    menu = "".join(
+        f'<a href="{base}#{key}">{label}</a>'
+        for key, label in (("profile", "소개·연락"), ("projects", "프로젝트"), ("career", "커리어"), ("skills", "기술"))
+    )
+    return f"""<header class="site-header">
+    <div class="mast-row">
+      <a href="{base}#cover" aria-label="유승원 포트폴리오 홈"><strong>SW</strong></a>
+      <nav aria-label="주 메뉴">{menu}</nav>
+    </div>
+  </header>"""
+
+
+def closing(*, detail=False):
+    return f"""<footer class="closing night" id="contact">
+    {('<p class="chapter-mark" lang="en">Contact</p>' if detail else chapter_mark(9, "Contact"))}
+    <a class="email" href="mailto:{EMAIL}">{EMAIL}&nbsp;{ARROW}</a>
+    <div class="closing-links">
+      <a href="{GITHUB}">GitHub {ARROW}</a>
+      <a class="top" href="{'#main' if detail else '#cover'}">맨 위로 {INTERNAL}</a>
+      {"" if detail else folio(9)}
+    </div>
+  </footer>"""
+
+
+def page(title, description, content, *, path, base):
+    body_class = f"detail-page case-{Path(path).name}"
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -63,27 +77,15 @@ def page(title, description, content, *, path="", base=""):
   <link rel="icon" href="{base}assets/icon.png" type="image/png">
   <link rel="preload" href="{base}assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{base}styles.css?v={STYLE_VERSION}">
+  <link rel="stylesheet" href="{base}shell.css?v={SHELL_VERSION}">
   {viewer_assets(base) if "screen-viewer" in content else ""}
   <script src="{base}portfolio.js?v={SCRIPT_VERSION}" defer></script>
 </head>
 <body class="{body_class}" data-page-version="{PAGE_VERSION}">
   <a class="skip" href="#main">본문으로 이동</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="{base or "./"}" aria-label="유승원 포트폴리오 홈">
-        <strong>SW</strong>{brand_caption}
-      </a>
-      <nav aria-label="주 메뉴">
-        {' '.join(menu)}
-      </nav>
-    </div>
-  </header>
+  {masthead(base)}
   <main id="main">{content}</main>
-  <footer class="site-footer">
-    <div class="wrap footer-row">{contacts}
-      <a class="footer-name" href="{base}#cover">{'포트폴리오 표지' if detail else '맨 위로 <span aria-hidden="true">↑</span>'}</a>
-    </div>
-  </footer>
+  {closing(detail=True)}
 </body>
 </html>
 """
@@ -133,7 +135,7 @@ def education_screens(preview=False):
         <div class="edu-tasks"><b>확인할 일</b><span>임시저장</span><span>미게시 글</span><span>반영 대기</span></div>
         <div class="edu-graph"><b>방문자 수 추이</b><small>최근 7일</small>
           <div class="edu-legend"><span>PC</span><span>모바일</span><small>예시 데이터</small></div>
-          <svg viewBox="0 0 220 90" fill="none">
+          <svg viewBox="0 0 220 90" preserveAspectRatio="none" fill="none">
             <path d="M2 14h216M2 48h216M2 82h216" stroke="#dde6fa"/>
             <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24V82H3Z" fill="#edf3ff"/>
             <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24" stroke="#265df3" stroke-width="3"/>
@@ -250,13 +252,12 @@ def chapter_mark(number, label):
 
 
 def folio(number):
-    return f'<span class="folio" aria-hidden="true">{number:02} / 08</span>'
+    return f'<span class="folio" aria-hidden="true">{number:02} / 09</span>'
 
 
 def cover():
     return f"""
-    <section id="cover" class="scene" aria-labelledby="name">
-      {chapter_mark(1, "Cover")}
+    <section id="cover" class="scene night" aria-labelledby="name">
       <div class="cover-copy">
         <h1 id="name" lang="en">Portfolio</h1>
         <p class="intro">직접 겪은 불편에서 시작해<br>서비스를 기획하고, 만들고, 운영합니다.</p>
@@ -338,7 +339,7 @@ def skills_section():
             <div class="examples">{links}</div>
           </div>""")
     return f"""
-    <section id="skills" class="scene tint" aria-labelledby="skills-title">
+    <section id="skills" class="scene" aria-labelledby="skills-title">
       {chapter_mark(8, "Skills")}
       <div>
         <h2 id="skills-title">기술 스택</h2>
@@ -353,7 +354,7 @@ def experience():
     <section id="career" class="scene" aria-labelledby="career-title">
       {chapter_mark(7, "Career")}
       <div>
-        <h2 id="career-title" aria-label="경력과 교육 · 대상 2회, 최우수상 1회">대상 2회 · 최우수상 1회</h2>
+        <h2 id="career-title" aria-label="경력과 교육 · 대상 2회, 최우수상 1회">대상 <b>2</b>회 · 최우수상 <b>1</b>회</h2>
         <ol class="timeline" role="list">
           <li class="grid">
             <p class="period">2026.03 – 현재</p>
@@ -368,7 +369,7 @@ def experience():
             <p class="period">2026.01 – 2026.03</p>
             <h3>이스트소프트<span>본사 선행기술팀</span></h3>
             <div>
-              <a href="cases/character/">에스파·라이즈 AI 캐릭터 · 프롬프트 엔지니어&nbsp;{INTERNAL}</a>
+              <a href="cases/character/">에스파·라이즈 AI 캐릭터 · <span class="keep">프롬프트 엔지니어&nbsp;{INTERNAL}</span></a>
               <p>대화·음성 설계 및 검수 · MWC26 현장 시연</p>
             </div>
           </li>
@@ -423,7 +424,7 @@ def ieum_tour(project, base):
     panels = "".join(
         f"""<figure class="demo-panel" data-selection="{index}">
           <figcaption><h3>{escape(screen[3])}</h3><p>{escape(screen[4])}</p></figcaption>
-          {ieum_screen(screen, base)}
+          {ieum_screen(screen, base, eager=index == 0)}
         </figure>"""
         for index, screen in enumerate(screens)
     )
@@ -460,8 +461,10 @@ def featured_gallery(project):
             for anchor, label, answer in zip(("dialogue", "dialogue-calm"), example["personas"], scene["answers"])
         )
         dialogue = f'<div class="sample"><p>“{escape(scene["question"])}”</p>{replies}</div>'
-        views = [("말투 비교", dialogue, example["note"])]
-        views.append(("시작 화면", f'<div class="phones">{starts}</div>', caption))
+        views = [
+            ("시작 화면", f'<div class="phones">{starts}</div>', caption),
+            ("말투 비교", dialogue, example["note"]),
+        ]
     else:
         views = [
             (label, sea_screens(project["screens"][i:i + 2], ""), caption)
@@ -498,17 +501,25 @@ def featured_project(project):
         finding = '같은 질문, 다른 첫마디와 말끝<small>멤버별 예시 문답 작성 · 음성 제작 · MWC26 현장 시연</small>'
     else:
         finding = '빠진 날짜만 다시 조회<small>하루치 물때를 받지 못해도 나머지 여섯 날의 예보는 계속 비교할 수 있습니다.</small>'
+    anchor, action = {
+        "education": ("verification", "측정 결과"),
+        "character": ("verification", "답변 범위 검수"),
+        "haewang": ("implementation", "재시도 예시"),
+    }[key]
     number = FEATURED.index(key) + 3
     return f"""
-      <article class="scene feature{' tint' if number % 2 == 0 else ''}" id="preview-{key}">
-        {chapter_mark(number, "Projects")}
+      <article class="scene feature{' night' if key == 'haewang' else ''}" id="preview-{key}">
+        <p class="chapter-mark">{escape(project["nav_title"])}</p>
         <div class="grid feature-body">
         <div class="copy">
-          <p class="meta"><b aria-hidden="true">{FEATURED.index(key) + 1:02}</b><span>{escape(project["period"])}</span><span>{escape(role)}</span></p>
+          <p class="meta"><span>{escape(project["period"])}</span><span>{escape(role)}</span></p>
           <h2>{escape(title)}</h2>
-          <p>{escape(sentence)}</p>
           <p class="finding">{finding}</p>
-          <a href="cases/{key}/" aria-label="{escape(title)} 상세 보기">상세 보기 {INTERNAL}</a>
+          <p class="story">{escape(sentence)}</p>
+          <div class="preview-links">
+            <a href="cases/{key}/#{anchor}">{action} {INTERNAL}</a>
+            <a href="cases/{key}/" aria-label="{escape(title)} 상세 보기">상세 보기 {INTERNAL}</a>
+          </div>
         </div>
         {featured_gallery(project)}
         </div>
@@ -521,7 +532,7 @@ def project_dates(project):
     date = f'<span>{escape(period)}</span>'
     if extra:
         month, _, label = extra.partition(" ")
-        date += f'<span>{escape(label)} · {escape(month)}</span>'
+        date += f' <span>{escape(label)} · {escape(month)}</span>'
     return date
 
 
@@ -531,7 +542,7 @@ def project_gallery(projects):
     thumbnails = {
         "handoff": ("ieum-team.webp", 1360, 850),
         "blog": ("haru-home.jpg", 1280, 860),
-        "autolabel": ("autolabel-pcb.webp", 1266, 1058),
+        "autolabel": ("autolabel-review.webp", 2120, 1382),
         "aivis": ("aivis-demo.webp", 804, 486),
     }
     for project in PROJECTS:
@@ -553,7 +564,7 @@ def project_gallery(projects):
     return f"""
     <div id="projects">{featured}</div>
     <section id="personal" class="scene tint" aria-labelledby="other-title">
-      {chapter_mark(6, "More projects")}
+      <p class="chapter-mark" lang="en">More projects</p>
       <div>
         <h2 id="other-title">그 외 프로젝트</h2>
         <ul class="grid">{"".join(rows)}</ul>
@@ -590,34 +601,21 @@ def homepage():
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="preload" href="assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="home.css?v={css}">
+  <link rel="stylesheet" href="shell.css?v={SHELL_VERSION}">
   {viewer_assets()}
   <script src="home.js?v={js}" defer></script>
 </head>
 <body data-page-version="{PAGE_VERSION}">
   <a class="skip" href="#main">본문으로 이동</a>
-  <header class="site-header">
-    <div class="wrap">
-      <a href="#cover" aria-label="유승원 포트폴리오 홈"><strong>SW</strong></a>
-      <nav aria-label="주 메뉴">
-        <a href="#profile">소개·연락</a>
-        <a href="#projects">프로젝트</a>
-        <a href="#career">커리어</a>
-        <a href="#skills">기술</a>
-      </nav>
-    </div>
-  </header>
+  {masthead()}
   <main id="main">
     {cover()}
-    <div id="contact">{profile(projects["education"])}</div>
+    {profile(projects["education"])}
     <div id="all-projects">{project_gallery(projects)}</div>
     {experience()}
     {skills_section()}
   </main>
-  <footer class="site-end">
-    <strong>유승원</strong>
-    <a href="#contact">연락하기 {INTERNAL}</a>
-    <a href="#cover">표지로 {INTERNAL}</a>
-  </footer>
+  {closing()}
   {screen_viewer()}
 </body>
 </html>"""
@@ -627,7 +625,7 @@ def screen_viewer():
     return """<dialog class="screen-viewer" aria-labelledby="screen-name">
       <div>
         <header><strong id="screen-name" aria-live="polite"></strong><button type="button" autofocus>닫기</button></header>
-        <div class="photo-window" role="group" aria-label="이미지 · 확대 시 방향키로 이동, Enter로 전체 보기"><img alt=""></div>
+        <div class="photo-window" role="group" aria-label="이미지 · 확대 시 방향키로 이동, Enter로 전체 보기"></div>
         <footer><button type="button" class="photo-scale" aria-pressed="false">확대</button>
           <div class="photo-pager" hidden>
             <button type="button" aria-label="이전 화면">←</button>
@@ -757,7 +755,6 @@ def fishing_tour(project, base, outcome):
         for i, (key, label, alt) in enumerate(screens)
     )
     return f"""<div class="case-lead demo sea-tour chapter-media">
-      {outcome}
       <div class="shore" aria-hidden="true">
         <picture>
           <source media="(max-width: 760px)" srcset="{base}assets/blue-hour-small.webp" width="1830" height="900">
@@ -773,6 +770,7 @@ def fishing_tour(project, base, outcome):
       <div class="sea-credit"><span>{escape(project["caption"])}</span>
         <button type="button" class="zoom-hint" hidden>크게 보기</button>
       </div>
+      {outcome}
     </div>"""
 
 
@@ -810,7 +808,7 @@ def chapter_opener(project, *, base):
     elif key == "autolabel":
         rows = project["comparison"]["rows"]
         result = ("DeepPCB 500장 · 표시 기준 0.30 → 0.10",
-                  pcb_delta(PCB_RUNS[0.10, False], separator="\n"),
+                  pcb_delta(PCB_RUNS[0.10, False], separator=" · "),
                   f"검수 후보가 {rows[0][-1]:,}개에서 {rows[1][-1]:,}개로 늘었습니다. 후보를 더 모을 때만 기준을 낮췄습니다.", "comparison", "설정별 비교")
         media = review_workspace(project, base)
     elif key == "blog":
@@ -847,8 +845,8 @@ def chapter_opener(project, *, base):
         opening = fishing_tour(project, base, outcome)
     else:
         opening = f"""<div class="case-lead">
-          {outcome}
           <div class="chapter-media">{media}</div>
+          {outcome}
         </div>"""
     stack_label = "작업 방식" if key == "character" else "사용 기술"
     return f"""
@@ -1562,7 +1560,6 @@ def case_page(project, following):
     )
     next_link = (
         f'<a class="next-case next-all" href="../{following["id"]}/"><span>다음 프로젝트</span><strong>{escape(following["title"])} {INTERNAL}</strong></a>'
-        if following else ""
     )
     return page(f'{project["title"]} · 유승원', project["summary"], f"""
       <div class="folio-page case-layout">
@@ -1608,7 +1605,7 @@ def main():
     by_id = {p["id"]: p for p in PROJECTS}
     ordered = [by_id[key] for key in FEATURED] + [p for p in PROJECTS if p["id"] not in FEATURED]
     for i, project in enumerate(ordered):
-        following = ordered[i + 1] if i + 1 < len(ordered) else None
+        following = ordered[(i + 1) % len(ordered)]
         project_id = project["id"]
         case_dir = cases / project_id
         case_dir.mkdir(exist_ok=True)

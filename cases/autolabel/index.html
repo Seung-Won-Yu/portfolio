@@ -9,21 +9,18 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/autolabel/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=61f430660b">
+  <link rel="stylesheet" href="../../styles.css?v=f80db199a4">
+  <link rel="stylesheet" href="../../shell.css?v=5213de9489">
   <link rel="stylesheet" href="../../viewer.css?v=b7082274c8">
-  <script src="../../viewer.js?v=2769244874" defer></script>
+  <script src="../../viewer.js?v=e72940a903" defer></script>
   <script src="../../portfolio.js?v=b9d672f548" defer></script>
 </head>
-<body class="detail-page case-autolabel" data-page-version="bc38a47f0f">
+<body class="detail-page case-autolabel" data-page-version="6300c7d164">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../../" aria-label="유승원 포트폴리오 홈">
-        <strong>SW</strong><span>유승원<span class="brand-long"> · 소프트웨어 개발자</span></span>
-      </a>
-      <nav aria-label="주 메뉴">
-        <a href="../../#projects">프로젝트</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술</a> <a href="../../#contact">연락</a>
-      </nav>
+    <div class="mast-row">
+      <a href="../../#cover" aria-label="유승원 포트폴리오 홈"><strong>SW</strong></a>
+      <nav aria-label="주 메뉴"><a href="../../#profile">소개·연락</a><a href="../../#projects">프로젝트</a><a href="../../#career">커리어</a><a href="../../#skills">기술</a></nav>
     </div>
   </header>
   <main id="main">
@@ -43,20 +40,9 @@
         </div>
         <h1 class="chapter-title" id="chapter-title">AutoLabel 이미지 라벨링</h1>
       <p class="chapter-meta"><a class="mobile-author" href="../../#profile">유승원</a>
-      <span>개인 프로젝트</span><span>2026.07 – 2026.08</span><span>검수 실험 · 2026.12</span></p>
+      <span>개인 프로젝트</span><span>2026.07 – 2026.08</span> <span>검수 실험 · 2026.12</span></p>
         <p class="case-intro">Mac에서 모델이 그린 박스를 고치고, 승인한 라벨로 다시 학습하는 도구를 만들었습니다. 결함을 놓치지 않으려고 표시 기준을 낮춰 보니 사람이 확인해야 할 오탐도 늘었습니다.</p>
         <div class="case-lead">
-          <div class="case-outcome">
-      <div class="key-result">
-        <p>DeepPCB 500장 · 표시 기준 0.30 → 0.10</p>
-        <strong>누락 523개 감소
-오탐 1,471개 증가</strong>
-        <p>검수 후보가 1,501개에서 3,495개로 늘었습니다. 후보를 더 모을 때만 기준을 낮췄습니다.</p>
-      </div>
-      <nav class="case-actions" aria-label="프로젝트 바로가기">
-        <a href="#comparison">설정별 비교 <span aria-hidden="true">→</span></a><a href="https://seung-won-yu.github.io/autolabel/">공개 데모 <span class="arrow" aria-hidden="true">↗</span></a><a href="https://github.com/Seung-Won-Yu/autolabel">저장소 <span class="arrow" aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
           <div class="chapter-media"><fieldset class="review-switch workspace" aria-label="AutoLabel 검수 화면">
       <input type="radio" name="workspace" id="full" checked>
       <label for="full">검수 화면</label>
@@ -71,6 +57,16 @@
         <figcaption>초록색 ✓는 승인, 빨간색 ×는 거절한 후보입니다.</figcaption>
       </figure>
     </fieldset></div>
+          <div class="case-outcome">
+      <div class="key-result">
+        <p>DeepPCB 500장 · 표시 기준 0.30 → 0.10</p>
+        <strong>누락 523개 감소 · 오탐 1,471개 증가</strong>
+        <p>검수 후보가 1,501개에서 3,495개로 늘었습니다. 후보를 더 모을 때만 기준을 낮췄습니다.</p>
+      </div>
+      <nav class="case-actions" aria-label="프로젝트 바로가기">
+        <a href="#comparison">설정별 비교 <span aria-hidden="true">→</span></a><a href="https://seung-won-yu.github.io/autolabel/">공개 데모 <span class="arrow" aria-hidden="true">↗</span></a><a href="https://github.com/Seung-Won-Yu/autolabel">저장소 <span class="arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
         </div>
         <div class="case-stack"><h2>사용 기술</h2><ul class="tags" aria-label="사용 기술"><li>React</li><li>Konva</li><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Grounding DINO</li><li>SAM 3</li><li>YOLO11</li></ul></div>
       </header>
@@ -249,7 +245,7 @@
       <dialog class="screen-viewer" aria-labelledby="screen-name">
       <div>
         <header><strong id="screen-name" aria-live="polite"></strong><button type="button" autofocus>닫기</button></header>
-        <div class="photo-window" role="group" aria-label="이미지 · 확대 시 방향키로 이동, Enter로 전체 보기"><img alt=""></div>
+        <div class="photo-window" role="group" aria-label="이미지 · 확대 시 방향키로 이동, Enter로 전체 보기"></div>
         <footer><button type="button" class="photo-scale" aria-pressed="false">확대</button>
           <div class="photo-pager" hidden>
             <button type="button" aria-label="이전 화면">←</button>
@@ -260,9 +256,13 @@
       </div>
     </dialog>
     </main>
-  <footer class="site-footer">
-    <div class="wrap footer-row"><a class="footer-name" href="../../#contact">연락하기 <span aria-hidden="true">→</span></a>
-      <a class="footer-name" href="../../#cover">포트폴리오 표지</a>
+  <footer class="closing night" id="contact">
+    <p class="chapter-mark" lang="en">Contact</p>
+    <a class="email" href="mailto:a98857283@gmail.com">a98857283@gmail.com&nbsp;<span class="arrow" aria-hidden="true">↗</span></a>
+    <div class="closing-links">
+      <a href="https://github.com/Seung-Won-Yu">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="top" href="#main">맨 위로 <span aria-hidden="true">→</span></a>
+
     </div>
   </footer>
 </body>

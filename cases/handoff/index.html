@@ -9,21 +9,18 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/handoff/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=61f430660b">
+  <link rel="stylesheet" href="../../styles.css?v=f80db199a4">
+  <link rel="stylesheet" href="../../shell.css?v=5213de9489">
   <link rel="stylesheet" href="../../viewer.css?v=b7082274c8">
-  <script src="../../viewer.js?v=2769244874" defer></script>
+  <script src="../../viewer.js?v=e72940a903" defer></script>
   <script src="../../portfolio.js?v=b9d672f548" defer></script>
 </head>
-<body class="detail-page case-handoff" data-page-version="bc38a47f0f">
+<body class="detail-page case-handoff" data-page-version="6300c7d164">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../../" aria-label="유승원 포트폴리오 홈">
-        <strong>SW</strong><span>유승원<span class="brand-long"> · 소프트웨어 개발자</span></span>
-      </a>
-      <nav aria-label="주 메뉴">
-        <a href="../../#projects">프로젝트</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술</a> <a href="../../#contact">연락</a>
-      </nav>
+    <div class="mast-row">
+      <a href="../../#cover" aria-label="유승원 포트폴리오 홈"><strong>SW</strong></a>
+      <nav aria-label="주 메뉴"><a href="../../#profile">소개·연락</a><a href="../../#projects">프로젝트</a><a href="../../#career">커리어</a><a href="../../#skills">기술</a></nav>
     </div>
   </header>
   <main id="main">
@@ -46,6 +43,12 @@
       <span>개인 프로젝트 · 기획·개발</span><span>2026.11 – 2026.12</span></p>
         <p class="case-intro">회사에서 개발 티켓 하나를 이해하려고 여러 문서를 오갔습니다. 기획서와 화면을 연결해 보니 원본이 바뀌면 처음 합의한 내용을 알기 어려웠습니다. 그래서 티켓을 넘길 때마다 사본을 저장했습니다.</p>
         <div class="case-lead">
+          <div class="chapter-media"><figure class="ticket-preview">
+          <div class="ieum-shot ieum-ticket" data-mobile="../../assets/ieum-ticket-mobile.webp" data-screen="인계 비교"><picture><source media="(max-width: 760px)" srcset="../../assets/ieum-ticket-mobile.webp"><img src="../../assets/ieum-ticket.webp" alt="초대 링크 진입 화면의 인계 당시와 현재 완료 기준 비교" width="1360" height="850" loading="eager" decoding="async"></picture></div>
+          <figcaption>이음 실행 화면 · 예시 데이터
+            <button type="button" class="zoom-hint" hidden>크게 보기</button>
+          </figcaption>
+        </figure></div>
           <div class="case-outcome">
       <div class="key-result">
         <p>개발 중 · 테스트 결과</p>
@@ -56,12 +59,6 @@
         <a href="#implementation">인계 전후 비교 <span aria-hidden="true">→</span></a>
       </nav>
     </div>
-          <div class="chapter-media"><figure class="ticket-preview">
-          <div class="ieum-shot ieum-ticket" data-mobile="../../assets/ieum-ticket-mobile.webp" data-screen="인계 비교"><picture><source media="(max-width: 760px)" srcset="../../assets/ieum-ticket-mobile.webp"><img src="../../assets/ieum-ticket.webp" alt="초대 링크 진입 화면의 인계 당시와 현재 완료 기준 비교" width="1360" height="850" loading="eager" decoding="async"></picture></div>
-          <figcaption>이음 실행 화면 · 예시 데이터
-            <button type="button" class="zoom-hint" hidden>크게 보기</button>
-          </figcaption>
-        </figure></div>
         </div>
         <div class="case-stack"><h2>사용 기술</h2><ul class="tags" aria-label="사용 기술"><li>React</li><li>TypeScript</li><li>Excalidraw</li><li>BlockNote</li><li>Node.js</li><li>Express</li><li>SQLite</li></ul></div>
       </header>
@@ -77,7 +74,7 @@
         <fieldset class="choice" hidden><legend>기능별 실제 화면</legend><span class="axis-name" aria-hidden="true">기능별 실제 화면</span><div class="choice-options"><label><input type="radio" name="ieum-view" value="0" checked><span>대시보드</span></label><label><input type="radio" name="ieum-view" value="1"><span>보드</span></label><label><input type="radio" name="ieum-view" value="2"><span>기획 문서</span></label><label><input type="radio" name="ieum-view" value="3"><span>팀 칸반</span></label></div></fieldset>
         <div class="work-stage" aria-live="polite" aria-atomic="true"><figure class="demo-panel" data-selection="0">
           <figcaption><h3>내가 먼저 확인할 티켓 찾기</h3><p>여러 프로젝트를 맡으면 팀 전체 숫자만으로는 오늘 할 일을 정하기 어렵습니다. 기한이 지났거나 오늘 마감인 일을 위에 놓고, 목록에서 바로 완료 기준을 볼 수 있게 했습니다.</p></figcaption>
-          <div class="ieum-shot ieum-dashboard" data-mobile="../../assets/ieum-dashboard-mobile.webp" data-screen="대시보드"><picture><source media="(max-width: 760px)" srcset="../../assets/ieum-dashboard-mobile.webp"><img src="../../assets/ieum-dashboard.webp" alt="팀 현황 위에 먼저 확인할 초대 링크 티켓을 표시한 이음 대시보드" width="1366" height="820" loading="lazy" decoding="async"></picture></div>
+          <div class="ieum-shot ieum-dashboard" data-mobile="../../assets/ieum-dashboard-mobile.webp" data-screen="대시보드"><picture><source media="(max-width: 760px)" srcset="../../assets/ieum-dashboard-mobile.webp"><img src="../../assets/ieum-dashboard.webp" alt="팀 현황 위에 먼저 확인할 초대 링크 티켓을 표시한 이음 대시보드" width="1366" height="820" loading="eager" decoding="async"></picture></div>
         </figure><figure class="demo-panel" data-selection="1">
           <figcaption><h3>보드에서 수정할 위치 찾기</h3><p>화면 전체에 링크를 걸면 어느 부분을 고칠지 알기 어렵습니다. ‘초대 링크’ 도형에 문서와 티켓을 연결해 해당 위치를 바로 열 수 있게 했습니다.</p></figcaption>
           <div class="ieum-shot ieum-plan" data-mobile="../../assets/ieum-plan-mobile.webp" data-screen="보드"><picture><source media="(max-width: 760px)" srcset="../../assets/ieum-plan-mobile.webp"><img src="../../assets/ieum-plan.webp" alt="온보딩 흐름 보드에서 초대 링크 도형을 선택한 모습" width="1366" height="820" loading="lazy" decoding="async"></picture></div>
@@ -155,7 +152,7 @@
       <dialog class="screen-viewer" aria-labelledby="screen-name">
       <div>
         <header><strong id="screen-name" aria-live="polite"></strong><button type="button" autofocus>닫기</button></header>
-        <div class="photo-window" role="group" aria-label="이미지 · 확대 시 방향키로 이동, Enter로 전체 보기"><img alt=""></div>
+        <div class="photo-window" role="group" aria-label="이미지 · 확대 시 방향키로 이동, Enter로 전체 보기"></div>
         <footer><button type="button" class="photo-scale" aria-pressed="false">확대</button>
           <div class="photo-pager" hidden>
             <button type="button" aria-label="이전 화면">←</button>
@@ -166,9 +163,13 @@
       </div>
     </dialog>
     </main>
-  <footer class="site-footer">
-    <div class="wrap footer-row"><a class="footer-name" href="../../#contact">연락하기 <span aria-hidden="true">→</span></a>
-      <a class="footer-name" href="../../#cover">포트폴리오 표지</a>
+  <footer class="closing night" id="contact">
+    <p class="chapter-mark" lang="en">Contact</p>
+    <a class="email" href="mailto:a98857283@gmail.com">a98857283@gmail.com&nbsp;<span class="arrow" aria-hidden="true">↗</span></a>
+    <div class="closing-links">
+      <a href="https://github.com/Seung-Won-Yu">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="top" href="#main">맨 위로 <span aria-hidden="true">→</span></a>
+
     </div>
   </footer>
 </body>

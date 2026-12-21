@@ -9,20 +9,17 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=61f430660b">
+  <link rel="stylesheet" href="../../styles.css?v=f80db199a4">
+  <link rel="stylesheet" href="../../shell.css?v=5213de9489">
 
   <script src="../../portfolio.js?v=b9d672f548" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="bc38a47f0f">
+<body class="detail-page case-education" data-page-version="6300c7d164">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../../" aria-label="유승원 포트폴리오 홈">
-        <strong>SW</strong><span>유승원<span class="brand-long"> · 소프트웨어 개발자</span></span>
-      </a>
-      <nav aria-label="주 메뉴">
-        <a href="../../#projects">프로젝트</a> <a href="../../#career">커리어</a> <a href="../../#skills">기술</a> <a href="../../#contact">연락</a>
-      </nav>
+    <div class="mast-row">
+      <a href="../../#cover" aria-label="유승원 포트폴리오 홈"><strong>SW</strong></a>
+      <nav aria-label="주 메뉴"><a href="../../#profile">소개·연락</a><a href="../../#projects">프로젝트</a><a href="../../#career">커리어</a><a href="../../#skills">기술</a></nav>
     </div>
   </header>
   <main id="main">
@@ -45,16 +42,6 @@
       <span>이스트소프트 이스트랩 · 프리랜서</span><span>2026.09 – 2026.12</span></p>
         <p class="case-intro">팀원 8명과 함께 교육기관 웹사이트와 CMS를 개발하며 티켓 배분과 PR 검토, 서버 인계를 맡았습니다. 관리자 홈의 병목을 찾아 통계 쿼리를 고쳤고, 팀원의 PR에서 예전 초안이 새 항목을 지우는 문제를 발견해 수정했습니다.</p>
         <div class="case-lead">
-          <div class="case-outcome">
-      <div class="key-result">
-        <p>관리자 홈 응답 시간</p>
-        <strong>600ms → 217ms</strong>
-        <p>기기별 통계와 전체 순방문자 집계를 함께 개선했습니다. 로컬 방문 기록 45만 건 · 5회 예열 후 30회 중앙값</p>
-      </div>
-      <nav class="case-actions" aria-label="프로젝트 바로가기">
-        <a href="#verification">측정 결과 <span aria-hidden="true">→</span></a><a href="#review">초안 충돌 수정 <span aria-hidden="true">→</span></a><a href="#delivery">재배포 장애 <span aria-hidden="true">→</span></a>
-      </nav>
-    </div>
           <div class="chapter-media"><fieldset class="review-switch edu-switch" aria-label="교육기관 서비스 화면">
       <input type="radio" name="screen" id="cms" checked>
       <label for="cms">운영자 CMS</label>
@@ -66,7 +53,7 @@
         <div class="edu-tasks"><b>확인할 일</b><span>임시저장</span><span>미게시 글</span><span>반영 대기</span></div>
         <div class="edu-graph"><b>방문자 수 추이</b><small>최근 7일</small>
           <div class="edu-legend"><span>PC</span><span>모바일</span><small>예시 데이터</small></div>
-          <svg viewBox="0 0 220 90" fill="none">
+          <svg viewBox="0 0 220 90" preserveAspectRatio="none" fill="none">
             <path d="M2 14h216M2 48h216M2 82h216" stroke="#dde6fa"/>
             <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24V82H3Z" fill="#edf3ff"/>
             <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24" stroke="#265df3" stroke-width="3"/>
@@ -99,6 +86,16 @@
       </figure>
       <p>공개 준비 중인 두 화면을 가상 데이터로 재구성했습니다.</p>
     </fieldset></div>
+          <div class="case-outcome">
+      <div class="key-result">
+        <p>관리자 홈 응답 시간</p>
+        <strong>600ms → 217ms</strong>
+        <p>기기별 통계와 전체 순방문자 집계를 함께 개선했습니다. 로컬 방문 기록 45만 건 · 5회 예열 후 30회 중앙값</p>
+      </div>
+      <nav class="case-actions" aria-label="프로젝트 바로가기">
+        <a href="#verification">측정 결과 <span aria-hidden="true">→</span></a><a href="#review">초안 충돌 수정 <span aria-hidden="true">→</span></a><a href="#delivery">재배포 장애 <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
         </div>
         <div class="case-stack"><h2>사용 기술</h2><ul class="tags" aria-label="사용 기술"><li><a href="#review">Java 17</a></li><li><a href="#cache">Spring Framework</a></li><li><a href="#mapper">MyBatis</a></li><li><a href="#query">PostgreSQL</a></li><li>JavaScript</li><li>GitHub Actions</li><li>Tomcat</li></ul></div>
       </header>
@@ -291,9 +288,13 @@ GROUP BY device;</code></pre>
       </div>
 
     </main>
-  <footer class="site-footer">
-    <div class="wrap footer-row"><a class="footer-name" href="../../#contact">연락하기 <span aria-hidden="true">→</span></a>
-      <a class="footer-name" href="../../#cover">포트폴리오 표지</a>
+  <footer class="closing night" id="contact">
+    <p class="chapter-mark" lang="en">Contact</p>
+    <a class="email" href="mailto:a98857283@gmail.com">a98857283@gmail.com&nbsp;<span class="arrow" aria-hidden="true">↗</span></a>
+    <div class="closing-links">
+      <a href="https://github.com/Seung-Won-Yu">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="top" href="#main">맨 위로 <span aria-hidden="true">→</span></a>
+
     </div>
   </footer>
 </body>

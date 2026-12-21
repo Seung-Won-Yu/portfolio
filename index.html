@@ -19,28 +19,23 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="preload" href="assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css?v=a58fdc4d2a">
+  <link rel="stylesheet" href="home.css?v=05344cc693">
+  <link rel="stylesheet" href="shell.css?v=5213de9489">
   <link rel="stylesheet" href="viewer.css?v=b7082274c8">
-  <script src="viewer.js?v=2769244874" defer></script>
-  <script src="home.js?v=3e2ba0e4ba" defer></script>
+  <script src="viewer.js?v=e72940a903" defer></script>
+  <script src="home.js?v=1876740e20" defer></script>
 </head>
-<body data-page-version="bc38a47f0f">
+<body data-page-version="6300c7d164">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
-    <div class="wrap">
+    <div class="mast-row">
       <a href="#cover" aria-label="유승원 포트폴리오 홈"><strong>SW</strong></a>
-      <nav aria-label="주 메뉴">
-        <a href="#profile">소개·연락</a>
-        <a href="#projects">프로젝트</a>
-        <a href="#career">커리어</a>
-        <a href="#skills">기술</a>
-      </nav>
+      <nav aria-label="주 메뉴"><a href="#profile">소개·연락</a><a href="#projects">프로젝트</a><a href="#career">커리어</a><a href="#skills">기술</a></nav>
     </div>
   </header>
   <main id="main">
 
-    <section id="cover" class="scene" aria-labelledby="name">
-      <p class="chapter-mark" lang="en">01 — Cover</p>
+    <section id="cover" class="scene night" aria-labelledby="name">
       <div class="cover-copy">
         <h1 id="name" lang="en">Portfolio</h1>
         <p class="intro">직접 겪은 불편에서 시작해<br>서비스를 기획하고, 만들고, 운영합니다.</p>
@@ -49,10 +44,10 @@
       <div class="cover-foot">
         <span>2026</span>
         <a href="#profile">아래로 <span aria-hidden="true">↓</span></a>
-        <span class="folio" aria-hidden="true">01 / 08</span>
+        <span class="folio" aria-hidden="true">01 / 09</span>
       </div>
     </section>
-    <div id="contact">
+
     <section id="profile" class="scene tint" aria-labelledby="about-title">
       <p class="chapter-mark" lang="en">02 — About</p>
       <div class="portrait-grid grid">
@@ -73,19 +68,22 @@
           </ul>
         </div>
       </div>
-      <span class="folio" aria-hidden="true">02 / 08</span>
-    </section></div>
+      <span class="folio" aria-hidden="true">02 / 09</span>
+    </section>
     <div id="all-projects">
     <div id="projects">
       <article class="scene feature" id="preview-education">
-        <p class="chapter-mark" lang="en">03 — Projects</p>
+        <p class="chapter-mark">교육기관 CMS</p>
         <div class="grid feature-body">
         <div class="copy">
-          <p class="meta"><b aria-hidden="true">01</b><span>2026.09 – 2026.12</span><span>웹 백엔드 · PR 검토</span></p>
+          <p class="meta"><span>2026.09 – 2026.12</span><span>웹 백엔드 · PR 검토</span></p>
           <h2>교육기관 웹사이트 및 통합 CMS 개발</h2>
-          <p>관리자 홈이 느려 집계별로 시간을 쟀습니다. 네 기간의 종료일이 같아 방문자별 마지막 방문일을 기준으로 기기별 조회를 4회에서 1회로 줄였습니다.</p>
           <p class="finding">600ms → <strong>217ms</strong><small>관리자 홈 응답 시간 · 기기별·전체 순방문자 집계<br>로컬 · 방문 기록 45만 건 · 30회 중앙값</small></p>
-          <a href="cases/education/" aria-label="교육기관 웹사이트 및 통합 CMS 개발 상세 보기">상세 보기 <span aria-hidden="true">→</span></a>
+          <p class="story">관리자 홈이 느려 집계별로 시간을 쟀습니다. 네 기간의 종료일이 같아 방문자별 마지막 방문일을 기준으로 기기별 조회를 4회에서 1회로 줄였습니다.</p>
+          <div class="preview-links">
+            <a href="cases/education/#verification">측정 결과 <span aria-hidden="true">→</span></a>
+            <a href="cases/education/" aria-label="교육기관 웹사이트 및 통합 CMS 개발 상세 보기">상세 보기 <span aria-hidden="true">→</span></a>
+          </div>
         </div>
         <div class="gallery">
           <div role="tablist" aria-label="교육기관 웹사이트 및 통합 CMS 화면" hidden><button type="button" role="tab" id="tab-education-0" aria-controls="panel-education-0" aria-selected="true" tabindex="0">운영자 CMS</button><button type="button" role="tab" id="tab-education-1" aria-controls="panel-education-1" aria-selected="false" tabindex="-1">방문자 웹사이트</button></div>
@@ -97,7 +95,7 @@
         <div class="edu-tasks"><b>확인할 일</b><span>임시저장</span><span>미게시 글</span><span>반영 대기</span></div>
         <div class="edu-graph"><b>방문자 수 추이</b><small>최근 7일</small>
           <div class="edu-legend"><span>PC</span><span>모바일</span><small>예시 데이터</small></div>
-          <svg viewBox="0 0 220 90" fill="none">
+          <svg viewBox="0 0 220 90" preserveAspectRatio="none" fill="none">
             <path d="M2 14h216M2 48h216M2 82h216" stroke="#dde6fa"/>
             <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24V82H3Z" fill="#edf3ff"/>
             <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24" stroke="#265df3" stroke-width="3"/>
@@ -131,42 +129,48 @@
           </div>
         </div>
         </div>
-        <span class="folio" aria-hidden="true">03 / 08</span>
+        <span class="folio" aria-hidden="true">03 / 09</span>
       </article>
-      <article class="scene feature tint" id="preview-character">
-        <p class="chapter-mark" lang="en">04 — Projects</p>
+      <article class="scene feature" id="preview-character">
+        <p class="chapter-mark">에스파·라이즈</p>
         <div class="grid feature-body">
         <div class="copy">
-          <p class="meta"><b aria-hidden="true">02</b><span>2026.01 – 2026.03</span><span>프롬프트 엔지니어</span></p>
+          <p class="meta"><span>2026.01 – 2026.03</span><span>프롬프트 엔지니어</span></p>
           <h2>에스파·라이즈 AI 캐릭터</h2>
-          <p>정치적 견해를 돌려 물어도 캐릭터가 답하는 문제가 있었습니다. 팬과 나눌 질문과 예외 답변을 직접 쓰고, 허용한 질문에만 답을 생성하도록 프롬프트를 설계했습니다.</p>
           <p class="finding">같은 질문, 다른 첫마디와 말끝<small>멤버별 예시 문답 작성 · 음성 제작 · MWC26 현장 시연</small></p>
-          <a href="cases/character/" aria-label="에스파·라이즈 AI 캐릭터 상세 보기">상세 보기 <span aria-hidden="true">→</span></a>
+          <p class="story">정치적 견해를 돌려 물어도 캐릭터가 답하는 문제가 있었습니다. 팬과 나눌 질문과 예외 답변을 직접 쓰고, 허용한 질문에만 답을 생성하도록 프롬프트를 설계했습니다.</p>
+          <div class="preview-links">
+            <a href="cases/character/#verification">답변 범위 검수 <span aria-hidden="true">→</span></a>
+            <a href="cases/character/" aria-label="에스파·라이즈 AI 캐릭터 상세 보기">상세 보기 <span aria-hidden="true">→</span></a>
+          </div>
         </div>
         <div class="gallery">
-          <div role="tablist" aria-label="에스파·라이즈 AI 캐릭터 화면" hidden><button type="button" role="tab" id="tab-character-0" aria-controls="panel-character-0" aria-selected="true" tabindex="0">말투 비교</button><button type="button" role="tab" id="tab-character-1" aria-controls="panel-character-1" aria-selected="false" tabindex="-1">시작 화면</button></div>
+          <div role="tablist" aria-label="에스파·라이즈 AI 캐릭터 화면" hidden><button type="button" role="tab" id="tab-character-0" aria-controls="panel-character-0" aria-selected="true" tabindex="0">시작 화면</button><button type="button" role="tab" id="tab-character-1" aria-controls="panel-character-1" aria-selected="false" tabindex="-1">말투 비교</button></div>
 
           <div id="panel-character-0" role="tabpanel" aria-labelledby="tab-character-0" tabindex="0">
-            <div class="frame"><div class="sample"><p>“내일 발표인데, 또 떨리면 어떡하지?”</p><div><a href="cases/character/#dialogue">함께하는 친구 <span aria-hidden="true">→</span></a><blockquote>떨리면 <mark>나랑 같이</mark> 숨을 쉬자. 하나, 둘! 내가 <mark>응원한다구!</mark></blockquote></div><div><a href="cases/character/#dialogue-calm">차분한 친구 <span aria-hidden="true">→</span></a><blockquote>먼저 <mark>첫 문장만</mark> 천천히 읽어&nbsp;봐. 잠깐 쉬어 가도 <mark>괜찮아.</mark></blockquote></div></div></div>
-            <p class="screen-note">설명용 가상 대화 · 실제 서비스 대사 제외</p>
-          </div>
-          <div id="panel-character-1" role="tabpanel" aria-labelledby="tab-character-1" tabindex="0" hidden>
             <div class="frame"><div class="phones"><div data-screen="에스파 시작 화면"><img src="assets/aespa-start.webp" alt="에스파 시작 화면" width="780" height="1424" loading="lazy" decoding="async"></div><div data-screen="라이즈 시작 화면"><img src="assets/riize-start.webp" alt="라이즈 시작 화면" width="780" height="1424" loading="lazy" decoding="async"></div></div></div>
             <p class="screen-note">에스파·라이즈 공식 서비스 시작 화면<button class="zoom-hint" type="button" aria-haspopup="dialog" hidden>크게 보기</button></p>
           </div>
+          <div id="panel-character-1" role="tabpanel" aria-labelledby="tab-character-1" tabindex="0" hidden>
+            <div class="frame"><div class="sample"><p>“내일 발표인데, 또 떨리면 어떡하지?”</p><div><a href="cases/character/#dialogue">함께하는 친구 <span aria-hidden="true">→</span></a><blockquote>떨리면 <mark>나랑 같이</mark> 숨을 쉬자. 하나, 둘! 내가 <mark>응원한다구!</mark></blockquote></div><div><a href="cases/character/#dialogue-calm">차분한 친구 <span aria-hidden="true">→</span></a><blockquote>먼저 <mark>첫 문장만</mark> 천천히 읽어&nbsp;봐. 잠깐 쉬어 가도 <mark>괜찮아.</mark></blockquote></div></div></div>
+            <p class="screen-note">설명용 가상 대화 · 실제 서비스 대사 제외</p>
+          </div>
         </div>
         </div>
-        <span class="folio" aria-hidden="true">04 / 08</span>
+        <span class="folio" aria-hidden="true">04 / 09</span>
       </article>
-      <article class="scene feature" id="preview-haewang">
-        <p class="chapter-mark" lang="en">05 — Projects</p>
+      <article class="scene feature night" id="preview-haewang">
+        <p class="chapter-mark">해왕</p>
         <div class="grid feature-body">
         <div class="copy">
-          <p class="meta"><b aria-hidden="true">03</b><span>2026.10 – 진행 중</span><span>개인 프로젝트 · 기획·개발·운영</span></p>
+          <p class="meta"><span>2026.10 – 진행 중</span><span>개인 프로젝트 · 기획·개발·운영</span></p>
           <h2>해왕 · 낚시 출조 플래너</h2>
-          <p>낚시할 곳의 물때와 기온, 풍향, 풍속을 한눈에 볼 수 있도록 화면과 API를 직접 만들고 Oracle Cloud에서 운영하고 있습니다.</p>
           <p class="finding">빠진 날짜만 다시 조회<small>하루치 물때를 받지 못해도 나머지 여섯 날의 예보는 계속 비교할 수 있습니다.</small></p>
-          <a href="cases/haewang/" aria-label="해왕 · 낚시 출조 플래너 상세 보기">상세 보기 <span aria-hidden="true">→</span></a>
+          <p class="story">낚시할 곳의 물때와 기온, 풍향, 풍속을 한눈에 볼 수 있도록 화면과 API를 직접 만들고 Oracle Cloud에서 운영하고 있습니다.</p>
+          <div class="preview-links">
+            <a href="cases/haewang/#implementation">재시도 예시 <span aria-hidden="true">→</span></a>
+            <a href="cases/haewang/" aria-label="해왕 · 낚시 출조 플래너 상세 보기">상세 보기 <span aria-hidden="true">→</span></a>
+          </div>
         </div>
         <div class="gallery">
           <div role="tablist" aria-label="해왕 · 낚시 출조 플래너 화면" hidden><button type="button" role="tab" id="tab-haewang-0" aria-controls="panel-haewang-0" aria-selected="true" tabindex="0">물때와 바람</button><button type="button" role="tab" id="tab-haewang-1" aria-controls="panel-haewang-1" aria-selected="false" tabindex="-1">주간 비교</button></div>
@@ -181,10 +185,10 @@
           </div>
         </div>
         </div>
-        <span class="folio" aria-hidden="true">05 / 08</span>
+        <span class="folio" aria-hidden="true">05 / 09</span>
       </article></div>
     <section id="personal" class="scene tint" aria-labelledby="other-title">
-      <p class="chapter-mark" lang="en">06 — More projects</p>
+      <p class="chapter-mark" lang="en">More projects</p>
       <div>
         <h2 id="other-title">그 외 프로젝트</h2>
         <ul class="grid">
@@ -210,10 +214,10 @@
           </li>
           <li id="preview-autolabel">
             <a href="cases/autolabel/">
-              <img src="assets/autolabel-pcb.webp" alt="" width="1266" height="1058" loading="lazy" decoding="async">
+              <img src="assets/autolabel-review.webp" alt="" width="2120" height="1382" loading="lazy" decoding="async">
               <div>
                 <h3>AutoLabel <span aria-hidden="true">→</span></h3>
-                <p class="period"><span>2026.07 – 2026.08</span><span>검수 실험 · 2026.12</span></p>
+                <p class="period"><span>2026.07 – 2026.08</span> <span>검수 실험 · 2026.12</span></p>
                 <p>DeepPCB 500장에서 표시 기준을 낮추자 누락은 523개 줄고 오탐은 1,471개 늘었습니다. 검수 후보를 더 모을 때만 기준을 낮췄습니다.</p>
               </div>
             </a>
@@ -229,13 +233,13 @@
             </a>
           </li></ul>
       </div>
-      <span class="folio" aria-hidden="true">06 / 08</span>
+      <span class="folio" aria-hidden="true">06 / 09</span>
     </section></div>
 
     <section id="career" class="scene" aria-labelledby="career-title">
       <p class="chapter-mark" lang="en">07 — Career</p>
       <div>
-        <h2 id="career-title" aria-label="경력과 교육 · 대상 2회, 최우수상 1회">대상 2회 · 최우수상 1회</h2>
+        <h2 id="career-title" aria-label="경력과 교육 · 대상 2회, 최우수상 1회">대상 <b>2</b>회 · 최우수상 <b>1</b>회</h2>
         <ol class="timeline" role="list">
           <li class="grid">
             <p class="period">2026.03 – 현재</p>
@@ -250,7 +254,7 @@
             <p class="period">2026.01 – 2026.03</p>
             <h3>이스트소프트<span>본사 선행기술팀</span></h3>
             <div>
-              <a href="cases/character/">에스파·라이즈 AI 캐릭터 · 프롬프트 엔지니어&nbsp;<span aria-hidden="true">→</span></a>
+              <a href="cases/character/">에스파·라이즈 AI 캐릭터 · <span class="keep">프롬프트 엔지니어&nbsp;<span aria-hidden="true">→</span></span></a>
               <p>대화·음성 설계 및 검수 · MWC26 현장 시연</p>
             </div>
           </li>
@@ -269,10 +273,10 @@
           </li>
         </ol>
       </div>
-      <span class="folio" aria-hidden="true">07 / 08</span>
+      <span class="folio" aria-hidden="true">07 / 09</span>
     </section>
 
-    <section id="skills" class="scene tint" aria-labelledby="skills-title">
+    <section id="skills" class="scene" aria-labelledby="skills-title">
       <p class="chapter-mark" lang="en">08 — Skills</p>
       <div>
         <h2 id="skills-title">기술 스택</h2>
@@ -298,18 +302,22 @@
             <div class="examples"><a href="cases/blog/#implementation">생활연구소 <span aria-hidden="true">→</span></a><a href="cases/handoff/#changes">이음 <span aria-hidden="true">→</span></a></div>
           </div></div>
       </div>
-      <span class="folio" aria-hidden="true">08 / 08</span>
+      <span class="folio" aria-hidden="true">08 / 09</span>
     </section>
   </main>
-  <footer class="site-end">
-    <strong>유승원</strong>
-    <a href="#contact">연락하기 <span aria-hidden="true">→</span></a>
-    <a href="#cover">표지로 <span aria-hidden="true">→</span></a>
+  <footer class="closing night" id="contact">
+    <p class="chapter-mark" lang="en">09 — Contact</p>
+    <a class="email" href="mailto:a98857283@gmail.com">a98857283@gmail.com&nbsp;<span class="arrow" aria-hidden="true">↗</span></a>
+    <div class="closing-links">
+      <a href="https://github.com/Seung-Won-Yu">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="top" href="#cover">맨 위로 <span aria-hidden="true">→</span></a>
+      <span class="folio" aria-hidden="true">09 / 09</span>
+    </div>
   </footer>
   <dialog class="screen-viewer" aria-labelledby="screen-name">
       <div>
         <header><strong id="screen-name" aria-live="polite"></strong><button type="button" autofocus>닫기</button></header>
-        <div class="photo-window" role="group" aria-label="이미지 · 확대 시 방향키로 이동, Enter로 전체 보기"><img alt=""></div>
+        <div class="photo-window" role="group" aria-label="이미지 · 확대 시 방향키로 이동, Enter로 전체 보기"></div>
         <footer><button type="button" class="photo-scale" aria-pressed="false">확대</button>
           <div class="photo-pager" hidden>
             <button type="button" aria-label="이전 화면">←</button>

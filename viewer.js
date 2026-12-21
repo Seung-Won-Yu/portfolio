@@ -5,7 +5,7 @@ if (viewer?.showModal) {
     ? "(prefers-reduced-motion: no-preference)" : "not all");
   const settle = "cubic-bezier(.2,.75,.18,1)";
   const title = viewer.querySelector("strong");
-  const photo = viewer.querySelector("img");
+  const photo = new Image();
   const frame = viewer.querySelector(".photo-window");
   const scaleButton = viewer.querySelector(".photo-scale");
   const pager = viewer.querySelector(".photo-pager");
@@ -124,6 +124,8 @@ if (viewer?.showModal) {
     const keepView = frame.classList.contains("magnified") && !!origin.closest("[data-aligned-shots]");
     show(collection, (position + direction + collection.length) % collection.length, keepView);
     // Leave the underlying tab and its caption on the last image viewed.
+    const tabPanel = origin.closest('[role="tabpanel"]');
+    if (tabPanel?.hidden) document.getElementById(tabPanel.getAttribute("aria-labelledby")).click();
     const panel = origin.closest(".demo-panel");
     const control = panel
       ? panel.closest(".demo").querySelector(`.choice input[value="${panel.dataset.selection}"]`)
@@ -200,7 +202,7 @@ if (viewer?.showModal) {
       const panel = study.querySelector(".demo-panel:not([hidden])") || study;
       [...panel.querySelectorAll(".screen-expand")].find(button => button.getClientRects().length)?.click();
     });
-    shots.forEach((shot, index) => {
+    shots.forEach(shot => {
       const trigger = document.createElement("button");
       trigger.className = "screen-expand";
       trigger.type = "button";
@@ -208,7 +210,10 @@ if (viewer?.showModal) {
       trigger.setAttribute("aria-label", shot.alt + " 크게 보기");
       const openPhoto = () => {
         mobile = matchMedia("(max-width: 760px)").matches;
-        show(shots, index);
+        frame.append(photo);
+        const gallery = shot.closest(".gallery");
+        const group = gallery ? [...gallery.querySelectorAll("[data-screen] img")] : shots;
+        show(group, group.indexOf(shot));
         viewer.showModal();
         zoom(false);
       };
@@ -229,8 +234,11 @@ if (viewer?.showModal) {
   }
   close.addEventListener("click", dismiss);
   viewer.addEventListener("close", () => {
+    if (viewer.open) return;
+    photo.remove();
+    photo.removeAttribute("src");
     // Native focus restoration fails when the original panel is now hidden.
-    if (!viewer.open && (document.activeElement === document.body || viewer.contains(document.activeElement))) {
+    if (document.activeElement === document.body || viewer.contains(document.activeElement)) {
       origin.closest("[data-screen]").querySelector(".screen-expand")?.focus({preventScroll: true});
     }
   });
