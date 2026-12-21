@@ -16,18 +16,25 @@ SITE_URL = "https://seung-won-yu.github.io/portfolio/"
 EMAIL = "a98857283@gmail.com"
 STYLE_VERSION = sha256((ROOT / "styles.css").read_bytes()).hexdigest()[:10]
 SCRIPT_VERSION = sha256((ROOT / "portfolio.js").read_bytes()).hexdigest()[:10]
+VIEWER_CSS = sha256((ROOT / "viewer.css").read_bytes()).hexdigest()[:10]
+VIEWER_JS = sha256((ROOT / "viewer.js").read_bytes()).hexdigest()[:10]
 PCB_RESULTS = (ROOT / "assets/deeppcb-results.json").read_bytes()
 PAGE_VERSION = sha256(
     Path(__file__).read_bytes()
     + (ROOT / "projects.json").read_bytes()
     + PCB_RESULTS
-    + f"{STYLE_VERSION}:{SCRIPT_VERSION}".encode()
+    + f"{STYLE_VERSION}:{SCRIPT_VERSION}:{VIEWER_CSS}:{VIEWER_JS}".encode()
 ).hexdigest()[:10]
 ARROW = '<span class="arrow" aria-hidden="true">↗</span>'
 
 
 def overview_href(section, *, base=""):
     return f"{base}#{section}"
+
+
+def viewer_assets(base=""):
+    return f"""<link rel="stylesheet" href="{base}viewer.css?v={VIEWER_CSS}">
+  <script src="{base}viewer.js?v={VIEWER_JS}" defer></script>"""
 
 
 def page(title, description, content, *, path="", base=""):
@@ -56,6 +63,7 @@ def page(title, description, content, *, path="", base=""):
   <link rel="icon" href="{base}assets/icon.png" type="image/png">
   <link rel="preload" href="{base}assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{base}styles.css?v={STYLE_VERSION}">
+  {viewer_assets(base) if "screen-viewer" in content else ""}
   <script src="{base}portfolio.js?v={SCRIPT_VERSION}" defer></script>
 </head>
 <body class="{body_class}" data-page-version="{PAGE_VERSION}">
@@ -123,7 +131,7 @@ def education_screens(preview=False):
       <div class="edu-bar"><b>Campus CMS</b><span>운영 현황　　 게시물　　 계정 관리</span></div>
       <div class="edu-dash">
         <div class="edu-tasks"><b>확인할 일</b><span>임시저장</span><span>미게시 글</span><span>반영 대기</span></div>
-        <div class="edu-graph"><b>방문 추이</b><small>최근 7일</small>
+        <div class="edu-graph"><b>방문자 수 추이</b><small>최근 7일</small>
           <div class="edu-legend"><span>PC</span><span>모바일</span><small>예시 데이터</small></div>
           <svg viewBox="0 0 220 90" fill="none">
             <path d="M2 14h216M2 48h216M2 82h216" stroke="#dde6fa"/>
@@ -258,9 +266,9 @@ def profile():
     <section id="profile" class="scene wrap" aria-labelledby="about-title">
       <div class="about-copy">
         <h2 id="about-title">제가 만든 도구의 <span>첫 사용자는 저입니다.</span></h2>
-        <p>기획서와 개발 티켓을 한눈에 보려고 <span><a href="cases/handoff/">이음</a>을</span> 만들었습니다. 직접 써 보니 문서가 바뀌면 처음 합의한 내용을 알기 어려워, 인계 당시의 화면과 문서도 티켓에 남기도록 바꿨습니다.</p>
-        <p>낚시할 곳의 물때와 기온, 풍향, 풍속을 한눈에 보려고 <span><a href="cases/haewang/">해왕</a>을</span> 직접 기획하고 개발해 운영하고 있습니다.</p>
-        <p><span><a href="cases/education/#review">교육기관 CMS</a>에서는</span> 팀원의 코드를 검토하다 예전 초안을 게시하면 새 항목이 사라지는 문제를 발견해, 초안의 기준 버전을 갱신하는 조건을 고쳤습니다.</p>
+        <p>회사에서 기획서와 개발 티켓을 오가다 <span><a href="cases/handoff/">이음</a>을</span> 만들었습니다. 문서가 바뀌어도 처음 합의한 내용을 볼 수 있도록 인계 당시의 화면과 문서를 티켓에 남겼습니다.</p>
+        <p><span><a href="cases/education/#review">교육기관 CMS</a>에서는</span> 팀원의 코드를 검토하다 예전 초안을 게시하면 새 항목이 사라지는 문제를 발견했습니다. 변경 내용이 초안에도 반영된 경우에만 기준 버전을 갱신하도록 고쳤습니다.</p>
+        <p>평일에는 주말에 낚시할 곳의 물때와 기온, 풍향, 풍속을 미리 확인합니다. 이 정보를 한 화면에서 보려고 <span><a href="cases/haewang/">해왕</a>을</span> 직접 기획하고 개발해 운영하고 있습니다.</p>
       </div>
     </section>"""
 
@@ -413,8 +421,11 @@ def featured_gallery(project):
             for label, screen in zip(("운영자 CMS", "방문자 웹사이트"), education_screens(preview=True))
         ]
     elif key == "character":
-        starts = img("", "aespa-start.webp", "에스파", 780, 1424) + img("", "riize-start.webp", "라이즈", 780, 1424)
-        views = [("시작 화면", f'<div class="phones">{starts}</div>', caption)]
+        starts = "".join(
+            f'<div data-screen="{name} 시작 화면">{img("", slug + "-start.webp", name + " 시작 화면", 780, 1424)}</div>'
+            for slug, name in (("aespa", "에스파"), ("riize", "라이즈"))
+        )
+        views = []
         example = project["example"]
         scene = example["scenes"][0]
         for label, answer in zip(example["personas"], scene["answers"]):
@@ -424,6 +435,7 @@ def featured_gallery(project):
               <div><small>수정 후</small><blockquote>{sample_reply(answer)}</blockquote></div>
             </div>"""
             views.append((label, dialogue, example["note"]))
+        views.append(("시작 화면", f'<div class="phones">{starts}</div>', caption))
     else:
         views = [
             (label, sea_screens(project["screens"][i:i + 2], ""), caption)
@@ -434,10 +446,11 @@ def featured_gallery(project):
         uid = f"{key}-{i}"
         tabs.append(f'<button type="button" role="tab" id="tab-{uid}" aria-controls="panel-{uid}" '
                     f'aria-selected="{"false" if i else "true"}" tabindex="{-1 if i else 0}">{escape(label)}</button>')
+        zoom = '<button class="zoom-hint" type="button" aria-haspopup="dialog" hidden>크게 보기</button>' if "data-screen=" in content else ""
         panels.append(f"""
           <div id="panel-{uid}" role="tabpanel" aria-labelledby="tab-{uid}" tabindex="0"{" hidden" if i else ""}>
             <div class="frame">{content}</div>
-            <p class="screen-note">{escape(note)}</p>
+            <p class="screen-note">{escape(note)}{zoom}</p>
           </div>""")
     return f"""<div class="gallery">
           <div role="tablist" aria-label="{escape(project["title"])} 화면" hidden>{"".join(tabs)}</div>
@@ -449,16 +462,14 @@ def featured_project(project):
     key = project["id"]
     title = project["title"]
     role = project.get("position", project["type"])
-    sentence = project["summary"].partition(". ")[0]
-    if not sentence.endswith("."):
-        sentence += "."
+    sentence = project["card"]
     if key == "education":
         title += " 개발"
         before, after, _ = (value for _, value in project["benchmark"])
         finding = (f'{before}ms → <strong>{after}ms</strong>'
-                   '<small>관리자 홈 응답 시간 · 기기별 조회 4회 → 1회<br>로컬 · 방문 기록 45만 건 · 30회 중앙값</small>')
+                   '<small>관리자 홈 응답 시간 · 기기별 통계와 전체 순방문자 집계 개선<br>로컬 · 방문 기록 45만 건 · 30회 중앙값</small>')
     elif key == "character":
-        finding = '같은 질문, 다른 첫마디와 말끝<small>대화 설계와 음성 제작 · MWC26 현장 시연</small>'
+        finding = '같은 질문, 다른 첫마디와 말끝<small>멤버별 예시 문답 작성 · 음성 제작 · MWC26 현장 시연</small>'
     else:
         finding = '빠진 날짜만 다시 조회<small>하루치 물때를 받지 못해도 나머지 여섯 날의 예보는 계속 비교할 수 있습니다.</small>'
     return f"""
@@ -490,7 +501,7 @@ def project_gallery(projects):
         key = project["id"]
         if key in FEATURED:
             continue
-        text = project["lead"] if key == "handoff" else project["summary"]
+        text = project["card"]
         rows.append(f"""
           <li id="preview-{key}">
             <a class="split" href="cases/{key}/">
@@ -535,6 +546,7 @@ def homepage():
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="preload" href="assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="home.css?v={css}">
+  {viewer_assets()}
   <script src="home.js?v={js}" defer></script>
 </head>
 <body data-page-version="{PAGE_VERSION}">
@@ -570,6 +582,7 @@ def homepage():
       </div>
     </footer>
   </main>
+  {screen_viewer()}
 </body>
 </html>"""
 
@@ -578,7 +591,7 @@ def screen_viewer():
     return """<dialog class="screen-viewer" aria-labelledby="screen-name">
       <div>
         <header><strong id="screen-name" aria-live="polite"></strong><button type="button" autofocus>닫기</button></header>
-        <div class="photo-window"><img alt=""></div>
+        <div class="photo-window" role="group" aria-label="이미지 · 확대 시 방향키로 이동, Enter로 전체 보기"><img alt=""></div>
         <footer><button type="button" class="photo-scale" aria-pressed="false">확대</button>
           <div class="photo-pager" hidden>
             <button type="button" aria-label="이전 화면">←</button>
@@ -644,7 +657,7 @@ def week_example(project):
             f'<li>{n}일차<b>{"수신" if i == 0 else "보관"}</b></li>'
             for n in range(1, 8)
         )
-        panels.append(f'<ol role="list">{days}</ol><strong>누적 요청 {7 + (i == 2)}회</strong><p>{escape(note)}</p>')
+        panels.append(f'<ol role="list">{days}</ol><strong>날짜별 조회 누적 {7 + (i == 2)}회</strong><p>{escape(note)}</p>')
     return case_choices("tide-retry", "넷째 날 물때가 빠진 경우 · 테스트 재구성",
                         [label for label, _ in project["flow"]], panels)
 
@@ -740,20 +753,17 @@ def chapter_opener(project, *, base):
       <span>{escape(project["type"])}</span>{project_dates(project)}</p>"""
     intro = project["intro"]
     if key == "education":
-        intro = project["summary"]
         before, after, _ = (n for _, n in project["benchmark"])
         result = ("관리자 홈 응답 시간", f"{before}ms → {after}ms",
-                  "로컬 방문 기록 45만 건 · 5회 예열 후 30회 중앙값", "verification", "측정 결과")
+                  "기기별 통계와 전체 순방문자 집계를 함께 개선했습니다. 로컬 방문 기록 45만 건 · 5회 예열 후 30회 중앙값", "verification", "측정 결과")
         media = education_screens()
     elif key == "character":
-        intro = project["summary"] + " " + project["lead"]
         result = ("대화 설계와 음성 제작", "MWC26 현장 시연", project["fieldwork"], "dialogue", "말투 비교")
         media = evidence(project, base=base, eager=True)
     elif key == "haewang":
-        intro = "평일에 토요일과 일요일의 예보를 미리 확인하며 주말 출조를 계획합니다. 물때표와 날씨 앱을 오가는 대신, 낚시할 곳의 물때와 기온, 풍향, 풍속을 한 화면에서 보려고 해왕을 만들었습니다."
         result = ("주간 예보", "빠진 날짜만 다시 조회", "하루치 물때를 받지 못해도 나머지 여섯 날의 예보는 계속 비교할 수 있습니다.", "implementation", "재시도 예시")
     elif key == "handoff":
-        result = ("개발 중 · 테스트 결과", "이전 인계 수령 차단", "수정 위치를 바꾼 뒤 이전 버전으로 수령을 요청하자 서버가 HTTP 409로 거절했습니다.", "changes", "인계 전후 비교")
+        result = ("개발 중 · 테스트 결과", "변경 전 티켓 수락 차단", "수정 위치가 바뀐 뒤 예전 버전의 티켓을 수락해 봤습니다. 서버가 버전 충돌을 감지해 HTTP 409로 거절했습니다.", "changes", "인계 전후 비교")
         ticket = next(screen for screen in project["screens"] if screen[0] == "ticket")
         media = f"""<figure class="ticket-preview">
           {ieum_screen(ticket, base, eager=True)}
@@ -768,12 +778,11 @@ def chapter_opener(project, *, base):
                   f"검수 후보가 {rows[0][-1]:,}개에서 {rows[1][-1]:,}개로 늘었습니다. 후보를 더 모을 때만 기준을 낮췄습니다.", "comparison", "설정별 비교")
         media = review_workspace(project, base)
     elif key == "blog":
-        result = ("11월 23일자 원고 검수", "100 KB와 1,100 KB 구분",
-                  "숫자의 일부만 일치하면 검수를 통과하지 못합니다. 자동 테스트 599개를 통과했고 이미지 94묶음을 검사했습니다.", "copy-check", "수치 검수 예시")
+        result = ("발행 전 수치 검수", "기준값과 다르면 발행 중단",
+                  "기준값이 100 KB일 때 1,100 KB를 같은 값으로 읽지 않도록 숫자 전체를 비교했습니다.", "copy-check", "수치 검수 예시")
         media = evidence(project, base=base, eager=True)
     else:
-        intro = project["summary"] + " " + project["role"].split(". ")[0] + "."
-        result = ("시제품 경보 기준", "낙상 자세 1초 이상", "앉거나 잠시 숙이는 동작을 구분하려고 작업자별로 자세가 이어진 시간을 쟀습니다.", "pose-demo", "시간별 판정")
+        result = ("시제품 경보 기준", "낙상 자세 1초 이상", "잠깐 숙이는 동작을 걸러내려고 정한 기준입니다. 시연에서는 경보 동작을 확인했고 오경보 감소율은 측정하지 않았습니다.", "pose-demo", "시간별 판정")
         media = evidence(project, base=base, eager=True)
 
     label, value, note, anchor, action = result
@@ -1051,7 +1060,7 @@ def case_figure(project, base):
         return f"""<figure class="study edu-speed">
           <figcaption>관리자 홈 응답 시간 재측정 <span>로컬 · 방문 기록 45만 건 · 30회 중앙값</span></figcaption>
           <ul role="list">{bars}</ul>
-          <p>같은 PostgreSQL 테스트 데이터에서 조건별로 5회씩 예열했습니다. 캐시를 갱신하는 요청은 약 220ms가 걸렸습니다.</p>
+          <p>기기별 조회를 4회에서 1회로 줄이고 전체 순방문자 집계도 바꾼 뒤 217ms를 측정했습니다. 같은 PostgreSQL 테스트 데이터에서 조건별로 5회씩 예열했습니다. 캐시를 갱신하는 요청은 약 220ms가 걸렸습니다.</p>
         </figure>"""
     if key == "blog":
         return f"""{case_flow(project, base)}
@@ -1486,8 +1495,8 @@ def case_page(project, following):
     # Keep anchor order identical to the reading order for the section marker.
     nav = [("overview", "개요", False)]
     if project_id == "education":
-        nav += [("problem", "방문 통계", False), ("query", "쿼리 비교", True),
-                ("verification", "측정 결과", True), ("review", "초안 충돌", False),
+        nav += [("problem", '<span class="nav-detail">방문&nbsp;</span>통계', False), ("query", "쿼리 비교", True),
+                ("verification", "측정 결과", True), ("review", '초안<span class="nav-detail">&nbsp;충돌</span>', False),
                 ("delivery", "재배포", False), ("team", "팀 운영", False)]
     else:
         nav.append(("problem", {"blog": "제작", "handoff": "기획", "haewang": "기획"}.get(project_id, "문제"), False))

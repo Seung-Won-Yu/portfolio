@@ -9,10 +9,12 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/aivis/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=70991dc29b">
-  <script src="../../portfolio.js?v=3c3ae8af85" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=edf6db5a39">
+  <link rel="stylesheet" href="../../viewer.css?v=b7082274c8">
+  <script src="../../viewer.js?v=0963baa364" defer></script>
+  <script src="../../portfolio.js?v=b9d672f548" defer></script>
 </head>
-<body class="detail-page case-aivis" data-page-version="a0e5cf835f">
+<body class="detail-page case-aivis" data-page-version="110995e658">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -42,7 +44,7 @@
         <h1 class="chapter-title" id="chapter-title">AIVIS 산업안전 통합 관제</h1>
       <p class="chapter-meta"><a class="mobile-author" href="../../#profile">유승원</a>
       <span>인공지능사관학교 6기 · 4인 팀</span><span>2025.10 – 2025.12</span></p>
-        <p class="case-intro">CCTV에서 작업자를 식별하고, 보호구 미착용이나 낙상을 감지하면 관제 화면에 알리는 산업안전 프로토타입입니다. 작업자 식별과 낙상 판단을 구현하고 보호구 중복 검출을 줄이는 로직을 수정했습니다.</p>
+        <p class="case-intro">CCTV 기반 산업안전 관제 시제품에서 작업자 식별과 낙상 판정을 구현하고 보호구 중복 검출을 줄이는 로직을 수정했습니다. 앉거나 숙이는 순간에도 낙상과 비슷한 자세가 나와 작업자별로 자세가 이어진 시간을 쟀습니다.</p>
         <div class="case-lead">
           <div class="chapter-media"><figure class="evidence evidence-aivis">
       <div class="evidence-media" data-screen="AIVIS"><img src="../../assets/aivis-demo.webp" alt="AIVIS 팀 발표의 안전 점수, 주간 통계와 위험 이벤트 대시보드" width="804" height="486" loading="eager" decoding="async"></div>
@@ -52,7 +54,7 @@
       <div class="key-result">
         <p>시제품 경보 기준</p>
         <strong>낙상 자세 1초 이상</strong>
-        <p>앉거나 잠시 숙이는 동작을 구분하려고 작업자별로 자세가 이어진 시간을 쟀습니다.</p>
+        <p>잠깐 숙이는 동작을 걸러내려고 정한 기준입니다. 시연에서는 경보 동작을 확인했고 오경보 감소율은 측정하지 않았습니다.</p>
       </div>
       <nav class="case-actions" aria-label="프로젝트 바로가기">
         <a href="#pose-demo">시간별 판정 <span aria-hidden="true">→</span></a><a href="https://github.com/Ihan0316/AIVIS">팀 저장소 <span class="arrow" aria-hidden="true">↗</span></a>
@@ -120,7 +122,7 @@
       <dialog class="screen-viewer" aria-labelledby="screen-name">
       <div>
         <header><strong id="screen-name" aria-live="polite"></strong><button type="button" autofocus>닫기</button></header>
-        <div class="photo-window"><img alt=""></div>
+        <div class="photo-window" role="group" aria-label="이미지 · 확대 시 방향키로 이동, Enter로 전체 보기"><img alt=""></div>
         <footer><button type="button" class="photo-scale" aria-pressed="false">확대</button>
           <div class="photo-pager" hidden>
             <button type="button" aria-label="이전 화면">←</button>

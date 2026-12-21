@@ -9,10 +9,12 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/autolabel/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=70991dc29b">
-  <script src="../../portfolio.js?v=3c3ae8af85" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=edf6db5a39">
+  <link rel="stylesheet" href="../../viewer.css?v=b7082274c8">
+  <script src="../../viewer.js?v=0963baa364" defer></script>
+  <script src="../../portfolio.js?v=b9d672f548" defer></script>
 </head>
-<body class="detail-page case-autolabel" data-page-version="a0e5cf835f">
+<body class="detail-page case-autolabel" data-page-version="110995e658">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -42,7 +44,7 @@
         <h1 class="chapter-title" id="chapter-title">AutoLabel 이미지 라벨링</h1>
       <p class="chapter-meta"><a class="mobile-author" href="../../#profile">유승원</a>
       <span>개인 프로젝트</span><span>2026.07 – 2026.08</span><span>검수 실험 · 2026.12</span></p>
-        <p class="case-intro">사진마다 같은 물체에 박스를 그리는 일을 줄이고 싶었습니다. 개인 Mac에서 기존 모델의 예측을 고치고, 승인한 라벨로 전용 모델을 다시 학습할 수 있는 검수 도구를 만들었습니다.</p>
+        <p class="case-intro">Mac에서 모델이 그린 박스를 고치고, 승인한 라벨로 다시 학습하는 도구를 만들었습니다. 결함을 놓치지 않으려고 표시 기준을 낮춰 보니 사람이 확인해야 할 오탐도 늘었습니다.</p>
         <div class="case-lead">
           <div class="chapter-media"><fieldset class="review-switch workspace" aria-label="AutoLabel 검수 화면">
       <input type="radio" name="workspace" id="full" checked>
@@ -158,7 +160,7 @@
         <figcaption>
           <h3 id="comparison-title">표시 기준별 검출 결과</h3>
           <p>검수할 후보를 더 모을 때만 기준을 낮췄습니다</p>
-          <p>같은 결함 유형에서 겹침 비율(IoU)이 0.5 이상인 정답과 예측을 일대일로 비교했습니다.</p>
+          <p>DeepPCB 500장에서 같은 결함 유형의 정답과 예측을 겹침 비율(IoU) 0.5 이상일 때 일대일로 매칭했습니다. 학습 사진과의 중복 여부는 확인하지 못해 같은 모델의 설정별 차이만 비교했습니다.</p>
         </figcaption>
         <details open><summary>세 설정의 수치 한눈에 보기</summary>
         <table aria-labelledby="comparison-title">
@@ -208,7 +210,7 @@
       </details>
           <details id="replacement" class="fold">
           <summary id="replace-title">재학습 모델 교체 판단</summary>
-          <ul class="spread-steps" role="list"><li><h3>데이터 분리</h3><p>같은 영상에서 나온 프레임은 한 그룹으로 묶어 학습용과 검증용에 섞이지 않게 했습니다.</p></li><li><h3>교체 기준</h3><p>운영 F1과 mAP50이 모두 0.30 이상인 후보만 남겼습니다. 그다음 같은 검증 사진에서 mAP50이 기존 모델보다 낮으면 교체를 보류했습니다.</p></li></ul><dl class="case-findings"><div><dt>교체 보류</dt><dd>사진 60장으로 학습한 후보와 기존 모델을 같은 검증 사진에서 다시 평가했습니다. 후보의 검증 점수가 낮아 기존 모델을 유지했습니다.</dd></div><div><dt>검증 표본 조정</dt><dd>별도 PCB 실험에서 사진 300장으로 학습한 모델의 mAP50은 검증 사진 12장에서 0.569였습니다. 같은 모델이 학습과 교체 판단에 쓰지 않은 사진에서는 0.963을 기록했습니다. 표본이 작으면 판단이 흔들릴 수 있어, 학습용 사진을 확보한 뒤 검증용으로 최소 30장을 배정하는 것을 목표로 삼았습니다.</dd></div><div><dt>자동 승인 제한</dt><dd>검증된 전용 모델만 자동 승인하도록 했습니다. 범용 모델은 신뢰도가 0.99여도 사람이 확인하도록 테스트했습니다.</dd></div></dl>
+          <ul class="spread-steps" role="list"><li><h3>데이터 분리</h3><p>같은 영상에서 나온 프레임은 한 그룹으로 묶어 학습용과 검증용에 섞이지 않게 했습니다.</p></li><li><h3>교체 기준</h3><p>운영 F1과 mAP50이 모두 0.30 이상인 후보만 남겼습니다. 그다음 같은 검증 사진에서 mAP50이 기존 모델보다 낮으면 교체를 보류했습니다.</p></li></ul><dl class="case-findings"><div><dt>교체 보류 · 학습 60장</dt><dd>사진 60장으로 학습한 후보와 기존 모델을 같은 검증 사진에서 다시 평가했습니다. 후보의 검증 점수가 낮아 기존 모델을 유지했습니다.</dd></div><div><dt>별도 실험 · 학습 300장</dt><dd>같은 PCB 모델의 mAP50이 검증 사진 12장에서는 0.569, 학습과 교체 판단에 쓰지 않은 다른 사진에서는 0.963이었습니다. 표본에 따라 평가가 달라져 검증용으로 최소 30장을 배정하는 것을 목표로 삼았습니다.</dd></div><div><dt>자동 승인 제한</dt><dd>검증된 전용 모델만 자동 승인하도록 했습니다. 범용 모델은 신뢰도가 0.99여도 사람이 확인하도록 테스트했습니다.</dd></div></dl>
         </details>
           <details class="fold" id="search-trial">
           <summary id="search-trial-title">검색 방식에 따른 검수 시간과 조작 수</summary>
@@ -247,7 +249,7 @@
       <dialog class="screen-viewer" aria-labelledby="screen-name">
       <div>
         <header><strong id="screen-name" aria-live="polite"></strong><button type="button" autofocus>닫기</button></header>
-        <div class="photo-window"><img alt=""></div>
+        <div class="photo-window" role="group" aria-label="이미지 · 확대 시 방향키로 이동, Enter로 전체 보기"><img alt=""></div>
         <footer><button type="button" class="photo-scale" aria-pressed="false">확대</button>
           <div class="photo-pager" hidden>
             <button type="button" aria-label="이전 화면">←</button>

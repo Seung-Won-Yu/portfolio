@@ -9,10 +9,12 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/haewang/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=70991dc29b">
-  <script src="../../portfolio.js?v=3c3ae8af85" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=edf6db5a39">
+  <link rel="stylesheet" href="../../viewer.css?v=b7082274c8">
+  <script src="../../viewer.js?v=0963baa364" defer></script>
+  <script src="../../portfolio.js?v=b9d672f548" defer></script>
 </head>
-<body class="detail-page case-haewang" data-page-version="a0e5cf835f">
+<body class="detail-page case-haewang" data-page-version="110995e658">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -42,7 +44,7 @@
         <h1 class="chapter-title" id="chapter-title">해왕<span class="join"> · </span><span class="subtitle">낚시 출조 플래너</span></h1>
       <p class="chapter-meta"><a class="mobile-author" href="../../#profile">유승원</a>
       <span>개인 프로젝트 · 기획·개발·운영</span><span>2026.10 – 진행 중</span></p>
-        <p class="case-intro">평일에 토요일과 일요일의 예보를 미리 확인하며 주말 출조를 계획합니다. 물때표와 날씨 앱을 오가는 대신, 낚시할 곳의 물때와 기온, 풍향, 풍속을 한 화면에서 보려고 해왕을 만들었습니다.</p>
+        <p class="case-intro">평일에 주말 출조를 계획할 때 토요일과 일요일의 예보를 비교합니다. 낚시할 곳의 물때와 기온, 풍향, 풍속을 한 화면에서 보려고 해왕을 만들어 운영하고 있습니다.</p>
         <div class="case-lead demo sea-tour chapter-media">
       <div class="shore" aria-hidden="true">
         <picture>
@@ -88,12 +90,12 @@
           <p>구현과 판단</p>
           <h2 id="implementation-title">예보가 빠진 날짜만 다시 요청했습니다</h2>
         </header>
-            <p class="case-prose">날짜별로 결과를 저장해 이미 받은 예보를 다시 불러오지 않도록 했습니다. 호출 한도에 걸렸을 때는 한도의 종류에 따라 재시도 여부를 나눴습니다.</p>
+            <p class="case-prose">하루치 물때가 빠져도 다른 날짜는 비교할 수 있어야 했습니다. 날짜별로 결과를 저장하고, 빠진 날만 다시 요청하도록 만들었습니다. 호출 한도에 따라 재시도 여부도 나눴습니다.</p>
           </div>
           <figure class="demo exhibit tide-retry">
       <figcaption>넷째 날 물때가 빠진 경우 · 테스트 재구성</figcaption>
       <fieldset class="choice" hidden><legend>넷째 날 물때가 빠진 경우 · 테스트 재구성</legend><span class="axis-name" aria-hidden="true">넷째 날 물때가 빠진 경우 · 테스트 재구성</span><div class="choice-options"><label><input type="radio" name="tide-retry" value="0" checked><span>7일 조회</span></label><label><input type="radio" name="tide-retry" value="1"><span>다시 열기</span></label><label><input type="radio" name="tide-retry" value="2"><span>재시도</span></label></div></fieldset>
-      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><ol role="list"><li>1일차<b>수신</b></li><li>2일차<b>수신</b></li><li>3일차<b>수신</b></li><li>4일차<b>누락</b></li><li>5일차<b>수신</b></li><li>6일차<b>수신</b></li><li>7일차<b>수신</b></li></ol><strong>누적 요청 7회</strong><p>6일 성공, 1일 실패</p></div><div class="demo-panel" data-selection="1" hidden><ol role="list"><li>1일차<b>보관</b></li><li>2일차<b>보관</b></li><li>3일차<b>보관</b></li><li>4일차<b>누락</b></li><li>5일차<b>보관</b></li><li>6일차<b>보관</b></li><li>7일차<b>보관</b></li></ol><strong>누적 요청 7회</strong><p>추가 요청 0건</p></div><div class="demo-panel" data-selection="2" hidden><ol role="list"><li>1일차<b>보관</b></li><li>2일차<b>보관</b></li><li>3일차<b>보관</b></li><li>4일차<b>재조회</b></li><li>5일차<b>보관</b></li><li>6일차<b>보관</b></li><li>7일차<b>보관</b></li></ol><strong>누적 요청 8회</strong><p>빠진 하루만 1건 요청</p></div></div>
+      <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><ol role="list"><li>1일차<b>수신</b></li><li>2일차<b>수신</b></li><li>3일차<b>수신</b></li><li>4일차<b>누락</b></li><li>5일차<b>수신</b></li><li>6일차<b>수신</b></li><li>7일차<b>수신</b></li></ol><strong>날짜별 조회 누적 7회</strong><p>6일 성공, 1일 실패</p></div><div class="demo-panel" data-selection="1" hidden><ol role="list"><li>1일차<b>보관</b></li><li>2일차<b>보관</b></li><li>3일차<b>보관</b></li><li>4일차<b>누락</b></li><li>5일차<b>보관</b></li><li>6일차<b>보관</b></li><li>7일차<b>보관</b></li></ol><strong>날짜별 조회 누적 7회</strong><p>추가 요청 0건</p></div><div class="demo-panel" data-selection="2" hidden><ol role="list"><li>1일차<b>보관</b></li><li>2일차<b>보관</b></li><li>3일차<b>보관</b></li><li>4일차<b>재조회</b></li><li>5일차<b>보관</b></li><li>6일차<b>보관</b></li><li>7일차<b>보관</b></li></ol><strong>날짜별 조회 누적 8회</strong><p>빠진 하루만 1건 요청</p></div></div>
     </figure>
 
           <details class="fold"><summary>날짜별 응답 관리와 중복 요청 방지</summary><ul class="spread-steps" role="list"><li><h3>응답 구분</h3><p>좌표와 기간, 계정별로 결과를 5분간 보관합니다. 비교 창을 닫으면 이전 요청을 취소해 늦은 응답이 새 화면을 덮지 않게 했습니다.</p></li><li><h3>서버의 중복 호출 방지</h3><p>같은 기준항과 날짜의 물때 요청이 동시에 들어오면 이미 진행 중인 요청의 결과를 공유합니다. 서버를 재시작해도 다시 쓸 수 있도록 가공한 예측값과 만료 시각을 SQLite에 저장합니다.</p></li></ul></details>
@@ -115,7 +117,7 @@
 
 
 
-          <dl class="case-findings"><div><dt>주간 조회 재시도</dt><dd>7일 중 하루만 실패시켰습니다. 재시도까지 총 8회 요청했고, 5분 안에 다시 열어도 요청은 늘지 않았습니다.</dd></div><div><dt>동시 요청 통합</dt><dd>같은 기준항을 쓰는 두 좌표에서 같은 날짜의 물때를 동시에 조회했습니다. 모의 API 호출은 전날·당일·다음 날 각 한 번, 총 3회였습니다. 같은 날짜를 다시 열어도 추가 호출은 없었습니다.</dd></div><div><dt>비교 조건</dt><dd>같은 항의 만조 시각이 1분 바뀌면 알림이 떴습니다. 기준항이 바뀌면 물때 차이를 표시하지 않았습니다.</dd></div><div><dt>실제 API 응답</dt><dd>여수의 조석 예보 4건과 여수해협의 조류 예보 24건을 수신하고, 지도에서 국동항과 여수 도로명 주소를 검색해 결과를 확인했습니다.</dd></div></dl>
+          <dl class="case-findings"><div><dt>주간 비교 · 날짜별 요청</dt><dd>7일 중 하루만 실패시켰습니다. 날짜별로 7번 조회한 뒤 빠진 하루만 다시 요청해 총 8회가 됐습니다. 5분 안에 다시 열어도 요청은 늘지 않았습니다.</dd></div><div><dt>동시 요청 · 모의 API 호출</dt><dd>같은 기준항을 쓰는 두 좌표에서 같은 날짜의 물때를 동시에 조회했습니다. 모의 API 호출은 전날·당일·다음 날 각 한 번, 총 3회였습니다. 같은 날짜를 다시 열어도 추가 호출은 없었습니다.</dd></div><div><dt>비교 조건</dt><dd>같은 항의 만조 시각이 1분 바뀌면 알림이 떴습니다. 기준항이 바뀌면 물때 차이를 표시하지 않았습니다.</dd></div><div><dt>실제 API 응답</dt><dd>여수의 조석 예보 4건과 여수해협의 조류 예보 24건을 수신하고, 지도에서 국동항과 여수 도로명 주소를 검색해 결과를 확인했습니다.</dd></div></dl>
 
         </section>
       </article>
@@ -129,7 +131,7 @@
       <dialog class="screen-viewer" aria-labelledby="screen-name">
       <div>
         <header><strong id="screen-name" aria-live="polite"></strong><button type="button" autofocus>닫기</button></header>
-        <div class="photo-window"><img alt=""></div>
+        <div class="photo-window" role="group" aria-label="이미지 · 확대 시 방향키로 이동, Enter로 전체 보기"><img alt=""></div>
         <footer><button type="button" class="photo-scale" aria-pressed="false">확대</button>
           <div class="photo-pager" hidden>
             <button type="button" aria-label="이전 화면">←</button>
