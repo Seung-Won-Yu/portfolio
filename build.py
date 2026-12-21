@@ -313,16 +313,16 @@ def experience():
                   <h3>이스트랩 · 프리랜서</h3>
                   <span class="career-date">2026.03 – 현재</span>
                 </div>
-                <p><a href="cases/education/">교육기관 웹사이트·CMS 백엔드 {INTERNAL}</a> <span class="assignment-date">2026.09 – 2026.12</span></p>
+                <p class="assignment"><a href="cases/education/">교육기관 웹사이트·CMS 백엔드 {INTERNAL}</a> <span class="assignment-date">2026.09 – 2026.12</span></p>
                 <p>티켓 배분과 PR 검토 · 인턴 온보딩</p>
-                <p>개발팀 인턴 멘토링 <span class="assignment-date">2026.03 – 2026.08</span></p>
+                <p class="assignment">개발팀 인턴 멘토링 <span class="assignment-date">2026.03 – 2026.08</span></p>
               </li>
               <li>
                 <div class="career-heading">
                   <h3>본사 선행기술팀</h3>
                   <span class="career-date">2026.01 – 2026.03</span>
                 </div>
-                <p><a href="cases/character/">에스파·라이즈 AI 캐릭터 {INTERNAL}</a> · 프롬프트 엔지니어</p>
+                <p><a href="cases/character/">에스파·라이즈 AI 캐릭터 · 프롬프트 엔지니어 {INTERNAL}</a></p>
                 <p>대화·음성 설계 및 검수 · <span>MWC26 현장 시연</span></p>
               </li>
             </ol>

@@ -19,7 +19,8 @@
   --measure: 81.5rem;
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --header-height: 4rem;
-  --small: .875rem;
+  --small: .9375rem;
+  --leading: 1.65;
   --body: 1rem;
   --lead: 1.125rem;
   --item: 1.375rem;
@@ -37,7 +38,7 @@
 body {
   margin: 0;
   font-weight: 400;
-  line-height: 1.65;
+  line-height: var(--leading);
 }
 
 h1, h2, h3, h4, p, figure, dl, dd, ul, ol { margin: 0; }
@@ -3180,7 +3181,19 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
 }
 
 /* One introduction and one verifiable outcome beside each project's own interface. */
-.detail-page { --accent: var(--case-accent); }
+.detail-page { --accent: var(--case-accent); letter-spacing: -.015em; }
+.detail-page .case-content :is(p, dd, figcaption, blockquote) {
+  line-height: var(--leading);
+  text-wrap: wrap;
+}
+.detail-page :is(.choice label, .review-switch > label, .case-intro) {
+  letter-spacing: -.015em;
+}
+.detail-page .chapter-meta span { white-space: nowrap; }
+.case-autolabel .chapter-meta span:last-child {
+  padding-inline-start: .75rem;
+  border-inline-start: 1px solid var(--rule);
+}
 .case-jump a { white-space: nowrap; }
 .case-jump a[aria-current] { color: var(--case-accent); }
 .case-lead {
@@ -3198,10 +3211,10 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
 .case-lead .evidence-character .character-shot { width: min(82%, 10rem); }
 .case-lead .evidence-character .evidence-media { background: var(--case-surface); }
 .key-result { border-top: 2px solid var(--case-accent); padding-top: 1rem; }
-.key-result p { color: var(--muted); text-wrap: pretty; }
+.key-result p { color: var(--muted); }
 .key-result p:first-child { font-size: var(--small); font-weight: 550; }
 .key-result strong {
-  display: block; font-size: var(--heading); text-wrap: balance; color: var(--case-accent); font-weight: 700;
+  display: block; font-size: var(--heading); color: var(--case-accent); font-weight: 700;
   letter-spacing: -.03em; line-height: 1.35; margin-block: .4rem .6rem; font-variant-numeric: tabular-nums;
 }
 .case-autolabel .key-result strong { white-space: pre-line; }
@@ -3231,7 +3244,7 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
 .case-lead.sea-tour .case-outcome { grid-area: 2 / 2 / 5 / 3; margin-top: 2rem; }
 .chapter-opener .case-stack { padding-top: 1.35rem; border-top: 1px solid var(--rule); }
 .case-section-heading h2 { font-size: var(--heading); line-height: 1.38; letter-spacing: -.035em; }
-.chapter-argument .case-prose, .case-prose { max-width: 44rem; line-height: 1.8; font-size: var(--body); }
+.chapter-argument .case-prose, .case-prose { max-width: 44rem; font-size: var(--body); }
 .chapter-spread { padding-block: var(--section-space); }
 .chapter-spread .case-prose + .case-prose, #implementation > .case-prose { margin-top: .75rem; }
 .chapter-spread .spread-steps, .voice-feature .voice-design {
@@ -3300,7 +3313,11 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
   .case-jump .case-landmark, .case-jump .nav-prefix { display: none; }
   .case-intro { font-size: var(--body); }
   .chapter-meta { font-size: var(--small); }
-  .chapter-meta span { text-wrap: balance; }
+  .case-autolabel .chapter-meta span:last-child {
+    flex-basis: 100%;
+    padding-inline-start: 0;
+    border: 0;
+  }
   .case-lead { margin-top: 1.25rem; }
   :is(.case-haewang, .case-handoff) .case-lead .case-outcome {
     order: -1;
