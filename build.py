@@ -53,13 +53,9 @@ def masthead(base=""):
 
 def closing(*, detail=False):
     return f"""<footer class="closing night" id="contact">
-    {('<p class="chapter-mark" lang="en">Contact</p>' if detail else chapter_mark(9, "Contact"))}
-    <a class="email" href="mailto:{EMAIL}">{EMAIL}&nbsp;{ARROW}</a>
-    <div class="closing-links">
-      <a href="{GITHUB}">GitHub {ARROW}</a>
-      <a class="top" href="{'#main' if detail else '#cover'}">맨 위로 {INTERNAL}</a>
-      {"" if detail else folio(9)}
-    </div>
+    <a class="email" href="mailto:{EMAIL}">{EMAIL} {ARROW}</a>
+    <a href="{GITHUB}">GitHub {ARROW}</a>
+    <a class="top" href="{'#main' if detail else '#cover'}">맨 위로 {INTERNAL}</a>
   </footer>"""
 
 
@@ -247,27 +243,19 @@ INTERNAL = '<span aria-hidden="true">→</span>'
 RESUME_URL = None
 
 
-def chapter_mark(number, label):
-    return f'<p class="chapter-mark" lang="en">{number:02} — {label}</p>'
-
-
-def folio(number):
-    return f'<span class="folio" aria-hidden="true">{number:02} / 09</span>'
-
-
 def cover():
     return f"""
     <section id="cover" class="scene night" aria-labelledby="name">
       <div class="cover-copy">
+        <a class="role" href="#profile">유승원 · {ROLE} {INTERNAL}</a>
         <h1 id="name" lang="en">Portfolio</h1>
         <p class="intro">직접 겪은 불편에서 시작해<br>서비스를 기획하고, 만들고, 운영합니다.</p>
-        <p class="role">유승원 · {ROLE}</p>
       </div>
-      <div class="cover-foot">
-        <span>2026</span>
-        <a href="#profile">아래로 <span aria-hidden="true">↓</span></a>
-        {folio(1)}
-      </div>
+      <nav class="cover-foot" aria-label="프로젝트 체험 바로가기">
+        <a href="#preview-education"><small>교육기관 CMS</small><strong>방문 통계 비교</strong> {INTERNAL}</a>
+        <a href="#preview-character"><small>에스파·라이즈</small><strong>캐릭터 말투 비교</strong> {INTERNAL}</a>
+        <a href="#preview-haewang"><small>해왕</small><strong>물때와 바람</strong> {INTERNAL}</a>
+      </nav>
     </section>"""
 
 
@@ -276,7 +264,6 @@ def profile(education):
     before, after, _ = (value for _, value in education["benchmark"])
     return f"""
     <section id="profile" class="scene tint" aria-labelledby="about-title">
-      {chapter_mark(2, "About")}
       <div class="portrait-grid grid">
         <div class="about-heading">
           <h2 id="about-title">유승원 <span>{ROLE}</span></h2>
@@ -295,7 +282,6 @@ def profile(education):
           </ul>
         </div>
       </div>
-      {folio(2)}
     </section>"""
 
 
@@ -340,21 +326,19 @@ def skills_section():
           </div>""")
     return f"""
     <section id="skills" class="scene" aria-labelledby="skills-title">
-      {chapter_mark(8, "Skills")}
       <div>
         <h2 id="skills-title">기술 스택</h2>
         <div class="grid skill-grid">{"".join(columns)}</div>
       </div>
-      {folio(8)}
     </section>"""
 
 
 def experience():
     return f"""
     <section id="career" class="scene" aria-labelledby="career-title">
-      {chapter_mark(7, "Career")}
       <div>
-        <h2 id="career-title" aria-label="경력과 교육 · 대상 2회, 최우수상 1회">대상 <b>2</b>회 · 최우수상 <b>1</b>회</h2>
+        <p class="section-label">경력과 교육</p>
+        <h2 id="career-title" aria-label="경력과 교육 · 대상 2회, 최우수상 1회">대상 2회 · 최우수상 1회</h2>
         <ol class="timeline" role="list">
           <li class="grid">
             <p class="period">2026.03 – 현재</p>
@@ -388,7 +372,6 @@ def experience():
           </li>
         </ol>
       </div>
-      {folio(7)}
     </section>"""
 
 
@@ -440,11 +423,99 @@ def service_link(project):
     return f'<a class="service-link" href="{escape(url)}">{escape(label)} {ARROW}</a>'
 
 
+def preview_choices(name, legend, labels, selected=0):
+    controls = "".join(
+        f'<label><input type="radio" name="{name}" value="{i}"{" checked" if i == selected else ""}>'
+        f'<span>{escape(label)}</span></label>'
+        for i, label in enumerate(labels)
+    )
+    return f'<fieldset class="options"><legend>{escape(legend)}</legend>{controls}</fieldset>'
+
+
+def preview_results(items, selected=0):
+    results = "".join(
+        f'<div data-option="{i}"{"" if i == selected else " hidden"}>{item}</div>'
+        for i, item in enumerate(items)
+    )
+    return f'<div class="results" aria-live="polite" aria-atomic="true">{results}</div>'
+
+
+def visitor_preview():
+    # Match the visitor IDs and period boundary in visit_demo.
+    choices = preview_choices("days", "집계 기간", [f"{n}일" for n in WINDOWS], 1)
+    results = []
+    for days in WINDOWS:
+        people = {device: {name for name, dates in visits.items() if min(dates) < days}
+                  for device, visits in VISITS.items()}
+        unique = set.union(*people.values())
+        rows = []
+        for device, ids in people.items():
+            marks = "".join(
+                f'<span class="{"included" if name in ids else "excluded"}">{name}</span>'
+                for name in VISITS[device]
+            )
+            rows.append(f'<li>{device}<div aria-hidden="true">{marks}</div><b>{len(ids)}명</b></li>')
+        results.append(f"""<p class="total">최근 {days}일 순방문자 <strong>{len(unique)}명</strong></p>
+          <ul class="devices">{"".join(rows)}</ul>
+          <p class="dedup">두 기기에서 방문한 A는 전체 집계에서 한 명으로 셉니다.</p>
+          <a class="query-link" href="cases/education/?days={days}#query">기존 조회와 통합 조회 비교 {INTERNAL}</a>""")
+    return f'<div class="interactive visits">{choices}{preview_results(results, 1)}</div>'
+
+
+def conversation_preview(example):
+    scenes = example["scenes"]
+    choices = preview_choices("prompt", "대화 상황", [scene["label"] for scene in scenes])
+    results = []
+    for index, scene in enumerate(scenes):
+        replies = "".join(
+            f'<div><dt><a href="cases/character/?scene={index}#{anchor}">{escape(label)} {INTERNAL}</a></dt>'
+            f'<dd>{sample_reply(answer)}</dd></div>'
+            for anchor, label, answer in zip(("dialogue", "dialogue-calm"), example["personas"], scene["answers"])
+        )
+        results.append(f'<p class="question">“{escape(scene["question"])}”</p><dl>{replies}</dl>')
+    return f'<div class="interactive conversation">{choices}{preview_results(results)}</div>'
+
+
+# Archived UI readings, not a live marine forecast. Do not mix the two time windows.
+# haewang-week.png and premium-20261221/long/night-390-week.png, respectively.
+FORECAST_SAMPLES = (
+    ("제주", "17:00–20:00", 15, 2, (
+        ("날물", 8.5, 9.7), ("날물", 9.1, 10.5), ("날물", 8.3, 10.4),
+        ("만조", 3.5, 8.2), ("만조", 4.5, 9.1), ("만조", 5.6, 13.6), ("들물", 3.7, 11.5))),
+    ("청사포항 북방파제", "하루 전체", 21, 1, (
+        ("5물", 6.9, 11.6), ("6물", 4.6, 6.6), ("7물", 3.3, 5.3),
+        ("8물", 3.1, 6.5), ("9물", 5.1, 12.2), ("10물", 7.6, 19.1), ("11물", 5.8, 14.7))),
+)
+
+
+def forecast_preview():
+    locations = preview_choices("place", "장소", [s[0] for s in FORECAST_SAMPLES])
+    weeks = []
+    for i, (place, hours, first, selected, readings) in enumerate(FORECAST_SAMPLES):
+        days, summaries = [], []
+        for j, (tide, wind, gust) in enumerate(readings):
+            date = f"12월 {first + j}일"
+            days.append(f"""<label>
+              <input type="radio" name="date-{i}" value="{j}" aria-label="{date}"{" checked" if j == selected else ""}>
+              <span><b>{first + j}일</b>{tide}
+                <i aria-hidden="true"><i style="height:{wind * 5}%"></i><i style="height:{gust * 5}%"></i></i>
+                <b>{wind}</b>{gust}
+              </span></label>""")
+            summaries.append(f"""<p class="forecast-summary"><strong>{date} · {tide}</strong>
+                <span>최대 풍속 {wind} m/s</span><span>최대 돌풍 {gust} m/s</span></p>""")
+        weeks.append(f"""<div class="interactive week" data-option="{i}"{" hidden" if i else ""}>
+          <p class="weather-key"><span>12월 · {hours}</span><span>풍속</span><span>돌풍</span> m/s</p>
+          <fieldset class="options dates"><legend>{place} 날짜</legend>{"".join(days)}</fieldset>
+          {preview_results(summaries, selected)}
+        </div>""")
+    return f'<div class="interactive forecast">{locations}{"".join(weeks)}</div>'
+
+
 def featured_gallery(project):
     key = project["id"]
     caption = project["caption"]
     if key == "education":
-        views = [
+        views = [("순방문자 집계", visitor_preview(), "가상 방문 기록 · A–E는 방문자 ID")] + [
             (label, f'<div role="img" aria-label="{label} · {caption}">{screen}</div>', caption)
             for label, screen in zip(("운영자 CMS", "방문자 웹사이트"), education_screens(preview=True))
         ]
@@ -454,21 +525,14 @@ def featured_gallery(project):
             for slug, name in (("aespa", "에스파"), ("riize", "라이즈"))
         )
         example = project["example"]
-        scene = example["scenes"][0]
-        replies = "".join(
-            f'<div><a href="cases/character/#{anchor}">{escape(label)} {INTERNAL}</a>'
-            f'<blockquote>{sample_reply(answer)}</blockquote></div>'
-            for anchor, label, answer in zip(("dialogue", "dialogue-calm"), example["personas"], scene["answers"])
-        )
-        dialogue = f'<div class="sample"><p>“{escape(scene["question"])}”</p>{replies}</div>'
         views = [
+            ("말투 비교", conversation_preview(example), example["note"]),
             ("시작 화면", f'<div class="phones">{starts}</div>', caption),
-            ("말투 비교", dialogue, example["note"]),
         ]
     else:
-        views = [
+        views = [("날짜별 비교", forecast_preview(), "2026년 12월 검수 자료 · 실시간 예보 아님")] + [
             (label, sea_screens(project["screens"][i:i + 2], ""), caption)
-            for i, label in ((0, "물때와 바람"), (2, "주간 비교"))
+            for i, label in ((0, "장소와 물때"), (2, "출조 계획"))
         ]
     tabs, panels = [], []
     for i, (label, content, note) in enumerate(views):
@@ -478,7 +542,7 @@ def featured_gallery(project):
         zoom = '<button class="zoom-hint" type="button" aria-haspopup="dialog" hidden>크게 보기</button>' if "data-screen=" in content else ""
         panels.append(f"""
           <div id="panel-{uid}" role="tabpanel" aria-labelledby="tab-{uid}" tabindex="0"{" hidden" if i else ""}>
-            <div class="frame">{content}</div>
+            <div class="{"playground" if i == 0 else "frame"}">{content}</div>
             <p class="screen-note">{escape(note)}{zoom}</p>
           </div>""")
     return f"""<div class="gallery">
@@ -506,24 +570,22 @@ def featured_project(project):
         "character": ("verification", "답변 범위 검수"),
         "haewang": ("implementation", "재시도 예시"),
     }[key]
-    number = FEATURED.index(key) + 3
+    more = service_link(project) if key == "haewang" else ""
     return f"""
       <article class="scene feature{' night' if key == 'haewang' else ''}" id="preview-{key}">
-        <p class="chapter-mark">{escape(project["nav_title"])}</p>
         <div class="grid feature-body">
         <div class="copy">
           <p class="meta"><span>{escape(project["period"])}</span><span>{escape(role)}</span></p>
-          <h2>{escape(title)}</h2>
+          <h2><a href="cases/{key}/">{escape(title)}</a></h2>
           <p class="finding">{finding}</p>
           <p class="story">{escape(sentence)}</p>
           <div class="preview-links">
             <a href="cases/{key}/#{anchor}">{action} {INTERNAL}</a>
-            <a href="cases/{key}/" aria-label="{escape(title)} 상세 보기">상세 보기 {INTERNAL}</a>
+            <a href="cases/{key}/" aria-label="{escape(title)} 상세 보기">상세 보기 {INTERNAL}</a>{more}
           </div>
         </div>
         {featured_gallery(project)}
         </div>
-        {folio(number)}
       </article>"""
 
 
@@ -564,12 +626,10 @@ def project_gallery(projects):
     return f"""
     <div id="projects">{featured}</div>
     <section id="personal" class="scene tint" aria-labelledby="other-title">
-      <p class="chapter-mark" lang="en">More projects</p>
       <div>
         <h2 id="other-title">그 외 프로젝트</h2>
         <ul class="grid">{"".join(rows)}</ul>
       </div>
-      {folio(6)}
     </section>"""
 
 

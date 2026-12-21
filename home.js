@@ -4,7 +4,6 @@ if (legacy) location.replace(`cases/${legacy[1]}/#${legacy[2]}${legacy[3] || ""}
 if (location.hash === "#preview-badajari") location.replace("#preview-haewang");
 
 const menu = [...document.querySelectorAll(".site-header nav a")];
-const contact = document.querySelector("#contact");
 const targets = menu.map(link => document.querySelector(link.hash));
 function markSection() {
   const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
@@ -13,7 +12,7 @@ function markSection() {
   targets.forEach((section, index) => {
     if (section.getBoundingClientRect().top <= line) active = index;
   });
-  if (atBottom || contact.getBoundingClientRect().top <= line) active = 0;
+  if (atBottom) active = menu.length - 1;
   menu.forEach((link, index) => {
     if (index === active) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
@@ -62,14 +61,27 @@ for (const list of document.querySelectorAll('.gallery [role="tablist"]')) {
   list.hidden = false;
 }
 
-// Keep content visible without JS, and never reanimate a scene on return.
-if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const reveal = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      reveal.unobserve(entry.target);
-      entry.target.classList.add("enter");
-    }
+// The shared control works for periods, conversation prompts and nested place/date choices.
+for (const choices of document.querySelectorAll(".interactive > .options")) {
+  const panels = choices.parentElement.querySelectorAll(":scope > [data-option], :scope > .results > [data-option]");
+  const inputs = [...choices.querySelectorAll("input")];
+  const project = choices.closest("article").id;
+  const key = project + ":" + inputs[0].name;
+  function render() {
+    const selected = inputs.find(input => input.checked);
+    for (const panel of panels) panel.hidden = panel.dataset.option !== selected.value;
+  }
+  if (location.hash === "#" + project) {
+    try {
+      const saved = sessionStorage.getItem(key);
+      const previous = inputs.find(input => input.value === saved);
+      if (previous) previous.checked = true;
+    } catch { /* Storage is optional. */ }
+  }
+  choices.addEventListener("change", event => {
+    render();
+    try { sessionStorage.setItem(key, event.target.value); } catch { /* Storage is optional. */ }
   });
-  document.querySelectorAll(".scene:not(#cover) > :nth-child(2)").forEach(body => reveal.observe(body));
+  render();
+  window.addEventListener("pageshow", render);
 }

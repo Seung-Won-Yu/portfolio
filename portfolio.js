@@ -171,6 +171,16 @@ if (duration) {
   previewDuration();
 }
 
+// Follow the selected example into its explanation, accepting only existing options.
+for (const [parameter, selector, value] of [
+  ["days", ".visit-table [data-days]", input => input.dataset.days],
+  ["scene", '#dialogue input[name="scene"]', input => input.value],
+]) {
+  const choice = currentUrl.searchParams.get(parameter);
+  const match = [...document.querySelectorAll(selector)].find(input => value(input) === choice);
+  if (match) match.checked = true;
+}
+
 const dialogue = document.getElementById("dialogue");
 if (dialogue && location.hash === "#dialogue-calm") {
   dialogue.querySelector('input[name="persona"][value="1"]').checked = true;
