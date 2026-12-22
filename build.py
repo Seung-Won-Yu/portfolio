@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 PROJECTS = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
 HOME = (ROOT / "templates/home.html").read_text(encoding="utf-8")
-ROLE = "웹 백엔드 개발자"
+ROLE = "소프트웨어 개발자"
 GITHUB = "https://github.com/Seung-Won-Yu"
 SITE_URL = "https://seung-won-yu.github.io/portfolio/"
 EMAIL = "a98857283@gmail.com"

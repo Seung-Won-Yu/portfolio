@@ -124,13 +124,16 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 .list,.career{grid-template-rows:auto auto}
 .end{grid-template-rows:1fr auto}
 .hot .mid{padding-bottom:16px}
-/* 프로젝트 글: 이름, 제목, 설명, 맡은 일을 한 덩어리로 화면 가운데에 */
+/* 프로젝트 소개의 제목과 링크를 같은 높이에 놓는다. */
 .p-item{display:flex;flex-direction:column;justify-content:center;gap:0;padding-top:96px;padding-bottom:96px}
 .cover{padding-bottom:72px}
 .p-item .col-text{min-height:0;align-self:stretch}
-.p-item>.small:first-child{margin-bottom:24px}
+.p-item h2{font-size:min(4.5vw,88px)}
+@media(min-width:861px) and (max-width:1239px){
+ .p-item .say{min-height:3lh}
+}
 .p-item>.small:last-child{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);max-width:28em}
-.p-item .say.push{margin-top:24px}
+.p-item .say{margin-top:24px}
 /* 목록: 올린 줄만 남기고 나머지는 흐리게 */
 @media(hover:hover) and (pointer:fine){
  .list .row{transition:opacity .25s}
@@ -166,7 +169,7 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 .about .lead{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.4;margin:24px 0 16px}
 .about .col-text p:not(.lead){color:var(--mute);max-width:34em}
 .about .col-text p+p{margin-top:8px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--mute)}
 .stats strong{display:block;white-space:nowrap;font-size:24px;line-height:36px;color:var(--navy);font-weight:700;letter-spacing:-.02em}
 /* 프로젝트 */
 
@@ -194,7 +197,8 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
  .col-text,.col-pic,.about .col-pic,.about .col-text{grid-column:1/-1}
 
  .push{margin-top:24px}
- .stats{grid-template-columns:1fr 1fr}
+ .stats{gap:8px;grid-template-columns:3fr 4fr 3fr;text-wrap:balance}
+ .stats strong{font-size:clamp(17px,5vw,24px)}
  .about img{position:static;height:auto;aspect-ratio:4/3;object-position:50% 40%}
  .pic{height:auto;justify-content:flex-start}.pic img{height:auto;width:calc(50% - 12px)}
  .small{flex-direction:column;gap:0}.cover .small,.end .small{flex-direction:row}
@@ -256,7 +260,8 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
  .project-result strong{font-size:clamp(20px,4.8cqw,32px);font-weight:700;line-height:1.15;letter-spacing:-.045em;color:var(--paper);white-space:nowrap}
 }
 @media(min-width:861px) and (max-width:1152px){
- .stats{grid-template-columns:repeat(2,1fr)}
+ .stats{gap:16px;grid-template-columns:3fr 4fr 3fr;text-wrap:balance}
+ .stats strong{font-size:clamp(20px,2.3vw,24px)}
  .p-media .project-result{min-height:85px}
 }
 @media(max-width:860px){
@@ -324,8 +329,8 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
  .about .lead{font-size:20px}
  .about p a{position:relative}
  .about p a:after{content:"";position:absolute;inset:-6px -2px}
- .p-item>.small:first-child{margin-bottom:16px}
- .p-item .say.push{margin-top:16px}
+ .p-item h2{font-size:min(9vw,52px)}
+ .p-item .say{margin-top:16px}
  .paths{gap:0 16px;font-size:16px}
  .contact-links{font-size:18px;min-width:0}
  .end .mid{row-gap:32px}
