@@ -336,7 +336,7 @@ def handoff_example():
     return case_choices("handoff-state", "초대 링크 티켓 · 예시",
         ["인계 당시", "기획 변경 후"], [
             "<strong>초대 링크로 가입</strong><p>완료 조건과 연결된 문서, 화면의 표시를 인계 시점에 함께 저장합니다.</p>",
-            "<strong>초대 링크로 가입</strong><ins>만료 시 새 초대 요청</ins><p>조건이 추가됐으므로 기존 인계의 수령을 막고 새 인계를 기다립니다.</p>",
+            "<strong>초대 링크로 가입</strong><ins>만료 시 새 초대 요청</ins><p>완료 조건이 바뀌어 이전 버전의 티켓은 수락할 수 없습니다.</p>",
         ])
 
 
@@ -347,7 +347,7 @@ def week_example():
     )
     return f"""<figure class="experiment week" id="retry-demo" hidden>
       <figcaption>주간 물때 조회 <span>부분 실패 테스트 재구성</span></figcaption>
-      <p>하루치 물때가 빠져도 나머지 6일은 다시 불러올 필요가 없습니다. 조회에 실패한 날을 골라 보세요.</p>
+      <p>하루를 골라 물때가 빠진 상황을 만들어 보세요. 다시 열 때와 재시도할 때의 요청 횟수를 비교할 수 있습니다.</p>
       <div class="week-grid" role="group" aria-label="누락된 날짜">{days}</div>
       <div class="actions"><button type="button" data-reopen>다시 열기</button>
         <button type="button" data-retry>빠진 날만 재시도</button></div>
@@ -746,11 +746,11 @@ def labeling_example(project, base):
         <h3>검수 예시 · 중복 박스 수정</h3>
         {label_review(base)}
       </div>
-      <div>
-        <h3>로컬 앱 구성과 학습 환경</h3>
+      <details class="fold">
+        <summary>로컬 앱 구성과 학습 환경</summary>
         <p class="case-prose">{escape(project["environment"])}</p>
         <dl class="runtime">{runtime}</dl>
-      </div>
+      </details>
     </div>"""
 
 
@@ -786,7 +786,7 @@ def verification_checks(project):
         return f"""<div class="recheck"><h3>답변 범위 검수</h3>
             <p>{escape(project["scope_test"])}</p>
           </div>
-          <div class="recheck"><h3>말투 수정 후 회귀 검수</h3>
+          <div class="recheck"><h3>말투 수정 후 재검사</h3>
             <div><p>{escape(project["retest"])}</p>
             <a class="chapter-proof-link" href="#dialogue">가상 예시에서 말투 비교하기 {INTERNAL}</a></div>
           </div>
@@ -877,8 +877,8 @@ def blog_chapter(project, base):
         f'{reading}{evidence(project, base=base, eager=True)}'
         f'<a class="story-link" href="{project["url"]}">블로그에서 더 읽기 {ARROW}</a>')
     second = section("implementation", "AI 블로그 자동화", "새 글을 쓰기 전에 같은 질문을 다룬 글부터 찾습니다",
-        """<p>Search Console에서 독자들이 검색한 문구를 자동으로 수집하고 기존 글과 대조합니다. 이미 다룬 주제라면 독자가 찾던 답이 빠져 있는지 먼저 살핍니다. 초안은 GPT가 쓰고, 저는 내용을 검토해 고친 뒤 발행합니다.</p>
-        <p>답이 부족하면 원문을 보완하고, 아직 다루지 않은 질문만 새 글로 씁니다.</p>""", dark=True)
+        """<p>검색어가 달라도 독자가 찾는 답은 같을 수 있습니다. 그래서 Search Console에서 검색어를 자동으로 모아 기존 글과 대조하도록 만들었습니다.</p>
+        <p>이미 다룬 질문에 답이 부족하면 원문을 보완합니다. 아직 다루지 않은 질문만 골라 GPT로 초안을 만들고, 제가 검토해 고친 뒤 발행합니다.</p>""", dark=True)
     last = section("renewal", "모바일 홈", "다시 읽고 싶은 글을 찾기 쉽게 만들었습니다", f"""
         <p>생활비 절약과 디지털 생활 등 다섯 주제로 글을 나눴습니다.</p>
         <p>긴 글은 목차에서 원하는 부분으로 바로 이동하고, 책갈피에 저장한 글은 같은 브라우저에서 다시 열 수 있습니다.</p>
@@ -909,7 +909,8 @@ def education_chapter(project, base):
     template = (ROOT / "templates/education.html").read_text(encoding="utf-8")
     return template.format(
         cms=cms_capture(base, detail=True), actions=hero_actions("education"), screens=education_screens(base), flow=case_flow(project, base),
-        intro=escape(project["intro"]), checks=verification_checks(project),
+        intro=escape(project["intro"]), problem=escape(project["problem"]),
+        design_reason=escape(project["design_reason"]), checks=verification_checks(project),
         review=review_example(project["review"]),
     )
 
@@ -929,7 +930,7 @@ DEMO_LINKS = {
     "education": ("stats", "조회를 한 번으로 줄인 방법"),
     "character": ("question-route", "AI가 답할 질문을 정한 기준"),
     "haewang": ("retry-demo", "7일 예보를 하루씩 저장한 이유"),
-    "handoff": ("implementation", "기획 변경 전후의 티켓 비교"),
+    "handoff": ("implementation", "티켓의 완료 조건 비교하기"),
     "blog": ("problem", "주제별 글 읽기"),
     "autolabel": ("comparison", "누락과 오탐 비교"),
     "aivis": ("pose-demo", "낙상 판정 시간 조절"),
@@ -938,6 +939,11 @@ DEMO_LINKS = {
 
 def hero_actions(key, *, blog_url=None):
     anchor, label = DEMO_LINKS[key]
+    label = {
+        "education": "기존 조회와 통합 조회 비교",
+        "haewang": "빠진 날만 다시 요청해 보기",
+        "character": "질문별 답변 방식 비교",
+    }.get(key, label)
     second = {"education": ("draft", "PR에서 찾은 초안 충돌"), "aivis": ("film", "시연 영상 보기")}.get(key)
     actions = [(anchor, label)] + ([second] if second else [])
     links = "".join(
@@ -1023,10 +1029,8 @@ def render_chapter(project, *, base):
         "handoff": "기획서 원본이 바뀌면 당시 합의를 확인하기 어려웠습니다",
         "aivis": "앉는 동작을 낙상으로 잘못 판단할 수 있었습니다",
     }.get(key, project["challenge"])
-    decision = "날짜별로 결과를 저장하고 재시도 조건을 나눴습니다" if key == "haewang" else project["decision"]
-    verification = {
-        "autolabel": "표시 기준을 낮춰 누락과 오탐을 비교했습니다",
-    }.get(key, project["verification_title"])
+    decision = project["decision"]
+    verification = project["verification_title"]
     sources = "".join(
         f'<li><a href="{escape(url)}">{escape(label)} {ARROW}</a></li>'
         for label, url in project.get("links", [])

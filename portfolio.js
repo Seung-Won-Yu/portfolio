@@ -54,6 +54,7 @@ if (duration) {
   const preview = duration.closest(".duration-test");
   const value = preview.querySelector("output");
   const status = preview.querySelector('[role="status"]');
+  const presets = preview.querySelectorAll("[data-seconds]");
   function previewDuration() {
     const seconds = duration.valueAsNumber;
     const verdict = seconds === 0 ? "자세 해제 · 시간 초기화" : seconds >= 1 ? "낙상 판정" : "판정까지 " + (1 - seconds).toFixed(1) + "초";
@@ -62,10 +63,11 @@ if (duration) {
     duration.setAttribute("aria-valuetext", value.textContent + " · " + verdict);
     if (status.textContent !== verdict) status.textContent = verdict;
     preview.classList.toggle("detected", seconds >= 1);
+    presets.forEach(button => button.setAttribute("aria-pressed", Number(button.dataset.seconds) === seconds));
   }
   duration.addEventListener("input", previewDuration);
   window.addEventListener("pageshow", previewDuration);
-  preview.querySelectorAll('[data-seconds]').forEach(button => {
+  presets.forEach(button => {
     button.addEventListener('click', () => {
       duration.value = button.dataset.seconds;
       previewDuration();
@@ -182,8 +184,8 @@ if (week) {
     total.textContent = `누적 ${recovered ? 8 : 7}회 · 추가 요청 ${stage === 'retry' ? 1 : 0}회`;
     explanation.textContent = {
       first: day.dataset.day + '일차 물때만 누락됐습니다. 다른 여섯 날은 비교할 수 있습니다.',
-      cached: '저장된 결과를 써서 추가 요청 0회',
-      reopen: '화면을 다시 열어도 저장된 여섯 날을 그대로 보여 줍니다.',
+      cached: '저장해 둔 7일치를 모두 불러왔습니다. 다른 날을 고르면 처음부터 비교할 수 있습니다.',
+      reopen: '저장된 여섯 날은 그대로 보입니다. 빠진 ' + day.dataset.day + '일차만 다시 요청해 보세요.',
       retry: day.dataset.day + '일차만 다시 요청했습니다. 다른 날은 저장된 결과를 썼습니다.'
     }[stage];
   }

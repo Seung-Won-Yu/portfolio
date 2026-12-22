@@ -21,12 +21,12 @@
 .body h3{font-size:24px;line-height:32px;font-weight:700;letter-spacing:-.025em;margin:56px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
 .note{margin-top:24px;font-size:15px;line-height:24px}
 
-/* 그림: 전과 후를 눌러서 바꿈. 화면 가운데를 지나면 한 번 저절로 '후'로 바뀜 */
+/* 비교 화면은 사용자가 고른 상태를 유지한다. */
 .fig{margin:56px 0;padding-top:24px;border-top:2px solid currentColor}
 .fig-top{display:flex;justify-content:space-between;align-items:center;gap:var(--gap);margin-bottom:32px;font-size:15px;font-weight:500;line-height:24px}
 .sw{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px}
 .dark .sw{border-color:var(--rule)}
-.sw button{padding:4px 16px;border-radius:999px;font-size:15px;font-weight:500;line-height:24px;transition:background-color .2s,color .2s}
+.sw button{padding:4px 16px;border-radius:999px;font-size:15px;font-weight:500;line-height:24px}
 .sw button[aria-pressed=true]{background:var(--navy);color:var(--paper)}
 .dark .sw button[aria-pressed=true]{background:var(--paper);color:var(--navy)}
 .fig figcaption{margin-top:24px;font-size:15px;line-height:24px;color:var(--mute);min-height:48px}
@@ -271,7 +271,23 @@ summary{cursor:pointer;padding:16px 0}
 .body .experiment h3,.body .experiment>figcaption{margin-top:0;border:0;padding:0}
 .experiment button,.actions button{font-size:15px;line-height:24px;min-height:44px;border:1px solid var(--sub);border-radius:999px;padding:8px 16px}
 .experiment button:disabled{color:var(--sub);cursor:default;border-color:var(--stroke)}
-.experiment button:not(:disabled):hover,.actions button:not(:disabled):hover,.actions button[aria-pressed=true],.experiment button[aria-pressed=true]{background:var(--ink);color:var(--ground)}
+.actions button[aria-pressed=true],.experiment button[aria-pressed=true]{background:var(--ink);color:var(--ground)}
+/* A hover hint must stay distinct from the selected option. */
+.body :is(.choice-options,.review-switch)>label,
+:is(.experiment,.actions,.sw) button{transition:background-color .15s,color .15s,border-color .15s}
+@media(hover:hover) and (pointer:fine){
+ .body :is(.choice-options,.review-switch)>label:hover,
+ :is(.experiment,.actions) button:enabled:hover{border-color:var(--ink)}
+ :is(.experiment,.actions,.sw) button:enabled:not([aria-pressed=true]):hover{
+  background:color-mix(in srgb,var(--ink) 9%,transparent);
+ }
+}
+@media(pointer:coarse){
+ .sw button{min-height:40px}
+ .body :is(.choice-options,.review-switch)>label{min-height:44px}
+}
+summary:focus-visible{outline:2px solid var(--hot-text);outline-offset:4px}
+.body :is(button,summary,label){scroll-margin-block:112px 24px}
 .actions{margin:16px 0}
 .week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .week-grid button{border-radius:8px;padding:12px 0;font-size:15px}

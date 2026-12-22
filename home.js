@@ -58,10 +58,18 @@ const peek = document.querySelector('.peek');
 const rows = [...document.querySelectorAll('.row')];
 const previews = rows.map(row => {
   const image = row.querySelector('img').cloneNode();
-  if (finePointer.matches) image.loading = 'eager';
   image.fetchPriority = 'low';
   return peek.appendChild(image);
 });
+// Warm the gallery near the list, after the cover and main examples.
+if ('IntersectionObserver' in window && finePointer.matches) {
+  const preload = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    previews.forEach(image => { image.loading = 'eager'; });
+    preload.disconnect();
+  }, {rootMargin: '400px'});
+  preload.observe(document.querySelector('.list'));
+}
 let x, y, tx, ty, frame, leftLimit, rightLimit;
 function follow() {
   x += (tx - x) * .16;
@@ -79,7 +87,7 @@ function move(event) {
   if (!frame) follow();
 }
 rows.forEach((row, index) => {
-  row.addEventListener('pointerenter', event => {
+  function showPreview(event) {
     if (!finePointer.matches) return;
     // Use one clear lane, even when a tall preview spans two adjacent rows.
     const name = document.createRange();
@@ -96,14 +104,33 @@ rows.forEach((row, index) => {
     // Cancel the previous row’s frame so the new preview never crosses the text.
     cancelAnimationFrame(frame);
     frame = 0;
-    move(event);
+    if (event.type === 'focus') {
+      const rect = row.getBoundingClientRect();
+      move({clientX: (leftLimit + rightLimit) / 2, clientY: rect.top + rect.height / 2});
+    } else {
+      move(event);
+    }
     previews.forEach((image, i) => image.classList.toggle('on', i === index));
     peek.classList.add('on');
+  }
+  row.addEventListener('focus', event => {
+    if (row.matches(':focus-visible')) showPreview(event);
   });
-  row.addEventListener('pointerleave', () => peek.classList.remove('on'));
+  row.addEventListener('blur', hidePreview);
+  row.addEventListener('pointerenter', showPreview);
+  row.addEventListener('pointerleave', hidePreview);
   row.addEventListener('pointermove', move);
 });
-finePointer.addEventListener('change', () => peek.classList.remove('on'));
+function hidePreview() {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  peek.classList.remove('on');
+}
+finePointer.addEventListener('change', hidePreview);
+window.addEventListener('resize', hidePreview);
+window.addEventListener('scroll', () => {
+  if (peek.classList.contains('on') && !document.querySelector('.row:hover')) hidePreview();
+}, {passive: true});
 
 const copyEmail = document.getElementById('copy-email');
 const address = document.querySelector('.address a');
