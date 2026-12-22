@@ -22,6 +22,16 @@
 (function(){
   var it=[].slice.call(document.querySelectorAll('.p-item')),md=[].slice.call(document.querySelectorAll('.p-media'));
   if(!it.length)return;
+  // 날짜를 복제하지 않고 좁은 화면에서는 원래 그림 앞자리로 돌려놓는다.
+  const wide = matchMedia('(min-width: 901px)');
+  const dates = md.map(panel => panel.firstElementChild);
+  function placeDates() {
+    dates.forEach((date, i) => (wide.matches ? it[i] : md[i]).prepend(date));
+    document.getElementById('work').classList.toggle('dates-left', wide.matches);
+  }
+  placeDates();
+  wide.addEventListener('change', placeDates);
+
   var now=-1;
   function up(){
     if(innerWidth<=860||matchMedia('(prefers-reduced-motion:reduce)').matches||!CSS.supports('animation-timeline:view()'))return;
