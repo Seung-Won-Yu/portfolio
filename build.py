@@ -1,15 +1,15 @@
 from hashlib import sha256
 from html import escape
 import json
+import re
 import sys
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent
 PROJECTS = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
-# Use the first recorded work month. A later evaluation does not reset the date.
-PROJECTS.sort(key=lambda item: item["period"][:7], reverse=True)
-ROLE = "소프트웨어 개발자"
+HOME = (ROOT / "templates/home.html").read_text(encoding="utf-8")
+ROLE = "웹 백엔드 개발자"
 GITHUB = "https://github.com/Seung-Won-Yu"
 SITE_URL = "https://seung-won-yu.github.io/portfolio/"
 EMAIL = "a98857283@gmail.com"
@@ -23,7 +23,7 @@ PCB_RESULTS = (ROOT / "assets/deeppcb-results.json").read_bytes()
 PAGE_VERSION = sha256(
     Path(__file__).read_bytes()
     + (ROOT / "projects.json").read_bytes()
-    + (ROOT / "templates/home.html").read_bytes()
+    + HOME.encode()
     + (ROOT / "templates/education.html").read_bytes()
     + PCB_RESULTS
     + f"{SHELL_VERSION}:{NAV_VERSION}:{STYLE_VERSION}:{SCRIPT_VERSION}:{VIEWER_CSS}:{VIEWER_JS}".encode()
@@ -52,7 +52,7 @@ def page(title, description, content, *, path, base):
   <link rel="stylesheet" href="{base}styles.css?v={STYLE_VERSION}">
   <link rel="stylesheet" href="{base}shell.css?v={SHELL_VERSION}">
   <script src="{base}shell.js?v={NAV_VERSION}" defer></script>
-  {viewer_assets(base) if "screen-viewer" in content else ""}
+  {viewer_assets(base)}
   <script src="{base}portfolio.js?v={SCRIPT_VERSION}" defer></script>
 </head>
 <body class="{body_class}" data-page-version="{PAGE_VERSION}">
@@ -89,9 +89,16 @@ def img(base, filename, alt, width, height, *, eager=False, priority=False):
     )
 
 
-def cms_capture(base, *, priority=False):
-    return img(base, "edu-cms-home.png", "관리자 홈의 콘텐츠 현황과 방문 흐름 그래프",
-               928, 718, priority=priority)
+def cms_capture(base, *, detail=False):
+    shot = img(base, "edu-cms-home.png", "관리자 홈의 확인할 일, 방문 흐름 그래프, 콘텐츠 현황",
+               2176, 1566, priority=detail)
+    label = escape(next(project["caption"] for project in PROJECTS if project["id"] == "education"))
+    if detail:
+        return f"""<figure class="cms-shot">
+          <div data-screen="{label}" data-focus="0.60 0.35">{shot}</div>
+          <figcaption>{label} <button type="button" class="zoom-hint" hidden>크게 보기</button></figcaption>
+        </figure>"""
+    return f'<span class="cms-shot">{shot}<span>{label}</span></span>'
 
 
 def education_screens(base):
@@ -113,8 +120,10 @@ def education_screens(base):
       <label for="cms">운영자 CMS</label>
       <input type="radio" name="screen" id="visitor">
       <label for="visitor">방문자 웹사이트</label>
-      <figure class="cms-view">{cms_capture(base)}
-        <figcaption>운영자는 미게시 글과 반영을 기다리는 페이지를 확인하고, 해당 편집 화면으로 이동합니다.</figcaption>
+      <figure class="cms-view">
+        <figcaption>관리자 홈에서 미게시 글과 반영 대기 페이지, 기기별 방문자 수를 함께 확인합니다.</figcaption>
+        <p>화면에 보이는 방문 수치는 캡처용 시험 데이터입니다. 응답 시간은 로컬에 준비한 방문 기록 45만 건으로 따로 측정했습니다.</p>
+        <a class="cms-open" href="{base}assets/edu-cms-home.png">방문 흐름 그래프 크게 보기 →</a>
       </figure>
       <figure class="visitor-view">{visitor}
         <figcaption>지원자는 수료생 인터뷰와 프로젝트를 연이어 읽고, 뒤로 가기 한 번으로 목록에 돌아갑니다.</figcaption>
@@ -186,7 +195,6 @@ def label_review(base):
     </fieldset>"""
 
 
-FEATURED = ("education", "character", "haewang")
 INTERNAL = '<span aria-hidden="true">→</span>'
 VISITS = {"PC": {"A": [0, 3], "B": [7], "C": [30]},
           "모바일": {"A": [6], "D": [14], "E": [45]}}
@@ -267,7 +275,7 @@ def homepage():
 </head>
 <body data-page-version="{PAGE_VERSION}">
   <a class="skip" href="#main">본문으로 이동</a>
-  {(ROOT / "templates/home.html").read_text(encoding="utf-8").format(EMAIL=EMAIL, GITHUB=GITHUB, cms=cms_capture(""))}
+  {HOME.format(EMAIL=EMAIL, GITHUB=GITHUB, ROLE=ROLE, cms=cms_capture(""))}
 </body>
 </html>"""
 
@@ -327,7 +335,7 @@ def handoff_example():
         ])
 
 
-def week_example(project):
+def week_example():
     days = "".join(
         f'<button type="button" data-day="{i}" aria-pressed="{str(i == 4).lower()}">{i}일차<b>{"누락" if i == 4 else "수신"}</b></button>'
         for i in range(1, 8)
@@ -357,7 +365,7 @@ def question_route():
         for _, question, scope, route, note in cases
     ]
     return '<div id="question-route">' + case_choices(
-        "permissions", "답변 범위 비교 · 설명용 가상 질문", [row[0] for row in cases], panels
+        "permissions", "답변 범위 비교 · 설명용 가상 질문", [row[0] for row in cases], panels, selected=2
     ) + '</div>'
 
 
@@ -416,7 +424,7 @@ def settings_example(project):
 
 def fishing_tour(project, base, outcome):
     screens = project["screens"]
-    selected = 1
+    selected = next(i for i, screen in enumerate(screens) if screen[0] == "week")
     captions = project["screen_captions"]
     panels = "".join(
         f'<div class="demo-panel phone" data-selection="{i}" data-screen="{escape(label)}" data-caption="{escape(captions[key])}">'
@@ -442,7 +450,7 @@ def chapter_opener(project, *, base):
         result = ("대화 설계와 음성 제작", "MWC26 현장 시연", project["fieldwork"], "dialogue", "말투 비교")
         media = evidence(project, base=base, eager=True)
     elif key == "haewang":
-        result = ("주간 예보", "빠진 날짜만 다시 조회", "하루치 물때를 받지 못해도 나머지 여섯 날의 예보는 계속 비교할 수 있습니다.", "implementation", "재시도 예시")
+        result = ("주간 예보", "빠진 날짜만 다시 조회", "하루치 물때를 받지 못해도 나머지 여섯 날의 예보는 계속 비교할 수 있습니다.", "implementation", "저장과 재시도 기준")
     elif key == "handoff":
         result = ("개발 중 · 테스트 결과", "변경 전 티켓 수락 차단", "수정 위치가 바뀐 뒤 예전 버전의 티켓을 수락해 봤습니다. 서버가 버전 충돌을 감지해 HTTP 409로 거절했습니다.", "implementation", "인계 전후 비교")
         ticket = next(screen for screen in project["screens"] if screen[0] == "ticket")
@@ -630,8 +638,6 @@ GROUP BY device;</code></pre>
 
 
 def case_flow(project, base):
-    if project["id"] == "haewang":
-        return week_example(project)
     if project["id"] == "character":
         return character_voice(project, base)
     if project["id"] == "education":
@@ -933,7 +939,7 @@ def step_notes(steps):
 def education_chapter(project, base):
     template = (ROOT / "templates/education.html").read_text(encoding="utf-8")
     return template.format(
-        cms=cms_capture(base, priority=True), actions=hero_actions("education"), screens=education_screens(base), flow=case_flow(project, base),
+        cms=cms_capture(base, detail=True), actions=hero_actions("education"), screens=education_screens(base), flow=case_flow(project, base),
         checks=diagnostic_chart(project["diagnosis"]) + verification_checks(project),
         review=review_example(project["review"]),
     )
@@ -941,8 +947,8 @@ def education_chapter(project, base):
 
 # Facts are drawn from the corresponding case and its verification notes.
 FACTS = {
-    "character": ("MWC26", "현장 시연", "예시 문답 작성", "페르소나 설계"),
-    "haewang": ("7일 중 하루 실패", "1회만 추가 요청", "Oracle Cloud", "Docker"),
+    "character": ("MWC26", "현장 시연", "허용 질문과 예외 답변", "프롬프트 설계·검수"),
+    "haewang": ("빠진 하루만 재요청", "7일 조회 후 추가 요청 1회", "Oracle Cloud", "Docker"),
     "handoff": ("HTTP 409", "변경 전 티켓 수락 차단", "개발 중", "예시 데이터"),
     "blog": ("141편", "공개 글 · 2026.12.17 기준", "5개 주제", "생활비 절약·디지털 생활 등"),
     "autolabel": ("누락 523개 감소", "DeepPCB 500장", "오탐 1,471개 증가", "표시 기준 0.30 → 0.10"),
@@ -951,7 +957,7 @@ FACTS = {
 
 
 DEMO_LINKS = {
-    "education": ("implementation", "집계 방식 비교"),
+    "education": ("draft", "PR에서 찾은 초안 충돌"),
     "character": ("question-route", "질문별 답변 비교"),
     "haewang": ("retry-demo", "누락된 예보 다시 요청"),
     "handoff": ("changes", "인계 화면 전후 비교"),
@@ -963,7 +969,7 @@ DEMO_LINKS = {
 
 def hero_actions(key, *, blog_url=None):
     anchor, label = DEMO_LINKS[key]
-    second = {"education": ("team", "팀 운영과 PR 검토"), "aivis": ("film", "시연 영상 보기")}.get(key)
+    second = {"education": ("implementation", "집계 방식 비교"), "aivis": ("film", "시연 영상 보기")}.get(key)
     actions = [(anchor, label)] + ([second] if second else [])
     links = "".join(
         f'<a href="#{target}">{title} <span aria-hidden="true">↓</span></a>' for target, title in actions
@@ -978,7 +984,8 @@ def hero_phones(key, base):
         screens = [("aespa-start.webp", "에스파 시작 화면", 780, 1424),
                    ("riize-start.webp", "라이즈 시작 화면", 780, 1424)]
     else:
-        screens = [("haewang-home.png", "해왕 홈 · 낚시 장소 검색", 1170, 2532)]
+        screens = [("haewang-home.png", "해왕 홈 · 낚시 장소 검색", 1170, 2532),
+                   ("haewang-week.png", "해왕 주간 바람 비교", 1170, 2532)]
     return "".join(f'<span class="hero-phone">{img(base, *screen, priority=True)}</span>' for screen in screens)
 
 
@@ -1049,10 +1056,10 @@ def render_chapter(project, *, base):
         first_example = case_figure(project, base)
     challenge = {
         "handoff": "기획서 원본이 바뀌면 당시 합의를 확인하기 어려웠습니다",
-        "haewang": "한 장소의 물때와 바람을 날짜별로 비교했습니다",
+        "haewang": "하루치 물때가 빠져도 다른 날짜는 비교할 수 있게 했습니다",
         "aivis": "앉는 동작을 낙상으로 잘못 판단할 수 있었습니다",
     }.get(key, project["challenge"])
-    decision = "예보가 빠진 날짜만 다시 요청했습니다" if key == "haewang" else project["decision"]
+    decision = "날짜별로 결과를 저장하고 재시도 조건을 나눴습니다" if key == "haewang" else project["decision"]
     verification = {
         "autolabel": "표시 기준을 낮춰 누락과 오탐을 비교했습니다",
     }.get(key, project["verification_title"])
@@ -1063,10 +1070,12 @@ def render_chapter(project, *, base):
     )
     problem = "기획 의도" if key in ("handoff", "haewang") else "문제"
     opening = chapter_opener(project, base=base)
-    flow = case_flow(project, base) if key != "handoff" else ""
+    flow = case_flow(project, base) if key not in ("handoff", "haewang") else ""
     study = project_study(project["study"], base) if key in ("handoff", "autolabel") else ""
     if key == "character":
         opening = question_route() + opening
+    elif key == "haewang":
+        opening = week_example() + opening
     first = section("problem", problem, challenge,
                     f'<p>{escape(project["problem"])}</p>{opening}{first_example}')
     second = section("implementation", "구현과 판단", decision,
@@ -1099,7 +1108,7 @@ def case_page(project, following):
         nav = [("stats", "방문 통계"), ("draft", "초안 충돌"), ("deploy", "재배포"), ("team", "팀 운영")]
     links = "".join(f'<a href="#{anchor}">{name}</a>' for anchor, name in nav)
     return page(f'{project["title"]} · 유승원', project["summary"], f"""
-    <header class="top light"><a href="../../#preview-{key}">유승원<span>, 프로젝트 목록</span></a><nav>{links}</nav></header>
+    <header class="top light"><a href="../../#preview-{key}"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav>{links}</nav></header>
     {render_chapter(project, base=base)}
     <section class="next dark" id="next">
       <span>다음 프로젝트</span>
@@ -1107,7 +1116,7 @@ def case_page(project, following):
       <div class="foot"><a href="../../#preview-{key}">프로젝트 목록</a><a href="#top">맨 위로</a></div>
     </section>
     <div class="progress" aria-hidden="true"></div>
-    {screen_viewer() if key != "education" else ""}
+    {screen_viewer()}
     """, path=f'cases/{key}/', base=base)
 
 
@@ -1134,7 +1143,11 @@ def main():
     ):
         write_page(old, page_redirect(target, fishing["title"], path="cases/haewang/", base=base))
     by_id = {p["id"]: p for p in PROJECTS}
-    ordered = [by_id[key] for key in FEATURED] + [p for p in PROJECTS if p["id"] not in FEATURED]
+    # Use the visible project list for the next-case links, including its wraparound.
+    order = re.findall(r'id="preview-([a-z-]+)"', HOME)
+    if sorted(order) != sorted(by_id):
+        raise ValueError("Each project needs exactly one home preview")
+    ordered = [by_id[key] for key in order]
     for i, project in enumerate(ordered):
         following = ordered[(i + 1) % len(ordered)]
         project_id = project["id"]

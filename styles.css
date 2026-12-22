@@ -75,8 +75,8 @@
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:56px}
 .pills span{border:1px solid var(--navy);border-radius:999px;padding:4px 16px;font-size:15px;font-weight:500;line-height:24px}
 
-/* 다음 프로젝트: 바닥에 깔려 있다가 드러남 */
-.next{position:sticky;bottom:0;z-index:0;min-height:100svh;padding:128px var(--side) 48px;display:flex;flex-direction:column;justify-content:flex-end;gap:48px;overflow:hidden}
+/* 다음 프로젝트와 목록 링크는 본문 뒤에서 자연스럽게 스크롤된다. */
+.next{position:relative;z-index:0;min-height:100svh;padding:128px var(--side) 48px;display:flex;flex-direction:column;justify-content:flex-end;gap:48px;overflow:hidden}
 .next>span{font-size:15px;font-weight:500;color:var(--soft)}
 .next h2{font-size:clamp(48px,9vw,168px);font-weight:800;letter-spacing:-.055em;line-height:.96}
 .next h2 a{transition:color .2s}
@@ -115,7 +115,7 @@
  .box{min-height:0}
  .ms div{grid-template-columns:72px 1fr 72px;gap:12px}
  .ms b{font-size:20px}
- .next{position:relative;min-height:80svh;padding:96px var(--side) 32px;gap:32px}
+ .next{min-height:80svh;padding:96px var(--side) 32px;gap:32px}
 }
 
 /* Existing interactive examples fit the same six-column reading measure. */
@@ -224,8 +224,6 @@ summary{cursor:pointer;padding:16px 0}
  .next h2,.hero h1{overflow-wrap:anywhere}
  .next h2{line-height:1.08}
 }
-@media(prefers-reduced-motion:reduce){.next{position:relative;bottom:auto}}
-@supports not (animation-timeline:view()){.next{position:relative;bottom:auto}}
 
 .body .evidence-zoom,.duration-test label{display:inline-flex;align-items:center;min-height:40px;font-size:15px}
 .body .evidence-zoom{text-decoration:underline;text-underline-offset:4px}
@@ -258,7 +256,7 @@ summary{cursor:pointer;padding:16px 0}
 .jump a,.layout-toggle{min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:underline;text-underline-offset:6px}
 .jump a:hover,.layout-toggle:hover{color:var(--hot)}
 .title-break{white-space:nowrap}
-.case-blog .hero .title-break,.case-handoff .next .title-break{display:block;font-size:0;height:4px}
+.case-blog .hero .title-break,.next .title-break{display:block;font-size:0;height:4px}
 .body .reading{margin-top:0}
 .body .reading>figcaption{margin-top:0}
 .body .reading .article-link{display:block;padding:24px 0;border-block:1px solid var(--stroke);font-size:clamp(24px,2.3vw,36px);line-height:1.4;letter-spacing:-.035em;text-decoration:none}
@@ -306,7 +304,7 @@ summary{cursor:pointer;padding:16px 0}
  .hero .title-break,.next .title-break{display:block;font-size:0;height:4px}
  .hero h1{line-height:1.08}
  .facts{gap:16px 8px}
- .facts>div:first-child strong{max-width:7em}
+ .facts>div:first-child strong{max-width:100%}
  .facts>div:nth-child(2) strong{font-size:clamp(15px,4.3vw,18px);white-space:nowrap}
  .sec{padding-block:56px}
  .week-grid button{font-size:13px;letter-spacing:-.03em}
@@ -333,6 +331,7 @@ summary{cursor:pointer;padding:16px 0}
 .hero-phone img{width:auto;height:auto;max-width:100%;max-height:min(42svh,492px);border-radius:clamp(18px,2vw,38px);object-fit:contain}
 @media(min-width:861px){
  .hero.featured{align-items:end;row-gap:64px}
+ .featured .lead{min-height:3lh}
  .featured .facts{min-height:116px;align-items:start}
  .featured .hero-visual{height:min(44svh,472px,35vw);min-width:0}
  .featured .hero-phone{padding-block:clamp(14px,1.3vw,23px)}
@@ -353,10 +352,16 @@ summary{cursor:pointer;padding:16px 0}
  .featured h1{font-size:clamp(30px,9.5vw,60px)}
  .featured .lead{font-size:16px;line-height:1.5}
  .featured .hero-visual{order:-1;gap:12px}
- .featured .hero-visual>img{max-width:min(100%,480px);max-height:40svh}
+ .featured .cms-shot{max-width:min(480px,55svh)}
+ .cms-shot figcaption{font-size:14px}
  .hero-phone{padding:5px;border-radius:20px}
  .hero-phone img{max-height:min(27svh,308px);border-radius:15px}
  .featured .facts{font-size:14px;line-height:1.45;row-gap:12px}
  .featured .facts strong{font-size:clamp(15px,4.4vw,18px);line-height:1.45}
  .featured .facts small{font-size:12px}
 }
+
+#draft .fold + p{margin-top:16px}
+.cms-shot .screen-expand:focus-visible{outline-color:var(--hot);outline-offset:4px}
+@media(max-width:360px){.cms-shot figcaption{font-size:13px;gap:4px}}
+.case-education .screen-viewer .magnified img{width:max(1088px,var(--zoom-width))}

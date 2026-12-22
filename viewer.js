@@ -192,7 +192,7 @@ if (viewer?.showModal) {
     photo.addEventListener(name, endSwipe);
   }
   photo.addEventListener("dragstart", event => event.preventDefault());
-  for (const study of document.querySelectorAll(".work-study, .chapter-media, .body > .evidence, .ieum-tour, .change-pair, .pin-diff, .label-example, .gallery [role=tabpanel]")) {
+  for (const study of document.querySelectorAll(".cms-shot, .work-study, .chapter-media, .body > .evidence, .ieum-tour, .change-pair, .pin-diff, .label-example, .gallery [role=tabpanel]")) {
     const shots = [...study.querySelectorAll("[data-screen] > img, [data-screen] > picture > img")];
     if (!shots.length) continue;
     const hint = study.querySelector(".ieum-note span");
@@ -208,16 +208,26 @@ if (viewer?.showModal) {
       trigger.type = "button";
       trigger.setAttribute("aria-haspopup", "dialog");
       trigger.setAttribute("aria-label", shot.alt + " 크게 보기");
-      const openPhoto = () => {
+      const openPhoto = event => {
         mobile = matchMedia("(max-width: 760px)").matches;
         frame.append(photo);
         const gallery = shot.closest(".gallery");
         const group = gallery ? [...gallery.querySelectorAll("[data-screen] img")] : shots;
         show(group, group.indexOf(shot));
         viewer.showModal();
-        zoom(false);
+        if (event.currentTarget.matches(".cms-open")) toggleScale(event);
+        else zoom(false);
       };
       trigger.addEventListener("click", openPhoto);
+      if (study.matches(".cms-shot")) {
+        const chart = document.querySelector(".cms-open");
+        chart?.setAttribute("aria-haspopup", "dialog");
+        chart?.addEventListener("click", event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          openPhoto(event);
+        });
+      }
       (shot.closest("picture") || shot).after(trigger);
       const captionLink = shot.closest("figure")?.querySelector(".evidence-zoom");
       if (captionLink) {

@@ -9,30 +9,37 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/haewang/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=5be9e56d60">
-  <link rel="stylesheet" href="../../shell.css?v=3205e112e7">
+  <link rel="stylesheet" href="../../styles.css?v=0638dd34e2">
+  <link rel="stylesheet" href="../../shell.css?v=601ae15af2">
   <script src="../../shell.js?v=a0ae2a5300" defer></script>
   <link rel="stylesheet" href="../../viewer.css?v=c4ae2b520a">
-  <script src="../../viewer.js?v=02ac82309d" defer></script>
+  <script src="../../viewer.js?v=c9ea067317" defer></script>
   <script src="../../portfolio.js?v=c08565b3a5" defer></script>
 </head>
-<body class="detail-page case-haewang" data-page-version="22e6251ccb">
+<body class="detail-page case-haewang" data-page-version="c75828f2f7">
   <a class="skip" href="#main">본문으로 이동</a>
   <main id="main">
-    <header class="top light"><a href="../../#preview-haewang">유승원<span>, 프로젝트 목록</span></a><nav><a href="#problem">기획</a><a href="#implementation">구현</a><a href="#verification">검증</a></nav></header>
+    <header class="top light"><a href="../../#preview-haewang"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav><a href="#problem">기획</a><a href="#implementation">구현</a><a href="#verification">검증</a></nav></header>
     <section class="hero dark featured" id="top">
-      <div class="hero-copy"><p class="lead">평일에 주말 출조를 계획할 때 토요일과 일요일의 예보를 비교합니다. 낚시할 곳의 물때와 기온, 풍향, 풍속을 한 화면에서 보려고 해왕을 만들어 운영하고 있습니다.</p>
+      <div class="hero-copy"><p class="lead">평일에 주말 낚시 계획을 세우려고 해왕을 만들어 운영하고 있습니다. 하루치 물때가 빠져도 나머지 날짜의 예보를 비교할 수 있게, 실패한 날만 다시 요청하도록 했습니다.</p>
       <h1>해왕<span class="title-break"> · </span>낚시 출조 플래너<i class="dot">.</i></h1>
       <nav class="jump" aria-label="사례 바로가기"><a href="#retry-demo">누락된 예보 다시 요청 <span aria-hidden="true">↓</span></a></nav></div>
-      <div class="hero-visual"><span class="hero-phone"><img src="../../assets/haewang-home.png" alt="해왕 홈 · 낚시 장소 검색" width="1170" height="2532" loading="eager" decoding="sync" fetchpriority="high"></span></div>
-      <div class="facts"><div><strong>개인 프로젝트</strong>기획·개발·운영</div><div><strong>2026.10 – 진행 중</strong>기간</div><div><strong>7일 중 하루 실패</strong>1회만 추가 요청</div><div><strong>Oracle Cloud</strong>Docker</div></div>
+      <div class="hero-visual"><span class="hero-phone"><img src="../../assets/haewang-home.png" alt="해왕 홈 · 낚시 장소 검색" width="1170" height="2532" loading="eager" decoding="sync" fetchpriority="high"></span><span class="hero-phone"><img src="../../assets/haewang-week.png" alt="해왕 주간 바람 비교" width="1170" height="2532" loading="eager" decoding="sync" fetchpriority="high"></span></div>
+      <div class="facts"><div><strong>개인 프로젝트</strong>기획·개발·운영</div><div><strong>2026.10 – 진행 중</strong>기간</div><div><strong>빠진 하루만 재요청</strong>7일 조회 후 추가 요청 1회</div><div><strong>Oracle Cloud</strong>Docker</div></div>
     </section><section class="sec" id="problem" aria-labelledby="problem-title">
-      <div class="head"><span>기획 의도</span><h2 id="problem-title">한 장소의 물때와 바람을 날짜별로 비교했습니다</h2></div>
-      <div class="body"><p>낚시할 곳을 고를 때는 그 시간에 물이 들지 빠질지, 바람은 어느 쪽에서 얼마나 세게 불지 살펴봅니다. 해왕에서는 한 장소에서 같은 시간대의 물때와 바람을 날짜별로 비교할 수 있습니다. 날짜를 선택하면 장소와 시간이 출조 계획에 그대로 담깁니다.</p><div class="case-lead demo sea-tour chapter-media">
-      <div class="work-stage" aria-live="off"><div class="demo-panel phone" data-selection="0" data-screen="장소 검색" data-caption="항구나 해변을 검색하거나 지도에서 선택"><img src="../../assets/haewang-home.png" alt="항구와 해변을 검색하거나 지도에서 낚시할 곳을 고르는 해왕 홈" width="390" height="844" loading="lazy" decoding="async"></div><div class="demo-panel phone" data-selection="1" data-screen="물때와 바람" data-caption="제주 · 12월 21일 오후 5시의 물때와 바람"><img src="../../assets/haewang-place.png" alt="제주에서 21일 오후 5시의 물때 곡선과 풍속을 함께 확인하는 화면" width="390" height="844" loading="eager" decoding="async"></div><div class="demo-panel phone" data-selection="2" data-screen="주간 비교" data-caption="오후 시간대의 바람을 비교해 23일 선택"><img src="../../assets/haewang-week.png" alt="제주에서 오후 시간대의 바람을 일주일간 비교하고 23일을 선택한 화면" width="390" height="844" loading="lazy" decoding="async"></div><div class="demo-panel phone" data-selection="3" data-screen="출조 계획" data-caption="제주 · 12월 21일 오후 5시로 계획 작성"><img src="../../assets/haewang-plan.png" alt="제주와 12월 21일 오후 5시가 입력된 출조 계획" width="390" height="844" loading="lazy" decoding="async"></div></div>
+      <div class="head"><span>기획 의도</span><h2 id="problem-title">하루치 물때가 빠져도 다른 날짜는 비교할 수 있게 했습니다</h2></div>
+      <div class="body"><p>낚시할 곳을 고를 때는 그 시간에 물이 들지 빠질지, 바람은 어느 쪽에서 얼마나 세게 불지 살펴봅니다. 해왕에서는 한 장소에서 같은 시간대의 물때와 바람을 날짜별로 비교할 수 있습니다. 날짜를 선택하면 장소와 시간이 출조 계획에 그대로 담깁니다.</p><figure class="experiment week" id="retry-demo" hidden>
+      <figcaption>주간 물때 조회 <span>부분 실패 테스트 재구성</span></figcaption>
+      <p>조회에 실패한 날을 선택해 보세요.</p>
+      <div class="week-grid" role="group" aria-label="누락된 날짜"><button type="button" data-day="1" aria-pressed="false">1일차<b>수신</b></button><button type="button" data-day="2" aria-pressed="false">2일차<b>수신</b></button><button type="button" data-day="3" aria-pressed="false">3일차<b>수신</b></button><button type="button" data-day="4" aria-pressed="true">4일차<b>누락</b></button><button type="button" data-day="5" aria-pressed="false">5일차<b>수신</b></button><button type="button" data-day="6" aria-pressed="false">6일차<b>수신</b></button><button type="button" data-day="7" aria-pressed="false">7일차<b>수신</b></button></div>
+      <div class="actions"><button type="button" data-reopen>다시 열기</button>
+        <button type="button" data-retry>빠진 날만 재시도</button></div>
+      <div role="status" aria-atomic="true"><strong></strong><p></p></div>
+    </figure><div class="case-lead demo sea-tour chapter-media">
+      <div class="work-stage" aria-live="off"><div class="demo-panel phone" data-selection="0" data-screen="장소 검색" data-caption="항구나 해변을 검색하거나 지도에서 선택"><img src="../../assets/haewang-home.png" alt="항구와 해변을 검색하거나 지도에서 낚시할 곳을 고르는 해왕 홈" width="390" height="844" loading="lazy" decoding="async"></div><div class="demo-panel phone" data-selection="1" data-screen="물때와 바람" data-caption="제주 · 12월 21일 오후 5시의 물때와 바람"><img src="../../assets/haewang-place.png" alt="제주에서 21일 오후 5시의 물때 곡선과 풍속을 함께 확인하는 화면" width="390" height="844" loading="lazy" decoding="async"></div><div class="demo-panel phone" data-selection="2" data-screen="주간 비교" data-caption="오후 시간대의 바람을 비교해 23일 선택"><img src="../../assets/haewang-week.png" alt="제주에서 오후 시간대의 바람을 일주일간 비교하고 23일을 선택한 화면" width="390" height="844" loading="eager" decoding="async"></div><div class="demo-panel phone" data-selection="3" data-screen="출조 계획" data-caption="제주 · 12월 21일 오후 5시로 계획 작성"><img src="../../assets/haewang-plan.png" alt="제주와 12월 21일 오후 5시가 입력된 출조 계획" width="390" height="844" loading="lazy" decoding="async"></div></div>
       <div class="sea-story">
-        <fieldset class="choice" hidden><legend>출조 준비 화면</legend><span class="axis-name" aria-hidden="true">출조 준비 화면</span><div class="choice-options"><label><input type="radio" name="outing" value="0"><span>장소 검색</span></label><label><input type="radio" name="outing" value="1" checked><span>물때와 바람</span></label><label><input type="radio" name="outing" value="2"><span>주간 비교</span></label><label><input type="radio" name="outing" value="3"><span>출조 계획</span></label></div></fieldset>
-        <p class="sea-caption" aria-live="polite">제주 · 12월 21일 오후 5시의 물때와 바람</p>
+        <fieldset class="choice" hidden><legend>출조 준비 화면</legend><span class="axis-name" aria-hidden="true">출조 준비 화면</span><div class="choice-options"><label><input type="radio" name="outing" value="0"><span>장소 검색</span></label><label><input type="radio" name="outing" value="1"><span>물때와 바람</span></label><label><input type="radio" name="outing" value="2" checked><span>주간 비교</span></label><label><input type="radio" name="outing" value="3"><span>출조 계획</span></label></div></fieldset>
+        <p class="sea-caption" aria-live="polite">오후 시간대의 바람을 비교해 23일 선택</p>
       </div>
       <div class="sea-credit"><span>2026.12.21 운영 화면</span>
         <button type="button" class="zoom-hint" hidden>크게 보기</button>
@@ -44,20 +51,13 @@
         <p>하루치 물때를 받지 못해도 나머지 여섯 날의 예보는 계속 비교할 수 있습니다.</p>
       </div>
       <nav class="case-actions" aria-label="프로젝트 바로가기">
-        <a href="#implementation">재시도 예시 <span aria-hidden="true">→</span></a><a class="service-link" href="https://haewang.141.147.162.50.sslip.io/">해왕 열기 <span class="arrow" aria-hidden="true">↗</span></a>
+        <a href="#implementation">저장과 재시도 기준 <span aria-hidden="true">→</span></a><a class="service-link" href="https://haewang.141.147.162.50.sslip.io/">해왕 열기 <span class="arrow" aria-hidden="true">↗</span></a>
       </nav>
     </div>
     </div></div>
     </section><section class="sec dark" id="implementation" aria-labelledby="implementation-title">
-      <div class="head"><span>구현과 판단</span><h2 id="implementation-title">예보가 빠진 날짜만 다시 요청했습니다</h2></div>
-      <div class="body"><p>하루치 물때가 빠져도 다른 날짜는 비교할 수 있어야 했습니다. 날짜별로 결과를 저장하고, 빠진 날만 다시 요청하도록 만들었습니다. 호출 한도에 따라 재시도 여부도 나눴습니다.</p><figure class="experiment week" id="retry-demo" hidden>
-      <figcaption>주간 물때 조회 <span>부분 실패 테스트 재구성</span></figcaption>
-      <p>조회에 실패한 날을 선택해 보세요.</p>
-      <div class="week-grid" role="group" aria-label="누락된 날짜"><button type="button" data-day="1" aria-pressed="false">1일차<b>수신</b></button><button type="button" data-day="2" aria-pressed="false">2일차<b>수신</b></button><button type="button" data-day="3" aria-pressed="false">3일차<b>수신</b></button><button type="button" data-day="4" aria-pressed="true">4일차<b>누락</b></button><button type="button" data-day="5" aria-pressed="false">5일차<b>수신</b></button><button type="button" data-day="6" aria-pressed="false">6일차<b>수신</b></button><button type="button" data-day="7" aria-pressed="false">7일차<b>수신</b></button></div>
-      <div class="actions"><button type="button" data-reopen>다시 열기</button>
-        <button type="button" data-retry>빠진 날만 재시도</button></div>
-      <div role="status" aria-atomic="true"><strong></strong><p></p></div>
-    </figure>
+      <div class="head"><span>구현과 판단</span><h2 id="implementation-title">날짜별로 결과를 저장하고 재시도 조건을 나눴습니다</h2></div>
+      <div class="body"><p>하루치 물때가 빠져도 다른 날짜는 비교할 수 있어야 했습니다. 날짜별로 결과를 저장하고, 빠진 날만 다시 요청하도록 만들었습니다. 호출 한도에 따라 재시도 여부도 나눴습니다.</p>
           <details class="fold"><summary>날짜별 응답 관리와 중복 요청 방지</summary><ul class="spread-steps" role="list"><li><h3>응답 구분</h3><p>좌표와 기간, 계정별로 결과를 5분간 보관합니다. 비교 창을 닫으면 이전 요청을 취소해 늦은 응답이 새 화면을 덮지 않게 했습니다.</p></li><li><h3>서버의 중복 호출 방지</h3><p>같은 기준항과 날짜의 물때 요청이 동시에 들어오면 이미 진행 중인 요청의 결과를 공유합니다. 서버를 재시작해도 다시 쓸 수 있도록 가공한 예측값과 만료 시각을 SQLite에 저장합니다.</p></li></ul></details>
           <details class="fold"><summary>재시도와 예보 변경 알림 기준</summary><ul class="spread-steps" role="list"><li><h3>재시도 조건</h3><p>분당 한도에 걸리면 서버가 안내한 시간만큼 기다렸다가 한 번 더 요청합니다. 일일 한도를 다 썼거나 제공 기관에 자료가 없으면 자동 재시도를 멈춥니다.</p></li><li><h3>예보 변경</h3><p>계획을 저장할 때 예보도 남깁니다. 새 예보와 관측 기준항이 다르면 물때를 비교할 수 없는 이유를 표시합니다.</p></li></ul></details>
           <aside class="deployment" id="map-domain">
@@ -67,11 +67,11 @@
           </aside></div>
     </section><section class="sec" id="verification" aria-labelledby="verification-title">
       <div class="head"><span>검증</span><h2 id="verification-title">부분 실패와 관측소 변경을 재현했습니다</h2></div>
-      <div class="body"><dl class="case-findings"><div><dt>주간 비교 · 날짜별 요청</dt><dd>7일 중 하루만 실패시켰습니다. 날짜별로 7번 조회한 뒤 빠진 하루만 다시 요청해 총 8회가 됐습니다. 5분 안에 다시 열어도 요청은 늘지 않았습니다.</dd></div><div><dt>동시 요청 · 모의 API 호출</dt><dd>같은 기준항을 쓰는 두 좌표에서 같은 날짜의 물때를 동시에 조회했습니다. 모의 API 호출은 전날·당일·다음 날 각 한 번, 총 3회였습니다. 같은 날짜를 다시 열어도 추가 호출은 없었습니다.</dd></div><div><dt>비교 조건</dt><dd>같은 항의 만조 시각이 1분 바뀌면 알림이 떴습니다. 기준항이 바뀌면 물때 차이를 표시하지 않았습니다.</dd></div><div><dt>실제 API 응답</dt><dd>여수의 조석 예보 4건과 여수해협의 조류 예보 24건을 수신하고, 지도에서 국동항과 여수 도로명 주소를 검색해 결과를 확인했습니다.</dd></div></dl><ul class="tags" aria-label="사용 기술"><li>React</li><li>TypeScript</li><li>Node.js</li><li>SQLite</li><li>Docker</li><li>Oracle Cloud</li></ul></div>
+      <div class="body"><dl class="case-findings"><div><dt>주간 비교 · 날짜별 요청</dt><dd>7일 중 하루만 실패시켰습니다. 날짜별로 7번 조회한 뒤 빠진 하루만 다시 요청해 총 8회가 됐습니다. 5분 안에 다시 열어도 요청은 늘지 않았습니다.</dd></div><div><dt>동시 요청 · 모의 API 호출</dt><dd>주간 조회와 별도로, 같은 기준항을 쓰는 두 좌표에서 같은 날짜의 물때를 동시에 조회했습니다. 모의 API 호출은 전날·당일·다음 날 각 한 번, 총 3회였습니다. 같은 날짜를 다시 열어도 추가 호출은 없었습니다.</dd></div><div><dt>비교 조건</dt><dd>같은 항의 만조 시각이 1분 바뀌면 알림이 떴습니다. 기준항이 바뀌면 물때 차이를 표시하지 않았습니다.</dd></div><div><dt>실제 API 응답</dt><dd>여수의 조석 예보 4건과 여수해협의 조류 예보 24건을 수신하고, 지도에서 국동항과 여수 도로명 주소를 검색해 결과를 확인했습니다.</dd></div></dl><ul class="tags" aria-label="사용 기술"><li>React</li><li>TypeScript</li><li>Node.js</li><li>SQLite</li><li>Docker</li><li>Oracle Cloud</li></ul></div>
     </section>
     <section class="next dark" id="next">
       <span>다음 프로젝트</span>
-      <h2><a href="../handoff/">이음<span class="title-break"> · </span>기획과 개발을 잇는 작업공간<i class="dot">.</i></a></h2>
+      <h2><a href="../character/">에스파·라이즈 AI 캐릭터<i class="dot">.</i></a></h2>
       <div class="foot"><a href="../../#preview-haewang">프로젝트 목록</a><a href="#top">맨 위로</a></div>
     </section>
     <div class="progress" aria-hidden="true"></div>
