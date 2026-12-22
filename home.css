@@ -51,11 +51,18 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 .p-stage{position:sticky;top:0;height:100svh;background-color:var(--navy);color:var(--paper);overflow:hidden}
 .p-media{position:absolute;inset:0;padding:var(--edge) var(--side) var(--edge) var(--gap);display:grid;grid-template-rows:auto 1fr auto;row-gap:var(--edge);opacity:0;transform:translateY(56px);transition:opacity .45s,transform .7s cubic-bezier(.2,.7,.2,1)}
 .p-media.on{opacity:1;transform:none}
+@media(min-width:861px) and (min-height:481px) and (prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()){
+  .p-media:not(.on){pointer-events:none;visibility:hidden;transition:opacity .45s,transform .7s var(--ease),visibility 0s .45s}
+ }
+}
+.cms-link{display:block}
+.response-time{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;border-top:1px solid var(--rule);padding-top:16px;color:var(--soft);font-size:15px;line-height:1.5}
+.response-time strong{font-size:clamp(28px,2.6vw,52px);line-height:1.15;color:var(--paper);letter-spacing:-.045em}
+
 .p-media .small{justify-content:flex-end;color:var(--soft)}
 .p-media .col-pic{grid-column:auto;align-self:center}
 .p-media .pic{justify-content:center}
-.p-media .pic.type{align-items:flex-end}
-.p-media .pic.type>span{color:var(--soft)}
 .p-media .pic img{border-radius:14px}
 /* 표지는 고정된 채 주황 장면이 그 위로 열림 */
 
@@ -73,15 +80,6 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 
 
 
-/* 수치는 고정하고 집계 전후의 비율만 움직인다. */
-@media(prefers-reduced-motion:no-preference){
- .p-media.on .bars i.now{animation:measure .9s var(--ease)}
- @keyframes measure{from{width:100%}}
-}
-.bars{align-self:stretch;margin-bottom:auto;display:grid;gap:12px;font-size:15px;font-weight:500;color:var(--soft)}
-.bars div{display:grid;grid-template-columns:1fr 4em;justify-items:stretch;text-align:right;font-variant-numeric:tabular-nums;align-items:center;gap:16px}
-.bars i{display:block;height:6px;background:var(--rule)}
-.bars i.now{background:var(--hot);width:calc(100% * 217 / 600)}
 /* 정보 장면(소개, 목록, 경력)은 화면 높이에 맞추지 않고 내용만큼만 차지 */
 .about,.career,.list{min-height:0;padding-top:96px;padding-bottom:96px;row-gap:64px}
 .list .row{flex:none;padding:40px 0}
@@ -180,9 +178,6 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 .go:hover{color:var(--hot)}
 .pic{display:flex;justify-content:flex-end;align-items:flex-end;gap:var(--gap);height:min(64vh,680px)}
 .pic img{height:100%;width:auto}
-.pic.type{flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:0}
-.pic.type b{font-size:clamp(88px,14vw,232px);font-weight:800;letter-spacing:-.065em;line-height:.8}
-.pic.type>span{font-size:clamp(28px,3.6vw,56px);font-weight:600;color:var(--mute);letter-spacing:-.03em;margin-bottom:16px}
 
 /* 경력 */
 .rows>div{display:grid;grid-template-columns:2fr 4fr;gap:var(--gap);padding:16px 0;border-top:1px solid var(--line)}
@@ -224,7 +219,6 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
  .scene.end{position:relative}
  .peek{display:none}
  .cover .art{transform:none}
- .bars{margin-bottom:40px}
  .p-media .pic img{border-radius:8px}
  .projects{grid-template-columns:1fr}
  .p-text,.p-stage{display:contents}
@@ -258,11 +252,9 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 .scene.end{overflow:clip}
 @media(min-width:861px){
  .p-media .pic{max-height:100%;align-items:center}
- .p-media .pic.type{align-items:flex-end}
  .phone{height:auto;max-height:100%;display:flex;min-height:0;max-width:calc(50% - 16px)}
  .phone img{min-height:0;min-width:0;max-height:calc(min(64vh,680px) - 24px)}
  .p-media .pic .phone img{height:auto}
- .pic.type b{font-size:min(14vw,232px,24vh)}
 }
 @media(min-width:861px) and (max-width:1152px){
  .stats{grid-template-columns:repeat(2,1fr)}
@@ -310,11 +302,10 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 
 .about .lead{max-width:21em;text-wrap:balance}
 .about .col-text p+p{margin-top:16px}
-.about p a,.paths a:last-child:hover{text-decoration:underline;text-underline-offset:4px;color:var(--navy)}
+.about p a{text-decoration:underline;text-underline-offset:4px;color:var(--navy)}
 .about p a:hover,.paths a:hover,.contact-links a:hover{color:var(--hot)}
 .paths{display:flex;gap:8px 24px;align-items:center;flex-wrap:wrap;margin-top:16px}
 .paths a{display:inline-flex;align-items:center;min-height:44px;gap:8px}
-.paths a:last-child{font-size:15px;color:var(--mute)}
 .address,.contact-links>a{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .address button,.copy-status{font-size:15px}
 .address button{min-height:40px;text-decoration:underline;text-underline-offset:4px}
@@ -339,7 +330,6 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
  .end .mid{row-gap:32px}
  .p-item{scroll-margin-top:72px}
  .p-media{padding-block:24px;row-gap:16px}
- .bars{margin-bottom:32px}
 }
 @media(max-width:400px){
  header.top{font-size:clamp(12px,3.5vw,14px)}

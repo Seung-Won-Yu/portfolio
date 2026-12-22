@@ -9,24 +9,49 @@
   <link rel="canonical" href="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=f477363cb3">
-  <link rel="stylesheet" href="../../shell.css?v=81ae455e65">
+  <link rel="stylesheet" href="../../styles.css?v=29b96bf1b4">
+  <link rel="stylesheet" href="../../shell.css?v=1d30ab76b8">
   <script src="../../shell.js?v=a0ae2a5300" defer></script>
 
   <script src="../../portfolio.js?v=c08565b3a5" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="5b39d60d6e">
+<body class="detail-page case-education" data-page-version="543f95cb9a">
   <a class="skip" href="#main">본문으로 이동</a>
   <main id="main">
     <header class="top light"><a href="../../#preview-education">유승원<span>, 프로젝트 목록</span></a><nav><a href="#stats">방문 통계</a><a href="#draft">초안 충돌</a><a href="#deploy">재배포</a><a href="#team">팀 운영</a></nav></header>
-    <section class="hero dark" id="top">
-  <p class="lead">팀원 8명과 교육기관 웹사이트 및 CMS를 개발했습니다. 저는 관리자 홈의 통계 쿼리를 개선하고, 팀원의 PR에서 발견한 게시물 유실 문제를 재현해 고쳤습니다.</p>
-  <h1>교육기관 웹사이트 및 통합 CMS 개발<i class="dot">.</i></h1>
-  <nav class="jump" aria-label="사례 바로가기"><a href="#implementation">집계 방식 비교 <span aria-hidden="true">↓</span></a><a href="#team">팀 운영과 PR 검토 <span aria-hidden="true">↓</span></a></nav>
+    <section class="hero dark featured" id="top">
+  <div class="hero-copy">
+    <p class="lead">팀원 8명과 교육기관 웹사이트 및 CMS를 개발했습니다. 저는 관리자 홈의 통계 쿼리를 개선하고, 팀원의 PR에서 발견한 게시물 유실 문제를 재현해 고쳤습니다.</p>
+    <h1>교육기관 웹사이트 및 통합 CMS 개발<i class="dot">.</i></h1>
+    <nav class="jump" aria-label="사례 바로가기"><a href="#implementation">집계 방식 비교 <span aria-hidden="true">↓</span></a><a href="#team">팀 운영과 PR 검토 <span aria-hidden="true">↓</span></a></nav>
+  </div>
+  <div class="hero-visual"><div class="cms-preview" role="img" aria-label="가상 데이터로 재구성한 관리자 홈과 기기별 방문자 수 추이">
+      <div class="edu-screen edu-admin" aria-hidden="true">
+      <div class="edu-bar"><b>Campus CMS</b><span>운영 현황　　 게시물　　 계정 관리</span></div>
+      <div class="edu-dash">
+        <div class="edu-tasks"><b>확인할 일</b><span>임시저장</span><span>미게시 글</span><span>반영 대기</span></div>
+        <div class="edu-graph"><b>방문자 수 추이</b><small>최근 7일</small>
+          <div class="edu-legend"><span>PC</span><span>모바일</span><small>예시 데이터</small></div>
+          <svg viewBox="0 0 220 90" preserveAspectRatio="none" fill="none">
+            <path d="M2 14h216M2 48h216M2 82h216" stroke="#dde6fa"/>
+            <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24V82H3Z" fill="#edf3ff"/>
+            <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24" stroke="#265df3" stroke-width="3"/>
+            <path d="M3 75 39 62 75 65 110 49 146 56 181 39 216 48" stroke="#6399cd" stroke-dasharray="5 3" stroke-width="2"/>
+            <g stroke="#265df3" stroke-width="2" fill="white">
+              <circle cx="3" cy="70" r="3"/><circle cx="39" cy="45" r="3"/><circle cx="75" cy="54" r="3"/>
+              <circle cx="110" cy="20" r="3"/><circle cx="146" cy="31" r="3"/><circle cx="181" cy="12" r="3"/>
+              <circle cx="216" cy="24" r="3" fill="#265df3"/>
+            </g>
+          </svg>
+          <div class="edu-days"><span>6일 전</span><span>3일 전</span><span>오늘</span></div>
+        </div>
+      </div>
+    </div>
+    </div></div>
   <div class="facts">
     <div><strong>이스트소프트 이스트랩</strong>프리랜서</div>
     <div><strong>2026.09 – 2026.12</strong>기간</div>
-    <div><strong>600 → 217ms</strong>관리자 홈 응답 시간</div>
+    <div><strong>600ms → 217ms</strong>관리자 홈 응답 시간<small>로컬, 방문 기록 45만 건, 30회 중앙값</small></div>
     <div><strong>팀원 8명</strong>티켓 배분, PR 검토, 서버 인계</div>
   </div>
 </section>

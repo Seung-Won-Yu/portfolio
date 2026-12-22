@@ -61,3 +61,22 @@ i.dot{font-style:normal;color:var(--hot)}
  html{scroll-behavior:auto}
  *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* 메인과 교육기관 상세 첫 화면에서 같은 익명 관리자 화면을 사용한다. */
+.cms-preview{width:100%;container-type:inline-size;color:var(--navy);text-align:left;line-height:1.45}
+.cms-preview .edu-admin{font-size:clamp(13px,2.8cqw,18px);background:var(--paper);border:none;border-radius:14px;overflow:hidden}
+.cms-preview :is(.edu-bar,.edu-tasks,.edu-legend,.edu-days){display:flex;justify-content:space-between;gap:8px;align-items:center}
+.cms-preview :is(.edu-bar,.edu-tasks){padding:2.6cqw 4cqw;flex-wrap:nowrap;border:0}
+.cms-preview .edu-bar b{font-size:1.2em;letter-spacing:-.035em}
+.cms-preview .edu-bar span,.cms-preview .edu-days,.cms-preview small{color:var(--mute);font-size:max(12px,.88em)}
+.cms-preview .edu-tasks{margin:0 4cqw;padding:2cqw 3cqw;border-radius:6px;background:var(--navy);color:var(--paper)}
+.cms-preview .edu-graph{padding:3cqw 4cqw}
+.cms-preview .edu-graph>small{float:right}
+.cms-preview .edu-legend{margin:1cqw 0;justify-content:flex-start;font-size:max(12px,.9em)}
+.cms-preview .edu-legend small{margin-left:auto}
+.cms-preview .edu-legend span::before{content:"";display:inline-block;vertical-align:middle;width:16px;border-top:2px solid #265df3;margin-right:4px}
+.cms-preview .edu-legend span+span::before{border-top:2px dashed #6399cd}
+.cms-preview svg{display:block;width:100%;height:min(36cqw,var(--chart-height,31svh))}
+@container (max-width:400px){
+ .cms-preview .edu-bar span{display:none}
+}

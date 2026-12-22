@@ -80,28 +80,17 @@ def tags(project, label):
     return f'<ul class="tags" aria-label="{label}">{"".join(items)}</ul>'
 
 
-def img(base, filename, alt, width, height, *, eager=False):
+def img(base, filename, alt, width, height, *, eager=False, priority=False):
+    loading = "eager" if eager or priority else "lazy"
+    decoding = 'decoding="sync" fetchpriority="high"' if priority else 'decoding="async"'
     return (
         f'<img src="{base}assets/{filename}" alt="{escape(alt)}" '
-        f'width="{width}" height="{height}" loading="{"eager" if eager else "lazy"}" decoding="async">'
+        f'width="{width}" height="{height}" loading="{loading}" {decoding}>'
     )
 
 
-def education_screens():
-    """Anonymous illustrations. Never embed live site content or operational data."""
-    visitor = """<div class="edu-screen edu-visitor" aria-hidden="true">
-      <div class="edu-bar"><b>Campus</b><span>교육 소개　 수료생 이야기　 지원 안내</span></div>
-      <div class="edu-banner">
-        <strong>배움이 끝난 뒤,<br>어떤 길이 열렸을까?</strong>
-        <svg viewBox="0 0 158 136" fill="none" aria-hidden="true">
-          <path d="M5 136V99h34V71h34V43h34V15h46v121" fill="#8cb7ff"/>
-          <path d="m5 99 23-14h11v14zm34-28 23-14h11v14zm34-28 23-14h11v14zm34-28 23-14h46l-23 14z" fill="#e4eeff"/>
-          <path d="M39 99v37H5V99zM107 43v93H73V43z" fill="#527fee"/>
-        </svg>
-      </div>
-      <div class="edu-menu"><span>수료 후기</span><span>인터뷰</span><span>팀 프로젝트</span></div>
-    </div>"""
-    admin = """<div class="edu-screen edu-admin" aria-hidden="true">
+def admin_screen():
+    return """<div class="edu-screen edu-admin" aria-hidden="true">
       <div class="edu-bar"><b>Campus CMS</b><span>운영 현황　　 게시물　　 계정 관리</span></div>
       <div class="edu-dash">
         <div class="edu-tasks"><b>확인할 일</b><span>임시저장</span><span>미게시 글</span><span>반영 대기</span></div>
@@ -122,12 +111,34 @@ def education_screens():
         </div>
       </div>
     </div>"""
+
+
+def cms_preview():
+    return f"""<div class="cms-preview" role="img" aria-label="가상 데이터로 재구성한 관리자 홈과 기기별 방문자 수 추이">
+      {admin_screen()}
+    </div>"""
+
+
+def education_screens():
+    """Anonymous illustrations. Never embed live site content or operational data."""
+    visitor = """<div class="edu-screen edu-visitor" aria-hidden="true">
+      <div class="edu-bar"><b>Campus</b><span>교육 소개　 수료생 이야기　 지원 안내</span></div>
+      <div class="edu-banner">
+        <strong>배움이 끝난 뒤,<br>어떤 길이 열렸을까?</strong>
+        <svg viewBox="0 0 158 136" fill="none" aria-hidden="true">
+          <path d="M5 136V99h34V71h34V43h34V15h46v121" fill="#8cb7ff"/>
+          <path d="m5 99 23-14h11v14zm34-28 23-14h11v14zm34-28 23-14h11v14zm34-28 23-14h46l-23 14z" fill="#e4eeff"/>
+          <path d="M39 99v37H5V99zM107 43v93H73V43z" fill="#527fee"/>
+        </svg>
+      </div>
+      <div class="edu-menu"><span>수료 후기</span><span>인터뷰</span><span>팀 프로젝트</span></div>
+    </div>"""
     return f"""<fieldset class="review-switch edu-switch" aria-label="교육기관 서비스 화면">
       <input type="radio" name="screen" id="cms" checked>
       <label for="cms">운영자 CMS</label>
       <input type="radio" name="screen" id="visitor">
       <label for="visitor">방문자 웹사이트</label>
-      <figure class="cms-view">{admin}
+      <figure class="cms-view">{admin_screen()}
         <figcaption>운영자는 미게시 글과 반영을 기다리는 페이지를 확인하고, 해당 편집 화면으로 이동합니다.</figcaption>
       </figure>
       <figure class="visitor-view">{visitor}
@@ -281,7 +292,7 @@ def homepage():
 </head>
 <body data-page-version="{PAGE_VERSION}">
   <a class="skip" href="#main">본문으로 이동</a>
-  {(ROOT / "templates/home.html").read_text(encoding="utf-8").format(EMAIL=EMAIL, GITHUB=GITHUB)}
+  {(ROOT / "templates/home.html").read_text(encoding="utf-8").format(EMAIL=EMAIL, GITHUB=GITHUB, cms=cms_preview())}
 </body>
 </html>"""
 
@@ -931,7 +942,7 @@ def blog_chapter(project, base):
         <p>긴 글은 목차에서 원하는 부분으로 바로 이동하고, 책갈피에 저장한 글은 같은 브라우저에서 다시 열 수 있습니다.</p>
         <a class="story-link" href="{project["url"]}">하루의 생활연구소 방문하기 {ARROW}</a>
         {tags(project, "사용 기술")}""")
-    return hero(project) + first + second + last
+    return hero(project, base) + first + second + last
 
 
 def step_notes(steps):
@@ -947,7 +958,7 @@ def step_notes(steps):
 def education_chapter(project, base):
     template = (ROOT / "templates/education.html").read_text(encoding="utf-8")
     return template.format(
-        actions=hero_actions("education"), screens=education_screens(), flow=case_flow(project, base),
+        cms=cms_preview(), actions=hero_actions("education"), screens=education_screens(), flow=case_flow(project, base),
         checks=diagnostic_chart(project["diagnosis"]) + verification_checks(project),
         review=review_example(project["review"]),
     )
@@ -987,7 +998,16 @@ def hero_actions(key, *, blog_url=None):
     return f'<nav class="jump" aria-label="사례 바로가기">{links}</nav>'
 
 
-def hero(project):
+def hero_phones(key, base):
+    if key == "character":
+        screens = [("aespa-start.webp", "에스파 시작 화면", 780, 1424),
+                   ("riize-start.webp", "라이즈 시작 화면", 780, 1424)]
+    else:
+        screens = [("haewang-home.png", "해왕 홈 · 낚시 장소 검색", 1170, 2532)]
+    return "".join(f'<span class="hero-phone">{img(base, *screen, priority=True)}</span>' for screen in screens)
+
+
+def hero(project, base):
     org, _, role = project["type"].partition(" · ")
     period, _, trial = project["period"].partition(" · ")
     metric, label, other, note = FACTS[project["id"]]
@@ -997,10 +1017,15 @@ def hero(project):
     cells = "".join(f"<div><strong>{escape(k)}</strong>{escape(v)}</div>" for k, v in facts)
     actions = hero_actions(project["id"], blog_url=project["url"] if project["id"] == "blog" else None)
     title = escape(project['title']).replace(' · ', '<span class="title-break"> · </span>')
-    return f"""<section class="hero dark" id="top">
-      <p class="lead">{escape(project["intro"])}</p>
+    copy = f"""<p class="lead">{escape(project["intro"])}</p>
       <h1>{title}<i class="dot">.</i></h1>
-      {actions}
+      {actions}"""
+    featured = project["id"] in ("character", "haewang")
+    if featured:
+        copy = f"""<div class="hero-copy">{copy}</div>
+      <div class="hero-visual">{hero_phones(project['id'], base)}</div>"""
+    return f"""<section class="hero dark{' featured' if featured else ''}" id="top">
+      {copy}
       <div class="facts">{cells}</div>
     </section>"""
 
@@ -1084,7 +1109,7 @@ def render_chapter(project, *, base):
     figure += tags(project, "작업 방식" if key == "character" else "사용 기술")
     last = section("verification", "배포 모델 설정 비교 · DeepPCB 500장" if key == "autolabel" else "검증",
                    verification, figure)
-    return hero(project) + first + second + last
+    return hero(project, base) + first + second + last
 
 
 def case_page(project, following):

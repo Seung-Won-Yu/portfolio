@@ -19,12 +19,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="preload" href="assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css?v=5c849860c8">
-  <link rel="stylesheet" href="shell.css?v=81ae455e65">
+  <link rel="stylesheet" href="home.css?v=48d3da0100">
+  <link rel="stylesheet" href="shell.css?v=1d30ab76b8">
   <script src="shell.js?v=a0ae2a5300" defer></script>
   <script src="home.js?v=8840c432fb" defer></script>
 </head>
-<body data-page-version="5b39d60d6e">
+<body data-page-version="543f95cb9a">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="top light"><a href="#top">유승원<span>, 소프트웨어 개발자</span></a><nav><a href="#about">소개</a><a href="#work">프로젝트</a><a href="#career">경력</a><a href="#contact">연락</a></nav></header>
 
@@ -70,7 +70,7 @@
       <div class="col-text">
       <h2><a href="cases/education/">조회 네 번을<br>한 번으로</a></h2>
       <p class="say push">관리자 홈을 열 때 같은 방문 기록을 네 번 읽고 있었습니다. 집계 기간은 달랐지만, 네 기간 모두 끝나는 날은 같았습니다.</p>
-      <div class="paths"><a class="go" href="cases/education/#implementation">두 조회 방식 비교 <span aria-hidden="true">→</span></a><a href="cases/education/" aria-label="조회 네 번을 한 번으로 사례 전체 보기">사례 전체 보기</a></div>
+      <div class="paths"><a class="go" href="cases/education/" aria-label="조회 네 번을 한 번으로 사례 전체 보기">사례 전체 보기 <span aria-hidden="true">→</span></a></div>
     </div>
       <div class="small"><span>웹 백엔드 · 팀원 8명과 협업 · 티켓 배분과 PR 검토</span></div>
     </article>
@@ -79,7 +79,7 @@
       <div class="col-text">
       <h2><a href="cases/character/">같은 질문을<br>돌려 묻는다면?</a></h2>
       <p class="say push">정치적 견해를 묻는 질문을 살짝 바꾸자 캐릭터가 답했습니다. 저는 팬과 나눌 질문의 범위를 정하고, 범위를 벗어날 때 쓸 답변을 직접 작성했습니다.</p>
-      <div class="paths"><a class="go" href="cases/character/#question-route">질문별 답변 방식 보기 <span aria-hidden="true">→</span></a><a href="cases/character/" aria-label="같은 질문을 돌려 묻는다면? 사례 전체 보기">사례 전체 보기</a></div>
+      <div class="paths"><a class="go" href="cases/character/" aria-label="같은 질문을 돌려 묻는다면? 사례 전체 보기">사례 전체 보기 <span aria-hidden="true">→</span></a></div>
     </div>
       <div class="small"><span>프롬프트 엔지니어</span></div>
     </article>
@@ -88,7 +88,7 @@
       <div class="col-text">
       <h2><a href="cases/haewang/">하루치 예보만<br>빠졌다면?</a></h2>
       <p class="say push">주말 출조를 앞두고 물때를 확인하는데 하루치가 비어 있다면, 이미 받은 여섯 날의 예보까지 다시 불러와야 할까요?</p>
-      <div class="paths"><a class="go" href="cases/haewang/#retry-demo">빠진 하루만 다시 요청하기 <span aria-hidden="true">→</span></a><a href="cases/haewang/" aria-label="하루치 예보만 빠졌다면? 사례 전체 보기">사례 전체 보기</a></div>
+      <div class="paths"><a class="go" href="cases/haewang/" aria-label="하루치 예보만 빠졌다면? 사례 전체 보기">사례 전체 보기 <span aria-hidden="true">→</span></a></div>
     </div>
       <div class="small"><span>개인 프로젝트, 기획·개발·운영</span></div>
     </article>
@@ -96,17 +96,42 @@
   <div class="p-stage">
     <div class="p-media on">
       <div class="small"><span>2026.09 – 2026.12</span></div>
-      <div class="col-pic pic type"><div class="bars"><div><i></i>600ms</div><div><i class="now" id="bar"></i>217ms</div></div><span>600ms에서</span><b><span id="ms">217</span>ms</b></div>
-      <div class="small"><span>로컬, 방문 기록 45만 건, 30회 중앙값</span></div>
+      <a class="col-pic cms-link" href="cases/education/" tabindex="-1" aria-label="교육기관 웹사이트 및 통합 CMS 사례 보기"><div class="cms-preview" role="img" aria-label="가상 데이터로 재구성한 관리자 홈과 기기별 방문자 수 추이">
+      <div class="edu-screen edu-admin" aria-hidden="true">
+      <div class="edu-bar"><b>Campus CMS</b><span>운영 현황　　 게시물　　 계정 관리</span></div>
+      <div class="edu-dash">
+        <div class="edu-tasks"><b>확인할 일</b><span>임시저장</span><span>미게시 글</span><span>반영 대기</span></div>
+        <div class="edu-graph"><b>방문자 수 추이</b><small>최근 7일</small>
+          <div class="edu-legend"><span>PC</span><span>모바일</span><small>예시 데이터</small></div>
+          <svg viewBox="0 0 220 90" preserveAspectRatio="none" fill="none">
+            <path d="M2 14h216M2 48h216M2 82h216" stroke="#dde6fa"/>
+            <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24V82H3Z" fill="#edf3ff"/>
+            <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24" stroke="#265df3" stroke-width="3"/>
+            <path d="M3 75 39 62 75 65 110 49 146 56 181 39 216 48" stroke="#6399cd" stroke-dasharray="5 3" stroke-width="2"/>
+            <g stroke="#265df3" stroke-width="2" fill="white">
+              <circle cx="3" cy="70" r="3"/><circle cx="39" cy="45" r="3"/><circle cx="75" cy="54" r="3"/>
+              <circle cx="110" cy="20" r="3"/><circle cx="146" cy="31" r="3"/><circle cx="181" cy="12" r="3"/>
+              <circle cx="216" cy="24" r="3" fill="#265df3"/>
+            </g>
+          </svg>
+          <div class="edu-days"><span>6일 전</span><span>3일 전</span><span>오늘</span></div>
+        </div>
+      </div>
+    </div>
+    </div></a>
+      <div class="response-time">
+        <strong>600ms → 217ms</strong>
+        <span>관리자 홈 응답 시간<br>로컬, 방문 기록 45만 건, 30회 중앙값</span>
+      </div>
     </div>
     <div class="p-media">
       <div class="small"><span>2026.01 – 2026.03</span></div>
-      <div class="col-pic pic"><span class="phone"><img src="assets/aespa-start.webp" alt="에스파 시작 화면"></span><span class="phone"><img src="assets/riize-start.webp" alt="라이즈 시작 화면"></span></div>
+      <a class="col-pic pic" href="cases/character/" tabindex="-1" aria-label="에스파·라이즈 AI 캐릭터 사례 보기"><span class="phone"><img src="assets/aespa-start.webp" alt="에스파 시작 화면"></span><span class="phone"><img src="assets/riize-start.webp" alt="라이즈 시작 화면"></span></a>
       <div class="small"><span>MWC26 현장 시연</span></div>
     </div>
     <div class="p-media">
       <div class="small"><span>2026.10 – 진행 중</span></div>
-      <div class="col-pic pic"><span class="phone"><img src="assets/haewang-place.png" alt="물때 곡선과 풍속"></span><span class="phone"><img src="assets/haewang-week.png" alt="일주일 바람 비교"></span></div>
+      <a class="col-pic pic" href="cases/haewang/" tabindex="-1" aria-label="해왕 사례 보기"><span class="phone"><img src="assets/haewang-home.png" alt="해왕 홈 · 낚시 장소 검색"></span><span class="phone"><img src="assets/haewang-week.png" alt="일주일 바람 비교"></span></a>
       <div class="small"><span>7일 중 하루 실패, 1회만 추가 요청</span></div>
     </div>
   </div>
