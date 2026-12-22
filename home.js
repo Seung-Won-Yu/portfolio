@@ -20,41 +20,60 @@
 
 // 왼쪽 글이 화면 가운데를 지날 때 오른쪽 무대의 화면을 바꿈
 (function(){
-  var it=[].slice.call(document.querySelectorAll('.p-item')),md=[].slice.call(document.querySelectorAll('.p-media'));
-  if(!it.length)return;
+  const items = [...document.querySelectorAll('.p-item')];
+  const panels = [...document.querySelectorAll('.p-media')];
+  if(!items.length)return;
   // 날짜를 복제하지 않고 좁은 화면에서는 원래 그림 앞자리로 돌려놓는다.
-  const wide = matchMedia('(min-width: 901px)');
-  const dates = md.map(panel => panel.firstElementChild);
-  function placeDates() {
-    dates.forEach((date, i) => (wide.matches ? it[i] : md[i]).prepend(date));
-    document.getElementById('work').classList.toggle('dates-left', wide.matches);
-  }
-  // Match the reading order to the stacked layout as well as its visual order.
   const compact = matchMedia('(max-width: 860px)');
+  const sticky = matchMedia('(min-height: 481px) and (prefers-reduced-motion: no-preference)');
   const stage = document.querySelector('.p-stage');
+  const dates = panels.map(panel => panel.firstElementChild);
+  const work = document.getElementById('work');
+
   function placeMedia() {
-    md.forEach((panel, i) => {
-      if (compact.matches) it[i].after(panel);
+    panels.forEach((panel, i) => {
+      if (compact.matches) items[i].after(panel);
       else if (panel.parentNode !== stage) stage.append(panel);
+      (compact.matches ? panel : items[i]).prepend(dates[i]);
     });
+    work.classList.toggle('dates-left', !compact.matches);
+    updatePreview();
   }
+
+  let active = -1;
+  function updatePreview() {
+    if (compact.matches || !sticky.matches || !CSS.supports('animation-timeline:view()')) return;
+    const focus = work.querySelector('.p-item a:focus-visible');
+    const rect = focus?.getBoundingClientRect();
+    let next = 0;
+    if (rect && rect.bottom > 0 && rect.top < innerHeight) {
+      next = items.indexOf(focus.closest('.p-item'));
+    } else {
+      items.forEach((item, i) => {
+        if (item.getBoundingClientRect().top <= innerHeight / 2) next = i;
+      });
+    }
+    if (active === next) return;
+    active = next;
+    panels.forEach((panel, i) => panel.classList.toggle('on', i === active));
+  }
+
   placeMedia();
   compact.addEventListener('change', placeMedia);
-  placeDates();
-  wide.addEventListener('change', placeDates);
+  sticky.addEventListener('change', updatePreview);
+  work.addEventListener('focusin', updatePreview);
+  work.addEventListener('focusout', () => requestAnimationFrame(updatePreview));
+  addEventListener('scroll', updatePreview, {passive:true});
+  addEventListener('resize', updatePreview);
 
-  var now=-1;
-  function up(){
-    if(innerWidth<=860||matchMedia('(prefers-reduced-motion:reduce)').matches||!CSS.supports('animation-timeline:view()'))return;
-    var k=0;it.forEach(function(x,i){if(x.getBoundingClientRect().top<=innerHeight/2)k=i});
-    if(k===now)return;now=k;
-    md.forEach(function(m,i){m.classList.toggle('on',i===k)});
-  }
-  addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();
+  // A picture and its title open the same case, even in the static layout.
+  panels.forEach((panel, i) => {
+    const link = panel.querySelector('a');
+    link.addEventListener('pointerenter', () => items[i].classList.add('preview-hover'));
+    link.addEventListener('pointerleave', () => items[i].classList.remove('preview-hover'));
+  });
 })();
 
-
-// Keep the preview inside the viewport. Do not animate the first hover from (0,0).
 const finePointer = matchMedia('(min-width:861px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
 const cover = document.querySelector('.cover');
 const art = cover.querySelector('.art');
@@ -64,84 +83,6 @@ cover.addEventListener('pointermove', event => {
   art.style.setProperty('--mx', ((event.clientX - rect.left) / rect.width - .5) * -18 + 'px');
   art.style.setProperty('--my', ((event.clientY - rect.top) / rect.height - .5) * -18 + 'px');
 });
-
-const peek = document.querySelector('.peek');
-const rows = [...document.querySelectorAll('.row')];
-const previews = rows.map(row => {
-  const image = row.querySelector('img').cloneNode();
-  image.fetchPriority = 'low';
-  return peek.appendChild(image);
-});
-// Warm the gallery near the list, after the cover and main examples.
-if ('IntersectionObserver' in window && finePointer.matches) {
-  const preload = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    previews.forEach(image => { image.loading = 'eager'; });
-    preload.disconnect();
-  }, {rootMargin: '400px'});
-  preload.observe(document.querySelector('.list'));
-}
-let x, y, tx, ty, frame, leftLimit, rightLimit;
-function follow() {
-  x += (tx - x) * .16;
-  y += (ty - y) * .16;
-  peek.style.setProperty('--px', x + 'px');
-  peek.style.setProperty('--py', y + 'px');
-  frame = Math.abs(tx-x) + Math.abs(ty-y) > .5 ? requestAnimationFrame(follow) : 0;
-}
-function move(event) {
-  if (!finePointer.matches || rightLimit - leftLimit < 96) return;
-  const w = peek.offsetWidth, h = peek.offsetHeight;
-  tx = Math.max(leftLimit, Math.min(rightLimit - w, event.clientX - w/2));
-  ty = Math.max(0, Math.min(innerHeight - h, event.clientY - h/2));
-  if (!peek.classList.contains('on')) { x = tx; y = ty; }
-  if (!frame) follow();
-}
-rows.forEach((row, index) => {
-  function showPreview(event) {
-    if (!finePointer.matches) return;
-    // Use one clear lane, even when a tall preview spans two adjacent rows.
-    const name = document.createRange();
-    leftLimit = Math.max(...rows.map(item => {
-      name.selectNodeContents(item.querySelector('strong'));
-      return name.getBoundingClientRect().right;
-    })) + 24;
-    rightLimit = row.querySelector('span').getBoundingClientRect().left - 24;
-    if (rightLimit - leftLimit < 96) return;
-    const image = previews[index];
-    image.loading = 'eager';
-    peek.style.setProperty('--peek-ratio', image.getAttribute('width') + ' / ' + image.getAttribute('height'));
-    peek.style.setProperty('--peek-width', Math.min(rightLimit - leftLimit, 460) + 'px');
-    // Cancel the previous row’s frame so the new preview never crosses the text.
-    cancelAnimationFrame(frame);
-    frame = 0;
-    if (event.type === 'focus') {
-      const rect = row.getBoundingClientRect();
-      move({clientX: (leftLimit + rightLimit) / 2, clientY: rect.top + rect.height / 2});
-    } else {
-      move(event);
-    }
-    previews.forEach((image, i) => image.classList.toggle('on', i === index));
-    peek.classList.add('on');
-  }
-  row.addEventListener('focus', event => {
-    if (row.matches(':focus-visible')) showPreview(event);
-  });
-  row.addEventListener('blur', hidePreview);
-  row.addEventListener('pointerenter', showPreview);
-  row.addEventListener('pointerleave', hidePreview);
-  row.addEventListener('pointermove', move);
-});
-function hidePreview() {
-  cancelAnimationFrame(frame);
-  frame = 0;
-  peek.classList.remove('on');
-}
-finePointer.addEventListener('change', hidePreview);
-window.addEventListener('resize', hidePreview);
-window.addEventListener('scroll', () => {
-  if (peek.classList.contains('on') && !document.querySelector('.row:hover')) hidePreview();
-}, {passive: true});
 
 const copyEmail = document.getElementById('copy-email');
 const address = document.querySelector('.address a');

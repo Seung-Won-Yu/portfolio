@@ -38,7 +38,7 @@ function updateMenu() {
     if (!r.width) continue;
     if (!compact || tone === undefined) {
       const below = document.elementsFromPoint(r.left + r.width/2, sampleY)
-        .find(el => !el.closest('.top,.progress,.peek,.screen-viewer'));
+        .find(el => !el.closest('.top,.progress,.screen-viewer'));
       tone = below?.closest('.hot') ? 'hot' : below?.closest('.dark,.p-stage,.p-media') ? 'dark' : 'paper';
     }
     a.classList.toggle('light', tone !== 'paper');

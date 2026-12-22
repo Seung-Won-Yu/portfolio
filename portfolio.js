@@ -28,6 +28,23 @@ if (pageDestination) {
   history.replaceState(history.state, "", currentUrl.href);
 }
 
+// Keep the image controls and shortcuts in visual Tab order on stacked heroes.
+const hero = document.querySelector('.hero.featured');
+if (hero) {
+  const compact = matchMedia('(max-width: 860px)');
+  const shortcuts = hero.querySelector('.jump');
+  const copy = hero.querySelector('.hero-copy');
+  const visual = hero.querySelector('.hero-visual');
+  function placeShortcuts() {
+    const focus = shortcuts.querySelector(':focus');
+    if (compact.matches) visual.after(shortcuts);
+    else if (shortcuts.parentElement !== copy) copy.append(shortcuts);
+    focus?.focus({preventScroll:true});
+  }
+  placeShortcuts();
+  compact.addEventListener('change', placeShortcuts);
+}
+
 // A bookmark may target a study, its summary or a paragraph inside it.
 function revealStudy(hash) {
   const target = document.getElementById(hash.slice(1));

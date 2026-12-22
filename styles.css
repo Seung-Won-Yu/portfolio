@@ -41,9 +41,23 @@
 .q-row button{min-height:36px;min-width:44px;justify-self:start;border-radius:8px;text-decoration:underline;text-underline-offset:4px}
 .q-row button[aria-pressed=true]{background:var(--navy);color:var(--paper);text-decoration:none}
 .query-summary{margin-top:16px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
-.q-row i{justify-self:end;display:block;height:16px;width:var(--w);background:var(--navy);border-left:2px solid var(--navy);transition:background-color .3s var(--ease),border-color .3s}
+.fig[data-state=b] .q-n{color:var(--hot-text)}
+/* The same rule marks the answer after each comparison. */
+.body :is(.query-summary,.week [role=status],.permissions .branch,.detector-settings .pcb-delta){
+ border-inline-start:2px solid var(--hot-text);
+ padding-inline-start:16px;
+ color:var(--ink);
+ font-variant-numeric:tabular-nums;
+}
+.body .detector-settings .pcb-delta,.permissions .branch strong{font-size:clamp(18px,1.5vw,24px);line-height:1.4;letter-spacing:-.02em}
+@media(prefers-reduced-motion:no-preference){
+ .q-n{transition:color .16s}
+ .body :is(.permissions,.detector-settings) .demo-panel:not([hidden]),.fig .q-n [data-when]{animation:compare-in .16s ease-out}
+ @keyframes compare-in{from{opacity:.68}to{opacity:1}}
+}
+.q-row i{justify-self:end;display:block;height:16px;width:var(--w);background:var(--navy);border-left:2px solid var(--navy);transition:background-color .18s var(--ease),border-color .18s}
 .q-row.one{margin-top:12px;padding-top:16px;border-top:1px solid var(--line)}
-.q-row.one i{background:var(--hot);border-color:var(--hot);width:100%;transform:scaleX(0);transform-origin:100% 50%;transition:transform .4s var(--ease)}
+.q-row.one i{background:var(--hot);border-color:var(--hot);width:100%;transform:scaleX(0);transform-origin:100% 50%;transition:transform .18s var(--ease)}
 .fig[data-state=b] .q-row:not(.one) i{background:transparent;border-color:var(--hot)}
 .fig[data-state=b] .q-row.one i{transform:none}
 .q-n{font-size:clamp(72px,9vw,144px);font-weight:800;letter-spacing:-.06em;line-height:.8;white-space:nowrap}

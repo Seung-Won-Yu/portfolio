@@ -17,7 +17,7 @@
   border-radius: 50%;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23111f3e' stroke-width='2' fill='none'%3E%3Cpath d='M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6'/%3E%3C/svg%3E") center / 65% no-repeat #fffffff0;
 }
-@media (hover:hover) {
+@media (hover:hover) and (min-width:861px) {
   .screen-expand:not(:hover,:focus-visible)::after { opacity: 0; }
 }
 html:has(.screen-viewer[open]) { overflow: hidden; }
@@ -135,7 +135,8 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
 }
 .screen-viewer :focus-visible { outline: 2px solid white; outline-offset: -2px; }
 @media (prefers-reduced-motion: no-preference) {
-  .screen-expand::after { transition: opacity .18s; }
+  .screen-expand::after { transition: opacity .16s, transform .16s; }
+  .screen-expand:active::after { transform: scale(.92); }
   .screen-viewer[open]::backdrop { animation: shade-in .32s ease-out; }
   .screen-viewer[open].closing::backdrop { animation: shade-out .23s ease-in both; }
   @keyframes shade-in { from { opacity: 0; } }

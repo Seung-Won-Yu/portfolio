@@ -77,7 +77,6 @@ i.dot{font-style:normal;color:var(--hot)}
 .cms-shot [data-screen]{position:relative}
 .cms-shot img{display:block;width:100%;height:auto;border-radius:12px}
 .cms-shot figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.cms-shot .zoom-hint{color:var(--paper)}
 @media(min-width:861px){
  .cms-link,.case-education .hero-visual{container-type:size}
  .cms-shot{width:min(100%,1088px,calc((100cqh - 40px) * 2176 / 1566))}
@@ -87,8 +86,11 @@ i.dot{font-style:normal;color:var(--hot)}
  :is(.p-media .pic .phone,.hero-visual .hero-phone) img{display:block;width:100%;height:100%;object-fit:contain}
 }
 
-body :is(.top,.body,.paths,.jump,.contact-links,.about,.cover,.foot) a:active{color:var(--hot)}
+body :is(.top,.body,.paths,.jump,.contact-links,.about,.cover,.foot) a:active{color:var(--hot-text)}
 @media(prefers-reduced-motion:no-preference){
+ :is(.jump,.paths,.contact-links,.foot) a{transition:color .16s var(--ease)}
+ .jump a span[aria-hidden]{transition:transform .16s var(--ease)}
+ .jump a:is(:hover,:focus-visible) span[aria-hidden]{transform:translateY(3px)}
  :is(.zoom-hint,.evidence-zoom,#copy-email,.end .small a,.foot a[href="#top"]){display:inline-flex;align-items:center;transition:color .15s,transform 160ms var(--ease)}
  :is(.sw,.actions,.experiment,.q-row) button:enabled:active,.body :is(.choice-options,.review-switch)>label:active,
  :is(.zoom-hint,.evidence-zoom,#copy-email,.end .small a,.foot a[href="#top"]):active{transform:scale(.97)}

@@ -101,7 +101,7 @@ def cms_capture(base, *, detail=False):
     if detail:
         return f"""<figure class="cms-shot">
           <div data-screen="{label}" data-focus="0.60 0.35">{shot}</div>
-          <figcaption>{label} <button type="button" class="zoom-hint" hidden>크게 보기</button></figcaption>
+          <figcaption>{label}</figcaption>
         </figure>"""
     return f'<span class="cms-shot">{shot}<span>{label}</span></span>'
 
