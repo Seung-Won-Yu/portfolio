@@ -16,12 +16,12 @@
   <script src="../../viewer.js?v=c9ea067317" defer></script>
   <script src="../../portfolio.js?v=c08565b3a5" defer></script>
 </head>
-<body class="detail-page case-handoff" data-page-version="c75828f2f7">
+<body class="detail-page case-handoff" data-page-version="4234bb4539">
   <a class="skip" href="#main">본문으로 이동</a>
   <main id="main">
     <header class="top light"><a href="../../#preview-handoff"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav><a href="#problem">기획</a><a href="#implementation">구현</a><a href="#verification">검증</a></nav></header>
     <section class="hero dark" id="top">
-      <p class="lead">개발 티켓에 연결된 기획서가 바뀌면 처음 합의한 조건을 찾기 어려웠습니다. 그래서 인계할 때마다 사본을 남기고, 서버에서 이전 버전의 티켓을 수락할 수 없도록 했습니다.</p>
+      <p class="lead">이음은 기획과 개발을 잇는 작업공간입니다. 개발 티켓에 연결된 기획서가 바뀌면 처음 합의한 조건을 찾기 어려웠습니다. 그래서 인계할 때마다 사본을 남기고, 서버에서 이전 버전의 티켓을 수락할 수 없도록 했습니다.</p>
       <h1>이음<span class="title-break"> · </span>기획과 개발을 잇는 작업공간<i class="dot">.</i></h1>
       <nav class="jump" aria-label="사례 바로가기"><a href="#changes">인계 화면 전후 비교 <span aria-hidden="true">↓</span></a></nav>
       <div class="facts"><div><strong>개인 프로젝트</strong>기획·개발</div><div><strong>2026.11–2026.12</strong>기간</div><div><strong>HTTP 409</strong>변경 전 티켓 수락 차단</div><div><strong>개발 중</strong>예시 데이터</div></div>
@@ -35,11 +35,6 @@
           </figcaption>
         </figure></div>
           <div class="case-outcome">
-      <div class="key-result">
-        <p>개발 중 · 테스트 결과</p>
-        <strong>변경 전 티켓 수락 차단</strong>
-        <p>수정 위치가 바뀐 뒤 예전 버전의 티켓을 수락해 봤습니다. 서버가 버전 충돌을 감지해 HTTP 409로 거절했습니다.</p>
-      </div>
       <nav class="case-actions" aria-label="프로젝트 바로가기">
         <a href="#implementation">인계 전후 비교 <span aria-hidden="true">→</span></a>
       </nav>
@@ -94,11 +89,11 @@
       <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><div class="pin-example arrow-detail" data-screen="도움말 버튼 · 두 회차 비교"><img src="../../assets/ieum-arrow.png" alt="인계 1회차와 2회차 모두 도움말 버튼이 남고 화살표만 사라진 화면" width="1280" height="800" loading="lazy" decoding="async"></div><p>두 화면 모두 도움말 버튼이 남아 있습니다. 두 번째 인계에서 사라진 건 버튼을 가리키던 화살표입니다.</p></div><div class="demo-panel" data-selection="1" hidden><div class="pin-example box-detail phone" data-screen="이메일 입력 영역 · 변경 요약" data-focus="0.5 0.43"><img src="../../assets/ieum-summary-after.png" alt="이메일 입력 영역의 네모가 범위 확대로 분류된 변경 요약" width="390" height="844" loading="lazy" decoding="async"></div><p>이메일 입력란을 표시한 네모가 커졌습니다. 새 네모가 기존 영역을 전부 포함할 때만 ‘범위 확대’로 분류했습니다.</p></div></div>
     </figure>
           <p class="case-prose">이음에서 변경 항목을 선택하면 해당 위치가 열리도록 만들었습니다. 표시가 사라져도 버튼 자체를 지울지는 티켓의 완료 조건에서 확인할 수 있습니다.</p>
-          <p class="evidence-note">예시 데이터로 확인한 동작입니다. 실제 팀의 사용 효과는 측정하지 않았습니다.</p>
+          <p class="evidence-note">예시 데이터로 확인한 동작입니다.</p>
         </section></div>
     </section><section class="sec" id="verification" aria-labelledby="verification-title">
       <div class="head"><span>검증</span><h2 id="verification-title">예전 인계로 작업을 시작할 수 없게 했습니다</h2></div>
-      <div class="body"><dl class="case-findings"><div><dt>변경 후 수령</dt><dd>수정할 위치를 가리키는 화살표를 옮긴 뒤 이전 버전으로 수령을 요청했습니다. 서버는 요청을 거절했고(HTTP 409), 원래 위치도 기록에 남았습니다. 화면 표시와 인계 테스트 8개를 통과했습니다.</dd></div><div><dt>기록 보존</dt><dd>자료를 수정해 다시 인계하고 서버를 재시작해도 이전 회차의 표시와 위치가 남았습니다.</dd></div><div><dt>모바일 편집</dt><dd>320×660px에서 보조 메뉴를 접어 보드 시작점을 912px에서 507px로 올렸습니다. 문서와 보드 모두 첫 화면에 보였습니다.</dd></div></dl><ul class="tags" aria-label="사용 기술"><li>React</li><li>TypeScript</li><li>Excalidraw</li><li>BlockNote</li><li>Node.js</li><li>Express</li><li>SQLite</li></ul></div>
+      <div class="body"><dl class="case-findings"><div><dt>변경 후 수령</dt><dd>수정할 위치를 가리키는 화살표를 옮긴 뒤 이전 버전으로 수령을 요청했습니다. 서버는 요청을 거절했고(HTTP 409), 원래 위치도 기록에 남았습니다. 화면 표시와 인계 테스트 8개를 통과했습니다.</dd></div><div><dt>기록 보존</dt><dd>자료를 수정해 다시 인계하고 서버를 재시작해도 이전 회차의 표시와 위치가 남았습니다.</dd></div></dl><p class="case-prose">실제 팀의 사용 효과는 측정하지 않았습니다.</p><ul class="tags" aria-label="사용 기술"><li>React</li><li>TypeScript</li><li>Excalidraw</li><li>BlockNote</li><li>Node.js</li><li>Express</li><li>SQLite</li></ul></div>
     </section>
     <section class="next dark" id="next">
       <span>다음 프로젝트</span>

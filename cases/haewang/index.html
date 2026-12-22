@@ -16,7 +16,7 @@
   <script src="../../viewer.js?v=c9ea067317" defer></script>
   <script src="../../portfolio.js?v=c08565b3a5" defer></script>
 </head>
-<body class="detail-page case-haewang" data-page-version="c75828f2f7">
+<body class="detail-page case-haewang" data-page-version="4234bb4539">
   <a class="skip" href="#main">본문으로 이동</a>
   <main id="main">
     <header class="top light"><a href="../../#preview-haewang"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav><a href="#problem">기획</a><a href="#implementation">구현</a><a href="#verification">검증</a></nav></header>
@@ -27,8 +27,8 @@
       <div class="hero-visual"><span class="hero-phone"><img src="../../assets/haewang-home.png" alt="해왕 홈 · 낚시 장소 검색" width="1170" height="2532" loading="eager" decoding="sync" fetchpriority="high"></span><span class="hero-phone"><img src="../../assets/haewang-week.png" alt="해왕 주간 바람 비교" width="1170" height="2532" loading="eager" decoding="sync" fetchpriority="high"></span></div>
       <div class="facts"><div><strong>개인 프로젝트</strong>기획·개발·운영</div><div><strong>2026.10 – 진행 중</strong>기간</div><div><strong>빠진 하루만 재요청</strong>7일 조회 후 추가 요청 1회</div><div><strong>Oracle Cloud</strong>Docker</div></div>
     </section><section class="sec" id="problem" aria-labelledby="problem-title">
-      <div class="head"><span>기획 의도</span><h2 id="problem-title">하루치 물때가 빠져도 다른 날짜는 비교할 수 있게 했습니다</h2></div>
-      <div class="body"><p>낚시할 곳을 고를 때는 그 시간에 물이 들지 빠질지, 바람은 어느 쪽에서 얼마나 세게 불지 살펴봅니다. 해왕에서는 한 장소에서 같은 시간대의 물때와 바람을 날짜별로 비교할 수 있습니다. 날짜를 선택하면 장소와 시간이 출조 계획에 그대로 담깁니다.</p><figure class="experiment week" id="retry-demo" hidden>
+      <div class="head"><span>기획 의도</span><h2 id="problem-title">같은 시간대의 물때와 바람을 날짜별로 비교합니다</h2></div>
+      <div class="body"><p>낚시할 곳을 고를 때는 그 시간에 물이 들지 빠질지, 바람은 어느 쪽에서 얼마나 세게 불지 살펴봅니다. 날짜를 선택하면 장소와 시간이 출조 계획에 그대로 담깁니다.</p><figure class="experiment week" id="retry-demo" hidden>
       <figcaption>주간 물때 조회 <span>부분 실패 테스트 재구성</span></figcaption>
       <p>조회에 실패한 날을 선택해 보세요.</p>
       <div class="week-grid" role="group" aria-label="누락된 날짜"><button type="button" data-day="1" aria-pressed="false">1일차<b>수신</b></button><button type="button" data-day="2" aria-pressed="false">2일차<b>수신</b></button><button type="button" data-day="3" aria-pressed="false">3일차<b>수신</b></button><button type="button" data-day="4" aria-pressed="true">4일차<b>누락</b></button><button type="button" data-day="5" aria-pressed="false">5일차<b>수신</b></button><button type="button" data-day="6" aria-pressed="false">6일차<b>수신</b></button><button type="button" data-day="7" aria-pressed="false">7일차<b>수신</b></button></div>
@@ -45,11 +45,6 @@
         <button type="button" class="zoom-hint" hidden>크게 보기</button>
       </div>
       <div class="case-outcome">
-      <div class="key-result">
-        <p>주간 예보</p>
-        <strong>빠진 날짜만 다시 조회</strong>
-        <p>하루치 물때를 받지 못해도 나머지 여섯 날의 예보는 계속 비교할 수 있습니다.</p>
-      </div>
       <nav class="case-actions" aria-label="프로젝트 바로가기">
         <a href="#implementation">저장과 재시도 기준 <span aria-hidden="true">→</span></a><a class="service-link" href="https://haewang.141.147.162.50.sslip.io/">해왕 열기 <span class="arrow" aria-hidden="true">↗</span></a>
       </nav>
@@ -67,7 +62,7 @@
           </aside></div>
     </section><section class="sec" id="verification" aria-labelledby="verification-title">
       <div class="head"><span>검증</span><h2 id="verification-title">부분 실패와 관측소 변경을 재현했습니다</h2></div>
-      <div class="body"><dl class="case-findings"><div><dt>주간 비교 · 날짜별 요청</dt><dd>7일 중 하루만 실패시켰습니다. 날짜별로 7번 조회한 뒤 빠진 하루만 다시 요청해 총 8회가 됐습니다. 5분 안에 다시 열어도 요청은 늘지 않았습니다.</dd></div><div><dt>동시 요청 · 모의 API 호출</dt><dd>주간 조회와 별도로, 같은 기준항을 쓰는 두 좌표에서 같은 날짜의 물때를 동시에 조회했습니다. 모의 API 호출은 전날·당일·다음 날 각 한 번, 총 3회였습니다. 같은 날짜를 다시 열어도 추가 호출은 없었습니다.</dd></div><div><dt>비교 조건</dt><dd>같은 항의 만조 시각이 1분 바뀌면 알림이 떴습니다. 기준항이 바뀌면 물때 차이를 표시하지 않았습니다.</dd></div><div><dt>실제 API 응답</dt><dd>여수의 조석 예보 4건과 여수해협의 조류 예보 24건을 수신하고, 지도에서 국동항과 여수 도로명 주소를 검색해 결과를 확인했습니다.</dd></div></dl><ul class="tags" aria-label="사용 기술"><li>React</li><li>TypeScript</li><li>Node.js</li><li>SQLite</li><li>Docker</li><li>Oracle Cloud</li></ul></div>
+      <div class="body"><dl class="case-findings"><div><dt>동시 요청 · 모의 API 호출</dt><dd>주간 조회와 별도로, 같은 기준항을 쓰는 두 좌표에서 같은 날짜의 물때를 동시에 조회했습니다. 모의 API 호출은 전날·당일·다음 날 각 한 번, 총 3회였습니다. 같은 날짜를 다시 열어도 추가 호출은 없었습니다.</dd></div><div><dt>비교 조건</dt><dd>같은 항의 만조 시각이 1분 바뀌면 알림이 떴습니다. 기준항이 바뀌면 물때 차이를 표시하지 않았습니다.</dd></div><div><dt>실제 API 응답</dt><dd>여수의 조석 예보 4건과 여수해협의 조류 예보 24건을 수신하고, 지도에서 국동항과 여수 도로명 주소를 검색해 결과를 확인했습니다.</dd></div><div><dt>주간 비교 · 날짜별 요청</dt><dd>7일 중 하루만 실패시켰습니다. 5분 안에 다시 열어도 요청은 늘지 않았습니다. 날짜별로 7번 조회한 뒤 빠진 하루만 다시 요청해 총 8회가 됐습니다.</dd></div></dl><ul class="tags" aria-label="사용 기술"><li>React</li><li>TypeScript</li><li>Node.js</li><li>SQLite</li><li>Docker</li><li>Oracle Cloud</li></ul></div>
     </section>
     <section class="next dark" id="next">
       <span>다음 프로젝트</span>
