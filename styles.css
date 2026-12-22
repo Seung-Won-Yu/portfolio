@@ -152,9 +152,9 @@ summary{cursor:pointer;padding:16px 0}
 .body code{font:inherit;white-space:pre-wrap}
 .body img{width:100%;height:auto;border:1px solid var(--stroke);border-radius:14px;display:block}
 .body [data-screen]{position:relative}
-.paired,.haru-pair,.change-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:end}
+.paired,.change-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:end}
 .paired span,.character-shot,.body .change-pair figcaption{font-size:15px}
-.body .haru-pair .zoom-hint{grid-column:1/-1;text-align:left}
+.haru-pair .zoom-hint{margin-top:8px}
 /* Reserve the camera area above the capture so no interface text is covered. */
 .body .phone{width:min(100%,260px);border:1px solid var(--rule);border-radius:44px;background:#070D1D;padding:24px 10px 10px}
 .body .phone::before{content:"";position:absolute;top:10px;left:50%;width:32px;height:4px;transform:translateX(-50%);border-radius:999px;background:var(--rule);pointer-events:none}
@@ -212,7 +212,7 @@ summary{cursor:pointer;padding:16px 0}
  .hero h1{font-size:min(7.2vw,14vh)}
 }
 @media(max-width:860px){
- .facts,.paired,.haru-pair,.change-pair{column-gap:16px}
+ .facts,.paired,.change-pair{column-gap:16px}
  .body .tide-retry ol,.edu-screen,.body table{font-size:14px}
  .body .tide-retry li{overflow-wrap:normal}
  .edu-bar span{display:none}
@@ -261,7 +261,7 @@ summary{cursor:pointer;padding:16px 0}
 .body .reading>figcaption{margin-top:0}
 .body .reading .article-link{display:block;padding:24px 0;border-block:1px solid var(--stroke);font-size:clamp(24px,2.3vw,36px);line-height:1.4;letter-spacing:-.035em;text-decoration:none}
 .reading .article-link:hover{text-decoration:underline}
-.haru-pair{margin-bottom:32px}
+.haru-pair{width:min(100%,260px);margin:24px 0 32px}
 .body [id],.body h3[id]{scroll-margin-top:112px}
 .body .permissions,.experiment,.change-compare,.detector-settings{margin-block:32px;padding-block:24px;border-block:1px solid var(--stroke)}
 .permissions blockquote{font-size:clamp(24px,2.3vw,36px);font-weight:700;line-height:1.4;letter-spacing:-.035em;margin-block:24px;min-height:2.8em}
@@ -306,7 +306,14 @@ summary{cursor:pointer;padding:16px 0}
  .facts{gap:16px 8px}
  .facts>div:first-child strong{max-width:100%}
  .facts>div:nth-child(2) strong{font-size:clamp(15px,4.3vw,18px);white-space:nowrap}
- .sec{padding-block:56px}
+ .sec{padding-block:48px}
+ .sec .head{margin-bottom:24px}
+ .body h3{margin-top:32px;padding-top:16px}
+ .body .fig,.body > :is(.case-lead,.exhibit,.case-flow,.case-findings,.ieum-tour,.evidence,.sea-tour,.dialogue,#comparison,#pose-demo){margin-block:24px}
+ .body .fig figcaption{margin-top:16px}
+ .body .permissions,.experiment,.change-compare,.detector-settings{margin-block:24px;padding-block:16px}
+ .body .haru-pair{width:min(100%,clamp(200px,28svh,260px));margin-inline:auto}
+ .body .haru-pair figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px}
  .week-grid button{font-size:13px;letter-spacing:-.03em}
  .experiment [role=status] strong{font-size:20px}
  .branch{font-size:16px}
@@ -315,6 +322,27 @@ summary{cursor:pointer;padding:16px 0}
 @media(max-width:360px){
  .week-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
  .facts>div:nth-child(2) strong{white-space:normal}
+}
+
+/* 그림이 없는 네 편은 소개와 제목의 줄 수에 관계없이 링크와 정보 줄을 맞춘다. */
+@media(min-width:861px){
+ .hero:not(.featured){min-height:0;justify-content:flex-start;gap:24px}
+ .hero:not(.featured) .lead{min-height:3lh}
+ .hero:not(.featured) h1{min-height:2lh;max-width:9em}
+ .hero:not(.featured) .title-break{display:block;font-size:0;height:0}
+ .case-handoff .hero h1{max-width:none}
+ .hero:not(.featured) .facts{min-height:104px;align-items:start}
+}
+@media(min-width:861px) and (max-width:1200px){
+ .hero:not(.featured) .facts{min-height:128px}
+ .hero:not(.featured) .facts strong{font-size:clamp(18px,2vw,24px);line-height:1.5}
+}
+@media(min-width:861px) and (max-height:800px){
+ .hero:not(.featured){padding-top:104px;gap:16px}
+ .hero:not(.featured) .lead{font-size:18px}
+}
+@media(min-width:1201px) and (max-width:1599px) and (min-height:801px){
+ .hero:not(.featured){padding-top:156px}
 }
 
 /* 대표 세 편만 소개와 미리보기를 같은 줄에 두고 사실 네 칸을 아래로 잇는다. */

@@ -23,7 +23,7 @@
       <h2>유승원</h2>
       <p class="lead">전기·태양광 현장에서 일하다 소프트웨어 개발자가 됐습니다.</p>
       <p>주말에 낚시 갈 곳을 정하려고 여러 앱을 오가다 물때와 날씨를 한눈에 비교하는 <a href="cases/haewang/">해왕</a>을 만들어 운영하고 있습니다.</p>
-      <p>교육기관 웹사이트를 만들 때는 팀원 8명의 작업이 겹치지 않도록 파일마다 <a href="cases/education/#team">담당자와 검토자</a>를 정했습니다. 팀원 PR을 검토하다 이전 초안을 게시하면 새 항목이 사라지는 오류를 <a href="cases/education/#draft">재현해 고쳤습니다</a>. 인턴에게는 첫 과제의 방향을 잡아 주고 코드를 함께 검토했습니다.</p>
+      <p>교육기관 웹사이트 개발을 이끌 때 같은 파일에서 병합 충돌이 반복돼 <a href="cases/education/#team">수정 담당자와 검토자</a>를 나눴습니다. 팀원 PR을 검토하다 예전 초안을 게시하면 새 항목이 사라지는 오류를 <a href="cases/education/#draft">직접 재현하고 고쳤습니다</a>.</p>
       <p>기획서가 바뀌면 처음 합의한 내용을 찾기 힘들었던 경험은 지금 개발 중인 협업 도구 <a href="cases/handoff/">이음</a>의 출발점이 됐습니다.</p>
       <div class="stats push">
         <div><strong>대상 2회</strong>최우수상 1회</div>
@@ -40,15 +40,15 @@
       <div class="col-text">
         <h2><a href="cases/education/">교육기관 웹사이트와<br>통합 CMS</a></h2>
         <p class="say">관리자 홈에서 같은 방문 기록을 네 번씩 읽고 있었습니다. 집계 기간은 달라도 종료일은 같았습니다.</p>
-        <div class="paths"><a class="go" href="cases/education/">조회를 한 번으로 줄인 방법 <span aria-hidden="true">→</span></a></div>
+        <div class="paths"><a class="go" href="cases/education/">{links[education][1]} <span aria-hidden="true">→</span></a></div>
       </div>
-      <div class="small"><span>웹 백엔드 · 팀원 8명과 협업 · 티켓 배분과 PR 검토</span></div>
+      <div class="small"><span>개발팀 리드 · 웹 백엔드 · 팀원 8명과 협업</span></div>
     </article>
     <article id="preview-haewang" class="p-item">
       <div class="col-text">
         <h2><a href="cases/haewang/">해왕,<br>낚시 출조 플래너</a></h2>
         <p class="say">낚시 갈 곳의 물때와 날씨를 날짜별로 비교합니다. 토요일 물때가 빠져도 일요일 예보는 볼 수 있어야 했습니다.</p>
-        <div class="paths"><a class="go" href="cases/haewang/">7일 예보를 하루씩 저장한 이유 <span aria-hidden="true">→</span></a></div>
+        <div class="paths"><a class="go" href="cases/haewang/">{links[haewang][1]} <span aria-hidden="true">→</span></a></div>
       </div>
       <div class="small"><span>개인 프로젝트, 기획·개발·운영</span></div>
     </article>
@@ -56,7 +56,7 @@
       <div class="col-text">
         <h2><a href="cases/character/">에스파·라이즈<br>AI 캐릭터</a></h2>
         <p class="say">팬과 대화하는 AI 캐릭터를 검수하다가 금지한 주제도 돌려 물으면 답한다는 걸 발견했습니다.</p>
-        <div class="paths"><a class="go" href="cases/character/">AI가 답할 질문을 정한 기준 <span aria-hidden="true">→</span></a></div>
+        <div class="paths"><a class="go" href="cases/character/">{links[character][1]} <span aria-hidden="true">→</span></a></div>
       </div>
       <div class="small"><span>프롬프트 엔지니어</span></div>
     </article>
@@ -86,10 +86,10 @@
 <section class="scene list">
   <div class="small"><span>그 외 프로젝트</span></div>
   <div class="mid">
-    <a id="preview-handoff" class="row" href="cases/handoff/"><strong>이음</strong><span>기획과 개발을 잇는 작업공간</span><img src="assets/ieum-team.webp" alt=""></a>
-    <a id="preview-autolabel" class="row" href="cases/autolabel/"><strong>AutoLabel</strong><span>모델이 찾은 결함을 사람이 검수하는 이미지 라벨링 도구</span><img src="assets/autolabel-review.webp" alt=""></a>
-    <a id="preview-blog" class="row" href="cases/blog/"><strong>생활연구소</strong><span>검색 질문을 모아 AI와 함께 쓰는 블로그</span><img src="assets/haru-home.jpg" alt=""></a>
-    <a id="preview-aivis" class="row" href="cases/aivis/"><strong>AIVIS</strong><span>낙상과 보호구를 감지하는 산업안전 통합 관제 · 4인 팀</span><img src="assets/aivis-demo.webp" alt=""></a>
+    <a id="preview-handoff" class="row" href="cases/handoff/"><strong>이음</strong><span>기획이 바뀌면 이전 버전의 티켓 수락을 막는 협업 도구</span><img src="assets/ieum-team.webp" alt=""></a>
+    <a id="preview-autolabel" class="row" href="cases/autolabel/"><strong>AutoLabel</strong><span>결함 누락을 523개 줄이고도 라벨링 도구의 기본값을 유지한 이유</span><img src="assets/autolabel-review.webp" alt=""></a>
+    <a id="preview-blog" class="row" href="cases/blog/"><strong>생활연구소</strong><span>검색 질문을 자동으로 모아 새 글을 쓸지 기존 글을 고칠지 정하는 AI 블로그</span><img src="assets/haru-home.jpg" alt=""></a>
+    <a id="preview-aivis" class="row" href="cases/aivis/"><strong>AIVIS</strong><span>작업자가 몸을 숙인 순간, 바로 낙상 경보를 보내지 않은 이유</span><img src="assets/aivis-demo.webp" alt=""></a>
   </div>
 </section>
 

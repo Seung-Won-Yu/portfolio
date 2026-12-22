@@ -39,7 +39,7 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 .row{flex:1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);align-items:center;padding:16px 0;border-top:1px solid var(--line)}
 .row:last-child{border-bottom:1px solid var(--line)}
 .row strong{grid-column:1/7;font-size:clamp(36px,4.6vw,76px);font-weight:700;letter-spacing:-.045em;line-height:1.1;transition:color .15s,transform .25s}
-.row span{grid-column:7/11;color:var(--mute);font-size:18px}
+.row span{grid-column:7/11;color:var(--mute);font-size:18px;text-wrap:pretty}
 .row img{grid-column:11/13;justify-self:end;height:min(14vh,150px);width:auto;aspect-ratio:4/3;object-fit:cover;object-position:top left}
 .row:hover strong{color:var(--hot);transform:translateX(16px)}
 /* 프로젝트: 오른쪽 남색 무대는 화면에 고정되고, 왼쪽 글이 스크롤되며 무대의 화면이 바뀜 */
@@ -66,7 +66,7 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 .p-media .pic img{border-radius:14px}
 /* 표지는 고정된 채 주황 장면이 그 위로 열림 */
 
-.opening .hot{position:relative}
+.opening .hot{position:relative;min-height:0}
 /* 맨 위 진행선 */
 .progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--hot);transform-origin:0 50%;transform:scaleX(0);z-index:6}
 @media(prefers-reduced-motion:no-preference){
@@ -109,9 +109,11 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 @media(prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:481px){
  @supports (animation-timeline:view()){
   .opening .cover{position:sticky;top:0}
-  .opening{height:200svh;view-timeline-name:--open;view-timeline-axis:block}
-  .opening .hot{position:sticky;top:0;margin-top:-100svh;animation:open linear both;animation-timeline:--open;animation-range:contain 0% contain 100%}
+  .opening{height:156svh;view-timeline-name:--open;view-timeline-axis:block}
+  .opening .hot{min-height:100svh;position:sticky;top:0;margin-top:-100svh;animation:open linear both;animation-timeline:--open;animation-range:contain 0% contain 100%}
   @keyframes open{from{clip-path:circle(var(--dr,14px) at var(--dx,65%) var(--dy,82%))}35%{clip-path:circle(34vmax at var(--dx,65%) var(--dy,82%))}60%,to{clip-path:circle(150vmax at var(--dx,65%) var(--dy,82%))}}
+  /* 한 화면을 내려도 문장 첫 줄이 고정 메뉴 아래에 남도록 한다. */
+  .opening .say-big{font-size:min(9vw,11svh,168px)}
   .say-big span{animation:rise linear both;animation-timeline:--open}
   @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
   .say-big span:nth-child(1){animation-range:contain 39% contain 53%}
@@ -356,11 +358,15 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
  .career{min-height:100svh;align-content:center}
  .contact-links{grid-column:8/13}
  .end .giant{grid-column:1/8}
+ .about{padding-block:64px}
  .about .col-text{padding:16px 0}
  .about .col-pic{max-height:720px}
 }
 @media(max-width:860px){
  .about .lead{font-size:20px}
+ .about .mid{row-gap:24px}
+ .about .col-text p:last-of-type{margin-bottom:24px}
+ .hot .mid{padding-bottom:0}
  .about p a{position:relative}
  .about p a:after{content:"";position:absolute;inset:-6px -2px}
  .p-item h2{font-size:min(9vw,52px)}

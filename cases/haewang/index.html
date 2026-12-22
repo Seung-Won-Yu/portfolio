@@ -14,28 +14,28 @@
   <meta property="og:url" content="https://seung-won-yu.github.io/portfolio/cases/haewang/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=0638dd34e2">
+  <link rel="stylesheet" href="../../styles.css?v=250c08d14f">
   <link rel="stylesheet" href="../../shell.css?v=601ae15af2">
   <script src="../../shell.js?v=a0ae2a5300" defer></script>
   <link rel="stylesheet" href="../../viewer.css?v=c4ae2b520a">
   <script src="../../viewer.js?v=c9ea067317" defer></script>
   <script src="../../portfolio.js?v=0bc5720a65" defer></script>
 </head>
-<body class="detail-page case-haewang" data-page-version="2a67ed1b26">
+<body class="detail-page case-haewang" data-page-version="fe55da0446">
   <a class="skip" href="#main">본문으로 이동</a>
   <main id="main">
     <header class="top light"><a href="../../#preview-haewang"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav><a href="#problem">기획</a><a href="#implementation">구현</a><a href="#verification">검증</a></nav></header>
     <section class="hero dark featured" id="top">
       <div class="hero-copy"><p class="lead">낚시 갈 곳의 물때와 날씨를 날짜별로 비교하는 서비스입니다. 평일에 주말 낚시 계획을 세우려고 직접 만들어 운영하고 있습니다. 하루치 물때가 빠져도 나머지 날짜의 예보를 비교할 수 있게, 실패한 날만 다시 요청하도록 했습니다.</p>
       <h1>해왕<span class="title-break"> · </span>낚시 출조 플래너<i class="dot">.</i></h1>
-      <nav class="jump" aria-label="사례 바로가기"><a href="#retry-demo">누락된 예보 다시 요청 <span aria-hidden="true">↓</span></a></nav></div>
+      <nav class="jump" aria-label="사례 바로가기"><a href="#retry-demo">7일 예보를 하루씩 저장한 이유 <span aria-hidden="true">↓</span></a></nav></div>
       <div class="hero-visual"><span class="hero-phone"><img src="../../assets/haewang-home.png" alt="해왕 홈 · 낚시 장소 검색" width="1170" height="2532" loading="eager" decoding="sync" fetchpriority="high"></span><span class="hero-phone"><img src="../../assets/haewang-week.png" alt="해왕 주간 바람 비교" width="1170" height="2532" loading="eager" decoding="sync" fetchpriority="high"></span></div>
       <div class="facts"><div><strong>개인 프로젝트</strong>기획·개발·운영</div><div><strong>2026.10 – 진행 중</strong>기간</div><div><strong>빠진 하루만 재요청</strong>7일 조회 후 추가 요청 1회</div><div><strong>Oracle Cloud</strong>Docker</div></div>
     </section><section class="sec" id="problem" aria-labelledby="problem-title">
       <div class="head"><span>기획 의도</span><h2 id="problem-title">같은 시간대의 물때와 바람을 날짜별로 비교합니다</h2></div>
       <div class="body"><p>낚시할 곳을 고를 때는 그 시간에 물이 들지 빠질지, 바람은 어느 쪽에서 얼마나 세게 불지 살펴봅니다. 날짜를 선택하면 장소와 시간이 출조 계획에 그대로 담깁니다.</p><figure class="experiment week" id="retry-demo" hidden>
       <figcaption>주간 물때 조회 <span>부분 실패 테스트 재구성</span></figcaption>
-      <p>조회에 실패한 날을 선택해 보세요.</p>
+      <p>하루치 물때가 빠져도 나머지 6일은 다시 불러올 필요가 없습니다. 조회에 실패한 날을 골라 보세요.</p>
       <div class="week-grid" role="group" aria-label="누락된 날짜"><button type="button" data-day="1" aria-pressed="false">1일차<b>수신</b></button><button type="button" data-day="2" aria-pressed="false">2일차<b>수신</b></button><button type="button" data-day="3" aria-pressed="false">3일차<b>수신</b></button><button type="button" data-day="4" aria-pressed="true">4일차<b>누락</b></button><button type="button" data-day="5" aria-pressed="false">5일차<b>수신</b></button><button type="button" data-day="6" aria-pressed="false">6일차<b>수신</b></button><button type="button" data-day="7" aria-pressed="false">7일차<b>수신</b></button></div>
       <div class="actions"><button type="button" data-reopen>다시 열기</button>
         <button type="button" data-retry>빠진 날만 재시도</button></div>
