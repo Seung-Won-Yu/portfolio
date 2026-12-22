@@ -591,12 +591,15 @@ def visit_demo():
             <thead><tr><th scope="col">기기</th>{headings}</tr></thead>
             <tbody>{rows}</tbody>
           </table>
-          <div class="visit-range" style="--range: {14 / 90:.4f}">
-            <div aria-hidden="true"><span>89일 전</span><span>오늘</span></div>
-            <ul role="list" aria-label="기기와 방문자별 마지막 방문일">{"".join(timeline)}</ul>
-          </div>
-          <div aria-live="polite" aria-atomic="true">{"".join(panels)}</div>
-          <p>A는 PC로 3일 전과 오늘 두 번 방문했지만 한 명으로 셉니다. 6일 전 모바일 방문은 별도로 셉니다.</p>
+          <details class="case-zoom">
+            <summary>방문자별 예시 보기</summary>
+            <div class="visit-range" style="--range: {14 / 90:.4f}">
+              <div aria-hidden="true"><span>89일 전</span><span>오늘</span></div>
+              <ul role="list" aria-label="기기와 방문자별 마지막 방문일">{"".join(timeline)}</ul>
+            </div>
+            <div aria-live="polite" aria-atomic="true">{"".join(panels)}</div>
+            <p>A는 PC로 3일 전과 오늘 두 번 방문했지만 한 명으로 셉니다. 6일 전 모바일 방문은 별도로 셉니다.</p>
+          </details>
           <details class="case-zoom"><summary>통합 쿼리 보기 · 설명용 SQL</summary>
             <pre><code>WITH recent AS (
   SELECT device, person,

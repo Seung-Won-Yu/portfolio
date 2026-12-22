@@ -16,7 +16,7 @@
   <script src="../../viewer.js?v=c9ea067317" defer></script>
   <script src="../../portfolio.js?v=c08565b3a5" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="4234bb4539">
+<body class="detail-page case-education" data-page-version="6ce2e71a25">
   <a class="skip" href="#main">본문으로 이동</a>
   <main id="main">
     <header class="top light"><a href="../../#preview-education"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav><a href="#team">팀 운영</a><a href="#draft">초안 충돌</a><a href="#stats">방문 통계</a><a href="#deploy">재배포</a></nav></header>
@@ -41,6 +41,32 @@
 <section class="sec" id="team">
   <div class="head"><span>팀 운영</span><h2>파일별로 수정 담당자와 검토자를 나눴습니다</h2></div>
   <div class="body">
+    <fieldset class="review-switch edu-switch" aria-label="교육기관 서비스 화면">
+      <input type="radio" name="screen" id="cms" checked>
+      <label for="cms">운영자 CMS</label>
+      <input type="radio" name="screen" id="visitor">
+      <label for="visitor">방문자 웹사이트</label>
+      <figure class="cms-view">
+        <figcaption>관리자 홈에서 미게시 글과 반영 대기 페이지, 기기별 방문자 수를 함께 확인합니다.</figcaption>
+        <p>화면에 보이는 방문 수치는 캡처용 시험 데이터입니다. 응답 시간은 로컬에서 따로 측정했습니다.</p>
+        <a class="cms-open" href="../../assets/edu-cms-home.png">방문 흐름 그래프 크게 보기 →</a>
+      </figure>
+      <figure class="visitor-view"><div class="edu-screen edu-visitor" aria-hidden="true">
+      <div class="edu-bar"><b>Campus</b><span>교육 소개　 수료생 이야기　 지원 안내</span></div>
+      <div class="edu-banner">
+        <strong>배움이 끝난 뒤,<br>어떤 길이 열렸을까?</strong>
+        <svg viewBox="0 0 158 136" fill="none" aria-hidden="true">
+          <path d="M5 136V99h34V71h34V43h34V15h46v121" fill="#8cb7ff"/>
+          <path d="m5 99 23-14h11v14zm34-28 23-14h11v14zm34-28 23-14h11v14zm34-28 23-14h46l-23 14z" fill="#e4eeff"/>
+          <path d="M39 99v37H5V99zM107 43v93H73V43z" fill="#527fee"/>
+        </svg>
+      </div>
+      <div class="edu-menu"><span>수료 후기</span><span>인터뷰</span><span>팀 프로젝트</span></div>
+    </div>
+        <figcaption>지원자는 수료생 인터뷰와 프로젝트를 연이어 읽고, 뒤로 가기 한 번으로 목록에 돌아갑니다.</figcaption>
+        <p>방문자 웹사이트 화면을 가상 데이터로 재구성했습니다.</p>
+      </figure>
+    </fieldset>
     <p>여러 사람이 같은 파일을 수정하면서 병합 충돌이 반복됐습니다. 저는 작업이 겹치지 않도록 파일별로 수정 담당자를 한 명씩 정하고 검토자를 따로 배정했습니다.</p>
     <h3>티켓 배분</h3>
     <p>팀원에게 티켓을 배분하고 Notion에서 티켓과 PR을 연결했습니다. 수정을 요청한 PR은 작성자가 고친 부분을 다시 확인한 뒤 병합을 승인했습니다.</p>
@@ -80,32 +106,6 @@
 <section class="sec" id="stats">
   <div class="head"><span>방문 통계</span><h2>네 기간의 방문 기록을 한 번에 집계했습니다</h2></div>
   <div class="body">
-    <fieldset class="review-switch edu-switch" aria-label="교육기관 서비스 화면">
-      <input type="radio" name="screen" id="cms" checked>
-      <label for="cms">운영자 CMS</label>
-      <input type="radio" name="screen" id="visitor">
-      <label for="visitor">방문자 웹사이트</label>
-      <figure class="cms-view">
-        <figcaption>관리자 홈에서 미게시 글과 반영 대기 페이지, 기기별 방문자 수를 함께 확인합니다.</figcaption>
-        <p>화면에 보이는 방문 수치는 캡처용 시험 데이터입니다. 응답 시간은 로컬에서 따로 측정했습니다.</p>
-        <a class="cms-open" href="../../assets/edu-cms-home.png">방문 흐름 그래프 크게 보기 →</a>
-      </figure>
-      <figure class="visitor-view"><div class="edu-screen edu-visitor" aria-hidden="true">
-      <div class="edu-bar"><b>Campus</b><span>교육 소개　 수료생 이야기　 지원 안내</span></div>
-      <div class="edu-banner">
-        <strong>배움이 끝난 뒤,<br>어떤 길이 열렸을까?</strong>
-        <svg viewBox="0 0 158 136" fill="none" aria-hidden="true">
-          <path d="M5 136V99h34V71h34V43h34V15h46v121" fill="#8cb7ff"/>
-          <path d="m5 99 23-14h11v14zm34-28 23-14h11v14zm34-28 23-14h11v14zm34-28 23-14h46l-23 14z" fill="#e4eeff"/>
-          <path d="M39 99v37H5V99zM107 43v93H73V43z" fill="#527fee"/>
-        </svg>
-      </div>
-      <div class="edu-menu"><span>수료 후기</span><span>인터뷰</span><span>팀 프로젝트</span></div>
-    </div>
-        <figcaption>지원자는 수료생 인터뷰와 프로젝트를 연이어 읽고, 뒤로 가기 한 번으로 목록에 돌아갑니다.</figcaption>
-        <p>방문자 웹사이트 화면을 가상 데이터로 재구성했습니다.</p>
-      </figure>
-    </fieldset>
     <p>관리자 홈 API를 집계별로 나눠 시간을 쟀습니다. 응답 시간의 약 4분의 3을 차지한 기기별 쿼리는 기간만 바꿔 같은 기록을 네 번 읽고 있었습니다.</p>
     <p>7일, 14일, 30일, 90일 모두 조회 종료일이 같았습니다. 기기와 방문자별로 마지막 방문일을 구하면 각 기간의 시작일과 비교하는 것만으로 집계할 수 있습니다.</p>
     <figure class="fig" id="implementation" data-state="a" data-auto>
@@ -133,9 +133,11 @@
             <thead><tr><th scope="col">기기</th><th scope="col"><label><input id="period-7" data-days="7" aria-label="7일" type="radio" name="period" value="0" hidden><span>7일</span></label></th><th scope="col"><label><input id="period-14" data-days="14" aria-label="14일" type="radio" name="period" value="1" checked hidden><span>14일</span></label></th><th scope="col"><label><input id="period-30" data-days="30" aria-label="30일" type="radio" name="period" value="2" hidden><span>30일</span></label></th><th scope="col"><label><input id="period-90" data-days="90" aria-label="90일" type="radio" name="period" value="3" hidden><span>90일</span></label></th></tr></thead>
             <tbody><tr><th scope="row">PC</th><td><label for="period-7">1명</label></td><td><label for="period-14">2명</label></td><td><label for="period-30">2명</label></td><td><label for="period-90">3명</label></td></tr><tr><th scope="row">모바일</th><td><label for="period-7">1명</label></td><td><label for="period-14">1명</label></td><td><label for="period-30">2명</label></td><td><label for="period-90">3명</label></td></tr></tbody>
           </table>
-          <div class="visit-range" style="--range: 0.1556">
-            <div aria-hidden="true"><span>89일 전</span><span>오늘</span></div>
-            <ul role="list" aria-label="기기와 방문자별 마지막 방문일"><li data-age="0" class="counted">
+          <details class="case-zoom">
+            <summary>방문자별 예시 보기</summary>
+            <div class="visit-range" style="--range: 0.1556">
+              <div aria-hidden="true"><span>89일 전</span><span>오늘</span></div>
+              <ul role="list" aria-label="기기와 방문자별 마지막 방문일"><li data-age="0" class="counted">
               <span>PC <b>A</b></span>
               <i aria-hidden="true" style="--age:0.00556"></i>
               <span>오늘</span>
@@ -160,13 +162,14 @@
               <i aria-hidden="true" style="--age:0.50556"></i>
               <span>45일 전</span>
             </li></ul>
-          </div>
-          <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0" hidden>
+            </div>
+            <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0" hidden>
           <p>최근 7일에 포함된 방문자　PC A · 모바일 A</p></div><div class="demo-panel" data-selection="1">
           <p>최근 14일에 포함된 방문자　PC A, B · 모바일 A</p></div><div class="demo-panel" data-selection="2" hidden>
           <p>최근 30일에 포함된 방문자　PC A, B · 모바일 A, D</p></div><div class="demo-panel" data-selection="3" hidden>
           <p>최근 90일에 포함된 방문자　PC A, B, C · 모바일 A, D, E</p></div></div>
-          <p>A는 PC로 3일 전과 오늘 두 번 방문했지만 한 명으로 셉니다. 6일 전 모바일 방문은 별도로 셉니다.</p>
+            <p>A는 PC로 3일 전과 오늘 두 번 방문했지만 한 명으로 셉니다. 6일 전 모바일 방문은 별도로 셉니다.</p>
+          </details>
           <details class="case-zoom"><summary>통합 쿼리 보기 · 설명용 SQL</summary>
             <pre><code>WITH recent AS (
   SELECT device, person,
@@ -208,7 +211,7 @@ GROUP BY device;</code></pre>
       <div class="now"><span>쿼리 개선</span><i style="--w:36.2%"></i><b>217ms</b></div>
       <div><span>캐시 적중</span><i style="--w:2.3%"></i><b>14ms</b></div>
     </div>
-    <p>기기별 조회를 4회에서 1회로 줄이고 전체 순방문자 집계도 바꿨습니다. 같은 PostgreSQL 테스트 데이터에서 조건별로 5회씩 예열했습니다. 캐시를 갱신하는 요청은 약 220ms가 걸렸습니다.</p>
+    <p>같은 PostgreSQL 테스트 데이터에서 조건별로 5회씩 예열했습니다. 캐시를 갱신하는 요청은 약 220ms가 걸렸습니다.</p>
     <p class="note">로컬, 방문 기록 45만 건, 30회 중앙값</p>
     <h3>회귀 테스트</h3>
     <dl class="case-findings"><div><dt>집계 정확도</dt><dd>시작일과 그 전날, 기록이 없는 기간까지 대조했습니다. 기간 순서를 바꿔도 기존 쿼리와 방문자 수가 같았습니다.</dd></div><div><dt>통계 갱신</dt><dd>새 방문은 상세 화면에 즉시 반영됐습니다. 홈은 캐시가 만료된 뒤 첫 요청에서 수치와 기준 시각을 함께 갱신했습니다.</dd></div></dl>
