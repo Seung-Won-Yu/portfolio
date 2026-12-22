@@ -56,7 +56,12 @@ cover.addEventListener('pointermove', event => {
 
 const peek = document.querySelector('.peek');
 const rows = [...document.querySelectorAll('.row')];
-const previews = rows.map(row => peek.appendChild(row.querySelector('img').cloneNode()));
+const previews = rows.map(row => {
+  const image = row.querySelector('img').cloneNode();
+  if (finePointer.matches) image.loading = 'eager';
+  image.fetchPriority = 'low';
+  return peek.appendChild(image);
+});
 let x, y, tx, ty, frame, leftLimit, rightLimit;
 function follow() {
   x += (tx - x) * .16;
@@ -66,7 +71,7 @@ function follow() {
   frame = Math.abs(tx-x) + Math.abs(ty-y) > .5 ? requestAnimationFrame(follow) : 0;
 }
 function move(event) {
-  if (!finePointer.matches) return;
+  if (!finePointer.matches || rightLimit - leftLimit < 96) return;
   const w = peek.offsetWidth, h = peek.offsetHeight;
   tx = Math.max(leftLimit, Math.min(rightLimit - w, event.clientX - w/2));
   ty = Math.max(0, Math.min(innerHeight - h, event.clientY - h/2));
@@ -76,13 +81,21 @@ function move(event) {
 rows.forEach((row, index) => {
   row.addEventListener('pointerenter', event => {
     if (!finePointer.matches) return;
-    // Stay in the gap between the project name and its description.
+    // Use one clear lane, even when a tall preview spans two adjacent rows.
     const name = document.createRange();
-    name.selectNodeContents(row.querySelector('strong'));
-    leftLimit = name.getBoundingClientRect().right + 40;
+    leftLimit = Math.max(...rows.map(item => {
+      name.selectNodeContents(item.querySelector('strong'));
+      return name.getBoundingClientRect().right;
+    })) + 24;
     rightLimit = row.querySelector('span').getBoundingClientRect().left - 24;
     if (rightLimit - leftLimit < 96) return;
+    const image = previews[index];
+    image.loading = 'eager';
+    peek.style.setProperty('--peek-ratio', image.getAttribute('width') + ' / ' + image.getAttribute('height'));
     peek.style.setProperty('--peek-width', Math.min(rightLimit - leftLimit, 460) + 'px');
+    // Cancel the previous row’s frame so the new preview never crosses the text.
+    cancelAnimationFrame(frame);
+    frame = 0;
     move(event);
     previews.forEach((image, i) => image.classList.toggle('on', i === index));
     peek.classList.add('on');

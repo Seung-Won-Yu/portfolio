@@ -20,10 +20,16 @@ const lastSection = document.querySelector('#career') || sections.at(-1)[1];
 let lastScroll = scrollY;
 function updateMenu() {
   const y = scrollY;
-  if (y !== lastScroll) menu.classList.toggle('hide', y > lastScroll && y > innerHeight / 2);
+  // Some anchors reserve a header-sized gap. Keep the destination's menu
+  // visible in that gap, whichever direction the link was followed from.
+  const height = menu.offsetHeight;
+  const target = document.querySelector(':target');
+  const atAnchor = target && Math.abs(target.getBoundingClientRect().top - height) <= 1 &&
+    parseFloat(getComputedStyle(target).scrollMarginTop) === height;
+  if (atAnchor) menu.classList.remove('hide');
+  else if (y !== lastScroll) menu.classList.toggle('hide', y > lastScroll && y > innerHeight / 2);
   lastScroll = y;
-  // A hidden header is transformed off-screen. Sample its resting position.
-  const sampleY = menu.offsetHeight / 2;
+  const sampleY = atAnchor ? height + 1 : height / 2;
   menu.classList.toggle('scrolled', y > 0);
   const compact = innerWidth <= 860 || y > 0;
   let tone;

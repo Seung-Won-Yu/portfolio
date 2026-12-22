@@ -80,14 +80,13 @@
 .next>span{font-size:15px;font-weight:500;color:var(--soft)}
 .next h2{font-size:clamp(48px,9vw,168px);font-weight:800;letter-spacing:-.055em;line-height:.96}
 .next h2 a{transition:color .2s}
-.next h2 a:hover{color:var(--hot)}
+.next h2 a:hover{color:var(--hot-text)}
 .foot{display:flex;justify-content:space-between;gap:var(--gap);font-size:15px;font-weight:500;line-height:24px;color:var(--soft)}
-.foot a:hover{color:var(--hot)}
+.foot a:hover{color:var(--hot-text)}
 
-@keyframes rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:.84;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
- .hero>*{animation:rise .8s var(--ease) both}
- .hero .lead{animation-delay:.08s}.hero .facts{animation-delay:.16s}
+ .hero>*{animation:rise .32s var(--ease)}
  @supports (animation-timeline:view()){
   .progress{animation:grow linear both;animation-timeline:scroll(root)}
   @keyframes grow{to{transform:none}}
@@ -105,7 +104,7 @@
  .hero .lead{font-size:17px}
  .facts{grid-template-columns:1fr 1fr;row-gap:16px}
  .facts strong{font-size:20px;line-height:28px}
- .sec{padding:72px var(--side);display:block}
+ .sec{padding:72px var(--side);display:block;scroll-margin-top:var(--menu-height)}
  .head{position:static;margin-bottom:32px}
  .head span{margin-bottom:12px}
  .fig{margin:40px 0}
@@ -128,7 +127,7 @@
 .body > :is(.case-lead,.sea-tour,.exhibit,.study,.dialogue,.ieum-tour,.review-switch,.case-flow,.deployment,.case-study,.case-findings,.case-comparison,.evidence,#comparison,#pose-demo){margin:48px 0}
 .body .chapter-media + .case-outcome,.body .case-outcome + figure,.body .haru-renewal{margin-top:40px}
 .body a,.zoom-hint{display:inline-block;min-height:32px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.body a:hover,summary:hover,.zoom-hint:hover{color:var(--hot)}
+.body a:hover,summary:hover,.zoom-hint:hover{color:var(--hot-text)}
 .body h3,.body details,.body table,.body th,.body td{border-color:var(--stroke)}
 .body h4,.body dt,.body summary{font-weight:700}
 .body h4,.body dt,.body .axis-name,.body .review-issues>div{margin:24px 0 8px}
@@ -156,7 +155,7 @@ summary{cursor:pointer;padding:16px 0}
 .paired span,.character-shot,.body .change-pair figcaption{font-size:15px}
 .haru-pair .zoom-hint{margin-top:8px}
 /* Reserve the camera area above the capture so no interface text is covered. */
-.body .phone{width:min(100%,260px);border:1px solid var(--rule);border-radius:44px;background:#070D1D;padding:24px 10px 10px}
+.body .phone{width:min(100%,260px);border:1px solid var(--rule);border-radius:44px;background:var(--phone-frame);padding:24px 10px 10px}
 .body .phone::before{content:"";position:absolute;top:10px;left:50%;width:32px;height:4px;transform:translateX(-50%);border-radius:999px;background:var(--rule);pointer-events:none}
 .body .phone img{border:none;border-radius:24px}
 .body .character-shot .phone{width:min(100%,306px)}
@@ -254,7 +253,7 @@ summary{cursor:pointer;padding:16px 0}
 .hero .lead{max-width:36em}
 .hero .jump{display:flex;gap:8px 24px;flex-wrap:wrap}
 .jump a,.layout-toggle{min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:underline;text-underline-offset:6px}
-.jump a:hover,.layout-toggle:hover{color:var(--hot)}
+.jump a:hover,.layout-toggle:hover{color:var(--hot-text)}
 .title-break{white-space:nowrap}
 .case-blog .hero .title-break,.next .title-break{display:block;font-size:0;height:4px}
 .body .reading{margin-top:0}
@@ -355,7 +354,7 @@ summary{cursor:pointer;padding:16px 0}
 .featured .facts{grid-column:1/-1}
 .featured .facts small{display:block;font-size:14px;line-height:1.45}
 .featured .hero-visual{grid-column:8/-1;display:flex;gap:min(1.2vw,24px);align-items:center;justify-content:center;animation:none}
-.hero-phone{display:flex;min-width:0;max-width:100%;padding:clamp(6px,.55vw,10px);background:#070D1D;border:1px solid var(--rule);border-radius:clamp(24px,2.5vw,48px)}
+.hero-phone{display:flex;min-width:0;max-width:100%;padding:clamp(6px,.55vw,10px);background:var(--phone-frame);border:1px solid var(--rule);border-radius:clamp(24px,2.5vw,48px)}
 .hero-phone img{width:auto;height:auto;max-width:100%;max-height:min(42svh,492px);border-radius:clamp(18px,2vw,38px);object-fit:contain}
 @media(min-width:861px){
  .hero.featured{align-items:end;row-gap:64px}

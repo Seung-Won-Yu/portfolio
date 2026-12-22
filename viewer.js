@@ -59,7 +59,7 @@ if (viewer?.showModal) {
     const y = small.top + small.height / 2 - large.top - large.height / 2;
     const scale = Math.min(small.width / large.width, small.height / large.height);
     const thumb = `translate(${x}px, ${y}px) scale(${scale})`;
-    const options = {duration: out ? 230 : 390, easing: out ? "cubic-bezier(.45,0,.8,.45)" : settle};
+    const options = {duration: out ? 230 : 320, easing: out ? "cubic-bezier(.45,0,.8,.45)" : settle};
     const start = getComputedStyle(photo).transform;
     photo.getAnimations().forEach(a => a.cancel());
     for (const bar of viewer.querySelectorAll("header, footer")) {
@@ -126,6 +126,10 @@ if (viewer?.showModal) {
     // Leave the underlying tab and its caption on the last image viewed.
     const tabPanel = origin.closest('[role="tabpanel"]');
     if (tabPanel?.hidden) document.getElementById(tabPanel.getAttribute("aria-labelledby")).click();
+    const comparison = origin.closest(".change-compare");
+    if (comparison && origin.closest("figure[hidden]")) {
+      comparison.querySelectorAll(".actions button")[position].click();
+    }
     const panel = origin.closest(".demo-panel");
     const control = panel
       ? panel.closest(".demo").querySelector(`.choice input[value="${panel.dataset.selection}"]`)
