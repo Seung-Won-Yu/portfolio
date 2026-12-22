@@ -27,7 +27,7 @@
     if(innerWidth<=860||matchMedia('(prefers-reduced-motion:reduce)').matches||!CSS.supports('animation-timeline:view()'))return;
     var k=0;it.forEach(function(x,i){if(x.getBoundingClientRect().top<=innerHeight/2)k=i});
     if(k===now)return;now=k;
-    md.forEach(function(m,i){m.classList.toggle('on',i===k);m.classList.toggle('past',i<k)});
+    md.forEach(function(m,i){m.classList.toggle('on',i===k)});
   }
   addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();
 })();

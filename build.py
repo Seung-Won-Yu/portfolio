@@ -89,38 +89,13 @@ def img(base, filename, alt, width, height, *, eager=False, priority=False):
     )
 
 
-def admin_screen():
-    return """<div class="edu-screen edu-admin" aria-hidden="true">
-      <div class="edu-bar"><b>Campus CMS</b><span>운영 현황　　 게시물　　 계정 관리</span></div>
-      <div class="edu-dash">
-        <div class="edu-tasks"><b>확인할 일</b><span>임시저장</span><span>미게시 글</span><span>반영 대기</span></div>
-        <div class="edu-graph"><b>방문자 수 추이</b><small>최근 7일</small>
-          <div class="edu-legend"><span>PC</span><span>모바일</span><small>예시 데이터</small></div>
-          <svg viewBox="0 0 220 90" preserveAspectRatio="none" fill="none">
-            <path d="M2 14h216M2 48h216M2 82h216" stroke="#dde6fa"/>
-            <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24V82H3Z" fill="#edf3ff"/>
-            <path d="M3 70 39 45 75 54 110 20 146 31 181 12 216 24" stroke="#265df3" stroke-width="3"/>
-            <path d="M3 75 39 62 75 65 110 49 146 56 181 39 216 48" stroke="#6399cd" stroke-dasharray="5 3" stroke-width="2"/>
-            <g stroke="#265df3" stroke-width="2" fill="white">
-              <circle cx="3" cy="70" r="3"/><circle cx="39" cy="45" r="3"/><circle cx="75" cy="54" r="3"/>
-              <circle cx="110" cy="20" r="3"/><circle cx="146" cy="31" r="3"/><circle cx="181" cy="12" r="3"/>
-              <circle cx="216" cy="24" r="3" fill="#265df3"/>
-            </g>
-          </svg>
-          <div class="edu-days"><span>6일 전</span><span>3일 전</span><span>오늘</span></div>
-        </div>
-      </div>
-    </div>"""
+def cms_capture(base, *, priority=False):
+    return img(base, "edu-cms-home.png", "관리자 홈의 콘텐츠 현황과 방문 흐름 그래프",
+               928, 718, priority=priority)
 
 
-def cms_preview():
-    return f"""<div class="cms-preview" role="img" aria-label="가상 데이터로 재구성한 관리자 홈과 기기별 방문자 수 추이">
-      {admin_screen()}
-    </div>"""
-
-
-def education_screens():
-    """Anonymous illustrations. Never embed live site content or operational data."""
+def education_screens(base):
+    """Only the cropped CMS content is public. The visitor screen is illustrative."""
     visitor = """<div class="edu-screen edu-visitor" aria-hidden="true">
       <div class="edu-bar"><b>Campus</b><span>교육 소개　 수료생 이야기　 지원 안내</span></div>
       <div class="edu-banner">
@@ -138,13 +113,13 @@ def education_screens():
       <label for="cms">운영자 CMS</label>
       <input type="radio" name="screen" id="visitor">
       <label for="visitor">방문자 웹사이트</label>
-      <figure class="cms-view">{admin_screen()}
+      <figure class="cms-view">{cms_capture(base)}
         <figcaption>운영자는 미게시 글과 반영을 기다리는 페이지를 확인하고, 해당 편집 화면으로 이동합니다.</figcaption>
       </figure>
       <figure class="visitor-view">{visitor}
         <figcaption>지원자는 수료생 인터뷰와 프로젝트를 연이어 읽고, 뒤로 가기 한 번으로 목록에 돌아갑니다.</figcaption>
+        <p>방문자 웹사이트 화면을 가상 데이터로 재구성했습니다.</p>
       </figure>
-      <p>공개 준비 중인 두 화면을 가상 데이터로 재구성했습니다.</p>
     </fieldset>"""
 
 
@@ -153,7 +128,7 @@ def evidence(project, *, base, eager=False):
     screen = ""
     zoom = ""
     if name == "education":
-        return education_screens()
+        return education_screens(base)
     elif name == "character":
         screens = []
         for filename, label in (("aespa-start.webp", "에스파"), ("riize-start.webp", "라이즈")):
@@ -292,7 +267,7 @@ def homepage():
 </head>
 <body data-page-version="{PAGE_VERSION}">
   <a class="skip" href="#main">본문으로 이동</a>
-  {(ROOT / "templates/home.html").read_text(encoding="utf-8").format(EMAIL=EMAIL, GITHUB=GITHUB, cms=cms_preview())}
+  {(ROOT / "templates/home.html").read_text(encoding="utf-8").format(EMAIL=EMAIL, GITHUB=GITHUB, cms=cms_capture(""))}
 </body>
 </html>"""
 
@@ -958,7 +933,7 @@ def step_notes(steps):
 def education_chapter(project, base):
     template = (ROOT / "templates/education.html").read_text(encoding="utf-8")
     return template.format(
-        cms=cms_preview(), actions=hero_actions("education"), screens=education_screens(), flow=case_flow(project, base),
+        cms=cms_capture(base, priority=True), actions=hero_actions("education"), screens=education_screens(base), flow=case_flow(project, base),
         checks=diagnostic_chart(project["diagnosis"]) + verification_checks(project),
         review=review_example(project["review"]),
     )
