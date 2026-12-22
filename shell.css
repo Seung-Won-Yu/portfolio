@@ -9,7 +9,8 @@
 /* 메인 시안과 같은 색, 같은 여백, 같은 12칸 */
 :root{--paper:#FCFBF8;--navy:#111F3E;--mute:#4D5667;--line:#DAD7CE;--hot:#DC5219;--hot-dark:#BA4211;--hot-text:var(--hot-dark);--hot-light:#FF8953;--phone-frame:#070D1D;--soft:#9AA6C0;--rule:#3A4A70;--side:clamp(24px,7vw,136px);--gap:24px;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html:focus-within{scroll-behavior:smooth}
+html,body{overflow-x:clip}
 @view-transition{navigation:auto}
 body{background:var(--paper);color:var(--navy);font-family:"Wanted Sans",-apple-system,sans-serif;font-size:18px;line-height:1.7;letter-spacing:-.008em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;word-break:keep-all}
 a{color:inherit;text-decoration:none}
@@ -24,7 +25,7 @@ h1,h2{text-wrap:balance}
 i.dot{font-style:normal;color:var(--hot)}
 
 /* 고정 메뉴와 진행선: 메인과 같음 */
-.top{position:fixed;top:0;left:0;right:0;z-index:8;display:flex;gap:64px;padding:32px var(--side);font-size:15px;font-weight:500;line-height:24px;color:var(--navy);pointer-events:none;transition:transform .24s var(--ease),color .2s}
+.top{position:fixed;top:0;left:0;right:0;z-index:8;display:flex;gap:64px;padding:32px var(--side);font-size:15px;font-weight:500;line-height:24px;color:var(--navy);pointer-events:none;transition:transform .25s var(--ease),color .2s}
 .top a{pointer-events:auto;transition:color .15s}
 .top>a{font-weight:700;min-height:32px}
 .compact-back{display:none}
@@ -50,21 +51,25 @@ i.dot{font-style:normal;color:var(--hot)}
 .top.scrolled.over-hot a:hover{color:var(--paper)}
 @media(max-width:860px){
  :root{--menu-height:72px}
- .top{gap:8px;padding:20px var(--side);font-size:14px;justify-content:space-between}
+ .top{gap:4px;padding:14px var(--side);font-size:14px;justify-content:space-between}
  .top>a{white-space:nowrap}
  .top>a span{display:none}
  .top>a .compact-back{display:inline}
  .top nav{gap:clamp(8px,3vw,14px);flex-wrap:wrap;justify-content:flex-end}
- .top nav a{white-space:nowrap}
+ .top nav a{white-space:nowrap;justify-content:center}
+ .top>a,.top nav a,.foot a,.end .small a{min-width:44px;min-height:44px;display:inline-flex;align-items:center}
+ .top nav{flex-wrap:nowrap;gap:clamp(0px,5vw - 20px,14px)}
+ .detail-page .top nav{gap:clamp(4px,10vw - 28px,14px)}
+ .top nav a::after{bottom:6px}
 }
 @media(max-width:355px){
  .detail-page .top{font-size:13px}
- .detail-page .top nav{gap:8px}
 }
 @media(prefers-reduced-motion:reduce){
  @view-transition{navigation:none}
- html{scroll-behavior:auto}
+ html:focus-within{scroll-behavior:auto}
  *,*::before,*::after{transition:none!important;animation:none!important}
+ a,button,label,.box,.verdict{transition:color .15s,background-color .15s,border-color .15s,opacity .15s!important}
 }
 
 /* 익명 처리된 관리자 홈은 원본 비율과 해상도를 유지한다. */
@@ -80,4 +85,11 @@ i.dot{font-style:normal;color:var(--hot)}
  :is(.character-preview .phone,.case-character .hero-phone){aspect-ratio:780/1424}
  .hero-visual .hero-phone{max-width:calc(50% - min(.6vw,12px))}
  :is(.p-media .pic .phone,.hero-visual .hero-phone) img{display:block;width:100%;height:100%;object-fit:contain}
+}
+
+body :is(.top,.body,.paths,.jump,.contact-links,.about,.cover,.foot) a:active{color:var(--hot)}
+@media(prefers-reduced-motion:no-preference){
+ :is(.zoom-hint,.evidence-zoom,#copy-email,.end .small a,.foot a[href="#top"]){display:inline-flex;align-items:center;transition:color .15s,transform 160ms var(--ease)}
+ :is(.sw,.actions,.experiment,.q-row) button:enabled:active,.body :is(.choice-options,.review-switch)>label:active,
+ :is(.zoom-hint,.evidence-zoom,#copy-email,.end .small a,.foot a[href="#top"]):active{transform:scale(.97)}
 }

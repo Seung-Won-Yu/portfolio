@@ -31,7 +31,7 @@ html:has(.screen-viewer[open]) { overflow: hidden; }
   padding: 0;
   border: 0;
   background: transparent;
-  color: white;
+  color: var(--paper);
 }
 .screen-viewer::backdrop { background: rgb(8 14 26 / 97%); }
 .screen-viewer header, .screen-viewer footer {

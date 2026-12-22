@@ -1,7 +1,7 @@
 <section class="hero dark featured" id="top">
   <div class="hero-copy">
-    <p class="lead">{intro}</p>
     <h1>교육기관 웹사이트 및 통합 CMS 개발<i class="dot">.</i></h1>
+    <p class="lead">{intro}</p>
     {actions}
   </div>
   <div class="hero-visual">{cms}</div>
@@ -73,6 +73,7 @@
       <div class="now"><span>쿼리 개선</span><i style="--w:36.2%"></i><b>217ms</b></div>
       <div><span>캐시 적중</span><i style="--w:2.3%"></i><b>14ms</b></div>
     </div>
+    <p>기기별 조회를 4회에서 1회로 줄이고 전체 순방문자 집계도 개선한 뒤 측정한 값이 217ms입니다.</p>
     <p>같은 PostgreSQL 테스트 데이터에서 조건별로 5회씩 예열했습니다. 캐시를 갱신하는 요청은 약 220ms가 걸렸습니다.</p>
     <p class="note">로컬, 방문 기록 45만 건, 30회 중앙값</p>
     <h3>회귀 테스트</h3>
@@ -92,7 +93,7 @@
       </div>
       <figcaption><span data-when="a">복사할 폴더 안에 임시 파일이 생기고 있었습니다.</span><span data-when="b">임시 작업 경로를 복사 대상 밖으로 옮겼습니다.</span></figcaption>
     </figure>
-    <p>수정 후 팀과 함께 신규 설치 2회와 재배포 5회가 정상적으로 끝나는지 확인하고 서버와 운영 문서를 인계했습니다.</p>
+    <p class="ending">수정 후 팀과 함께 신규 설치 2회와 재배포 5회가 정상적으로 끝나는지 확인하고 서버와 운영 문서를 인계했습니다.</p>
     <div class="pills"><span>Java 17</span><span>Spring Framework</span><span>MyBatis</span><span>PostgreSQL</span><span>JavaScript</span><span>GitHub Actions</span><span>Tomcat</span></div>
   </div>
 </section>

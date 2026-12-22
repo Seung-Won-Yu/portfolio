@@ -128,7 +128,10 @@ def education_screens(base):
       <figure class="cms-view">
         <figcaption>관리자 홈에서 미게시 글과 반영 대기 페이지, 기기별 방문자 수를 함께 확인합니다.</figcaption>
         <p>화면에 보이는 방문 수치는 캡처용 시험 데이터입니다. 응답 시간은 로컬에서 따로 측정했습니다.</p>
-        <a class="cms-open" href="{base}assets/edu-cms-home.png">방문 흐름 그래프 크게 보기 →</a>
+        <a class="cms-open" href="{base}assets/edu-cms-home.png">
+          {img(base, "edu-cms-home.png", "운영자 CMS의 확인할 일, 방문 흐름과 콘텐츠 현황", 2176, 1566)}
+          크게 보기
+        </a>
       </figure>
       <figure class="visitor-view">{visitor}
         <figcaption>지원자는 수료생 인터뷰와 프로젝트를 연이어 읽고, 뒤로 가기 한 번으로 목록에 돌아갑니다.</figcaption>
@@ -200,7 +203,6 @@ def label_review(base):
     </fieldset>"""
 
 
-INTERNAL = '<span aria-hidden="true">→</span>'
 VISITS = {"PC": {"A": [0, 3], "B": [7], "C": [30]},
           "모바일": {"A": [6], "D": [14], "E": [45]}}
 WINDOWS = (7, 14, 30, 90)
@@ -296,7 +298,7 @@ def screen_viewer():
             <span></span>
             <button type="button" class="swap-screen" aria-label="다음 화면">→</button>
           </div>
-          <button class="screen-size" type="button" hidden>모바일 화면</button><a>원본 보기 →</a></footer>
+          <button class="screen-size" type="button" hidden>모바일 화면</button><a>원본 보기</a></footer>
       </div>
     </dialog>"""
 
@@ -369,9 +371,9 @@ def question_route():
         f'<span aria-hidden="true">→</span><strong>{route}</strong></div><p>{note}</p>'
         for _, question, scope, route, note in cases
     ]
-    return '<div id="question-route">' + case_choices(
-        "permissions", "답변 범위 비교 · 설명용 가상 질문", [row[0] for row in cases], panels, selected=2
-    ) + '</div>'
+    return case_choices(
+        "permissions", "프롬프트 지침에 따른 답변 비교 · 가상 질문", [row[0] for row in cases], panels, selected=2
+    )
 
 
 def search_cost(study):
@@ -486,7 +488,7 @@ def chapter_opener(project, *, base):
         actions = service_link(project)
     outcome = f"""<div class="case-outcome">
       <nav class="case-actions" aria-label="프로젝트 바로가기">
-        <a href="#{anchor}">{action} {INTERNAL}</a>{actions}
+        <a href="#{anchor}">{action}</a>{actions}
       </nav>
     </div>"""
     if key == "haewang":
@@ -524,11 +526,12 @@ def character_dialogue(project):
               <div><dt>수정 후 · {escape(personas[i])}</dt>
                 <dd>{sample_reply(answer)}</dd></div>
             </dl>
+            <details><summary>질문 의도와 말투 검수 기준</summary>
             <dl class="dialogue-reason">
               <div><dt>질문 의도</dt><dd>{escape(scene["intent"])}</dd></div>
               <div><dt>말투 조정</dt><dd>{escape(answer["reason"])}</dd></div>
               <div><dt>검수 기준</dt><dd>{escape(answer["criterion"])}</dd></div>
-            </dl>
+            </dl></details>
           </div>""")
     return f"""
         <figure class="dialogue demo" id="dialogue">
@@ -731,7 +734,7 @@ def comparison_notes(comparison):
           <p>{escape(comparison["context"])}</p>
         </figcaption>
         <p>{escape(comparison["note"])}</p>
-        <a class="chapter-proof-link" href="../../assets/deeppcb-results.json">설정별·결함별 평가 기록 (JSON) {INTERNAL}</a>
+        <a class="chapter-proof-link" href="../../assets/deeppcb-results.json">설정별·결함별 평가 기록 (JSON)</a>
       </figure>
       {defect_breakdown()}"""
 
@@ -758,7 +761,7 @@ def review_example(review):
     if not review:
         return ""
     items = "".join(
-        f"""<div><h4>{escape(title)}</h4><p>{escape(problem)}</p>
+        f"""<div><h3>{escape(title)}</h3><p>{escape(problem)}</p>
           <p><b>직접 수정</b> {escape(fix)}</p>
           <p class="review-outcome">{escape(outcome)}</p></div>"""
         for title, problem, fix, outcome in review["items"]
@@ -788,7 +791,7 @@ def verification_checks(project):
           </div>
           <div class="recheck"><h3>말투 수정 후 재검사</h3>
             <div><p>{escape(project["retest"])}</p>
-            <a class="chapter-proof-link" href="#dialogue">가상 예시에서 말투 비교하기 {INTERNAL}</a></div>
+            <a class="chapter-proof-link" href="#dialogue">가상 예시에서 말투 비교하기</a></div>
           </div>
           <dl class="voice-criteria">{rows}</dl>"""
     if project["id"] == "autolabel":
@@ -878,7 +881,8 @@ def blog_chapter(project, base):
         f'<a class="story-link" href="{project["url"]}">블로그에서 더 읽기 {ARROW}</a>')
     second = section("implementation", "AI 블로그 자동화", "새 글을 쓰기 전에 같은 질문을 다룬 글부터 찾습니다",
         """<p>검색어가 달라도 독자가 찾는 답은 같을 수 있습니다. 그래서 Search Console에서 검색어를 자동으로 모아 기존 글과 대조하도록 만들었습니다.</p>
-        <p>이미 다룬 질문에 답이 부족하면 원문을 보완합니다. 아직 다루지 않은 질문만 골라 GPT로 초안을 만들고, 제가 검토해 고친 뒤 발행합니다.</p>""", dark=True)
+        <p>이미 다룬 질문이라면 기존 글에서 부족한 답을 보완합니다. 새 주제라면 GPT가 자동으로 초안을 작성합니다.</p>
+        <p>아침에는 자동으로 작성된 글부터 읽습니다. 설명이 빠진 부분과 다시 써야 할 대목을 정리하고, 제가 직접 고쳐 발행합니다.</p>""", dark=True)
     last = section("renewal", "모바일 홈", "다시 읽고 싶은 글을 찾기 쉽게 만들었습니다", f"""
         <p>생활비 절약과 디지털 생활 등 다섯 주제로 글을 나눴습니다.</p>
         <p>긴 글은 목차에서 원하는 부분으로 바로 이동하고, 책갈피에 저장한 글은 같은 브라우저에서 다시 열 수 있습니다.</p>
@@ -889,8 +893,8 @@ def blog_chapter(project, base):
           </figure>
           <button class="zoom-hint" type="button" hidden>크게 보기</button>
         </div>
-        <p>2026년 12월 17일 기준 공개 글은 141편입니다.</p>
         <a class="story-link" href="{project["url"]}">하루의 생활연구소 방문하기 {ARROW}</a>
+        <p class="ending">2026년 12월 17일 기준 공개 글은 141편입니다. 글을 보완한 뒤 검색 유입이 얼마나 달라졌는지는 아직 확인하지 못했습니다.</p>
         {tags(project, "사용 기술")}""")
     return hero(project, base) + first + second + last
 
@@ -919,7 +923,7 @@ def education_chapter(project, base):
 FACTS = {
     "character": ("MWC26", "현장 시연", "허용 질문과 예외 답변", "프롬프트 설계·검수"),
     "haewang": ("빠진 하루만 재요청", "7일 조회 후 추가 요청 1회", "Oracle Cloud", "Docker"),
-    "handoff": ("HTTP 409", "변경 전 티켓 수락 차단", "개발 중", "예시 데이터"),
+    "handoff": ("이전 버전 수락 차단", "HTTP 409", "테스트 8개 통과", "화면 표시·인계"),
     "blog": ("141편", "공개 글 · 2026.12.17 기준", "5개 주제", "생활비 절약·디지털 생활 등"),
     "autolabel": ("DeepPCB 500장", "배포 모델 설정 비교", "기본 0.30", "후보를 더 모을 때 0.10"),
     "aivis": ("1초 이상", "낙상 자세", "작업자 식별", "보호구 중복 검출"),
@@ -961,7 +965,7 @@ def hero_phones(key, base):
     else:
         screens = [("haewang-home.png", "해왕 홈 · 낚시 장소 검색", 1170, 2532),
                    ("haewang-week.png", "해왕 주간 바람 비교", 1170, 2532)]
-    return "".join(f'<span class="hero-phone">{img(base, *screen, priority=True)}</span>' for screen in screens)
+    return "".join(f'<span class="hero-phone" data-screen="{escape(screen[1])}">{img(base, *screen, priority=True)}</span>' for screen in screens)
 
 
 def hero(project, base):
@@ -974,13 +978,13 @@ def hero(project, base):
     cells = "".join(f"<div><strong>{escape(k)}</strong>{escape(v)}</div>" for k, v in facts)
     actions = hero_actions(project["id"], blog_url=project["url"] if project["id"] == "blog" else None)
     title = escape(project['title']).replace(' · ', '<span class="title-break"> · </span>')
-    copy = f"""<p class="lead">{escape(project["intro"])}</p>
-      <h1>{title}<i class="dot">.</i></h1>
+    copy = f"""<h1>{title}<i class="dot">.</i></h1>
+      <p class="lead">{escape(project["intro"])}</p>
       {actions}"""
     featured = project["id"] in ("character", "haewang")
     if featured:
         copy = f"""<div class="hero-copy">{copy}</div>
-      <div class="hero-visual">{hero_phones(project['id'], base)}</div>"""
+      <div class="hero-visual chapter-media">{hero_phones(project['id'], base)}</div>"""
     return f"""<section class="hero dark{' featured' if featured else ''}" id="top">
       {copy}
       <div class="facts">{cells}</div>
@@ -1047,8 +1051,9 @@ def render_chapter(project, *, base):
         opening = week_example() + opening
     if key == "autolabel":
         implementation = verification_checks(project)
+    route = '<span id="question-route"></span>' if key == "character" else ""
     first = section("problem", problem, challenge,
-                    f'<p>{escape(project["problem"])}</p>{opening}{first_example}')
+                    f'{route}<p>{escape(project["problem"])}</p>{opening}{first_example}')
     second = section("implementation", "구현과 판단", decision,
                      f'<p>{escape(project["design_reason"])}</p>{flow}{example}{implementation}'
                      + (study if key == "handoff" else ""), dark=True)
@@ -1063,7 +1068,7 @@ def render_chapter(project, *, base):
         figure += f'<h3>공개 자료</h3><ul class="sources">{sources}</ul>'
     conclusion = project.get("conclusion") or project.get("fieldwork")
     if conclusion:
-        figure += f'<p class="case-prose">{escape(conclusion)}</p>'
+        figure += f'<p class="ending">{escape(conclusion)}</p>'
     figure += tags(project, "작업 방식" if key == "character" else "사용 기술")
     last = section("verification", "배포 모델 설정 비교 · DeepPCB 500장" if key == "autolabel" else "검증",
                    verification, figure)
@@ -1087,7 +1092,10 @@ def case_page(project, following):
     <section class="next dark" id="next">
       <span>다음 프로젝트</span>
       <h2><a href="../{following["id"]}/">{next_title}<i class="dot">.</i></a></h2>
-      <div class="foot"><a href="../../#preview-{key}">프로젝트 목록</a><a href="#top">맨 위로</a></div>
+      <div class="foot">
+        <div><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{GITHUB}">GitHub {ARROW}</a></div>
+        <div><a href="../../#preview-{key}">프로젝트 목록</a><a href="#top">맨 위로</a></div>
+      </div>
     </section>
     <div class="progress" aria-hidden="true"></div>
     {screen_viewer()}

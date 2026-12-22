@@ -14,20 +14,20 @@
   <meta property="og:url" content="https://seung-won-yu.github.io/portfolio/cases/autolabel/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=0f076baf6a">
-  <link rel="stylesheet" href="../../shell.css?v=b003bea0d6">
+  <link rel="stylesheet" href="../../styles.css?v=82e32c69d7">
+  <link rel="stylesheet" href="../../shell.css?v=9452a3ff9c">
   <script src="../../shell.js?v=b10913772a" defer></script>
-  <link rel="stylesheet" href="../../viewer.css?v=c4ae2b520a">
+  <link rel="stylesheet" href="../../viewer.css?v=9b02a9aa11">
   <script src="../../viewer.js?v=92e2ff503e" defer></script>
   <script src="../../portfolio.js?v=d3471e8028" defer></script>
 </head>
-<body class="detail-page case-autolabel" data-page-version="6548b24675">
+<body class="detail-page case-autolabel" data-page-version="5fe0d4156a">
   <a class="skip" href="#main">본문으로 이동</a>
   <main id="main">
     <header class="top light"><a href="../../#preview-autolabel"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav><a href="#problem">문제</a><a href="#implementation">구현</a><a href="#verification">검증</a></nav></header>
     <section class="hero dark" id="top">
-      <p class="lead">회로기판 결함을 찾아 사람이 검수할 후보를 보여 주는 도구입니다. 표시 기준을 낮추면 누락은 523개 줄지만 오탐이 1,471개 늘어납니다. 검수 부담을 고려해 기본값을 0.30으로 유지했습니다.</p>
       <h1>AutoLabel 이미지 라벨링<i class="dot">.</i></h1>
+      <p class="lead">회로기판 결함을 찾아 사람이 검수할 후보를 보여 주는 도구입니다. 표시 기준을 낮추면 누락은 523개 줄지만 오탐이 1,471개 늘어납니다. 검수 부담을 고려해 기본값을 0.30으로 유지했습니다.</p>
       <nav class="jump" aria-label="사례 바로가기"><a href="#comparison">누락과 오탐 비교 <span aria-hidden="true">↓</span></a></nav>
       <div class="facts"><div><strong>개인 프로젝트</strong></div><div><strong>2026.07–2026.08</strong>2026.12 검수 실험</div><div><strong>DeepPCB 500장</strong>배포 모델 설정 비교</div><div><strong>기본 0.30</strong>후보를 더 모을 때 0.10</div></div>
     </section><section class="sec" id="problem" aria-labelledby="problem-title">
@@ -49,7 +49,7 @@
     </fieldset></div>
           <div class="case-outcome">
       <nav class="case-actions" aria-label="프로젝트 바로가기">
-        <a href="#replacement">재학습 모델 교체 판단 <span aria-hidden="true">→</span></a><a href="https://seung-won-yu.github.io/autolabel/">공개 데모 <span class="arrow" aria-hidden="true">↗</span></a><a href="https://github.com/Seung-Won-Yu/autolabel">저장소 <span class="arrow" aria-hidden="true">↗</span></a>
+        <a href="#replacement">재학습 모델 교체 판단</a><a href="https://seung-won-yu.github.io/autolabel/">공개 데모 <span class="arrow" aria-hidden="true">↗</span></a><a href="https://github.com/Seung-Won-Yu/autolabel">저장소 <span class="arrow" aria-hidden="true">↗</span></a>
       </nav>
     </div>
         </div><figure class="study diagnosis">
@@ -59,7 +59,7 @@
         </figure></div>
     </section><section class="sec dark" id="implementation" aria-labelledby="implementation-title">
       <div class="head"><span>구현과 판단</span><h2 id="implementation-title">검수 화면에 남는 후보를 기준으로 모델을 골랐습니다</h2></div>
-      <div class="body"><p>검증 사진에서 정밀도와 재현율을 함께 반영하는 F1 점수를 구했습니다. 결함 종류별로 F1이 가장 높은 지점을 표시 기준으로 정하고, 같은 기준에서 학습 중 최고 점수를 낸 모델과 마지막 모델을 비교했습니다.</p><figure class="case-flow">
+      <div class="body"><p>모델을 교체할 때와 검수 화면에 후보를 표시할 때는 기준이 다릅니다. 검증 사진에서 정밀도와 재현율을 함께 반영하는 F1 점수를 구했습니다. 결함 종류별로 F1이 가장 높은 지점을 표시 기준으로 정하고, 같은 기준에서 학습 중 최고 점수를 낸 모델과 마지막 모델을 비교했습니다.</p><figure class="case-flow">
         <figcaption>사진 한 장을 검수한 뒤 다음 사진에 적용하기까지</figcaption>
         <ol role="list"><li><strong>초안 생성</strong><span>Grounding DINO로 검출하고 필요하면 SAM 3의 예측을 병합</span></li><li><strong>검수와 수정</strong><span>두 모델의 결과가 다른 곳부터 박스와 마스크를 편집</span></li><li><strong>YOLO11 학습</strong><span>승인한 라벨만 모아 그룹 단위로 데이터를 분할</span></li><li><strong>모델 교체</strong><span>기존 모델도 같은 검증 사진에서 다시 평가한 뒤 교체 여부 결정</span></li></ol>
       </figure><div class="label-example">
@@ -85,7 +85,7 @@
         <dl class="runtime"><div><dt>검수와 저장</dt><dd>React·Konva로 박스와 마스크를 편집하고 FastAPI에서 원본 예측과 수정 라벨을 따로 저장합니다.</dd></div><div><dt>로컬 학습</dt><dd>Apple Silicon에서 YOLO11 학습을 별도 프로세스로 실행합니다. 추론 시 MPS를 쓸 수 없으면 CPU를 사용합니다.</dd></div><div><dt>선택 학습</dt><dd>Colab에는 승인 데이터를 직접 올리고 학습한 가중치와 성능표를 앱으로 가져옵니다.</dd></div></dl>
       </details>
     </div><div id="replacement">
-          <dl class="case-findings"><div><dt>교체 보류 · 학습 60장</dt><dd>사진 60장으로 학습한 후보와 기존 모델을 같은 검증 사진에서 다시 평가했습니다. 후보의 검증 점수가 낮아 기존 모델을 유지했습니다.</dd></div></dl>
+          <dl class="case-findings"><div><dt>교체 보류 · 학습 60장</dt><dd>후보 모델 학습에 사진 60장을 썼습니다. 기존 모델과 후보를 같은 검증 사진으로 비교했을 때 후보의 점수가 낮아 기존 모델을 유지했습니다.</dd></div></dl>
           <details class="fold">
             <summary id="replace-title">재학습 모델 교체 판단</summary>
             <ul class="spread-steps" role="list"><li><h3>데이터 분리</h3><p>같은 영상에서 나온 프레임은 한 그룹으로 묶어 학습용과 검증용에 섞이지 않게 했습니다.</p></li><li><h3>교체 기준</h3><p>운영 F1과 mAP50이 모두 0.30 이상인 후보만 남겼습니다. 그다음 같은 검증 사진에서 mAP50이 기존 모델보다 낮으면 교체를 보류했습니다.</p></li></ul><dl class="case-findings"><div><dt>별도 실험 · 학습 300장</dt><dd>배포 모델과는 다른 과거 실험입니다. 이 가중치는 배포하지 않았습니다. 같은 PCB 모델의 mAP50이 검증 사진 12장에서는 0.569, 학습과 교체 판단에 쓰지 않은 다른 사진에서는 0.963이었습니다. 표본에 따라 평가가 달라져 검증용으로 최소 30장을 배정하는 것을 목표로 삼았습니다.</dd></div><div><dt>자동 승인 제한</dt><dd>검증된 전용 모델만 자동 승인하도록 했습니다. 범용 모델은 신뢰도가 0.99여도 사람이 확인하도록 테스트했습니다.</dd></div></dl>
@@ -93,7 +93,7 @@
         </div></div>
     </section><section class="sec" id="verification" aria-labelledby="verification-title">
       <div class="head"><span>배포 모델 설정 비교 · DeepPCB 500장</span><h2 id="verification-title">누락을 523개 줄이고도 기본값을 유지했습니다</h2></div>
-      <div class="body"><p class="case-prose">같은 배포 모델에서 표시 기준을 0.30에서 0.10으로 낮추자 오탐이 1,471개 늘었습니다. 사람이 일일이 확인해야 해서 후보를 더 모을 때만 0.10을 썼습니다.</p><div id="comparison"><figure class="demo exhibit detector-settings">
+      <div class="body"><p class="case-prose">여기서는 모델을 바꾸지 않고 DeepPCB 500장에서 결함 후보를 보여 줄 신뢰도 기준만 바꿨습니다. 학습 사진 목록이 없어 평가 사진과의 중복 여부는 확인하지 못했습니다.</p><div id="comparison"><figure class="demo exhibit detector-settings">
       <figcaption>기본값 0.30과 비교</figcaption>
       <fieldset class="choice" hidden><legend>기본값 0.30과 비교</legend><span class="axis-name" aria-hidden="true">기본값 0.30과 비교</span><div class="choice-options"><label><input type="radio" name="detector-settings" value="0"><span>0.30</span></label><label><input type="radio" name="detector-settings" value="1" checked><span>0.10</span></label><label><input type="radio" name="detector-settings" value="2"><span>0.10 + TTA</span></label></div></fieldset>
       <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0" hidden><div class="error-bars"><div><span>누락</span><i style="--size:74.92%"></i><b>2,196개</b></div><div><span>오탐</span><i style="--size:19.00%"></i><b>557개</b></div></div>
@@ -117,8 +117,8 @@
           <h3 id="comparison-title">표시 기준별 검출 결과</h3>
           <p>같은 결함 유형의 정답과 예측을 겹침 비율(IoU) 0.5 이상일 때 일대일로 매칭했습니다.</p>
         </figcaption>
-        <p>반복 추론(TTA)을 더하면 141개를 추가로 찾지만, 정밀도는 35.4%까지 내려갑니다. 늘어난 오탐은 사람이 확인해야 합니다. 학습 사진 목록이 없어 평가 사진과의 중복 여부는 확인하지 못했습니다.</p>
-        <a class="chapter-proof-link" href="../../assets/deeppcb-results.json">설정별·결함별 평가 기록 (JSON) <span aria-hidden="true">→</span></a>
+        <p>반복 추론(TTA)을 더하면 141개를 추가로 찾지만, 정밀도는 35.4%까지 내려갑니다. 늘어난 오탐은 사람이 확인해야 합니다.</p>
+        <a class="chapter-proof-link" href="../../assets/deeppcb-results.json">설정별·결함별 평가 기록 (JSON)</a>
       </figure>
       <details class="case-zoom defect-totals">
         <summary id="defect-title">결함별 평가 보기 · 0.10 + TTA</summary>
@@ -157,12 +157,15 @@
         <tbody><tr><th scope="row">직접 그린 박스</th><td>13개</td><td>11개</td></tr><tr><th scope="row">제안 수락</th><td>7개</td><td>9개</td></tr><tr><th scope="row">검색 대기</th><td>4.58초</td><td>20.91초</td></tr><tr><th scope="row">조작과 대기 합계</th><td>7.63초</td><td>23.62초</td></tr></tbody>
       </table>
           <p class="evidence-note">M4 Pro에서 브라우저 조작을 자동화한 기록입니다. 초기 예시 작성과 검색 준비는 제외했으며 사람의 작업 시간은 측정하지 않았습니다.</p>
-        </details><h3>공개 자료</h3><ul class="sources"><li><a href="https://github.com/Seung-Won-Yu/autolabel/tree/main/release">배포 모델 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/autolabel/blob/46290b01f0c088abae25b09b3d776ff29a7fdc95/server/train.py#L62-L118">데이터 분리 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/autolabel/blob/46290b01f0c088abae25b09b3d776ff29a7fdc95/server/train_worker.py#L267-L293">교체 조건 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/autolabel/blob/main/server/ensemble.py">모델 비교 로직 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/autolabel/commit/04e7e6f1eaf08024df33c66fbc96a7619a89c726">검증 표본을 조정한 기록 <span class="arrow" aria-hidden="true">↗</span></a></li></ul><ul class="tags" aria-label="사용 기술"><li>React</li><li>Konva</li><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Grounding DINO</li><li>SAM 3</li><li>YOLO11</li></ul></div>
+        </details><h3>공개 자료</h3><ul class="sources"><li><a href="https://github.com/Seung-Won-Yu/autolabel/tree/main/release">배포 모델 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/autolabel/blob/46290b01f0c088abae25b09b3d776ff29a7fdc95/server/train.py#L62-L118">데이터 분리 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/autolabel/blob/46290b01f0c088abae25b09b3d776ff29a7fdc95/server/train_worker.py#L267-L293">교체 조건 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/autolabel/blob/main/server/ensemble.py">모델 비교 로직 <span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Seung-Won-Yu/autolabel/commit/04e7e6f1eaf08024df33c66fbc96a7619a89c726">검증 표본을 조정한 기록 <span class="arrow" aria-hidden="true">↗</span></a></li></ul><p class="ending">표시 기준을 0.30에서 0.10으로 낮추면 누락은 523개 줄지만 오탐은 1,471개 늘었습니다. 사람이 확인해야 할 후보가 많아져 기본값은 0.30으로 두고, 후보를 더 모을 때만 0.10을 썼습니다.</p><ul class="tags" aria-label="사용 기술"><li>React</li><li>Konva</li><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Grounding DINO</li><li>SAM 3</li><li>YOLO11</li></ul></div>
     </section>
     <section class="next dark" id="next">
       <span>다음 프로젝트</span>
       <h2><a href="../blog/">생활연구소<span class="title-break"> · </span>AI 블로그 자동화<i class="dot">.</i></a></h2>
-      <div class="foot"><a href="../../#preview-autolabel">프로젝트 목록</a><a href="#top">맨 위로</a></div>
+      <div class="foot">
+        <div><a href="mailto:a98857283@gmail.com">a98857283@gmail.com</a><a href="https://github.com/Seung-Won-Yu">GitHub <span class="arrow" aria-hidden="true">↗</span></a></div>
+        <div><a href="../../#preview-autolabel">프로젝트 목록</a><a href="#top">맨 위로</a></div>
+      </div>
     </section>
     <div class="progress" aria-hidden="true"></div>
     <dialog class="screen-viewer" aria-labelledby="screen-name">
@@ -175,7 +178,7 @@
             <span></span>
             <button type="button" class="swap-screen" aria-label="다음 화면">→</button>
           </div>
-          <button class="screen-size" type="button" hidden>모바일 화면</button><a>원본 보기 →</a></footer>
+          <button class="screen-size" type="button" hidden>모바일 화면</button><a>원본 보기</a></footer>
       </div>
     </dialog>
     </main>

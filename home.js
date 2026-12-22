@@ -29,6 +29,17 @@
     dates.forEach((date, i) => (wide.matches ? it[i] : md[i]).prepend(date));
     document.getElementById('work').classList.toggle('dates-left', wide.matches);
   }
+  // Match the reading order to the stacked layout as well as its visual order.
+  const compact = matchMedia('(max-width: 860px)');
+  const stage = document.querySelector('.p-stage');
+  function placeMedia() {
+    md.forEach((panel, i) => {
+      if (compact.matches) it[i].after(panel);
+      else if (panel.parentNode !== stage) stage.append(panel);
+    });
+  }
+  placeMedia();
+  compact.addEventListener('change', placeMedia);
   placeDates();
   wide.addEventListener('change', placeDates);
 

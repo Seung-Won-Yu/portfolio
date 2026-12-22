@@ -14,21 +14,21 @@
   <meta property="og:url" content="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=0f076baf6a">
-  <link rel="stylesheet" href="../../shell.css?v=b003bea0d6">
+  <link rel="stylesheet" href="../../styles.css?v=82e32c69d7">
+  <link rel="stylesheet" href="../../shell.css?v=9452a3ff9c">
   <script src="../../shell.js?v=b10913772a" defer></script>
-  <link rel="stylesheet" href="../../viewer.css?v=c4ae2b520a">
+  <link rel="stylesheet" href="../../viewer.css?v=9b02a9aa11">
   <script src="../../viewer.js?v=92e2ff503e" defer></script>
   <script src="../../portfolio.js?v=d3471e8028" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="6548b24675">
+<body class="detail-page case-education" data-page-version="5fe0d4156a">
   <a class="skip" href="#main">본문으로 이동</a>
   <main id="main">
     <header class="top light"><a href="../../#preview-education"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav><a href="#team">팀 운영</a><a href="#draft">초안 충돌</a><a href="#stats">방문 통계</a><a href="#deploy">재배포</a></nav></header>
     <section class="hero dark featured" id="top">
   <div class="hero-copy">
-    <p class="lead">교육기관 웹사이트와 운영자용 CMS를 만드는 팀에서 백엔드 개발을 맡았습니다. 개발팀 리드로 팀원 8명에게 티켓을 나누고, PR 검토 중에 발견한 초안 충돌을 직접 고쳤습니다.</p>
     <h1>교육기관 웹사이트 및 통합 CMS 개발<i class="dot">.</i></h1>
+    <p class="lead">교육기관 웹사이트와 운영자용 CMS를 만드는 팀에서 백엔드 개발을 맡았습니다. 개발팀 리드로 팀원 8명에게 티켓을 나누고, PR 검토 중에 발견한 초안 충돌을 직접 고쳤습니다.</p>
     <nav class="jump" aria-label="사례 바로가기"><a href="#stats">기존 조회와 통합 조회 비교 <span aria-hidden="true">↓</span></a><a href="#draft">PR에서 찾은 초안 충돌 <span aria-hidden="true">↓</span></a></nav>
   </div>
   <div class="hero-visual"><figure class="cms-shot">
@@ -54,7 +54,10 @@
       <figure class="cms-view">
         <figcaption>관리자 홈에서 미게시 글과 반영 대기 페이지, 기기별 방문자 수를 함께 확인합니다.</figcaption>
         <p>화면에 보이는 방문 수치는 캡처용 시험 데이터입니다. 응답 시간은 로컬에서 따로 측정했습니다.</p>
-        <a class="cms-open" href="../../assets/edu-cms-home.png">방문 흐름 그래프 크게 보기 →</a>
+        <a class="cms-open" href="../../assets/edu-cms-home.png">
+          <img src="../../assets/edu-cms-home.png" alt="운영자 CMS의 확인할 일, 방문 흐름과 콘텐츠 현황" width="2176" height="1566" loading="lazy" decoding="async">
+          크게 보기
+        </a>
       </figure>
       <figure class="visitor-view"><div class="edu-screen edu-visitor" aria-hidden="true">
       <div class="edu-bar"><b>Campus</b><span>교육 소개　 수료생 이야기　 지원 안내</span></div>
@@ -96,9 +99,9 @@
     </figure>
     <p>저는 새 항목이 초안에도 반영된 경우에만 기준 버전을 갱신하도록 고쳤습니다. 서버를 재시작하면 기존 백업을 건너뛰는 오류도 함께 수정했습니다.</p>
     <details class="fold"><summary>버전 갱신 조건과 백업 순서</summary>
-            <div class="review-issues"><div><h4>버전 갱신 조건</h4><p>변경 전 게시본과 초안의 기준 해시만 비교하고 있었습니다.</p>
+            <div class="review-issues"><div><h3>버전 갱신 조건</h3><p>변경 전 게시본과 초안의 기준 해시만 비교하고 있었습니다.</p>
           <p><b>직접 수정</b> 두 해시가 같고 변경 내용도 초안에 반영됐을 때만 기준 버전을 갱신했습니다.</p>
-          <p class="review-outcome">오래된 초안을 게시하면 충돌 감지</p></div><div><h4>재시작 시 백업 누락</h4><p>서버가 새 버전을 먼저 만들어 기존 백업을 건너뛰었습니다.</p>
+          <p class="review-outcome">오래된 초안을 게시하면 충돌 감지</p></div><div><h3>재시작 시 백업 누락</h3><p>서버가 새 버전을 먼저 만들어 기존 백업을 건너뛰었습니다.</p>
           <p><b>직접 수정</b> 기존 백업을 읽은 뒤 새 버전을 만들도록 순서를 바꿨습니다.</p>
           <p class="review-outcome">기존 백업과 새 버전 모두 표시</p></div></div>
           </details>
@@ -216,6 +219,7 @@ GROUP BY device;</code></pre>
       <div class="now"><span>쿼리 개선</span><i style="--w:36.2%"></i><b>217ms</b></div>
       <div><span>캐시 적중</span><i style="--w:2.3%"></i><b>14ms</b></div>
     </div>
+    <p>기기별 조회를 4회에서 1회로 줄이고 전체 순방문자 집계도 개선한 뒤 측정한 값이 217ms입니다.</p>
     <p>같은 PostgreSQL 테스트 데이터에서 조건별로 5회씩 예열했습니다. 캐시를 갱신하는 요청은 약 220ms가 걸렸습니다.</p>
     <p class="note">로컬, 방문 기록 45만 건, 30회 중앙값</p>
     <h3>회귀 테스트</h3>
@@ -235,7 +239,7 @@ GROUP BY device;</code></pre>
       </div>
       <figcaption><span data-when="a">복사할 폴더 안에 임시 파일이 생기고 있었습니다.</span><span data-when="b">임시 작업 경로를 복사 대상 밖으로 옮겼습니다.</span></figcaption>
     </figure>
-    <p>수정 후 팀과 함께 신규 설치 2회와 재배포 5회가 정상적으로 끝나는지 확인하고 서버와 운영 문서를 인계했습니다.</p>
+    <p class="ending">수정 후 팀과 함께 신규 설치 2회와 재배포 5회가 정상적으로 끝나는지 확인하고 서버와 운영 문서를 인계했습니다.</p>
     <div class="pills"><span>Java 17</span><span>Spring Framework</span><span>MyBatis</span><span>PostgreSQL</span><span>JavaScript</span><span>GitHub Actions</span><span>Tomcat</span></div>
   </div>
 </section>
@@ -243,7 +247,10 @@ GROUP BY device;</code></pre>
     <section class="next dark" id="next">
       <span>다음 프로젝트</span>
       <h2><a href="../haewang/">해왕<span class="title-break"> · </span>낚시 출조 플래너<i class="dot">.</i></a></h2>
-      <div class="foot"><a href="../../#preview-education">프로젝트 목록</a><a href="#top">맨 위로</a></div>
+      <div class="foot">
+        <div><a href="mailto:a98857283@gmail.com">a98857283@gmail.com</a><a href="https://github.com/Seung-Won-Yu">GitHub <span class="arrow" aria-hidden="true">↗</span></a></div>
+        <div><a href="../../#preview-education">프로젝트 목록</a><a href="#top">맨 위로</a></div>
+      </div>
     </section>
     <div class="progress" aria-hidden="true"></div>
     <dialog class="screen-viewer" aria-labelledby="screen-name">
@@ -256,7 +263,7 @@ GROUP BY device;</code></pre>
             <span></span>
             <button type="button" class="swap-screen" aria-label="다음 화면">→</button>
           </div>
-          <button class="screen-size" type="button" hidden>모바일 화면</button><a>원본 보기 →</a></footer>
+          <button class="screen-size" type="button" hidden>모바일 화면</button><a>원본 보기</a></footer>
       </div>
     </dialog>
     </main>
