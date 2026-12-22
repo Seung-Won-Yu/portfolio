@@ -19,9 +19,9 @@
   <script src="../../shell.js?v=a0ae2a5300" defer></script>
   <link rel="stylesheet" href="../../viewer.css?v=c4ae2b520a">
   <script src="../../viewer.js?v=c9ea067317" defer></script>
-  <script src="../../portfolio.js?v=c08565b3a5" defer></script>
+  <script src="../../portfolio.js?v=0bc5720a65" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="96b61db007">
+<body class="detail-page case-education" data-page-version="2a67ed1b26">
   <a class="skip" href="#main">본문으로 이동</a>
   <main id="main">
     <header class="top light"><a href="../../#preview-education"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav><a href="#team">팀 운영</a><a href="#draft">초안 충돌</a><a href="#stats">방문 통계</a><a href="#deploy">재배포</a></nav></header>
@@ -85,7 +85,7 @@
   <div class="head"><span>초안 충돌, 팀원 PR 검토</span><h2>이전 초안이 새 항목을 지우지 않도록 막았습니다</h2></div>
   <div class="body">
     <p>팀원 PR을 검토하며 게시물에 항목을 추가한 뒤 예전 초안을 게시해 봤습니다. 초안에는 새 항목이 없었지만 기준 버전이 최신이라 게시가 허용됐고, 새 항목이 사라졌습니다.</p>
-    <figure class="fig" data-state="a" data-auto>
+    <figure class="fig" data-state="a">
       <div class="fig-top"><span>게시본에만 새 항목이 추가된 경우</span><div class="sw"><button data-set="a" aria-pressed="true">수정 전</button><button data-set="b" aria-pressed="false">수정 후</button></div></div>
       <div class="pair">
         <div class="box"><span>게시본</span><strong>v2, 새 항목 추가</strong></div>
@@ -113,7 +113,7 @@
   <div class="body">
     <p>관리자 홈 API를 집계별로 나눠 시간을 쟀습니다. 응답 시간의 약 4분의 3을 차지한 기기별 쿼리는 기간만 바꿔 같은 기록을 네 번 읽고 있었습니다.</p>
     <p>7일, 14일, 30일, 90일 모두 조회 종료일이 같았습니다. 기기와 방문자별로 마지막 방문일을 구하면 각 기간의 시작일과 비교하는 것만으로 집계할 수 있습니다.</p>
-    <figure class="fig" id="implementation" data-state="a" data-auto>
+    <figure class="fig" id="implementation" data-state="a">
       <div class="fig-top"><span>기기별 조회 횟수</span><div class="sw"><button data-set="a" aria-pressed="true">기존 조회</button><button data-set="b" aria-pressed="false">통합 조회</button></div></div>
       <div class="q" aria-live="polite">
         <div class="q-rows">
@@ -227,7 +227,7 @@ GROUP BY device;</code></pre>
   <div class="head"><span>재배포 장애</span><h2>임시 파일을 복사 대상 밖으로 옮겼습니다</h2></div>
   <div class="body">
     <p>재배포가 멈춘 원인을 찾으려고 복사 대상과 임시 파일 생성 경로를 대조했습니다. 복사할 폴더 안에 임시 파일이 생기고 있어, 임시 작업 경로를 그 폴더 밖으로 옮겼습니다.</p>
-    <figure class="fig" data-state="a" data-auto>
+    <figure class="fig" data-state="a">
       <div class="fig-top"><span>배포 작업 경로</span><div class="sw"><button data-set="a" aria-pressed="true">수정 전</button><button data-set="b" aria-pressed="false">수정 후</button></div></div>
       <div class="pair">
         <div class="box home"><span>복사 대상</span><div class="chips"><span class="chip">서비스 파일</span><span class="chip tmp">임시 작업 파일</span></div></div>

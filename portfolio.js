@@ -146,46 +146,17 @@ for (const button of document.querySelectorAll("[data-window]")) {
   button.addEventListener("click", () => document.getElementById("period-" + button.dataset.window).click());
 }
 
-// Manual choices always win, including keyboard changes before the first crossing.
-const comparisons = document.querySelectorAll('.fig[data-auto], .handoff-state, [data-aligned-shots]');
-for (const figure of comparisons) {
-  const touch = () => { figure.dataset.manual = 'true'; };
-  figure.addEventListener('change', touch);
-  figure.addEventListener('click', event => {
-    if (event.target.closest('button, label, input')) touch();
-    const button = event.target.closest('[data-set]');
-    if (button) setState(figure, button.dataset.set);
-  });
-}
-function setState(figure, state) {
-  figure.dataset.state = state;
-  figure.querySelectorAll('[data-set]').forEach(button => {
-    button.setAttribute('aria-pressed', button.dataset.set === state);
-  });
-}
-if ('IntersectionObserver' in window && CSS.supports('animation-timeline:view()')) {
-  const calm = matchMedia('(prefers-reduced-motion:reduce)');
-  const pending = new Set(comparisons);
-  let observer;
-  function observe() {
-    observer?.disconnect();
-    if (calm.matches) return;
-    observer = new IntersectionObserver(entries => {
-      for (const {target, isIntersecting} of entries) {
-        if (!isIntersecting || !pending.delete(target)) continue;
-        observer.unobserve(target);
-        setTimeout(() => {
-          if (target.dataset.manual || calm.matches || target.contains(document.activeElement)) return;
-          if (target.hasAttribute('data-auto')) setState(target, 'b');
-          else target.querySelectorAll('input[type=radio]')[1].click();
-        }, 500);
+// Reading or scrolling never changes the comparison selected by the visitor.
+for (const figure of document.querySelectorAll('.fig[data-state]')) {
+  const buttons = figure.querySelectorAll('[data-set]');
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      figure.dataset.state = button.dataset.set;
+      for (const option of buttons) {
+        option.setAttribute('aria-pressed', option === button);
       }
-    }, {rootMargin: '-' + Math.floor(innerHeight * .45) + 'px 0px'});
-    pending.forEach(figure => observer.observe(figure));
+    });
   }
-  addEventListener('resize', observe);
-  calm.addEventListener('change', observe);
-  observe();
 }
 
 // Local simulations use the same decision boundaries as the examples in the text.
