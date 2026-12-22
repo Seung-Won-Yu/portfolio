@@ -715,22 +715,6 @@ def case_figure(project, base):
     return ""
 
 
-def search_demo():
-    return """<details class="case-zoom"><summary>게시물 검색 조건 유지 예시 보기</summary>
-        <figure class="study query-study">
-          <figcaption>검색 범위 유지 <span>기능 예시 · 가상 게시물 86건</span></figcaption>
-          <form class="query-demo">
-            <fieldset hidden><legend>페이지당 표시 건수</legend>
-              <label><input type="radio" name="count" value="10">10건</label>
-              <label><input type="radio" name="count" value="20" checked>20건</label>
-              <label><input type="radio" name="count" value="50">50건</label>
-            </fieldset>
-            <output aria-live="polite">검색어 ‘공지’ · 마지막 5페이지 · 81~86번째 글</output>
-          </form>
-          <p>표시 건수를 바꿔도 검색어는 그대로 두고 마지막 페이지의 번호와 범위만 다시 계산합니다.</p>
-        </figure></details>"""
-
-
 def defect_breakdown():
     run = PCB_RUNS[0.10, True]
     rows = "".join(
@@ -852,9 +836,9 @@ def verification_checks(project):
     return results
 
 
-def trial_table(study, *, show_default=False):
+def trial_table(study):
     columns = "".join(
-        f'<th scope="col">{escape(name)}{"<small>기본값 유지</small>" if show_default and i == 1 else ""}</th>'
+        f'<th scope="col">{escape(name)}{"<small>기본값 유지</small>" if i == 1 else ""}</th>'
         for i, name in enumerate(study["columns"])
     )
     rows = "".join(
@@ -899,23 +883,13 @@ def project_study(study, base):
           <div class="change-pair">{screens}</div>
         </div>{change_focus(base)}"""
     else:
-        evidence = trial_table(study, show_default=True)
-    followup = ""
-    if trial := study.get("followup"):
-        followup = f"""<details class="service-checks" id="search-history">
-            <summary>후속 실험 · 검수 이력에 따른 후보 수 변화</summary>
-            <p class="case-prose">{escape(trial["intro"])}</p>
-            {trial_table(trial)}
-            <p class="case-prose">{escape(trial["decision"])}</p>
-            <p class="evidence-note">{escape(trial["note"])}</p>
-          </details>"""
+        evidence = trial_table(study)
     if anchor == "search-trial":
         return f"""<details class="fold" id="{anchor}">
           <summary id="{anchor}-title">검색 방식에 따른 검수 시간과 조작 수</summary>
           <p class="case-prose">{escape(study["intro"])}</p>
           {search_cost(study)}{evidence}
           <p class="evidence-note">{escape(study["note"])}</p>
-          {followup}
         </details>"""
     return f"""<section class="case-study" id="{anchor}" aria-labelledby="{anchor}-title">
           <header class="case-section-heading">
@@ -926,7 +900,6 @@ def project_study(study, base):
           {evidence}
           <p class="case-prose">{escape(study["decision"])}</p>
           <p class="evidence-note">{escape(study["note"])}</p>
-          {followup}
         </section>"""
 
 
@@ -976,7 +949,7 @@ def education_chapter(project, base):
     return template.format(
         actions=hero_actions("education"), screens=education_screens(), flow=case_flow(project, base),
         checks=diagnostic_chart(project["diagnosis"]) + verification_checks(project),
-        review=review_example(project["review"]), search=search_demo(),
+        review=review_example(project["review"]),
     )
 
 

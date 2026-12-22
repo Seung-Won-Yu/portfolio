@@ -179,8 +179,8 @@ summary{cursor:pointer;padding:16px 0}
 .tide-retry li:nth-child(4){text-decoration:underline var(--hot);text-underline-offset:4px}
 .body fieldset{border:none}
 .sr-only,.choice legend,.body input[type=radio]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.choice-options,.query-demo fieldset{display:flex;flex-wrap:wrap;gap:4px;margin:16px 0}
-.body :is(.choice-options,.query-demo fieldset,.review-switch)>label{display:inline-flex;align-items:center;cursor:pointer;min-height:40px;padding:4px 16px;font-size:15px;font-weight:500;border:1px solid var(--stroke);border-radius:999px}
+.choice-options{display:flex;flex-wrap:wrap;gap:4px;margin:16px 0}
+.body :is(.choice-options,.review-switch)>label{display:inline-flex;align-items:center;cursor:pointer;min-height:40px;padding:4px 16px;font-size:15px;font-weight:500;border:1px solid var(--stroke);border-radius:999px}
 .review-switch>label{margin-bottom:8px}
 .body label:has(input:checked),.review-switch>input:checked+label,.visit-table .current-period{background:var(--ink);color:var(--ground)}
 .body label:has(input:focus-visible),.review-switch input:focus-visible+label{outline:2px solid var(--hot);outline-offset:4px}

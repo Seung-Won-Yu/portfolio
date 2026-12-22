@@ -103,7 +103,7 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 @media(prefers-reduced-motion:no-preference){
  @supports (animation-timeline:view()){
   .end .giant{animation:slide linear both;animation-timeline:scroll(root);animation-range:calc(100% - 100svh) 100%}
-  @keyframes slide{from{transform:translateX(18%)}to{transform:none}}
+  @keyframes slide{from{transform:translateX(min(2vw,var(--gap)))}to{transform:none}}
  }
 }
 /* 표지의 주황 점이 그대로 커져 주황 화면이 됨.
@@ -111,14 +111,14 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 @media(prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:481px){
  @supports (animation-timeline:view()){
   .opening .cover{position:sticky;top:0}
-  .opening{height:260svh;view-timeline-name:--open;view-timeline-axis:block}
+  .opening{height:200svh;view-timeline-name:--open;view-timeline-axis:block}
   .opening .hot{position:sticky;top:0;margin-top:-100svh;animation:open linear both;animation-timeline:--open;animation-range:contain 0% contain 100%}
   @keyframes open{from{clip-path:circle(var(--dr,14px) at var(--dx,65%) var(--dy,82%))}35%{clip-path:circle(34vmax at var(--dx,65%) var(--dy,82%))}60%,to{clip-path:circle(150vmax at var(--dx,65%) var(--dy,82%))}}
   .say-big span{animation:rise linear both;animation-timeline:--open}
   @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-  .say-big span:nth-child(1){animation-range:contain 60% contain 74%}
-  .say-big span:nth-child(2){animation-range:contain 68% contain 82%}
-  .say-big span:nth-child(3){animation-range:contain 76% contain 90%}
+  .say-big span:nth-child(1){animation-range:contain 39% contain 53%}
+  .say-big span:nth-child(2){animation-range:contain 47% contain 61%}
+  .say-big span:nth-child(3){animation-range:contain 55% contain 69%}
  }
 }
 .cover,.hot{grid-template-rows:1fr}
@@ -242,7 +242,8 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
  .cover .art{top:72px;width:100%;height:44svh}
  .cover .giant{font-size:clamp(56px,17vw,120px)}
 
- .hot{animation:none}
+ .hot{min-height:0;animation:none}
+ .top>a[href="#top"] span{display:inline}
  .rows>div{grid-template-columns:1fr;gap:0}
 }
 
@@ -321,6 +322,7 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 .copy-status{position:absolute;top:100%;left:0;color:var(--soft)}
 .row{scroll-margin-top:30svh}
 @media(min-width:861px){
+ .career{min-height:100svh;align-content:center}
  .contact-links{grid-column:8/13}
  .end .giant{grid-column:1/8}
  .about .col-text{padding:16px 0}
@@ -338,4 +340,8 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
  .p-item{scroll-margin-top:72px}
  .p-media{padding-block:24px;row-gap:16px}
  .bars{margin-bottom:32px}
+}
+@media(max-width:400px){
+ header.top{font-size:clamp(12px,3.5vw,14px)}
+ header.top nav{gap:8px}
 }

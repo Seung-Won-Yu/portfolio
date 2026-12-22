@@ -48,24 +48,6 @@ document.addEventListener("click", event => {
 });
 revealStudy(location.hash);
 
-// Local illustration only. No requests to the unreleased CMS.
-const queryDemo = document.querySelector(".query-demo");
-if (queryDemo) {
-  const controls = queryDemo.querySelector("fieldset");
-  const output = queryDemo.querySelector("output");
-  const updateRange = () => {
-    const total = 86;
-    const count = Number(queryDemo.elements.namedItem("count").value);
-    const lastPage = Math.ceil(total / count);
-    const first = (lastPage - 1) * count + 1;
-    output.value = `검색어 ‘공지’ · 마지막 ${lastPage}페이지 · ${first}~${total}번째 글`;
-  };
-  controls.hidden = false;
-  queryDemo.addEventListener("change", updateRange);
-  window.addEventListener("pageshow", updateRange);
-  updateRange();
-}
-
 // A duration example of the prototype rule, not a video or an accuracy test.
 const duration = document.querySelector("#pose-time");
 if (duration) {
@@ -215,25 +197,27 @@ if (week) {
   const total = week.querySelector('[role=status] strong');
   const explanation = week.querySelector('[role=status] p');
   let missing = days.find(button => button.matches('[aria-pressed=true]'));
+  let recovered = false;
   function showWeek(day, stage) {
     missing = day;
+    recovered = stage === 'retry' || stage === 'cached';
     for (const button of days) {
       button.setAttribute('aria-pressed', button === day);
-      button.querySelector('b').textContent = button === day
+      button.querySelector('b').textContent = button === day && stage !== 'cached'
         ? (stage === 'retry' ? '재요청' : '누락')
         : (stage === 'first' ? '수신' : '보관');
     }
-    retry.disabled = stage === 'retry';
-    reopen.disabled = stage !== 'first';
-    total.textContent = stage === 'retry' ? '누적 8회 · 추가 요청 1회' : '누적 7회 · 추가 요청 0회';
+    retry.disabled = recovered;
+    total.textContent = `누적 ${recovered ? 8 : 7}회 · 추가 요청 ${stage === 'retry' ? 1 : 0}회`;
     explanation.textContent = {
       first: day.dataset.day + '일차 물때만 누락됐습니다. 다른 여섯 날은 비교할 수 있습니다.',
+      cached: '저장된 결과를 써서 추가 요청 0회',
       reopen: '화면을 다시 열어도 저장된 여섯 날을 그대로 보여 줍니다.',
       retry: day.dataset.day + '일차만 다시 요청했습니다. 다른 날은 저장된 결과를 썼습니다.'
     }[stage];
   }
   days.forEach(day => day.addEventListener('click', () => showWeek(day, 'first')));
-  reopen.addEventListener('click', () => showWeek(missing, 'reopen'));
+  reopen.addEventListener('click', () => showWeek(missing, recovered ? 'cached' : 'reopen'));
   retry.addEventListener('click', () => showWeek(missing, 'retry'));
   const initial = days[Number(currentUrl.searchParams.get('day')) - 1] || missing;
   showWeek(initial, ['first', 'reopen', 'retry'][currentUrl.searchParams.get('retry')] || 'first');
