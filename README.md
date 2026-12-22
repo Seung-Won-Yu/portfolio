@@ -1,42 +1,61 @@
 # 유승원 · 소프트웨어 개발자
 
-[포트폴리오 보기](https://seung-won-yu.github.io/portfolio/) · [커리어](https://seung-won-yu.github.io/portfolio/#career) · [기술 스택](https://seung-won-yu.github.io/portfolio/#career) · [프로젝트](https://seung-won-yu.github.io/portfolio/#work)
+[웹 포트폴리오](https://seung-won-yu.github.io/portfolio/) · [프로젝트](https://seung-won-yu.github.io/portfolio/#work) · [경력과 기술](https://seung-won-yu.github.io/portfolio/#career)
 
-개발 티켓과 기획서를 오가다 협업 도구 이음을 만들었고, 낚시를 다니며 출조 플래너 해왕을 기획해 운영하고 있습니다. 이스트소프트에서는 교육기관 CMS의 백엔드 개발과 PR 검토, 에스파·라이즈 AI 캐릭터의 대화와 음성 설계를 맡았습니다.
+교육기관 웹사이트의 백엔드를 개발하고 팀원의 코드를 검토했습니다. 평일에 주말 낚시를 계획할 때 쓰는 **해왕**과, 기획서가 바뀌어도 개발팀이 처음 합의한 내용을 확인할 수 있는 **이음**을 만들었습니다.
 
-## 실무 프로젝트
+## 대표 프로젝트
 
-### 교육기관 웹사이트·CMS
+### [교육기관 웹사이트와 통합 CMS](https://seung-won-yu.github.io/portfolio/cases/education/)
 
-- [통계 쿼리 개선](https://seung-won-yu.github.io/portfolio/cases/education/#query) · 기기별 조회를 4회에서 1회로 줄이고 전체 순방문자 집계도 개선했습니다. [로컬 방문 기록 45만 건에서 홈 응답 중앙값이 600ms에서 217ms로 줄었습니다.](https://seung-won-yu.github.io/portfolio/cases/education/#verification)
-- [PR 검토와 회귀 테스트](https://seung-won-yu.github.io/portfolio/cases/education/#draft) · 오래된 초안이 최신 글을 덮어쓰는 오류와 백업 누락을 찾아 고쳤습니다.
-- [팀 운영과 서버 인계](https://seung-won-yu.github.io/portfolio/cases/education/#deploy) · 재배포가 멈춘 원인을 추적해 임시 작업 경로를 복사 대상 밖으로 옮겼습니다. 팀과 함께 설치 2회와 재배포 5회를 확인했습니다.
+팀원 8명에게 기능별로 티켓을 나눠도 같은 파일을 고치면서 충돌이 났습니다. [파일별 수정 담당자와 검토자](https://seung-won-yu.github.io/portfolio/cases/education/#team)를 따로 정하고, 수정 요청을 반영한 코드를 다시 확인한 뒤 병합했습니다.
 
-### 에스파·라이즈 AI 캐릭터
+- [초안 충돌 재현](https://seung-won-yu.github.io/portfolio/cases/education/#draft) · 동료의 PR에서 예전 초안을 게시하면 새 항목이 사라지는 문제를 발견했습니다. 변경 내용이 초안에 반영된 경우에만 기준 버전을 갱신하도록 고쳤습니다.
+- [방문 통계 비교](https://seung-won-yu.github.io/portfolio/cases/education/#stats) · 네 기간의 종료일이 같아 기기와 방문자별로 마지막 방문일을 한 번만 구했습니다. 전체 순방문자 집계도 개선해 관리자 홈 응답 시간이 **600ms에서 217ms**로 줄었습니다. 로컬 방문 기록 45만 건으로 30회 측정한 중앙값입니다.
+- [재배포 장애와 인계](https://seung-won-yu.github.io/portfolio/cases/education/#deploy) · 임시 작업 경로를 복사 대상 밖으로 옮긴 뒤 팀과 함께 신규 설치 2회와 재배포 5회를 확인했습니다.
 
-- [세 상황에서 두 가상 캐릭터의 답변 비교](https://seung-won-yu.github.io/portfolio/cases/character/#dialogue) · 금지 규칙만으로 말투를 유지하기 어려워 답변 범위와 캐릭터별 말끝을 정하고 상황별 예시 문답을 만들었습니다.
-- [대화와 음성 검수](https://seung-won-yu.github.io/portfolio/cases/character/#verification) · 질문 의도와 말투를 따로 평가하고, 같은 상황에서 발음과 음색이 다른 후보를 비교했습니다.
+### [해왕 · 낚시 출조 플래너](https://seung-won-yu.github.io/portfolio/cases/haewang/)
 
-## 개인·팀 프로젝트
+물때와 날씨를 날짜별로 비교하는 서비스를 직접 기획하고 개발해 운영합니다. 주간 예보에서 하루치 물때가 빠지면 나머지 6일의 결과는 유지하고 누락된 날짜만 다시 요청합니다.
 
-- [이음](https://seung-won-yu.github.io/portfolio/cases/handoff/) · 대시보드에서 먼저 확인할 일을 골라 티켓의 완료 기준과 연결 문단을 열고, [전달한 스크린샷의 변경 지점](https://seung-won-yu.github.io/portfolio/cases/handoff/#changes)을 회차별로 비교하는 협업 도구
-- [해왕](https://seung-won-yu.github.io/portfolio/cases/haewang/) · 낚시를 다니며 물때표와 날씨 앱을 오가던 불편에서 출발해, 주간 물때 비교, 저장한 예보와 최신 예보의 비교, 출조 계획·조과 기록을 직접 기획하고 개발한 모바일 웹 앱 · [Oracle Cloud 운영판 열기](https://haewang.141.147.162.50.sslip.io/)
-- [생활연구소 · AI 블로그 자동화](https://seung-won-yu.github.io/portfolio/cases/blog/) · 독자가 검색한 질문을 자동으로 모아 AI와 함께 [하루의 생활연구소](https://won0322.tistory.com/)에 글을 씁니다.
-- [AutoLabel](https://seung-won-yu.github.io/portfolio/cases/autolabel/) · 이미지 검수와 모델 재학습을 연결한 로컬 웹 앱 · [맞춤 검색을 기본값으로 채택하지 않은 이유](https://seung-won-yu.github.io/portfolio/cases/autolabel/#search-trial)
-- [AIVIS](https://seung-won-yu.github.io/portfolio/cases/aivis/) · 작업자 식별과 보호구 미착용, 낙상 탐지를 담당한 산업안전 관제 팀 프로젝트
+[누락 날짜를 바꿔 보기](https://seung-won-yu.github.io/portfolio/cases/haewang/#retry-demo) · [부분 실패와 관측소 변경 검증](https://seung-won-yu.github.io/portfolio/cases/haewang/#verification) · [해왕 열기](https://haewang.141.147.162.50.sslip.io/)
 
-<details>
-<summary>사이트 구성과 로컬 실행</summary>
+### [에스파·라이즈 AI 캐릭터](https://seung-won-yu.github.io/portfolio/cases/character/)
 
-프로젝트 내용은 [projects.json](projects.json), HTML 생성 코드는 [build.py](build.py)에 있습니다. Python 3.9 이상에서 별도 패키지 없이 실행할 수 있습니다.
+금지한 주제도 표현을 바꾸면 답하는 문제가 있었습니다. 팬과 나눌 질문의 범위를 정하고, 그 밖의 질문에는 미리 작성한 답변을 쓰도록 프롬프트를 설계했습니다. 일반 질문과 우회 질문을 다시 넣어 두 경우를 구분하는지 확인했습니다.
+
+[질문별 답변 비교](https://seung-won-yu.github.io/portfolio/cases/character/#question-route) · [가상 대화로 보는 말투 차이](https://seung-won-yu.github.io/portfolio/cases/character/#dialogue) · [대화와 음성 검수](https://seung-won-yu.github.io/portfolio/cases/character/#verification)
+
+## 그 외 프로젝트
+
+| 프로젝트 | 직접 내린 판단 |
+| --- | --- |
+| [이음](https://seung-won-yu.github.io/portfolio/cases/handoff/) | 인계 시점의 기획서 사본을 남기고, 이전 버전의 티켓을 수락할 수 없도록 서버에서 버전을 확인했습니다. |
+| [AutoLabel](https://seung-won-yu.github.io/portfolio/cases/autolabel/#comparison) | DeepPCB 500장에서 표시 기준을 낮추면 누락이 523개 줄지만 오탐이 1,471개 늘어 기본값을 유지했습니다. |
+| [생활연구소 · AI 블로그 자동화](https://seung-won-yu.github.io/portfolio/cases/blog/) | 검색 질문을 자동으로 모아 기존 글과 대조합니다. 이미 다룬 질문은 원문을 보완하고 새 질문은 AI와 함께 [블로그](https://won0322.tistory.com/)에 씁니다. |
+| [AIVIS](https://seung-won-yu.github.io/portfolio/cases/aivis/#pose-demo) | 앉는 동작과 구분하기 위해 낙상 자세가 1초 이상 이어질 때만 낙상으로 판정했습니다. |
+
+## 이 저장소의 구조
+
+웹 포트폴리오의 **원본과 GitHub Pages 배포 파일**을 함께 관리합니다.
+
+| 경로 | 역할 |
+| --- | --- |
+| [projects.json](projects.json) | 프로젝트별 소개, 담당 업무, 검증 내용 |
+| [templates/home.html](templates/home.html) · [templates/education.html](templates/education.html) | 메인과 교육기관 상세의 원본 템플릿 |
+| [build.py](build.py) | 공통 HTML 생성, 상세 구성, 이전 주소 연결 |
+| [index.html](index.html) · [cases/](cases/) | 생성된 메인과 상세 페이지, 이전 주소용 리디렉션 |
+| [assets/](assets/) | 화면 캡처, 시연 영상, 글꼴과 아이콘 |
+
+### 로컬 실행
+
+Python 3.9 이상에서 표준 라이브러리만 사용합니다. 저장소 루트에서 실행한 뒤 [로컬 사이트](http://127.0.0.1:8000/)를 엽니다.
 
 ```sh
 python3 build.py
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-브라우저에서 `http://127.0.0.1:8000/`을 엽니다. GitHub Pages는 `main`의 루트에서 정적 페이지를 제공합니다.
+내용을 수정할 때는 원본을 편집하고 HTML을 다시 생성합니다. 메인만 생성할 때는 `python3 build.py --home-only`, 상세만 생성할 때는 `python3 build.py --cases-only`를 사용합니다. GitHub Pages는 `main` 브랜치의 루트에서 배포합니다.
 
-[Gowun Batang](assets/fonts/GowunBatang-OFL.txt) · [Wanted Sans](assets/fonts/WantedSans-OFL.txt) · [Devicon](assets/devicon/LICENSE)
-
-</details>
+글꼴과 아이콘 라이선스 · [Gowun Batang](assets/fonts/GowunBatang-OFL.txt) · [Wanted Sans](assets/fonts/WantedSans-OFL.txt) · [Devicon](assets/devicon/LICENSE)
