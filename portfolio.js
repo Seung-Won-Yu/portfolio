@@ -1,3 +1,12 @@
+// 방문자가 조건을 바꿔 결과가 다시 계산되면 결과 앞의 주황 점을 한 번 다시 찍는다.
+const calmMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function stamp(el) {
+  if (!el || calmMotion.matches || !el.animate) return;
+  try {
+    el.animate({ transform: ['scale(0)', 'scale(1)'] },
+      { duration: 240, easing: 'cubic-bezier(.2,.7,.2,1)', pseudoElement: '::before' });
+  } catch (e) {}
+}
 const pageDestination = document.getElementById("page-destination");
 const currentUrl = new URL(location.href);
 const hasVersion = currentUrl.searchParams.has("v");
@@ -154,7 +163,7 @@ for (const demo of document.querySelectorAll(".demo")) {
       }
     }
   };
-  demo.addEventListener("change", update);
+  demo.addEventListener("change", () => { update(); stamp(document.querySelector(".query-summary")); demo.querySelectorAll(".demo-panel:not([hidden]) :is(.branch,.pcb-delta)").forEach(stamp); });
   window.addEventListener("pageshow", update);
   update();
   demo.querySelectorAll(".choice, .visit-hint, input[hidden]").forEach(el => { el.hidden = false; });
@@ -188,6 +197,7 @@ if (week) {
   const explanation = week.querySelector('[role=status] p');
   let missing = days.find(button => button.matches('[aria-pressed=true]'));
   let recovered = false;
+  let weekReady = false;
   function showWeek(day, stage) {
     missing = day;
     recovered = stage === 'retry' || stage === 'cached';
@@ -205,12 +215,14 @@ if (week) {
       reopen: '저장된 여섯 날은 그대로 보입니다. 빠진 ' + day.dataset.day + '일차만 다시 요청해 보세요.',
       retry: day.dataset.day + '일차만 다시 요청했습니다. 다른 날은 저장된 결과를 썼습니다.'
     }[stage];
+    if (weekReady) stamp(week.querySelector('[role=status]'));
   }
   days.forEach(day => day.addEventListener('click', () => showWeek(day, 'first')));
   reopen.addEventListener('click', () => showWeek(missing, recovered ? 'cached' : 'reopen'));
   retry.addEventListener('click', () => showWeek(missing, 'retry'));
   const initial = days[Number(currentUrl.searchParams.get('day')) - 1] || missing;
   showWeek(initial, ['first', 'reopen', 'retry'][currentUrl.searchParams.get('retry')] || 'first');
+  weekReady = true;
   week.hidden = false;
 }
 

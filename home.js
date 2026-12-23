@@ -13,6 +13,7 @@
     o.style.setProperty('--dy',(m.bottom-cr.top-t.actualBoundingBoxAscent+h/2)+'px');
     o.style.setProperty('--dr',(Math.max(w,h)/2)+'px');
   }
+  place();
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(place);
   addEventListener('resize',place);
 })();

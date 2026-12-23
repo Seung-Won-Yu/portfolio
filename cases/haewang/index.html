@@ -14,14 +14,14 @@
   <meta property="og:url" content="https://seung-won-yu.github.io/portfolio/cases/haewang/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=b7f7e3981d">
+  <link rel="stylesheet" href="../../styles.css?v=b0f827412f">
   <link rel="stylesheet" href="../../shell.css?v=6bb170ecc6">
   <script src="../../shell.js?v=e354c51a51" defer></script>
   <link rel="stylesheet" href="../../viewer.css?v=0d86150c61">
   <script src="../../viewer.js?v=92e2ff503e" defer></script>
-  <script src="../../portfolio.js?v=ef95c0afea" defer></script>
+  <script src="../../portfolio.js?v=39116df117" defer></script>
 </head>
-<body class="detail-page case-haewang" data-page-version="27f7e0dc53">
+<body class="detail-page case-haewang" data-page-version="402107393b">
   <a class="skip" href="#main">본문으로 이동</a>
   <main id="main">
     <header class="top light"><a href="../../#preview-haewang"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav><a href="#problem">기획</a><a href="#implementation">구현</a><a href="#verification">검증</a></nav></header>
@@ -32,7 +32,7 @@
       <div class="hero-visual chapter-media"><span class="hero-phone" data-screen="해왕 홈 · 낚시 장소 검색"><img src="../../assets/haewang-home.png" alt="해왕 홈 · 낚시 장소 검색" width="1170" height="2532" loading="eager" decoding="sync" fetchpriority="high"></span><span class="hero-phone" data-screen="해왕 주간 바람 비교"><img src="../../assets/haewang-week.png" alt="해왕 주간 바람 비교" width="1170" height="2532" loading="eager" decoding="sync" fetchpriority="high"></span></div>
       <div class="facts"><div><strong>개인 프로젝트</strong>기획·개발·운영</div><div><strong>2026.10 – 진행 중</strong>기간</div><div><strong>빠진 하루만 재요청</strong>7일 조회 후 추가 요청 1회</div><div><strong>직접 운영</strong>Oracle Cloud · Docker</div></div>
     </section><section class="sec" id="problem" aria-labelledby="problem-title">
-      <div class="head"><span>기획 의도</span><h2 id="problem-title">같은 시간대의 물때와 바람을 날짜별로 비교합니다</h2></div>
+      <div class="head"><h2 id="problem-title">같은 시간대의 물때와 바람을 날짜별로 비교합니다</h2></div>
       <div class="body"><p>낚시할 곳을 고를 때는 그 시간에 물이 들지 빠질지, 바람은 어느 쪽에서 얼마나 세게 불지 살펴봅니다. 날짜를 선택하면 장소와 시간이 출조 계획에 그대로 담깁니다.</p><div class="case-lead demo sea-tour chapter-media">
       <div class="work-stage" aria-live="off"><div class="demo-panel phone" data-selection="0" data-screen="장소 검색" data-caption="항구나 해변을 검색하거나 지도에서 선택"><img src="../../assets/haewang-home.png" alt="항구와 해변을 검색하거나 지도에서 낚시할 곳을 고르는 해왕 홈" width="390" height="844" loading="lazy" decoding="async"></div><div class="demo-panel phone" data-selection="1" data-screen="물때와 바람" data-caption="제주 · 12월 21일 오후 5시의 물때와 바람"><img src="../../assets/haewang-place.png" alt="제주에서 21일 오후 5시의 물때 곡선과 풍속을 함께 확인하는 화면" width="390" height="844" loading="lazy" decoding="async"></div><div class="demo-panel phone" data-selection="2" data-screen="주간 비교" data-caption="오후 시간대의 바람을 비교해 23일 선택"><img src="../../assets/haewang-week.png" alt="제주에서 오후 시간대의 바람을 일주일간 비교하고 23일을 선택한 화면" width="390" height="844" loading="eager" decoding="async"></div><div class="demo-panel phone" data-selection="3" data-screen="출조 계획" data-caption="계획 작성 예시 · 제주, 12월 21일 오후 5시"><img src="../../assets/haewang-plan.png" alt="제주와 12월 21일 오후 5시가 입력된 출조 계획" width="390" height="844" loading="lazy" decoding="async"></div></div>
       <div class="sea-story">
@@ -49,7 +49,7 @@
     </div>
     </div></div>
     </section><section class="sec dark" id="implementation" aria-labelledby="implementation-title">
-      <div class="head"><span>구현과 판단</span><h2 id="implementation-title">하루치가 빠져도 나머지 여섯 날은 남깁니다</h2></div>
+      <div class="head"><h2 id="implementation-title">하루치가 빠져도 나머지 여섯 날은 남깁니다</h2></div>
       <div class="body"><p>일주일치를 한꺼번에 다시 요청하면 이미 받은 여섯 날의 물때까지 또 불러옵니다. 저는 날짜별로 결과를 저장하고, 실패 원인에 따라 다시 요청할지 결정했습니다.</p><figure class="experiment week" id="retry-demo" hidden>
       <figcaption>주간 물때 조회 <span>부분 실패 테스트 재구성</span></figcaption>
       <p>하루를 골라 물때가 빠진 상황을 만들어 보세요. 다시 열 때와 재시도할 때의 요청 횟수를 비교할 수 있습니다.</p>
@@ -66,7 +66,7 @@
             <p>Oracle Cloud에서 Docker로 운영합니다. Caddy로 HTTPS를 적용하고 출조 기록은 SQLite에 저장합니다.</p>
           </aside></div>
     </section><section class="sec" id="verification" aria-labelledby="verification-title">
-      <div class="head"><span>검증</span><h2 id="verification-title">누락된 날짜와 관측 기준항 변경을 따로 시험했습니다</h2></div>
+      <div class="head"><h2 id="verification-title">누락된 날짜와 관측 기준항 변경을 따로 시험했습니다</h2></div>
       <div class="body"><dl class="case-findings"><div><dt>주간 비교</dt><dd>7일 중 하루만 실패시켰습니다. 5분 안에 다시 열었을 때 추가 요청은 없었습니다. 재시도하자 빠진 날만 한 번 더 조회해 총 8회가 됐습니다.</dd></div><div><dt>동시 요청 · 모의 API 호출</dt><dd>주간 조회와 별도로, 같은 기준항을 쓰는 두 좌표에서 같은 날짜의 물때를 동시에 조회했습니다. 모의 API 호출은 전날·당일·다음 날 각 한 번, 총 3회였습니다. 같은 날짜를 다시 열어도 추가 호출은 없었습니다.</dd></div><div><dt>비교 조건</dt><dd>같은 항의 만조 시각이 1분 바뀌면 알림이 떴습니다. 기준항이 바뀌면 물때 차이를 표시하지 않았습니다.</dd></div><div><dt>실제 API 응답</dt><dd>여수의 조석 예보 4건과 여수해협의 조류 예보 24건을 수신하고, 지도에서 국동항과 여수 도로명 주소를 검색해 결과를 확인했습니다.</dd></div></dl><p class="ending">하루치 물때를 받지 못해도 나머지 여섯 날은 그대로 비교할 수 있습니다. 재시도할 때는 빠진 하루만 한 번 더 요청합니다.</p><ul class="tags" aria-label="사용 기술"><li>React</li><li>TypeScript</li><li>Node.js</li><li>SQLite</li><li>Docker</li><li>Oracle Cloud</li></ul></div>
     </section>
     <section class="next dark" id="next">

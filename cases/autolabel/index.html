@@ -14,14 +14,14 @@
   <meta property="og:url" content="https://seung-won-yu.github.io/portfolio/cases/autolabel/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=b7f7e3981d">
+  <link rel="stylesheet" href="../../styles.css?v=b0f827412f">
   <link rel="stylesheet" href="../../shell.css?v=6bb170ecc6">
   <script src="../../shell.js?v=e354c51a51" defer></script>
   <link rel="stylesheet" href="../../viewer.css?v=0d86150c61">
   <script src="../../viewer.js?v=92e2ff503e" defer></script>
-  <script src="../../portfolio.js?v=ef95c0afea" defer></script>
+  <script src="../../portfolio.js?v=39116df117" defer></script>
 </head>
-<body class="detail-page case-autolabel" data-page-version="27f7e0dc53">
+<body class="detail-page case-autolabel" data-page-version="402107393b">
   <a class="skip" href="#main">본문으로 이동</a>
   <main id="main">
     <header class="top light"><a href="../../#preview-autolabel"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav><a href="#problem">문제</a><a href="#implementation">구현</a><a href="#verification">검증</a></nav></header>
@@ -31,7 +31,7 @@
       <nav class="jump" aria-label="사례 바로가기"><a href="#comparison">누락과 오탐 비교 <span aria-hidden="true">↓</span></a></nav>
       <div class="facts"><div><strong>개인 프로젝트</strong>기획·개발</div><div><strong>2026.07 – 2026.08</strong>2026.12 검수 실험</div><div><strong>DeepPCB 500장</strong>배포 모델 설정 비교</div><div><strong>기본 0.30</strong>후보를 더 모을 때 0.10</div></div>
     </section><section class="sec" id="problem" aria-labelledby="problem-title">
-      <div class="head"><span>문제</span><h2 id="problem-title">평가 점수가 높은데 화면에는 후보가 없었습니다</h2></div>
+      <div class="head"><h2 id="problem-title">평가 점수가 높은데 화면에는 후보가 없었습니다</h2></div>
       <div class="body"><p>초기 회로기판 결함 모델의 예측값을 열어 보니 신뢰도가 0.01대였습니다. 검수 화면에서 모든 후보가 표시 기준에 걸려 사라졌습니다.</p><div class="case-lead">
           <div class="chapter-media"><fieldset class="review-switch workspace" aria-label="AutoLabel 검수 화면">
       <input type="radio" name="workspace" id="full" checked>
@@ -58,7 +58,7 @@
           <p>mAP50은 여러 신뢰도 기준에서 계산합니다. 특정 기준을 넘겨 화면에 남을 후보 수는 따로 확인해야 했습니다.</p>
         </figure></div>
     </section><section class="sec dark" id="implementation" aria-labelledby="implementation-title">
-      <div class="head"><span>구현과 판단</span><h2 id="implementation-title">검수 화면에 남는 후보를 기준으로 모델을 골랐습니다</h2></div>
+      <div class="head"><h2 id="implementation-title">검수 화면에 남는 후보를 기준으로 모델을 골랐습니다</h2></div>
       <div class="body"><p>모델을 교체할 때와 검수 화면에 후보를 표시할 때는 기준이 다릅니다. 검증 사진에서 정밀도와 재현율을 함께 반영하는 F1 점수를 구했습니다. 결함 종류별로 F1이 가장 높은 지점을 표시 기준으로 정하고, 같은 기준에서 학습 중 최고 점수를 낸 모델과 마지막 모델을 비교했습니다.</p><figure class="case-flow">
         <figcaption>사진 한 장을 검수한 뒤 다음 사진에 적용하기까지</figcaption>
         <ol role="list"><li><strong>초안 생성</strong><span>Grounding DINO로 검출하고 필요하면 SAM 3의 예측을 병합</span></li><li><strong>검수와 수정</strong><span>두 모델의 결과가 다른 곳부터 박스와 마스크를 편집</span></li><li><strong>YOLO11 학습</strong><span>승인한 라벨만 모아 그룹 단위로 데이터를 분할</span></li><li><strong>모델 교체</strong><span>기존 모델도 같은 검증 사진에서 다시 평가한 뒤 교체 여부 결정</span></li></ol>
@@ -92,7 +92,7 @@
           </details>
         </div></div>
     </section><section class="sec" id="verification" aria-labelledby="verification-title">
-      <div class="head"><span>배포 모델 설정 비교 · DeepPCB 500장</span><h2 id="verification-title">누락을 523개 줄이고도 기본값을 유지했습니다</h2></div>
+      <div class="head"><h2 id="verification-title">누락을 523개 줄이고도 기본값을 유지했습니다</h2></div>
       <div class="body"><p class="case-prose">여기서는 모델을 바꾸지 않고 DeepPCB 500장에서 결함 후보를 보여 줄 신뢰도 기준만 바꿨습니다. 학습 사진 목록이 없어 평가 사진과의 중복 여부는 확인하지 못했습니다.</p><div id="comparison"><figure class="demo exhibit detector-settings">
       <figcaption>기본값 0.30과 비교</figcaption>
       <fieldset class="choice" hidden><legend>기본값 0.30과 비교</legend><span class="axis-name" aria-hidden="true">기본값 0.30과 비교</span><div class="choice-options"><label><input type="radio" name="detector-settings" value="0"><span>0.30</span></label><label><input type="radio" name="detector-settings" value="1" checked><span>0.10</span></label><label><input type="radio" name="detector-settings" value="2"><span>0.10 + TTA</span></label></div></fieldset>

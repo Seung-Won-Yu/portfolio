@@ -471,3 +471,34 @@ summary:focus-visible{outline:2px solid var(--hot-text);outline-offset:4px}
 .next h2,.hero h1{font-weight:800}
 .body .pills{gap:4px 20px}
 .body .pills span{border:0;border-radius:0;padding:0;color:var(--sub);font-weight:500}
+
+/* 검토 반영 */
+/* 첫 화면: 일곱 편 모두 한 화면을 채우고 제목 크기를 맞춘다. */
+.hero h1{font-size:clamp(44px,6vw,112px);line-height:1.06}
+@media(min-width:861px) and (min-height:641px){
+ .hero,.hero:not(.featured){min-height:100svh}
+ .hero:not(.featured) .facts{margin-top:auto}
+}
+@media(max-width:860px){
+ .hero h1{font-size:clamp(30px,9.5vw,60px)}
+ .hero .lead{font-size:16px;line-height:1.5}
+ .hero:not(.featured){padding-top:88px}
+}
+/* 들어올 때 화면 전환 하나만 쓰고, 끝 제목 이동은 메인과 같은 폭으로 줄인다. */
+.hero>*{animation:none}
+@keyframes slide{from{transform:translateX(min(2vw,var(--gap)))}to{transform:none}}
+/* 고르는 버튼: 테두리 알약 대신 메뉴와 같은 '선택 = 밑줄' 한 가지로 통일한다. */
+.sw,.dark .sw{border:0;padding:0;gap:4px 24px;border-radius:0}
+.sw button,.body :is(.choice-options,.review-switch)>label,.experiment button,.actions button{border:0;border-radius:0;padding-inline:0;background:none;color:var(--sub);box-shadow:inset 0 -2px transparent;transition:color .16s,box-shadow .16s}
+.choice-options{gap:4px 24px}
+.review-switch>label{margin-right:24px}
+.sw button[aria-pressed=true],.dark .sw button[aria-pressed=true],.body label:has(input:checked),.review-switch>input:checked+label,.actions button[aria-pressed=true],.experiment button[aria-pressed=true]{background:none;color:var(--ink);box-shadow:inset 0 -2px currentColor}
+.experiment button:enabled:not([aria-pressed=true]),.actions button:enabled:not([aria-pressed=true]){color:var(--ink);text-decoration:underline 1px;text-underline-offset:5px;box-shadow:none}
+.chip{border:0;padding:0;border-radius:0}
+.chip.tmp{padding:4px 16px;border-radius:999px}
+.week-grid button{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+/* 접힌 설명 안 소제목이 바깥 제목보다 크지 않게 한다. */
+.body .fold h3{font:inherit;font-weight:700;letter-spacing:inherit;margin:24px 0 8px}
+.body .fold h3:first-child{margin-top:0}
+.box{transition:background-color .24s,outline-color .24s,opacity .24s}
+.body a,.zoom-hint,.jump a,.layout-toggle{text-underline-offset:5px}

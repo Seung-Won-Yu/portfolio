@@ -14,14 +14,14 @@
   <meta property="og:url" content="https://seung-won-yu.github.io/portfolio/cases/aivis/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=b7f7e3981d">
+  <link rel="stylesheet" href="../../styles.css?v=b0f827412f">
   <link rel="stylesheet" href="../../shell.css?v=6bb170ecc6">
   <script src="../../shell.js?v=e354c51a51" defer></script>
   <link rel="stylesheet" href="../../viewer.css?v=0d86150c61">
   <script src="../../viewer.js?v=92e2ff503e" defer></script>
-  <script src="../../portfolio.js?v=ef95c0afea" defer></script>
+  <script src="../../portfolio.js?v=39116df117" defer></script>
 </head>
-<body class="detail-page case-aivis" data-page-version="27f7e0dc53">
+<body class="detail-page case-aivis" data-page-version="402107393b">
   <a class="skip" href="#main">본문으로 이동</a>
   <main id="main">
     <header class="top light"><a href="../../#preview-aivis"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav><a href="#problem">문제</a><a href="#implementation">구현</a><a href="#verification">검증</a></nav></header>
@@ -31,7 +31,7 @@
       <nav class="jump" aria-label="사례 바로가기"><a href="#pose-demo">낙상 판정 시간 조절 <span aria-hidden="true">↓</span></a><a href="#film">시연 영상 보기 <span aria-hidden="true">↓</span></a></nav>
       <div class="facts"><div><strong>인공지능사관학교 6기</strong>4인 팀 · 비전 모델링 담당</div><div><strong>2025.10 – 2025.12</strong>기간</div><div><strong>1초 이상</strong>낙상으로 판정하는 자세 지속 시간</div><div><strong>작업자 식별·낙상 판정</strong>보호구 중복 검출 수정</div></div>
     </section><section class="sec" id="problem" aria-labelledby="problem-title">
-      <div class="head"><span>문제</span><h2 id="problem-title">앉는 동작을 낙상으로 잘못 판단할 수 있었습니다</h2></div>
+      <div class="head"><h2 id="problem-title">앉는 동작을 낙상으로 잘못 판단할 수 있었습니다</h2></div>
       <div class="body"><p>의자에 앉으려고 몸을 숙인 순간도 한 장면만 보면 넘어진 모습과 비슷합니다. 저는 자세가 얼마나 오래 이어지는지를 함께 봤습니다.</p><div class="case-lead">
           <div class="chapter-media"><figure class="fall-film" id="film">
           <video controls playsinline muted preload="metadata" width="892" height="670"
@@ -47,7 +47,7 @@
     </div>
         </div></div>
     </section><section class="sec dark" id="implementation" aria-labelledby="implementation-title">
-      <div class="head"><span>구현과 판단</span><h2 id="implementation-title">낙상 후보 자세가 1초 이상 이어질 때 경보를 보냈습니다</h2></div>
+      <div class="head"><h2 id="implementation-title">낙상 후보 자세가 1초 이상 이어질 때 경보를 보냈습니다</h2></div>
       <div class="body"><p>YOLO Pose로 얻은 관절 위치와 검출 박스의 가로세로 비율로 낙상 후보를 찾았습니다. 카메라별로 검출 박스의 좌표를 따라가며 자세가 이어진 시간을 쟀습니다.</p><figure class="case-flow">
         <figcaption>팀 전체 관제 흐름</figcaption>
         <ol role="list"><li><strong>영상 입력</strong><span>카메라 프레임을 분석에 전달</span></li><li><strong>AI 분석</strong><span>작업자 식별·보호구·낙상 후보를 각각 처리</span></li><li><strong>팀 이벤트 통합</strong><span>작업자 정보와 위험 판정을 합쳐 WebSocket으로 전송</span></li><li><strong>팀 관제 화면</strong><span>MJPEG 영상과 위험 이벤트 확인</span></li></ol>
@@ -66,11 +66,11 @@
           <p id="duration-rule">1초 전에 자세가 풀리면 시간을 초기화하고, 1초 이상 계속되면 낙상으로 판정합니다.</p>
         </figure></div><ul class="spread-steps" role="list"><li><h3>작업자 식별</h3><p>얼굴을 정렬하고 AdaFace로 추출한 특징을 FAISS로 검색해 등록된 작업자와 연결했습니다.</p></li><li><h3>보호구 판별</h3><p>YOLO가 같은 안전모나 조끼를 중복 검출하면 신뢰도가 높은 결과만 남겼습니다.</p></li></ul></div>
     </section><section class="sec" id="verification" aria-labelledby="verification-title">
-      <div class="head"><span>검증</span><h2 id="verification-title">카메라 영상과 관제 이벤트를 대조했습니다</h2></div>
+      <div class="head"><h2 id="verification-title">카메라 영상과 관제 이벤트를 대조했습니다</h2></div>
       <div class="body"><figure class="evidence evidence-aivis">
       <div class="evidence-media" data-screen="AIVIS"><img src="../../assets/aivis-demo.webp" alt="AIVIS 팀 발표의 안전 점수, 주간 통계와 위험 이벤트 대시보드" width="2280" height="1392" loading="lazy" decoding="async"></div>
       <figcaption><span>팀 발표 자료의 통합 관제 화면 · 이름 가림</span><a class="evidence-zoom" href="../../assets/aivis-demo.webp">이미지 크게 보기 <span class="arrow" aria-hidden="true">↗</span></a></figcaption>
-    </figure><dl class="case-findings"><div><dt>통합 테스트</dt><dd>팀원들과 영상에서 보호구 미착용과 낙상 장면을 찾았습니다. 제가 구현한 식별·판정 결과와 관제 화면에 뜬 작업자, 위험 유형을 대조했습니다.</dd></div></dl><p class="ending">신발 끈을 묶을 때처럼 오래 숙인 자세까지 낙상과 구분하도록 개선하지는 못했습니다. 1초 기준이 오경보를 얼마나 줄였는지는 측정하지 않았습니다.</p><ul class="tags" aria-label="사용 기술"><li>Python</li><li>AdaFace</li><li>FAISS</li><li>YOLO</li><li>YOLO Pose</li></ul></div>
+    </figure><dl class="case-findings"><div><dt>통합 테스트</dt><dd>팀원들과 영상에서 보호구 미착용과 낙상 장면을 찾았습니다. 제가 구현한 식별·판정 결과와 관제 화면에 뜬 작업자, 위험 유형을 대조했습니다.</dd></div></dl><p class="ending">신발 끈을 묶을 때처럼 오래 숙인 자세는 아직 낙상과 구분하지 못합니다. 1초 기준이 오경보를 얼마나 줄였는지는 측정하지 않았습니다.</p><ul class="tags" aria-label="사용 기술"><li>Python</li><li>AdaFace</li><li>FAISS</li><li>YOLO</li><li>YOLO Pose</li></ul></div>
     </section>
     <section class="next dark" id="next">
       <span>다음 프로젝트</span>
