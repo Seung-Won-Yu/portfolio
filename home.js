@@ -23,7 +23,7 @@
   const items = [...document.querySelectorAll('.p-item')];
   const panels = [...document.querySelectorAll('.p-media')];
   if(!items.length)return;
-  // 날짜를 복제하지 않고 좁은 화면에서는 원래 그림 앞자리로 돌려놓는다.
+  // 날짜는 어느 폭에서나 제목 위에 둔다.
   const compact = matchMedia('(max-width: 860px)');
   const sticky = matchMedia('(min-height: 481px) and (prefers-reduced-motion: no-preference)');
   const stage = document.querySelector('.p-stage');
@@ -34,7 +34,7 @@
     panels.forEach((panel, i) => {
       if (compact.matches) items[i].after(panel);
       else if (panel.parentNode !== stage) stage.append(panel);
-      (compact.matches ? panel : items[i]).prepend(dates[i]);
+      items[i].prepend(dates[i]);
     });
     work.classList.toggle('dates-left', !compact.matches);
     updatePreview();

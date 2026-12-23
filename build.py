@@ -96,7 +96,7 @@ def img(base, filename, alt, width, height, *, eager=False, priority=False):
 
 def cms_capture(base, *, detail=False):
     shot = img(base, "edu-cms-home.png", "관리자 홈의 확인할 일, 방문 흐름 그래프, 콘텐츠 현황",
-               2176, 1566, priority=detail)
+               2028, 1566, priority=detail)
     label = escape(next(project["caption"] for project in PROJECTS if project["id"] == "education"))
     if detail:
         return f"""<figure class="cms-shot">
@@ -129,7 +129,7 @@ def education_screens(base):
         <figcaption>관리자 홈에서 미게시 글과 반영 대기 페이지, 기기별 방문자 수를 함께 확인합니다.</figcaption>
         <p>화면에 보이는 방문 수치는 캡처용 시험 데이터입니다. 응답 시간은 로컬에서 따로 측정했습니다.</p>
         <a class="cms-open" href="{base}assets/edu-cms-home.png">
-          {img(base, "edu-cms-home.png", "운영자 CMS의 확인할 일, 방문 흐름과 콘텐츠 현황", 2176, 1566)}
+          {img(base, "edu-cms-home.png", "운영자 CMS의 확인할 일, 방문 흐름과 콘텐츠 현황", 2028, 1566)}
           크게 보기
         </a>
       </figure>
@@ -922,11 +922,11 @@ def education_chapter(project, base):
 # Facts are drawn from the corresponding case and its verification notes.
 FACTS = {
     "character": ("MWC26", "현장 시연", "허용 질문과 예외 답변", "프롬프트 설계·검수"),
-    "haewang": ("빠진 하루만 재요청", "7일 조회 후 추가 요청 1회", "Oracle Cloud", "Docker"),
+    "haewang": ("빠진 하루만 재요청", "7일 조회 후 추가 요청 1회", "직접 운영", "Oracle Cloud · Docker"),
     "handoff": ("이전 버전 수락 차단", "HTTP 409", "테스트 8개 통과", "화면 표시·인계"),
     "blog": ("141편", "공개 글 · 2026.12.17 기준", "5개 주제", "생활비 절약·디지털 생활 등"),
     "autolabel": ("DeepPCB 500장", "배포 모델 설정 비교", "기본 0.30", "후보를 더 모을 때 0.10"),
-    "aivis": ("1초 이상", "낙상 자세", "작업자 식별", "보호구 중복 검출"),
+    "aivis": ("1초 이상", "낙상으로 판정하는 자세 지속 시간", "작업자 식별·낙상 판정", "보호구 중복 검출 수정"),
 }
 
 
@@ -972,9 +972,7 @@ def hero(project, base):
     org, _, role = project["type"].partition(" · ")
     period, _, trial = project["period"].partition(" · ")
     metric, label, other, note = FACTS[project["id"]]
-    if "진행 중" not in period:
-        period = period.replace(" – ", "–")
-    facts = [(org, role), (period, trial or "기간"), (metric, label), (other, note)]
+    facts = [(org, role or "기획·개발"), (period, trial or "기간"), (metric, label), (other, note)]
     cells = "".join(f"<div><strong>{escape(k)}</strong>{escape(v)}</div>" for k, v in facts)
     actions = hero_actions(project["id"], blog_url=project["url"] if project["id"] == "blog" else None)
     title = escape(project['title']).replace(' · ', '<span class="title-break"> · </span>')
@@ -1047,15 +1045,13 @@ def render_chapter(project, *, base):
     if key == "character":
         opening = question_route() + opening
         flow = character_dialogue(project) + flow
-    elif key == "haewang":
-        opening = week_example() + opening
     if key == "autolabel":
         implementation = verification_checks(project)
     route = '<span id="question-route"></span>' if key == "character" else ""
     first = section("problem", problem, challenge,
                     f'{route}<p>{escape(project["problem"])}</p>{opening}{first_example}')
     second = section("implementation", "구현과 판단", decision,
-                     f'<p>{escape(project["design_reason"])}</p>{flow}{example}{implementation}'
+                     f'<p>{escape(project["design_reason"])}</p>{week_example() if key == "haewang" else ""}{flow}{example}{implementation}'
                      + (study if key == "handoff" else ""), dark=True)
     if key == "autolabel":
         figure += '<div id="comparison">' + settings_example(project) + '</div>'

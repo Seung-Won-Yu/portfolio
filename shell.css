@@ -79,7 +79,7 @@ i.dot{font-style:normal;color:var(--hot)}
 .cms-shot figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 @media(min-width:861px){
  .cms-link,.case-education .hero-visual{container-type:size}
- .cms-shot{width:min(100%,1088px,calc((100cqh - 40px) * 2176 / 1566))}
+ .cms-shot{width:min(100%,1088px,calc((100cqh - 40px) * 2028 / 1566))}
  :is(.p-media .phone,.hero-visual .hero-phone){height:100%;width:auto;aspect-ratio:1170/2532;flex:none;min-width:0}
  :is(.character-preview .phone,.case-character .hero-phone){aspect-ratio:780/1424}
  .hero-visual .hero-phone{max-width:calc(50% - min(.6vw,12px))}

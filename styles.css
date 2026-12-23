@@ -446,3 +446,9 @@ summary:focus-visible{outline:2px solid var(--hot-text);outline-offset:4px}
 
  .body #question-route{scroll-margin-top:var(--menu-height)}
 }
+
+/* 휴대폰: 문단 밖에 따로 놓인 링크와 선택 버튼은 손가락으로 누를 높이 44px를 확보한다. */
+@media(max-width:860px){
+ .body>a,.body figure>a,.body :is(.recheck,.tags,.sources) a,.case-actions a{display:inline-flex;align-items:center;min-height:44px}
+ .body label,.sw button{min-height:44px}
+}

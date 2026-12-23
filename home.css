@@ -406,3 +406,42 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
  .top>a[href="#top"]{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:16px}
  .top>a[href="#top"] span{font-size:12px}
 }
+
+/* 프로젝트 무대: 왼쪽 글의 경계선이 올라오는 만큼 오른쪽 그림도 같은 높이에서 열린다.
+   그림은 제자리에 있고, 다음 그림이 경계선 아래부터 드러난다. */
+@media(min-width:861px) and (min-height:481px) and (prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()) and (timeline-scope:--a){
+  .projects{timeline-scope:--p2,--p3}
+  #preview-haewang{view-timeline:--p2 block}
+  #preview-character{view-timeline:--p3 block}
+  #work .p-stage .p-media{opacity:1;visibility:visible;pointer-events:auto;background:inherit}
+  #work .p-stage .p-media .col-pic{animation:none}
+  #work .p-stage .p-media:nth-child(n+2){animation:curtain linear both;animation-range:entry 0% entry 100%}
+  #work .p-stage .p-media:nth-child(2){animation-timeline:--p2}
+  #work .p-stage .p-media:nth-child(3){animation-timeline:--p3}
+  @keyframes curtain{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+  #work .p-stage .p-media:nth-child(n+2)::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:1px;background:var(--rule);animation:curtain-edge linear both;animation-range:entry 0% entry 100%;animation-timeline:inherit}
+  #work .p-stage .p-media:nth-child(2)::before{animation-timeline:--p2}
+  #work .p-stage .p-media:nth-child(3)::before{animation-timeline:--p3}
+  @keyframes curtain-edge{from{transform:translateY(100svh)}96%{opacity:1}to{transform:none;opacity:0}}
+ }
+}
+
+/* 주황 화면은 고정된 채 머물고, 소개가 그 위로 올라와 덮는다. */
+@media(prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:481px){
+ @supports (animation-timeline:view()){
+  .opening{height:290svh}
+  .opening .hot{animation-range:contain 0% contain 29.5%}
+  .say-big span:nth-child(1){animation-range:contain 11% contain 16%}
+  .say-big span:nth-child(2){animation-range:contain 14% contain 19%}
+  .say-big span:nth-child(3){animation-range:contain 17% contain 22%}
+  .opening .say-big{animation:recede linear both;animation-timeline:--open;animation-range:contain 47.4% contain 100%}
+  @keyframes recede{to{transform:translateY(-14svh)}}
+  .about{margin-top:-100svh}
+ }
+}
+
+/* 휴대폰: 날짜는 그림이 아니라 제목 바로 위에 둔다. */
+@media(max-width:860px){
+ .p-item>.small:first-child{margin-bottom:8px}
+}
