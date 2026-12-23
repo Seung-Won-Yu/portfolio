@@ -14,14 +14,14 @@
   <meta property="og:url" content="https://seung-won-yu.github.io/portfolio/cases/education/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=b0f827412f">
+  <link rel="stylesheet" href="../../styles.css?v=0bc9e1e47b">
   <link rel="stylesheet" href="../../shell.css?v=6bb170ecc6">
   <script src="../../shell.js?v=e354c51a51" defer></script>
   <link rel="stylesheet" href="../../viewer.css?v=0d86150c61">
   <script src="../../viewer.js?v=92e2ff503e" defer></script>
-  <script src="../../portfolio.js?v=39116df117" defer></script>
+  <script src="../../portfolio.js?v=c9504d8953" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="bab3345f3e">
+<body class="detail-page case-education" data-page-version="7a5147bd78">
   <a class="skip" href="#main">본문으로 이동</a>
   <main id="main">
     <header class="top light"><a href="../../#preview-education"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav><a href="#team">팀 운영</a><a href="#draft">초안 충돌</a><a href="#stats">방문 통계</a><a href="#deploy">재배포</a></nav></header>
@@ -115,6 +115,10 @@
   <div class="head"><h2>네 기간의 방문 기록을 한 번에 집계했습니다</h2></div>
   <div class="body">
     <p>관리자 홈에서 할 일 목록까지 늦게 떠서 API 응답 시간을 집계별로 재 봤습니다. 기기별 순방문자 집계가 전체의 약 4분의 3을 차지했습니다.</p>
+    <figure class="device-row">
+      <picture><source media="(max-width:639px)" srcset="../../assets/edu-device-m.webp" width="614" height="150"><img src="../../assets/edu-device.webp" width="1460" height="366" loading="lazy" decoding="async" alt="관리자 홈의 방문 흐름 현황. 최근 7일의 PC 방문자와 모바일 방문자 수가 따로 나옵니다."></picture>
+      <figcaption>관리자 홈에서 기기별 순방문자가 나오는 줄</figcaption>
+    </figure>
     <p>7일, 14일, 30일, 90일 통계는 시작일만 달랐습니다. 기기별로 각 방문자의 마지막 방문일을 한 번 구해 네 시작일과 비교했습니다.</p>
     <figure class="fig" id="implementation" data-state="a">
       <div class="fig-top"><span>기기별 조회 횟수</span><div class="sw"><button data-set="a" aria-pressed="true">기존 조회</button><button data-set="b" aria-pressed="false">통합 조회</button></div></div>

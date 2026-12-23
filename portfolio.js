@@ -246,3 +246,31 @@ if (compare) {
   choices.forEach((button, i) => button.addEventListener('click', () => showChange(true, i)));
   toggle.hidden = false;
 }
+
+// AIVIS: 장면 그림을 누르면 영상의 그 순간으로 이동
+(() => {
+  const list = document.querySelector('.film-frames');
+  const video = document.querySelector('.fall-film video');
+  if (!list || !video) return;
+  list.hidden = false;
+  const buttons = [...list.querySelectorAll('button')];
+  const times = buttons.map(b => Number(b.dataset.t));
+  const ready = () => new Promise(done => {
+    if (video.readyState) return done();
+    video.addEventListener('loadedmetadata', done, { once: true });
+    video.preload = 'auto';
+    video.load();
+  });
+  let last = 0;
+  buttons.forEach((button, i) => button.addEventListener('click', async () => {
+    const mine = ++last;
+    await ready();
+    if (mine !== last) return;
+    video.currentTime = times[i];
+    video.play().catch(() => {});
+  }));
+  video.addEventListener('timeupdate', () => {
+    const now = times.reduce((found, t, i) => video.currentTime >= t - 0.05 ? i : found, 0);
+    buttons.forEach((b, i) => i === now ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  });
+})();

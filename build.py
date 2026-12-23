@@ -435,7 +435,7 @@ def fishing_tour(project, base, outcome):
     captions = project["screen_captions"]
     panels = "".join(
         f'<div class="demo-panel phone" data-selection="{i}" data-screen="{escape(label)}" data-caption="{escape(captions[key])}">'
-        f'{img(base, "haewang-" + key + ".png", alt, 390, 844, eager=i == selected)}</div>'
+        f'{img(base, "haewang-" + key + ".webp", alt, 390, 844, eager=i == selected)}</div>'
         for i, (key, label, alt) in enumerate(screens)
     )
     return f"""<div class="case-lead demo sea-tour chapter-media">
@@ -449,6 +449,51 @@ def fishing_tour(project, base, outcome):
       </div>
       {outcome}
     </div>"""
+
+
+def retry_shots(base):
+    shots = (
+        ("miss", "하루가 빠졌을 때", "26일은 만조 시각만 비고 10물 표시와 바람은 남습니다.",
+         "주간 화면. 26일 토요일의 만조 시각 자리에 조회 실패라고 나오고 다른 여섯 날의 물때와 일주일 바람은 그대로 보입니다."),
+        ("week", "다시 요청한 뒤", "26일 물때만 한 번 더 요청해 만조 시각이 채워졌습니다.",
+         "같은 주간 화면. 26일 토요일에 만조 11시 53분이 채워졌습니다."),
+    )
+    figures = "".join(
+        f"""<figure>
+          <figcaption><strong>{label}</strong> {text}</figcaption>
+          <div class="change-shot phone" data-screen="{label}">{img(base, f"haewang-{key}.webp", alt, 390, 844)}</div>
+        </figure>"""
+        for key, label, text, alt in shots
+    )
+    return f"""<div class="retry-shots">
+      <div class="change-pair">{figures}</div>
+      <p class="shot-note">2026년 12월 23일 운영 앱에서 26일 물때 응답만 막고 찍었습니다.</p>
+    </div>"""
+
+
+def official_shots(base):
+    chats = "".join(
+        img(base, f"chat-{key}.webp", alt, 684, height)
+        for key, height, alt in (
+            ("aespa", 549, "이번 시즌그리팅 컨셉을 묻자 에스파 캐릭터가 Western House 컨셉이라고 답하는 대화"),
+            ("riize", 547, "시즌그리팅에서 추천하고 싶은 것을 묻자 라이즈 캐릭터가 메탈 키링을 권하는 대화"),
+        )
+    )
+    casts = "".join(
+        f"""<figure>
+          <figcaption><strong>{label}</strong> {text}</figcaption>
+          <div class="change-shot phone cast-shot" data-screen="{label} 캐릭터 소개">{img(base, f"cast-{key}.webp", alt, 640, height)}</div>
+        </figure>"""
+        for key, label, text, height, alt in (
+            ("aespa", "에스파", "캐릭터 소개 화면의 앞부분", 1720, "에스파 캐릭터 소개. 캐릭터마다 성격과 한마디가 차례로 나옵니다."),
+            ("riize", "라이즈", "캐릭터 소개 화면의 앞부분", 2410, "라이즈 캐릭터 소개. 캐릭터마다 성격과 한마디가 차례로 나옵니다."),
+        )
+    )
+    return f"""<figure class="official-chat">
+        <figcaption>공개 서비스의 대화 예시 <span>공식 화면 · 2026.12</span></figcaption>
+        <div class="pair">{chats}</div>
+      </figure>
+      <div class="change-pair official-cast">{casts}</div>"""
 
 
 def chapter_opener(project, *, base):
@@ -472,9 +517,14 @@ def chapter_opener(project, *, base):
         media = review_workspace(project, base)
     else:
         anchor, action = "pose-demo", "시간별 판정"
+        frames = "".join(
+            f'<li><button type="button" data-t="{at}">{img(base, f"fall-{i}.webp", "", 640, 481)}<span>{label}</span></button></li>'
+            for i, (at, label) in enumerate((("0.15", "서 있을 때"), ("1", "몸을 숙일 때"), ("1.85", "넘어지는 중"), ("2.75", "누워 있을 때")), 1)
+        )
         media = f"""<figure class="fall-film" id="film">
           <video controls playsinline muted preload="metadata" width="892" height="670"
             aria-label="AIVIS 낙상 관제 시연" aria-describedby="film-note" poster="{base}assets/aivis-poster.jpg" src="{base}assets/aivis-fall.mp4"></video>
+          <ol class="film-frames" aria-label="영상의 장면으로 이동" hidden>{frames}</ol>
           <figcaption id="film-note">팀 시연 영상 · 무음, 얼굴과 이름 가림
             <span>작업자가 넘어지면 관제 화면의 감지 영역이 초록색에서 빨간색으로 바뀝니다.</span>
           </figcaption>
@@ -963,8 +1013,8 @@ def hero_phones(key, base):
         screens = [("aespa-start.webp", "에스파 시작 화면", 780, 1424),
                    ("riize-start.webp", "라이즈 시작 화면", 780, 1424)]
     else:
-        screens = [("haewang-home.png", "해왕 홈 · 낚시 장소 검색", 1170, 2532),
-                   ("haewang-week.png", "해왕 주간 바람 비교", 1170, 2532)]
+        screens = [("haewang-home.webp", "해왕 홈 · 낚시 장소 검색", 780, 1688),
+                   ("haewang-week.webp", "해왕 주간 바다 상태 비교", 780, 1688)]
     return "".join(f'<span class="hero-phone" data-screen="{escape(screen[1])}">{img(base, *screen, priority=True)}</span>' for screen in screens)
 
 
@@ -1014,6 +1064,10 @@ def render_chapter(project, *, base):
             <h3>Oracle Cloud 배포와 지도 도메인 등록</h3>
             <p>{escape(server)}</p><p>{escape(browser)}</p>
             <p>{escape(project["environment"])}</p>
+            <figure class="map-shot">
+              <div class="phone" data-screen="지도에서 장소 찾기">{img(base, "haewang-map.webp", "위성 지도에서 장소를 찾는 화면. 남해안과 제주 해협이 보입니다.", 390, 844)}</div>
+              <figcaption>브이월드 지도로 장소를 찾는 화면</figcaption>
+            </figure>
           </aside>"""
     if key == "handoff":
         implementation = handoff_example() + implementation
@@ -1044,14 +1098,14 @@ def render_chapter(project, *, base):
     study = project_study(project["study"], base) if key in ("handoff", "autolabel") else ""
     if key == "character":
         opening = question_route() + opening
-        flow = character_dialogue(project) + flow
+        flow = character_dialogue(project) + official_shots(base) + flow
     if key == "autolabel":
         implementation = verification_checks(project)
     route = '<span id="question-route"></span>' if key == "character" else ""
     first = section("problem", problem, challenge,
                     f'{route}<p>{escape(project["problem"])}</p>{opening}{first_example}')
     second = section("implementation", "구현과 판단", decision,
-                     f'<p>{escape(project["design_reason"])}</p>{week_example() if key == "haewang" else ""}{flow}{example}{implementation}'
+                     f'<p>{escape(project["design_reason"])}</p>{retry_shots(base) + week_example() if key == "haewang" else ""}{flow}{example}{implementation}'
                      + (study if key == "handoff" else ""), dark=True)
     if key == "autolabel":
         figure += '<div id="comparison">' + settings_example(project) + '</div>'
