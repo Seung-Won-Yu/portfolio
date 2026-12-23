@@ -21,7 +21,7 @@
   <script src="../../viewer.js?v=92e2ff503e" defer></script>
   <script src="../../portfolio.js?v=c9504d8953" defer></script>
 </head>
-<body class="detail-page case-haewang" data-page-version="7ef76aaab4">
+<body class="detail-page case-haewang" data-page-version="964c3ece5f">
   <a class="skip" href="#main">본문으로 이동</a>
   <main id="main">
     <header class="top light"><a href="../../#preview-haewang"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav><a href="#problem">기획</a><a href="#implementation">구현</a><a href="#verification">검증</a></nav></header>
@@ -68,7 +68,7 @@
       <div role="status" aria-atomic="true"><strong></strong><p></p></div>
     </figure>
           <details class="fold"><summary>날짜별 응답 관리와 중복 요청 방지</summary><ul class="spread-steps" role="list"><li><h3>응답 구분</h3><p>좌표와 기간, 계정별로 결과를 5분간 보관합니다. 비교 창을 닫으면 이전 요청을 취소해 늦은 응답이 새 화면을 덮지 않게 했습니다.</p></li><li><h3>서버의 중복 호출 방지</h3><p>같은 기준항과 날짜의 물때 요청이 동시에 들어오면 이미 진행 중인 요청의 결과를 공유합니다. 서버를 재시작해도 다시 쓸 수 있도록 가공한 예측값과 만료 시각을 SQLite에 저장합니다.</p></li></ul></details>
-          <details class="fold"><summary>재시도와 예보 변경 알림 기준</summary><ul class="spread-steps" role="list"><li><h3>재시도 조건</h3><p>분당 한도에 걸리면 서버가 안내한 시간만큼 기다렸다가 한 번 더 요청합니다. 일일 한도를 다 썼거나 제공 기관에 자료가 없으면 자동 재시도를 멈춥니다.</p></li><li><h3>예보 변경</h3><p>계획을 저장할 때 예보도 남깁니다. 새 예보와 관측 기준항이 다르면 물때를 비교할 수 없는 이유를 표시합니다.</p></li></ul></details>
+          <details class="fold"><summary>재시도와 예보 변경 알림 기준</summary><ul class="spread-steps" role="list"><li><h3>재시도 조건</h3><p>분당 한도에 걸리면 서버가 안내한 시간만큼 기다렸다가 한 번 더 요청합니다. 일일 한도를 다 썼거나 제공 기관에 자료가 없으면 자동 재시도를 멈춥니다.</p></li><li><h3>예보 변경</h3><p>계획을 저장할 때 예보도 남깁니다. 물때 예보의 기준이 되는 항구(기준항)가 새 예보에서 달라지면 물때를 비교할 수 없는 이유를 표시합니다.</p></li></ul></details>
           <aside class="deployment" id="map-domain">
             <h3>Oracle Cloud 배포와 지도 도메인 등록</h3>
             <p>Oracle Cloud에 배포할 때 어떤 주소에서 API를 호출하는지부터 확인했습니다. 기온과 물때는 서버가 요청하므로 인증키도 서버에만 보관했습니다.</p><p>브이월드 지도는 브라우저에서 바로 불러옵니다. 키에 등록한 도메인과 접속 주소가 일치해야 해서 로컬과 배포 주소를 각각 등록하고, 환경별로 해당 주소의 키만 넣었습니다.</p>
