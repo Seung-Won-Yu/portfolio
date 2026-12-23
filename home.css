@@ -502,3 +502,21 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
  }
 }
 @media(min-width:861px) and (min-height:641px){.about{scroll-margin-top:0}}
+
+/* 장면 정착: 스크롤을 놓으면 장면의 시작에 선다.
+   표지 구간에는 표지(0)와 주황 문장이 다 올라온 지점, 두 곳에 멈춤 표시(.stop)를 둔다.
+   data-leaving은 스크립트가 떠나온 장면에 잠시 붙여, 움직인 방향의 다음 장면에 서게 한다. */
+.stop{display:none}
+@media(prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:641px){
+ @supports (animation-timeline:view()){
+  html{scroll-snap-type:y mandatory}
+  .stop{display:block;position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none}
+  .stop+.stop{top:70svh}
+  .stop,.about,#work .p-item,.list,.career,#contact{scroll-snap-align:start}
+  [data-leaving]{scroll-snap-align:none!important}
+  #more{scroll-margin-top:0}
+  /* 경력도 한 화면을 채워, 멈췄을 때 아래 장면이 비치지 않는다. */
+  .career{min-height:100svh;grid-template-rows:1fr;padding-block:min(128px,13svh)}
+  .career .mid{align-self:center}
+ }
+}

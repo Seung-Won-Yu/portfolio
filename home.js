@@ -104,3 +104,54 @@ if (navigator.clipboard?.writeText) {
     dismiss = setTimeout(() => { copyStatus.textContent = ''; }, 3500);
   });
 }
+
+// 장면 정착 보조. 브라우저는 스크롤을 놓은 자리에서 가까운 장면으로 돌아가므로
+// 휠을 조금만 굴리면 제자리로 튕긴다. 떠나온 장면의 멈춤 지점을 잠시 꺼서
+// 움직인 방향의 다음 장면에 서게 한다. 화면보다 긴 장면 안에서는 자유롭게 읽힌다.
+(function(){
+  if (!CSS.supports('animation-timeline:view()')) return;
+  const scenes = matchMedia('(prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:641px)');
+  const stops = [...document.querySelectorAll('.stop,.about,#work .p-item,.list,.career,#contact')];
+  // 장면마다 설 수 있는 구간: 시작부터, 화면보다 긴 만큼 더.
+  const span = el => {
+    const top = el.getBoundingClientRect().top + scrollY;
+    return [top, top + Math.max(0, el.offsetHeight - innerHeight)];
+  };
+  let home = null, from = 0, to = 0, timer, lastY = scrollY, lastInput = 0;
+  const touched = () => { lastInput = performance.now(); };
+  for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(type, touched, {passive:true});
+
+  function settle() {
+    if (home) home.removeAttribute('data-leaving');
+    home = null;
+    if (!scenes.matches) return;
+    const y = scrollY;
+    for (const el of stops) {
+      const [a, b] = span(el);
+      if (y >= a - 2 && y <= b + 2) { home = el; from = a; to = b; break; }
+    }
+  }
+  function move() {
+    clearTimeout(timer);
+    timer = setTimeout(settle, 160);
+    const y = scrollY, step = y - lastY;
+    lastY = y;
+    if (!home) return;
+    const slack = innerHeight * .04;
+    const side = y < from - slack ? -1 : y > to + slack ? 1 : 0;
+    home.toggleAttribute('data-leaving', side !== 0);
+    // 손을 뗐는데 떠나온 장면으로 되돌아가는 중이면 가던 방향의 장면으로 보낸다.
+    if (side && step * side < 0 && performance.now() - lastInput > 40) {
+      const spans = stops.filter(el => el !== home).map(span);
+      const next = side > 0
+        ? Math.min(...spans.map(s => s[0]).filter(a => a > to + 1))
+        : Math.max(...spans.map(s => s[1]).filter(b => b < from - 1));
+      if (isFinite(next)) scrollTo({top: next, behavior: 'smooth'});
+    }
+  }
+  addEventListener('scroll', move, {passive:true});
+  addEventListener('scrollend', settle);
+  addEventListener('resize', settle);
+  scenes.addEventListener('change', settle);
+  settle();
+})();
