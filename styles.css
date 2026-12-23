@@ -524,3 +524,6 @@ summary:focus-visible{outline:2px solid var(--hot-text);outline-offset:4px}
 .film-frames [aria-current] img{box-shadow:0 0 0 3px var(--hot)}
 .film-frames [aria-current] span{color:var(--ink);font-weight:700}
 @media(max-width:860px){.retry-shots,.official-chat,.official-cast,.device-row{margin:24px 0}.film-frames{gap:8px}.film-frames span{font-size:14px}}
+/* 최종 점검: 단계에서 벗어난 글자 크기 맞춤 */
+.chip.tmp{font-size:18px}
+@media(min-width:861px){.body .responses dd,.body .detector-settings .pcb-delta{font-size:24px}}
