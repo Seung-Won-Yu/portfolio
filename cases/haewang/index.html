@@ -21,7 +21,7 @@
   <script src="../../viewer.js?v=92e2ff503e" defer></script>
   <script src="../../portfolio.js?v=c9504d8953" defer></script>
 </head>
-<body class="detail-page case-haewang" data-page-version="786c64bf34">
+<body class="detail-page case-haewang" data-page-version="0f03f2e83b">
   <a class="skip" href="#main">본문으로 이동</a>
   <main id="main">
     <header class="top light"><a href="../../#preview-haewang"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav><a href="#problem">기획</a><a href="#implementation">구현</a><a href="#verification">검증</a></nav></header>
@@ -52,7 +52,7 @@
       <div class="head"><h2 id="implementation-title">하루치가 빠져도 나머지 여섯 날은 남깁니다</h2></div>
       <div class="body"><p>일주일치를 한꺼번에 다시 요청하면 이미 받은 여섯 날의 물때까지 또 불러옵니다. 저는 날짜별로 결과를 저장하고, 실패 원인에 따라 다시 요청할지 결정했습니다.</p><div class="retry-shots">
       <div class="change-pair"><figure>
-          <figcaption><strong>하루가 빠졌을 때</strong> 26일은 만조 시각만 비고 10물 표시와 바람은 남습니다.</figcaption>
+          <figcaption><strong>하루가 빠졌을 때</strong> 26일은 만조 시각만 비고 물때 표시(10물)와 바람은 남습니다.</figcaption>
           <div class="change-shot phone" data-screen="하루가 빠졌을 때"><img src="../../assets/haewang-miss.webp" alt="주간 화면. 26일 토요일의 만조 시각 자리에 조회 실패라고 나오고 다른 여섯 날의 물때와 일주일 바람은 그대로 보입니다." width="390" height="844" loading="lazy" decoding="async"></div>
         </figure><figure>
           <figcaption><strong>다시 요청한 뒤</strong> 26일 물때만 한 번 더 요청해 만조 시각이 채워졌습니다.</figcaption>
@@ -69,18 +69,17 @@
     </figure>
           <details class="fold"><summary>날짜별 응답 관리와 중복 요청 방지</summary><ul class="spread-steps" role="list"><li><h3>응답 구분</h3><p>좌표와 기간, 계정별로 결과를 5분간 보관합니다. 비교 창을 닫으면 이전 요청을 취소해 늦은 응답이 새 화면을 덮지 않게 했습니다.</p></li><li><h3>서버의 중복 호출 방지</h3><p>같은 기준항과 날짜의 물때 요청이 동시에 들어오면 이미 진행 중인 요청의 결과를 공유합니다. 서버를 재시작해도 다시 쓸 수 있도록 가공한 예측값과 만료 시각을 SQLite에 저장합니다.</p></li></ul></details>
           <details class="fold"><summary>재시도와 예보 변경 알림 기준</summary><ul class="spread-steps" role="list"><li><h3>재시도 조건</h3><p>분당 한도에 걸리면 서버가 안내한 시간만큼 기다렸다가 한 번 더 요청합니다. 일일 한도를 다 썼거나 제공 기관에 자료가 없으면 자동 재시도를 멈춥니다.</p></li><li><h3>예보 변경</h3><p>계획을 저장할 때 예보도 남깁니다. 물때 예보의 기준이 되는 항구(기준항)가 새 예보에서 달라지면 물때를 비교할 수 없는 이유를 표시합니다.</p></li></ul></details>
-          <aside class="deployment" id="map-domain">
-            <h3>Oracle Cloud 배포와 지도 도메인 등록</h3>
+          <details class="fold" id="map-domain"><summary>Oracle Cloud 배포와 지도 도메인 등록</summary><div class="deployment">
             <p>Oracle Cloud에 배포할 때 어떤 주소에서 API를 호출하는지부터 확인했습니다. 기온과 물때는 서버가 요청하므로 인증키도 서버에만 보관했습니다.</p><p>브이월드 지도는 브라우저에서 바로 불러옵니다. 키에 등록한 도메인과 접속 주소가 일치해야 해서 로컬과 배포 주소를 각각 등록하고, 환경별로 해당 주소의 키만 넣었습니다.</p>
             <p>Oracle Cloud에서 Docker로 운영합니다. Caddy로 HTTPS를 적용하고 출조 기록은 SQLite에 저장합니다.</p>
             <figure class="map-shot">
               <div class="phone" data-screen="지도에서 장소 찾기"><img src="../../assets/haewang-map.webp" alt="위성 지도에서 장소를 찾는 화면. 남해안과 제주 해협이 보입니다." width="390" height="844" loading="lazy" decoding="async"></div>
               <figcaption>브이월드 지도로 장소를 찾는 화면</figcaption>
             </figure>
-          </aside></div>
+          </div></details></div>
     </section><section class="sec" id="verification" aria-labelledby="verification-title">
       <div class="head"><h2 id="verification-title">누락된 날짜와 관측 기준항 변경을 따로 시험했습니다</h2></div>
-      <div class="body"><dl class="case-findings"><div><dt>주간 비교</dt><dd>7일 중 하루만 실패시켰습니다. 5분 안에 다시 열었을 때 추가 요청은 없었습니다. 재시도하자 빠진 날만 한 번 더 조회해 총 8회가 됐습니다.</dd></div><div><dt>동시 요청 · 모의 API 호출</dt><dd>주간 조회와 별도로, 같은 기준항을 쓰는 두 좌표에서 같은 날짜의 물때를 동시에 조회했습니다. 모의 API 호출은 전날·당일·다음 날 각 한 번, 총 3회였습니다. 같은 날짜를 다시 열어도 추가 호출은 없었습니다.</dd></div><div><dt>비교 조건</dt><dd>같은 항의 만조 시각이 1분 바뀌면 알림이 떴습니다. 기준항이 바뀌면 물때 차이를 표시하지 않았습니다.</dd></div><div><dt>실제 API 응답</dt><dd>여수의 조석 예보 4건과 여수해협의 조류 예보 24건을 수신하고, 지도에서 국동항과 여수 도로명 주소를 검색해 결과를 확인했습니다.</dd></div></dl><p class="ending">하루치 물때를 받지 못해도 나머지 여섯 날은 그대로 비교할 수 있습니다. 재시도할 때는 빠진 하루만 한 번 더 요청합니다.</p><ul class="tags" aria-label="사용 기술"><li>React</li><li>TypeScript</li><li>Node.js</li><li>SQLite</li><li>Docker</li><li>Oracle Cloud</li></ul></div>
+      <div class="body"><dl class="case-findings"><div><dt>주간 비교</dt><dd>7일 중 하루만 실패시켰습니다. 5분 안에 다시 열었을 때 추가 요청은 없었습니다. 재시도하자 빠진 날만 한 번 더 조회해 총 8회가 됐습니다.</dd></div><div><dt>동시 요청 · 모의 API 호출</dt><dd>주간 조회와 별도로, 같은 기준항을 쓰는 두 좌표에서 같은 날짜의 물때를 동시에 조회했습니다. 모의 API 호출은 전날·당일·다음 날 각 한 번, 총 3회였습니다. 같은 날짜를 다시 열어도 추가 호출은 없었습니다.</dd></div><div><dt>비교 조건</dt><dd>같은 항의 만조 시각이 1분 바뀌면 알림이 떴습니다. 기준항이 바뀌면 물때 차이를 표시하지 않았습니다.</dd></div><div><dt>실제 API 응답</dt><dd>여수의 조석 예보 4건과 여수해협의 조류 예보 24건을 수신하고, 지도에서 국동항과 여수 도로명 주소를 검색해 결과를 확인했습니다.</dd></div></dl><p class="ending">재시도할 때는 일주일 전체가 아니라 빠진 하루만 한 번 더 요청합니다.</p><ul class="tags" aria-label="사용 기술"><li>React</li><li>TypeScript</li><li>Node.js</li><li>SQLite</li><li>Docker</li><li>Oracle Cloud</li></ul></div>
     </section>
     <section class="next dark" id="next">
       <span>다음 프로젝트</span>

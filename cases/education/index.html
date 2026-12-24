@@ -21,10 +21,10 @@
   <script src="../../viewer.js?v=92e2ff503e" defer></script>
   <script src="../../portfolio.js?v=c9504d8953" defer></script>
 </head>
-<body class="detail-page case-education" data-page-version="786c64bf34">
+<body class="detail-page case-education" data-page-version="0f03f2e83b">
   <a class="skip" href="#main">본문으로 이동</a>
   <main id="main">
-    <header class="top light"><a href="../../#preview-education"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav><a href="#team">팀 운영</a><a href="#draft">초안 충돌</a><a href="#stats">방문 통계</a><a href="#deploy">재배포</a></nav></header>
+    <header class="top light"><a href="../../#preview-education"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav><a href="#stats">방문 통계</a><a href="#team">팀 운영</a><a href="#draft">초안 충돌</a><a href="#deploy">재배포</a></nav></header>
     <section class="hero dark featured" id="top">
   <div class="hero-copy">
     <h1>교육기관 웹사이트 및 통합 CMS 개발<i class="dot">.</i></h1>
@@ -40,74 +40,6 @@
     <div><strong>2026.09 – 2026.12</strong>기간</div>
     <div><strong>600ms → 217ms</strong>관리자 홈 응답 시간<small>로컬, 방문 기록 45만 건, 30회 중앙값</small></div>
     <div><strong>팀원 8명</strong>티켓 배분, PR 검토, 서버 인계</div>
-  </div>
-</section>
-
-<section class="sec" id="team">
-  <div class="head"><h2>파일별로 수정 담당자와 검토자를 나눴습니다</h2></div>
-  <div class="body">
-    <fieldset class="review-switch edu-switch" aria-label="교육기관 서비스 화면">
-      <input type="radio" name="screen" id="cms" checked>
-      <label for="cms">운영자 CMS</label>
-      <input type="radio" name="screen" id="visitor">
-      <label for="visitor">방문자 웹사이트</label>
-      <figure class="cms-view">
-        <figcaption>관리자 홈에서 미게시 글과 반영 대기 페이지, 기기별 방문자 수를 함께 확인합니다.</figcaption>
-        <p>화면에 보이는 방문 수치는 캡처용 시험 데이터입니다. 응답 시간은 로컬에서 따로 측정했습니다.</p>
-        <a class="cms-open" href="../../assets/edu-cms-home.png">
-          <img src="../../assets/edu-cms-home.png" alt="운영자 CMS의 확인할 일, 방문 흐름과 콘텐츠 현황" width="2028" height="1566" loading="lazy" decoding="async">
-          크게 보기
-        </a>
-      </figure>
-      <figure class="visitor-view"><div class="edu-screen edu-visitor" aria-hidden="true">
-      <div class="edu-bar"><b>Campus</b><span>교육 소개　 수료생 이야기　 지원 안내</span></div>
-      <div class="edu-banner">
-        <strong>배움이 끝난 뒤,<br>어떤 길이 열렸을까?</strong>
-        <svg viewBox="0 0 158 136" fill="none" aria-hidden="true">
-          <path d="M5 136V99h34V71h34V43h34V15h46v121" fill="#8cb7ff"/>
-          <path d="m5 99 23-14h11v14zm34-28 23-14h11v14zm34-28 23-14h11v14zm34-28 23-14h46l-23 14z" fill="#e4eeff"/>
-          <path d="M39 99v37H5V99zM107 43v93H73V43z" fill="#527fee"/>
-        </svg>
-      </div>
-      <div class="edu-menu"><span>수료 후기</span><span>인터뷰</span><span>팀 프로젝트</span></div>
-    </div>
-        <figcaption>지원자는 수료생 인터뷰와 프로젝트를 연이어 읽고, 뒤로 가기 한 번으로 목록에 돌아갑니다.</figcaption>
-        <p>방문자 웹사이트 화면을 가상 데이터로 재구성했습니다.</p>
-      </figure>
-    </fieldset>
-    <p>처음에는 기능별로 티켓을 나눴습니다. 서로 다른 기능을 맡은 팀원들이 같은 파일을 수정하면서 병합 충돌이 반복됐습니다. 그래서 파일마다 한 명이 수정을 맡고 다른 팀원이 검토하도록 정했습니다.</p>
-    <h3>PR 검토와 수정 요청</h3>
-    <p>Notion에서 티켓과 PR을 연결했습니다. 제가 수정을 요청하면 작성자가 코드를 고쳤고, 저는 변경 사항을 다시 확인한 뒤 병합을 승인했습니다.</p>
-    <h3>병합 기준</h3>
-    <p>게시물이 없을 때 서버는 정상 응답을 보냈지만 목록 화면은 중간에 끊겼습니다. 그래서 병합 전에는 화면이 끝까지 뜨는지 서버 로그와 함께 확인하고, 병합 후에는 QA 서버에서 다시 점검했습니다.</p>
-    <a class="story-link" href="#draft">PR 검토 중 제가 직접 고친 초안 충돌 ↓</a>
-  </div>
-</section>
-
-<section class="sec dark" id="draft">
-  <div class="head"><h2>이전 초안이 새 항목을 지우지 않도록 막았습니다</h2></div>
-  <div class="body">
-    <p>팀원 PR을 검토하다 게시물에 새 항목을 추가한 뒤 이전 초안을 게시해 봤습니다. 초안에 새 항목이 없는데도 기준 버전만 최신으로 바뀌어 게시가 허용됐고, 새 항목이 사라졌습니다.</p>
-    <figure class="fig" data-state="a">
-      <div class="fig-top"><span>게시본에만 새 항목이 추가된 경우</span><div class="sw"><button data-set="a" aria-pressed="true">수정 전</button><button data-set="b" aria-pressed="false">수정 후</button></div></div>
-      <div class="pair">
-        <div class="box"><span>게시본</span><strong>v2, 새 항목 추가</strong></div>
-        <div class="box"><span>초안 기준</span><strong><span data-when="a">최신으로 처리</span><span data-when="b">v1, 이전 기준 유지</span></strong></div>
-      </div>
-      <div class="verdict"><span data-when="a">일반 게시. 새 항목이 사라짐</span><span data-when="b">충돌 감지. 게시 중단</span></div>
-      <figcaption><span data-when="a">초안에는 새 항목이 없는데도 게시가 허용됐습니다.</span><span data-when="b">새 항목이 초안에 반영되지 않으면 초안의 기준을 v1로 둡니다. 게시본은 v2이므로 게시가 멈추고 새 항목이 남습니다.</span></figcaption>
-    </figure>
-    <p>저는 새 항목이 초안에도 반영된 경우에만 기준 버전을 갱신하도록 고쳤습니다. 서버를 재시작하면 기존 백업을 건너뛰는 오류도 함께 수정했습니다.</p>
-    <details class="fold"><summary>버전 갱신 조건과 백업 순서</summary>
-            <div class="review-issues"><div><h3>버전 갱신 조건</h3><p>변경 전 게시본과 초안의 기준 해시만 비교하고 있었습니다.</p>
-          <p><b>직접 수정</b> 두 해시가 같고 변경 내용도 초안에 반영됐을 때만 기준 버전을 갱신했습니다.</p>
-          <p class="review-outcome">오래된 초안을 게시하면 충돌 감지</p></div><div><h3>재시작 시 백업 누락</h3><p>서버가 새 버전을 먼저 만들어 기존 백업을 건너뛰었습니다.</p>
-          <p><b>직접 수정</b> 기존 백업을 읽은 뒤 새 버전을 만들도록 순서를 바꿨습니다.</p>
-          <p class="review-outcome">기존 백업과 새 버전 모두 표시</p></div></div>
-          </details>
-
-    <p>초안 충돌과 백업 누락을 재현한 회귀 테스트 2건은 수정 전 모두 실패했고, 수정 후 모두 통과했습니다.</p>
-    <a class="story-link" href="#team">티켓 배분과 병합 기준 ↑</a>
   </div>
 </section>
 
@@ -231,10 +163,78 @@ GROUP BY device;</code></pre>
   </div>
 </section>
 
+<section class="sec" id="team">
+  <div class="head"><h2>파일별로 수정 담당자와 검토자를 나눴습니다</h2></div>
+  <div class="body">
+    <fieldset class="review-switch edu-switch" aria-label="교육기관 서비스 화면">
+      <input type="radio" name="screen" id="cms" checked>
+      <label for="cms">운영자 CMS</label>
+      <input type="radio" name="screen" id="visitor">
+      <label for="visitor">방문자 웹사이트</label>
+      <figure class="cms-view">
+        <figcaption>관리자 홈에서 미게시 글과 반영 대기 페이지, 기기별 방문자 수를 함께 확인합니다.</figcaption>
+        <p>화면에 보이는 방문 수치는 캡처용 시험 데이터입니다. 응답 시간은 로컬에서 따로 측정했습니다.</p>
+        <a class="cms-open" href="../../assets/edu-cms-home.png">
+          <img src="../../assets/edu-cms-home.png" alt="운영자 CMS의 확인할 일, 방문 흐름과 콘텐츠 현황" width="2028" height="1566" loading="lazy" decoding="async">
+          크게 보기
+        </a>
+      </figure>
+      <figure class="visitor-view"><div class="edu-screen edu-visitor" aria-hidden="true">
+      <div class="edu-bar"><b>Campus</b><span>교육 소개　 수료생 이야기　 지원 안내</span></div>
+      <div class="edu-banner">
+        <strong>배움이 끝난 뒤,<br>어떤 길이 열렸을까?</strong>
+        <svg viewBox="0 0 158 136" fill="none" aria-hidden="true">
+          <path d="M5 136V99h34V71h34V43h34V15h46v121" fill="#8cb7ff"/>
+          <path d="m5 99 23-14h11v14zm34-28 23-14h11v14zm34-28 23-14h11v14zm34-28 23-14h46l-23 14z" fill="#e4eeff"/>
+          <path d="M39 99v37H5V99zM107 43v93H73V43z" fill="#527fee"/>
+        </svg>
+      </div>
+      <div class="edu-menu"><span>수료 후기</span><span>인터뷰</span><span>팀 프로젝트</span></div>
+    </div>
+        <figcaption>지원자는 수료생 인터뷰와 프로젝트를 연이어 읽고, 뒤로 가기 한 번으로 목록에 돌아갑니다.</figcaption>
+        <p>방문자 웹사이트 화면을 가상 데이터로 재구성했습니다.</p>
+      </figure>
+    </fieldset>
+    <p>처음에는 기능별로 티켓을 나눴습니다. 서로 다른 기능을 맡은 팀원들이 같은 파일을 수정하면서 병합 충돌이 반복됐습니다. 그래서 파일마다 한 명이 수정을 맡고 다른 팀원이 검토하도록 정했습니다.</p>
+    <h3>PR 검토와 수정 요청</h3>
+    <p>Notion에서 티켓과 PR을 연결했습니다. 제가 수정을 요청하면 작성자가 코드를 고쳤고, 저는 변경 사항을 다시 확인한 뒤 병합을 승인했습니다.</p>
+    <h3>병합 기준</h3>
+    <p>게시물이 없을 때 서버는 정상 응답을 보냈지만 목록 화면은 중간에 끊겼습니다. 그래서 병합 전에는 화면이 끝까지 뜨는지 서버 로그와 함께 확인하고, 병합 후에는 QA 서버에서 다시 점검했습니다.</p>
+    <a class="story-link" href="#draft">PR 검토 중 제가 직접 고친 초안 충돌 ↓</a>
+  </div>
+</section>
+
+<section class="sec dark" id="draft">
+  <div class="head"><h2>이전 초안이 새 항목을 지우지 않도록 막았습니다</h2></div>
+  <div class="body">
+    <p>팀원 PR을 검토하다 게시물에 새 항목을 추가한 뒤 이전 초안을 게시해 봤습니다. 초안에 새 항목이 없는데도 기준 버전만 최신으로 바뀌어 게시가 허용됐고, 새 항목이 사라졌습니다.</p>
+    <figure class="fig" data-state="a">
+      <div class="fig-top"><span>게시본에만 새 항목이 추가된 경우</span><div class="sw"><button data-set="a" aria-pressed="true">수정 전</button><button data-set="b" aria-pressed="false">수정 후</button></div></div>
+      <div class="pair">
+        <div class="box"><span>게시본</span><strong>v2, 새 항목 추가</strong></div>
+        <div class="box"><span>초안 기준</span><strong><span data-when="a">최신으로 처리</span><span data-when="b">v1, 이전 기준 유지</span></strong></div>
+      </div>
+      <div class="verdict"><span data-when="a">일반 게시. 새 항목이 사라짐</span><span data-when="b">충돌 감지. 게시 중단</span></div>
+      <figcaption><span data-when="a">초안에는 새 항목이 없는데도 게시가 허용됐습니다.</span><span data-when="b">새 항목이 초안에 반영되지 않으면 초안의 기준을 v1로 둡니다. 게시본은 v2이므로 게시가 멈추고 새 항목이 남습니다.</span></figcaption>
+    </figure>
+    <p>저는 새 항목이 초안에도 반영된 경우에만 기준 버전을 갱신하도록 고쳤습니다. 서버를 재시작하면 기존 백업을 건너뛰는 오류도 함께 수정했습니다.</p>
+    <details class="fold"><summary>버전 갱신 조건과 백업 순서</summary>
+            <div class="review-issues"><div><h3>버전 갱신 조건</h3><p>변경 전 게시본과 초안의 기준 해시만 비교하고 있었습니다.</p>
+          <p><b>직접 수정</b> 두 해시가 같고 변경 내용도 초안에 반영됐을 때만 기준 버전을 갱신했습니다.</p>
+          <p class="review-outcome">오래된 초안을 게시하면 충돌 감지</p></div><div><h3>재시작 시 백업 누락</h3><p>서버가 새 버전을 먼저 만들어 기존 백업을 건너뛰었습니다.</p>
+          <p><b>직접 수정</b> 기존 백업을 읽은 뒤 새 버전을 만들도록 순서를 바꿨습니다.</p>
+          <p class="review-outcome">기존 백업과 새 버전 모두 표시</p></div></div>
+          </details>
+
+    <p>초안 충돌과 백업 누락을 재현한 회귀 테스트 2건은 수정 전 모두 실패했고, 수정 후 모두 통과했습니다.</p>
+    <a class="story-link" href="#team">티켓 배분과 병합 기준 ↑</a>
+  </div>
+</section>
+
 <section class="sec" id="deploy">
   <div class="head"><h2>임시 파일을 복사 대상 밖으로 옮겼습니다</h2></div>
   <div class="body">
-    <p>재배포가 멈춰 복사 대상과 임시 파일 생성 경로를 대조했습니다. 복사할 폴더 안에 임시 파일이 생기고 있었습니다.</p>
+    <p>재배포가 멈춰 복사 대상과 임시 파일 생성 경로를 대조했습니다.</p>
     <figure class="fig" data-state="a">
       <div class="fig-top"><span>배포 작업 경로</span><div class="sw"><button data-set="a" aria-pressed="true">수정 전</button><button data-set="b" aria-pressed="false">수정 후</button></div></div>
       <div class="pair">

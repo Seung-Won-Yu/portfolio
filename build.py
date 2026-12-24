@@ -453,7 +453,7 @@ def fishing_tour(project, base, outcome):
 
 def retry_shots(base):
     shots = (
-        ("miss", "하루가 빠졌을 때", "26일은 만조 시각만 비고 10물 표시와 바람은 남습니다.",
+        ("miss", "하루가 빠졌을 때", "26일은 만조 시각만 비고 물때 표시(10물)와 바람은 남습니다.",
          "주간 화면. 26일 토요일의 만조 시각 자리에 조회 실패라고 나오고 다른 여섯 날의 물때와 일주일 바람은 그대로 보입니다."),
         ("week", "다시 요청한 뒤", "26일 물때만 한 번 더 요청해 만조 시각이 채워졌습니다.",
          "같은 주간 화면. 26일 토요일에 만조 11시 53분이 채워졌습니다."),
@@ -524,7 +524,6 @@ def chapter_opener(project, *, base):
         media = f"""<figure class="fall-film" id="film">
           <video controls playsinline muted preload="metadata" width="892" height="670"
             aria-label="AIVIS 낙상 관제 시연" aria-describedby="film-note" poster="{base}assets/aivis-poster.jpg" src="{base}assets/aivis-fall.mp4"></video>
-          <ol class="film-frames" aria-label="영상의 장면으로 이동" hidden>{frames}</ol>
           <figcaption id="film-note">팀 시연 영상 · 무음, 얼굴과 이름 가림
             <span>작업자가 넘어지면 관제 화면의 감지 영역이 초록색에서 빨간색으로 바뀝니다.</span>
           </figcaption>
@@ -601,12 +600,9 @@ def character_voice(project, base):
         f'<li><h4 id="sound-{icon}">{escape(title)}</h4><p>{escape(description)}</p></li>'
         for icon, (title, description) in zip(("wave", "voice"), project["voice_steps"])
     )
-    return f"""<div class="voice-feature">
-        <div>
-          <h3 class="voice-title" id="voice">캐릭터별 목소리 제작</h3>
+    return f"""<details class="fold" id="voice"><summary>캐릭터별 목소리 제작</summary>
           <ul class="voice-design" role="list">{stages}</ul>
-        </div>
-      </div>"""
+        </details>"""
 
 
 def visit_demo():
@@ -1060,15 +1056,14 @@ def render_chapter(project, *, base):
         implementation = f"""
           <details class="fold"><summary>날짜별 응답 관리와 중복 요청 방지</summary>{step_notes(steps[:2])}</details>
           <details class="fold"><summary>재시도와 예보 변경 알림 기준</summary>{step_notes(steps[2:])}</details>
-          <aside class="deployment" id="map-domain">
-            <h3>Oracle Cloud 배포와 지도 도메인 등록</h3>
+          <details class="fold" id="map-domain"><summary>Oracle Cloud 배포와 지도 도메인 등록</summary><div class="deployment">
             <p>{escape(server)}</p><p>{escape(browser)}</p>
             <p>{escape(project["environment"])}</p>
             <figure class="map-shot">
               <div class="phone" data-screen="지도에서 장소 찾기">{img(base, "haewang-map.webp", "위성 지도에서 장소를 찾는 화면. 남해안과 제주 해협이 보입니다.", 390, 844)}</div>
               <figcaption>브이월드 지도로 장소를 찾는 화면</figcaption>
             </figure>
-          </aside>"""
+          </div></details>"""
     if key == "handoff":
         implementation = handoff_example() + implementation
     if key == "aivis":
@@ -1134,7 +1129,7 @@ def case_page(project, following):
     if key == "blog":
         nav = [("problem", "추천 글"), ("implementation", "자동화"), ("renewal", "홈 개편")]
     if key == "education":
-        nav = [("team", "팀 운영"), ("draft", "초안 충돌"), ("stats", "방문 통계"), ("deploy", "재배포")]
+        nav = [("stats", "방문 통계"), ("team", "팀 운영"), ("draft", "초안 충돌"), ("deploy", "재배포")]
     links = "".join(f'<a href="#{anchor}">{name}</a>' for anchor, name in nav)
     return page(f'{project["title"]} · 유승원', project["summary"], f"""
     <header class="top light"><a href="../../#preview-{key}"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav>{links}</nav></header>
