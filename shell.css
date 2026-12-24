@@ -95,3 +95,7 @@ body :is(.top,.body,.paths,.jump,.contact-links,.about,.cover,.foot) a:active{co
  :is(.sw,.actions,.experiment,.q-row) button:enabled:active,.body :is(.choice-options,.review-switch)>label:active,
  :is(.zoom-hint,.evidence-zoom,#copy-email,.end .small a,.foot a[href="#top"]):active{transform:scale(.97)}
 }
+
+/* 프로젝트 제목이 메인, 상세, 다음 프로젝트 사이를 오갈 때 같은 글자로 이어진다. */
+::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}

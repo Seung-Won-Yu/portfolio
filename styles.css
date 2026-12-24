@@ -540,3 +540,12 @@ summary:focus-visible{outline:2px solid var(--hot-text);outline-offset:4px}
 @media(min-width:861px){
  .hero:not(.featured){min-height:0;gap:96px}
 }
+
+/* 메인의 프로젝트 제목과 같은 굵기·화살표·반응으로 맞춘다. */
+.next h2{font-weight:700}
+.next h2 a{transition:color .16s}
+.next h2 a:active{color:var(--hot-text)}
+.next .case-arrow{display:inline-block;font-size:.55em;vertical-align:.16em;margin-left:.4em;line-height:1;opacity:.35;transition:opacity .16s,transform .16s var(--ease)}
+.next h2 a:is(:hover,:focus-visible,:active) .case-arrow{opacity:1;transform:translateX(3px)}
+.body a,summary,.foot a,.zoom-hint{transition:color .16s}
+@media(min-width:861px){.next h2{font-size:min(4.5vw,72px)}}

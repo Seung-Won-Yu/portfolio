@@ -1022,7 +1022,7 @@ def hero(project, base):
     cells = "".join(f"<div><strong>{escape(k)}</strong>{escape(v)}</div>" for k, v in facts)
     actions = hero_actions(project["id"], blog_url=project["url"] if project["id"] == "blog" else None)
     title = escape(project['title']).replace(' · ', '<span class="title-break"> · </span>')
-    copy = f"""<h1>{title}<i class="dot">.</i></h1>
+    copy = f"""<h1 style="view-transition-name:title-{project['id']}">{title}<i class="dot">.</i></h1>
       <p class="lead">{escape(project["intro"])}</p>
       {actions}"""
     featured = project["id"] in ("character", "haewang")
@@ -1136,7 +1136,7 @@ def case_page(project, following):
     {render_chapter(project, base=base)}
     <section class="next dark" id="next">
       <span>다음 프로젝트</span>
-      <h2><a href="../{following["id"]}/">{next_title}<i class="dot">.</i></a></h2>
+      <h2 style="view-transition-name:title-{following["id"]}"><a href="../{following["id"]}/">{next_title}<i class="dot">.</i><span class="case-arrow" aria-hidden="true">→</span></a></h2>
       <div class="foot">
         <div><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{GITHUB}">GitHub {ARROW}</a></div>
         <div><a href="../../#preview-{key}">프로젝트 목록</a><a href="#top">맨 위로</a></div>
