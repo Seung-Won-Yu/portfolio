@@ -517,10 +517,6 @@ def chapter_opener(project, *, base):
         media = review_workspace(project, base)
     else:
         anchor, action = "pose-demo", "시간별 판정"
-        frames = "".join(
-            f'<li><button type="button" data-t="{at}">{img(base, f"fall-{i}.webp", "", 640, 481)}<span>{label}</span></button></li>'
-            for i, (at, label) in enumerate((("0.15", "서 있을 때"), ("1", "몸을 숙일 때"), ("1.85", "넘어지는 중"), ("2.75", "누워 있을 때")), 1)
-        )
         media = f"""<figure class="fall-film" id="film">
           <video controls playsinline muted preload="metadata" width="892" height="670"
             aria-label="AIVIS 낙상 관제 시연" aria-describedby="film-note" poster="{base}assets/aivis-poster.jpg" src="{base}assets/aivis-fall.mp4"></video>
