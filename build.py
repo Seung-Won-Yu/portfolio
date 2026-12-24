@@ -72,7 +72,7 @@ def tags(project, label):
     # Only link tools whose implementation is described in this case.
     destinations = {
         "education": {"Java 17": "review", "Spring Framework": "cache", "MyBatis": "mapper", "PostgreSQL": "query"},
-        "blog": {"Search Console": "implementation", "JavaScript": "renewal"},
+        "blog": {"Claude API": "implementation", "JavaScript": "renewal"},
         "character": {"멤버별 말투 설계": "implementation", "예시 문답 작성": "dialogue",
                       "ElevenLabs 음성 합성": "voice", "답변 범위·말투 검수": "verification"},
     }.get(project["id"], {})
@@ -930,8 +930,8 @@ def blog_chapter(project, base):
         f'{reading}{evidence(project, base=base, eager=True)}'
         f'<a class="story-link" href="{project["url"]}">블로그에서 더 읽기 {ARROW}</a>')
     second = section("implementation", "AI 블로그 자동화", "새 글을 쓰기 전에 같은 질문을 다룬 글부터 찾습니다",
-        """<p>검색어가 달라도 독자가 찾는 답은 같을 수 있습니다. 그래서 Search Console에서 검색어를 자동으로 모아 기존 글과 대조하도록 만들었습니다.</p>
-        <p>이미 다룬 질문이라면 기존 글에서 부족한 답을 보완합니다. 새 주제라면 GPT가 자동으로 초안을 작성합니다.</p>
+        """<p>검색어가 달라도 독자가 찾는 답은 같을 수 있습니다. 그래서 구글 자동완성에서 검색어를 자동으로 모아 기존 글과 대조하도록 만들었습니다.</p>
+        <p>이미 다룬 질문이라면 기존 글에서 부족한 답을 보완합니다. 새 주제라면 Claude가 자료를 조사해 초안을 쓰고 OpenAI가 그림을 그립니다.</p>
         <p>아침에는 자동으로 작성된 글부터 읽습니다. 설명이 빠진 부분과 다시 써야 할 대목을 정리하고, 제가 직접 고쳐 발행합니다.</p>""", dark=True)
     last = section("renewal", "모바일 홈", "다시 읽고 싶은 글을 찾기 쉽게 만들었습니다", f"""
         <p>생활비 절약과 디지털 생활 등 다섯 주제로 글을 나눴습니다.</p>
@@ -944,7 +944,7 @@ def blog_chapter(project, base):
           <button class="zoom-hint" type="button" hidden>크게 보기</button>
         </div>
         <a class="story-link" href="{project["url"]}">하루의 생활연구소 방문하기 {ARROW}</a>
-        <p class="ending">2026년 12월 17일 기준 공개 글은 141편입니다. 글을 보완한 뒤 검색 유입이 얼마나 달라졌는지는 아직 확인하지 못했습니다.</p>
+        <p class="ending">2026년 12월 24일 기준 공개 글은 102편입니다. 글을 보완한 뒤 검색 유입이 얼마나 달라졌는지는 아직 확인하지 못했습니다.</p>
         {tags(project, "사용 기술")}""")
     return hero(project, base) + first + second + last
 
@@ -974,7 +974,7 @@ FACTS = {
     "character": ("MWC26", "현장 시연", "허용 질문과 예외 답변", "프롬프트 설계·검수"),
     "haewang": ("빠진 하루만 재요청", "7일 조회 후 추가 요청 1회", "직접 운영", "Oracle Cloud · Docker"),
     "handoff": ("이전 버전 수락 차단", "HTTP 409", "테스트 8개 통과", "화면 표시·인계"),
-    "blog": ("141편", "공개 글 · 2026.12.17 기준", "5개 주제", "생활비 절약·디지털 생활 등"),
+    "blog": ("102편", "공개 글 · 2026.12.24 기준", "5개 주제", "생활비 절약·디지털 생활 등"),
     "autolabel": ("DeepPCB 500장", "배포 모델 설정 비교", "기본 0.30", "후보를 더 모을 때 0.10"),
     "aivis": ("1초 이상", "낙상으로 판정하는 자세 지속 시간", "작업자 식별·낙상 판정", "보호구 중복 검출 수정"),
 }
