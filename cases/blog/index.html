@@ -21,15 +21,15 @@
   <script src="../../viewer.js?v=92e2ff503e" defer></script>
   <script src="../../portfolio.js?v=c9504d8953" defer></script>
 </head>
-<body class="detail-page case-blog" data-page-version="22c139572e">
+<body class="detail-page case-blog" data-page-version="4c1108562a">
   <a class="skip" href="#main">본문으로 이동</a>
   <main id="main">
     <header class="top light"><a href="../../#preview-blog"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav><a href="#problem">추천 글</a><a href="#implementation">자동화</a><a href="#renewal">홈 개편</a></nav></header>
     <section class="hero dark" id="top">
       <h1>생활연구소<span class="title-break"> · </span>AI 블로그 자동화<i class="dot">.</i></h1>
-      <p class="lead">하루의 생활연구소는 생활비 절약과 디지털 생활을 다루는 블로그입니다. 독자의 검색어를 자동으로 모아 기존 글과 대조하고, 제가 직접 보완할 글과 새로 쓸 주제를 고릅니다.</p>
+      <p class="lead">하루의 생활연구소는 생활비 절약과 디지털 생활을 다루는 블로그입니다. 독자의 검색어를 자동으로 모아 기존 글과 대조하고, 새 주제는 Claude가 골라 초안을 씁니다. 제가 읽고 고쳐서 올립니다.</p>
       <nav class="jump" aria-label="사례 바로가기"><a href="#problem">주제별 글 읽기 <span aria-hidden="true">↓</span></a><a href="https://won0322.tistory.com/">하루의 생활연구소 방문하기 <span class="arrow" aria-hidden="true">↗</span></a></nav>
-      <div class="facts"><div><strong>개인 프로젝트</strong>기획·개발·운영</div><div><strong>2026.07 – 진행 중</strong>기간</div><div><strong>102편</strong>공개 글 · 2026.12.24 기준</div><div><strong>5개 주제</strong>생활비 절약·디지털 생활 등</div></div>
+      <div class="facts"><div><strong>개인 프로젝트</strong>기획·개발·운영</div><div><strong>2026.06 – 진행 중</strong>기간</div><div><strong>103편</strong>공개 글 · 2026.12.24 기준</div><div><strong>5개 주제</strong>생활비 절약·디지털 생활 등</div></div>
     </section><section class="sec" id="problem" aria-labelledby="problem-title">
       <div class="head"><h2 id="problem-title">생활 속 질문에 직접 답하는 블로그를 운영합니다</h2></div>
       <div class="body"><figure class="demo exhibit reading">
@@ -37,7 +37,7 @@
       <fieldset class="choice" hidden><legend>관심 있는 주제의 글을 골라 보세요</legend><span class="axis-name" aria-hidden="true">관심 있는 주제의 글을 골라 보세요</span><div class="choice-options"><label><input type="radio" name="reading" value="0" checked><span>생활비 절약</span></label><label><input type="radio" name="reading" value="1"><span>디지털 생활</span></label><label><input type="radio" name="reading" value="2"><span>개발 도구</span></label></div></fieldset>
       <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0"><a class="article-link" href="https://won0322.tistory.com/263">알뜰폰 번호이동 전후, 400MB 추가요금 차이&nbsp;<span class="arrow" aria-hidden="true">↗</span></a></div><div class="demo-panel" data-selection="1" hidden><a class="article-link" href="https://won0322.tistory.com/262">스캔 PDF 압축 실험, 10MB를 5MB 이하로 줄여도 작은 글씨가 읽힐까?&nbsp;<span class="arrow" aria-hidden="true">↗</span></a></div><div class="demo-panel" data-selection="2" hidden><a class="article-link" href="https://won0322.tistory.com/264">코덱스 스킬 자동 호출, 켜기 전에 확인할 PR 평가표&nbsp;<span class="arrow" aria-hidden="true">↗</span></a></div></div>
     </figure><figure class="evidence evidence-blog">
-      <div class="evidence-media" data-screen="생활연구소"><img src="../../assets/haru-home.jpg" alt="하루의 생활연구소 홈의 와이파이 특집과 주제별 추천 글" width="1280" height="860" loading="eager" decoding="async"></div>
+      <div class="evidence-media" data-screen="생활연구소"><img src="../../assets/haru-home.jpg" alt="하루의 생활연구소 홈의 와이파이 특집과 최근 글 목록" width="1280" height="860" loading="eager" decoding="async"></div>
       <figcaption><span>하루의 생활연구소 · 매거진 홈</span><a class="evidence-zoom" href="../../assets/haru-home.jpg">이미지 크게 보기 <span class="arrow" aria-hidden="true">↗</span></a></figcaption>
     </figure><a class="story-link" href="https://won0322.tistory.com/">블로그에서 더 읽기 <span class="arrow" aria-hidden="true">↗</span></a></div>
     </section><section class="sec dark" id="implementation" aria-labelledby="implementation-title">
@@ -52,13 +52,13 @@
         <p>긴 글은 목차에서 원하는 부분으로 바로 이동하고, 책갈피에 저장한 글은 같은 브라우저에서 다시 열 수 있습니다.</p>
         <div class="chapter-media haru-pair">
           <figure>
-            <figcaption>개편한 홈 <time datetime="2026-12-21">12월 21일</time></figcaption>
+            <figcaption>개편한 홈 <time datetime="2026-12-23">12월 23일</time></figcaption>
             <div class="phone" data-screen="개편 후 · 모바일 홈"><img src="../../assets/haru-mobile.jpg" alt="주제 메뉴와 특집 일러스트, 검색과 책갈피가 있는 생활연구소 홈" width="390" height="844" loading="lazy" decoding="async"></div>
           </figure>
           <button class="zoom-hint" type="button" hidden>크게 보기</button>
         </div>
         <a class="story-link" href="https://won0322.tistory.com/">하루의 생활연구소 방문하기 <span class="arrow" aria-hidden="true">↗</span></a>
-        <p class="ending">2026년 12월 24일 기준 공개 글은 102편입니다. 글을 보완한 뒤 검색 유입이 얼마나 달라졌는지는 아직 확인하지 못했습니다.</p>
+        <p class="ending">2026년 12월 24일 기준 공개 글은 103편입니다. 글을 보완한 뒤 검색 유입이 얼마나 달라졌는지는 아직 확인하지 못했습니다.</p>
         <ul class="tags" aria-label="사용 기술"><li>Python</li><li><a href="#implementation">Claude API</a></li><li><a href="#renewal">JavaScript</a></li></ul></div>
     </section>
     <section class="next dark" id="next">

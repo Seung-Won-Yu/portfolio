@@ -156,7 +156,7 @@ def evidence(project, *, base, eager=False):
     else:
         images = {
             "autolabel": ("autolabel-review.webp", "AutoLabel 공개 데모의 검수 목록과 PCB 결함 후보 표시", 2120, 1382),
-            "blog": ("haru-home.jpg", "하루의 생활연구소 홈의 와이파이 특집과 주제별 추천 글", 1280, 860),
+            "blog": ("haru-home.jpg", "하루의 생활연구소 홈의 와이파이 특집과 최근 글 목록", 1280, 860),
             "aivis": ("aivis-demo.webp", "AIVIS 팀 발표의 안전 점수, 주간 통계와 위험 이벤트 대시보드", 2280, 1392),
         }
         filename, alt, width, height = images[name]
@@ -938,13 +938,13 @@ def blog_chapter(project, base):
         <p>긴 글은 목차에서 원하는 부분으로 바로 이동하고, 책갈피에 저장한 글은 같은 브라우저에서 다시 열 수 있습니다.</p>
         <div class="chapter-media haru-pair">
           <figure>
-            <figcaption>개편한 홈 <time datetime="2026-12-21">12월 21일</time></figcaption>
+            <figcaption>개편한 홈 <time datetime="2026-12-23">12월 23일</time></figcaption>
             <div class="phone" data-screen="개편 후 · 모바일 홈">{img(base, "haru-mobile.jpg", "주제 메뉴와 특집 일러스트, 검색과 책갈피가 있는 생활연구소 홈", 390, 844)}</div>
           </figure>
           <button class="zoom-hint" type="button" hidden>크게 보기</button>
         </div>
         <a class="story-link" href="{project["url"]}">하루의 생활연구소 방문하기 {ARROW}</a>
-        <p class="ending">2026년 12월 24일 기준 공개 글은 102편입니다. 글을 보완한 뒤 검색 유입이 얼마나 달라졌는지는 아직 확인하지 못했습니다.</p>
+        <p class="ending">2026년 12월 24일 기준 공개 글은 103편입니다. 글을 보완한 뒤 검색 유입이 얼마나 달라졌는지는 아직 확인하지 못했습니다.</p>
         {tags(project, "사용 기술")}""")
     return hero(project, base) + first + second + last
 
@@ -974,7 +974,7 @@ FACTS = {
     "character": ("MWC26", "현장 시연", "허용 질문과 예외 답변", "프롬프트 설계·검수"),
     "haewang": ("빠진 하루만 재요청", "7일 조회 후 추가 요청 1회", "직접 운영", "Oracle Cloud · Docker"),
     "handoff": ("이전 버전 수락 차단", "HTTP 409", "테스트 8개 통과", "화면 표시·인계"),
-    "blog": ("102편", "공개 글 · 2026.12.24 기준", "5개 주제", "생활비 절약·디지털 생활 등"),
+    "blog": ("103편", "공개 글 · 2026.12.24 기준", "5개 주제", "생활비 절약·디지털 생활 등"),
     "autolabel": ("DeepPCB 500장", "배포 모델 설정 비교", "기본 0.30", "후보를 더 모을 때 0.10"),
     "aivis": ("1초 이상", "낙상으로 판정하는 자세 지속 시간", "작업자 식별·낙상 판정", "보호구 중복 검출 수정"),
 }
