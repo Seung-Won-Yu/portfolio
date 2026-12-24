@@ -116,8 +116,10 @@ if (navigator.clipboard?.writeText) {
   const root = document.documentElement;
   // 장면마다 설 수 있는 구간: 시작부터, 화면보다 긴 만큼 더.
   const span = el => {
+    // 맨 아래 장면은 문서 끝보다 더 내려갈 수 없다.
+    const max = root.scrollHeight - innerHeight;
     const top = el.getBoundingClientRect().top + scrollY;
-    return [top, top + Math.max(0, el.offsetHeight - innerHeight)];
+    return [Math.min(top, max), Math.min(top + Math.max(0, el.offsetHeight - innerHeight), max)];
   };
 
   let frame = 0, locked = false, ended = 0;

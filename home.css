@@ -520,3 +520,30 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
   .career .mid{align-self:center}
  }
 }
+
+/* 리뷰 반영: 연락하기를 표지보다 작게, 표지 구간을 짧게. */
+@media(min-width:861px){
+ .scene.end{min-height:60svh}
+ .end .giant{font-size:min(8vw,120px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()){
+  .end .giant{animation-range:calc(100% - 60svh) 100%}
+ }
+}
+@media(prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:481px){
+ @supports (animation-timeline:view()){
+  /* 주황 화면은 36svh에서 다 열리고, 소개는 50svh부터 올라온다. */
+  .opening{height:250svh}
+  .opening .hot{animation-range:contain 0% contain 24%}
+  .say-big span:nth-child(1){animation-range:contain 9.3% contain 14.7%}
+  .say-big span:nth-child(2){animation-range:contain 12% contain 17.3%}
+  .say-big span:nth-child(3){animation-range:contain 14.7% contain 20%}
+  .opening .say-big{animation-range:contain 33.3% contain 100%}
+ }
+}
+@media(prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:641px){
+ @supports (animation-timeline:view()){
+  .stop+.stop{top:45svh}
+ }
+}

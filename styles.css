@@ -527,3 +527,10 @@ summary:focus-visible{outline:2px solid var(--hot-text);outline-offset:4px}
 /* 최종 점검: 단계에서 벗어난 글자 크기 맞춤 */
 .chip.tmp{font-size:18px}
 @media(min-width:861px){.body .responses dd,.body .detector-settings .pcb-delta{font-size:24px}}
+
+/* 리뷰 반영: 마무리 구간과 구간 여백을 줄인다. 본문 칸은 넓히면 그림이 커져 더 길어지므로 그대로 둔다. */
+@media(min-width:861px){
+ .sec{padding-block:96px}
+ .next{--next-height:44svh}
+ .next h2{font-size:clamp(40px,4.4vw,72px);line-height:1.1;letter-spacing:-.04em}
+}
