@@ -19,91 +19,16 @@
 })();
 
 
-// 왼쪽 글이 화면 가운데를 지날 때 오른쪽 무대의 화면을 바꿈
+// 대표 프로젝트의 전후 비교: 단추를 누르면 그 장면의 상태(data-state)가 바뀐다.
 (function(){
-  const items = [...document.querySelectorAll('.p-item')];
-  const panels = [...document.querySelectorAll('.p-media')];
-  if(!items.length)return;
-  // 날짜는 어느 폭에서나 제목 위에 둔다.
-  const compact = matchMedia('(max-width: 860px)');
-  const sticky = matchMedia('(min-height: 481px) and (prefers-reduced-motion: no-preference)');
-  const stage = document.querySelector('.p-stage');
-  const dates = panels.map(panel => panel.firstElementChild);
-  const work = document.getElementById('work');
-
-  function placeMedia() {
-    panels.forEach((panel, i) => {
-      if (compact.matches) items[i].after(panel);
-      else if (panel.parentNode !== stage) stage.append(panel);
-      items[i].prepend(dates[i]);
+  for (const scene of document.querySelectorAll('.w')) {
+    const buttons = [...scene.querySelectorAll('[data-set]')];
+    for (const button of buttons) button.addEventListener('click', () => {
+      scene.dataset.state = button.dataset.set;
+      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
     });
-    work.classList.toggle('dates-left', !compact.matches);
-    updatePreview();
   }
-
-  let active = -1;
-  function updatePreview() {
-    if (compact.matches || !sticky.matches || !CSS.supports('animation-timeline:view()')) return;
-    const focus = work.querySelector('.p-item a:focus-visible');
-    const rect = focus?.getBoundingClientRect();
-    let next = 0;
-    if (rect && rect.bottom > 0 && rect.top < innerHeight) {
-      next = items.indexOf(focus.closest('.p-item'));
-    } else {
-      items.forEach((item, i) => {
-        if (item.getBoundingClientRect().top <= innerHeight / 2) next = i;
-      });
-    }
-    if (active === next) return;
-    active = next;
-    panels.forEach((panel, i) => panel.classList.toggle('on', i === active));
-  }
-
-  placeMedia();
-  compact.addEventListener('change', placeMedia);
-  sticky.addEventListener('change', updatePreview);
-  work.addEventListener('focusin', updatePreview);
-  work.addEventListener('focusout', () => requestAnimationFrame(updatePreview));
-  addEventListener('scroll', updatePreview, {passive:true});
-  addEventListener('resize', updatePreview);
-
-  // A picture and its title open the same case, even in the static layout.
-  panels.forEach((panel, i) => {
-    const link = panel.querySelector('a');
-    link.addEventListener('pointerenter', () => items[i].classList.add('preview-hover'));
-    link.addEventListener('pointerleave', () => items[i].classList.remove('preview-hover'));
-  });
 })();
-
-const finePointer = matchMedia('(min-width:861px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-const cover = document.querySelector('.cover');
-const art = cover.querySelector('.art');
-cover.addEventListener('pointermove', event => {
-  if (!finePointer.matches) return;
-  const rect = cover.getBoundingClientRect();
-  art.style.setProperty('--mx', ((event.clientX - rect.left) / rect.width - .5) * -18 + 'px');
-  art.style.setProperty('--my', ((event.clientY - rect.top) / rect.height - .5) * -18 + 'px');
-});
-
-const copyEmail = document.getElementById('copy-email');
-const address = document.querySelector('.address a');
-const copyStatus = document.querySelector('.copy-status');
-if (navigator.clipboard?.writeText) {
-  copyEmail.hidden = false;
-  let dismiss;
-  copyEmail.addEventListener('click', async () => {
-    clearTimeout(dismiss);
-    try {
-      await navigator.clipboard.writeText(address.textContent);
-      copyStatus.textContent = '이메일 주소를 복사했습니다.';
-    } catch {
-      const selection = window.getSelection();
-      selection.selectAllChildren(address);
-      copyStatus.textContent = '선택된 주소를 직접 복사해 주세요.';
-    }
-    dismiss = setTimeout(() => { copyStatus.textContent = ''; }, 3500);
-  });
-}
 
 // 장면 이동. 휠이나 방향키를 한 번 쓰면 다음 장면까지 한 번에 이어서 움직인다.
 // 브라우저의 기본 정착은 조금 움직였다 멈춘 뒤 다시 끌려가 두 번 움직이는 것처럼 보이므로,
@@ -112,7 +37,7 @@ if (navigator.clipboard?.writeText) {
 (function(){
   if (!CSS.supports('animation-timeline:view()')) return;
   const scenes = matchMedia('(prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:641px)');
-  const stops = [...document.querySelectorAll('.stop,.about,#work .p-item,.list,.career,#contact')];
+  const stops = [...document.querySelectorAll('.stop,.about,.w,.list,.career,#contact')];
   const root = document.documentElement;
   // 장면마다 설 수 있는 구간: 시작부터, 화면보다 긴 만큼 더.
   const span = el => {

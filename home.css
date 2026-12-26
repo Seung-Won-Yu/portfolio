@@ -512,7 +512,7 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
   html{scroll-snap-type:y mandatory}
   .stop{display:block;position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none}
   .stop+.stop{top:70svh}
-  .stop,.about,#work .p-item,.list,.career,#contact{scroll-snap-align:start}
+  .stop,.about,.w,.list,.career,#contact{scroll-snap-align:start}
   [data-leaving]{scroll-snap-align:none!important}
   #more{scroll-margin-top:0}
   /* 경력도 한 화면을 채워, 멈췄을 때 아래 장면이 비치지 않는다. */
@@ -559,4 +559,136 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 @media(max-width:860px){
  /* 휴대폰에서 연락하기는 한 화면을 채우지 않고 내용만큼만. */
  .scene.end{min-height:0}
+}
+
+/* 대표 프로젝트: 남색 한 화면. 제목은 작게, 작업 화면(1~7칸)과 전후 비교(8~12칸)를 크게 둔다.
+   --stage는 화면과 비교가 함께 쓰는 높이라 세 프로젝트의 윗선·아랫선이 같다. */
+.w{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;row-gap:24px}
+.w h2{font-size:min(9vw,44px);letter-spacing:-.04em;line-height:1.12}
+.w h2 a{transition:color .16s}
+.w .case-arrow{opacity:.35}
+.w .say{color:var(--soft);font-size:16px;line-height:1.6;text-wrap:pretty}
+.w-head,.w-stage{display:flex;flex-direction:column;gap:16px}
+.w-stage{gap:32px}
+.w-shot{display:flex;gap:16px;min-width:0}
+.w-shot>img{width:100%;height:auto;border-radius:6px}
+.w-phone{flex:1 1 0;min-width:0;display:grid;padding:6px;border-radius:26px;background:var(--phone-frame);border:1px solid var(--rule)}
+.w-phone img{grid-area:1/1;width:100%;height:auto;border-radius:20px}
+.w[data-state=a] [data-when]:not([data-when=a]),.w[data-state=b] [data-when]:not([data-when=b]),.w[data-state=c] [data-when]:not([data-when=c]){display:none}
+.w-proof{display:flex;flex-direction:column;min-width:0;margin:0}
+.w-proof figcaption,.w-foot,.w-note{font-size:15px;line-height:24px;color:var(--soft)}
+.sw{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:4px}
+.sw button{min-height:44px;padding:0;border:0;border-bottom:2px solid transparent;background:none;color:var(--soft);font:inherit;font-size:17px;font-weight:700;cursor:pointer;transition:color .16s,border-color .16s}
+.sw button[aria-pressed=true]{color:var(--paper);border-color:var(--hot)}
+.sw button:hover{color:var(--paper)}
+.q-body{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:end;margin-top:32px}
+.q-rows{display:grid;gap:10px}
+.q-rows>div{display:grid;grid-template-columns:3em minmax(0,1fr);align-items:center;font-size:15px;line-height:20px;color:var(--soft)}
+.q-rows i,.ms i{display:block;height:10px;width:var(--w)}
+.q-rows i{background:var(--paper);transform-origin:0 50%;transition:transform .3s var(--ease),background-color .3s}
+.w[data-state=b] .q-rows>div:not(:last-child) i{transform:scaleX(0)}
+.w[data-state=b] .q-rows>div:last-child i{background:var(--hot-light)}
+.big{display:block;font-size:clamp(56px,6.4vw,104px);font-weight:800;letter-spacing:-.05em;line-height:.86;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big small{margin-left:6px;font-size:15px;font-weight:500;letter-spacing:0;color:var(--soft)}
+.w-note{margin-top:16px;min-height:48px;text-wrap:pretty}
+.route blockquote{min-height:2lh}
+.route .w-note{min-height:72px}
+.q-rows>div>span{transition:opacity .3s}
+.w[data-state=b] .q-rows>div:not(:last-child)>span{opacity:.4}
+.ms{display:grid;gap:8px;margin-top:32px}
+.ms>div{display:grid;grid-template-columns:5em minmax(0,1fr) 4em;align-items:center;column-gap:12px;font-size:15px;line-height:20px;color:var(--soft)}
+.ms i{background:var(--rule)}
+.ms .now i{background:var(--hot-light)}
+.ms b{text-align:right;color:var(--paper);font-variant-numeric:tabular-nums}
+.w-cond{margin-top:12px;font-size:13px;line-height:20px;color:var(--soft)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;align-self:end}
+.wk>div{padding-top:8px;border-top:2px solid var(--rule);font-size:13px;line-height:20px;color:var(--soft)}
+.wk b{display:block;color:var(--paper);font-size:15px;font-weight:600;white-space:nowrap}
+.wk .miss{border-color:var(--hot-light)}
+.wk .miss b{color:var(--hot-light)}
+.w[data-state=b] .wk .miss{border-color:var(--paper)}
+.w:has(.wk) .q-body{grid-template-columns:minmax(0,1fr);row-gap:32px}
+.route{margin-top:32px}
+.route blockquote{font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:-.03em;line-height:1.35;text-wrap:balance}
+.branch{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:24px;font-size:15px;color:var(--soft)}
+.branch strong{font-size:clamp(20px,2vw,28px);letter-spacing:-.03em;color:var(--hot-light)}
+.w-foot{display:flex;flex-direction:column;gap:4px;font-weight:500;font-variant-numeric:tabular-nums}
+.w-foot nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.w-foot a{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--paper);font-weight:700;text-decoration:underline 2px;text-underline-offset:5px;transition:color .16s}
+.w-foot a:hover,.w h2 a:active{color:var(--hot-text)}
+@media(hover:hover) and (pointer:fine){.w h2 a:hover{color:var(--hot-text)}.w h2 a:hover .case-arrow{opacity:1;transform:translateX(3px)}}
+@media(max-width:860px){
+ .w{min-height:0;scroll-margin-top:var(--menu-height)}
+ .w+.w{padding-top:16px}
+}
+@media(min-width:861px){
+ /* 작업 화면은 1~6칸, 비교는 7~12칸. 7칸 시작선은 소개·경력·목록의 오른쪽 열과 같다.
+    무대 높이는 화면 높이에서 제목·아랫줄·여백을 뺀 값을 넘지 않아, 장면이 한 화면에 들어온다. */
+ .w{--zone:calc((100vw - 2*var(--side) - 11*var(--gap))/2 + 5.5*var(--gap));--title:min(3.6vw,56px);--stage:min(58svh,max(var(--zone)/1.295,392px),100svh - 96px - 2.24*var(--title) - 64px - 44px - var(--edge) - 8px);padding-top:96px;row-gap:32px}
+ .w-head,.w-stage{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--gap)}
+ .w-head{align-items:end}
+ .w h2{grid-column:1/7;font-size:var(--title)}
+ .w .say{grid-column:7/13;font-size:17px;max-width:34em}
+ .w-stage{align-self:center;height:var(--stage)}
+ .w-shot{grid-column:1/7;gap:32px;height:100%;min-height:0}
+ .w-shot>img{width:auto;height:100%;border-radius:8px}
+ /* 틀의 폭은 무대 높이와 화면 비율(--r)로 정한다. */
+ .w-phone{flex:none;position:relative;display:block;box-sizing:border-box;height:100%;width:calc((var(--stage) - 18px)*var(--r) + 18px);padding:0;border-radius:36px}
+ .w-phone img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:cover;border-radius:28px}
+ .w-proof{grid-column:7/13;height:100%;min-height:0}
+ /* 비교 칸: 단추 아래에 내용이 바로 붙고, 측정 조건·출처 줄만 바닥에 놓인다. 세 프로젝트가 같은 높이를 쓴다. */
+ .q-body,.route{margin-top:clamp(16px,3.2svh,32px)}
+ .ms{margin-top:auto}
+ .w-proof>.w-cond:nth-last-child(1):not(.ms+.w-cond){margin-top:auto}
+ .w-foot{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--gap);min-height:44px}
+}
+
+/* 휴대폰·좁은 화면: 표지는 제자리에 있고 주황 화면이 그 위로 올라와 한 화면을 덮는다.
+   화면을 붙잡거나 장면 단위로 끌어가지 않고, 손가락을 따라 움직이기만 한다. */
+@media(max-width:860px) and (prefers-reduced-motion:no-preference) and (min-height:481px){
+ .opening .cover{position:sticky;top:min(0px,100svh - 100%)}
+ .opening .hot{min-height:56svh;z-index:1;padding-bottom:48px}
+ @supports (animation-timeline:view()){
+  /* 문장은 주황 화면이 올라오는 동안 한 줄씩 자리 잡는다. */
+  .opening .say-big span{animation:line-in linear both;animation-timeline:view();animation-range:entry 20% cover 28%}
+  .opening .say-big span:nth-child(2){animation-range:entry 60% cover 32%}
+  .opening .say-big span:nth-child(3){animation-range:entry 100% cover 36%}
+  @keyframes line-in{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+  /* 프로젝트의 작업 화면과 비교는 들어올 때 조금 아래에서 올라와 선다. */
+  .w-shot,.w-proof{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+  @keyframes lift{from{opacity:.35;transform:translateY(40px)}to{opacity:1;transform:none}}
+ }
+}
+
+/* 좁은 데스크톱: 무대 높이는 비교 칸이 들어갈 만큼 두고, 작업 화면은 칸 폭 안에서 비율대로 줄인다. */
+@media(min-width:861px){
+ .w-shot{align-items:flex-start}
+ .w-shot>img{width:auto;height:auto;max-width:100%;max-height:100%}
+}
+@media(min-width:861px) and (max-height:760px){
+ .w{row-gap:24px}
+ .q-body,.route{margin-top:16px}
+ .w-note{margin-top:12px}
+}
+@media(min-width:861px){
+ /* 휴대폰 두 대가 6칸 폭을 넘지 않도록, 높이를 칸 폭에서 거꾸로 계산한 값으로 묶는다. */
+ .w-phone{--ph:min(var(--stage),((var(--zone) - 56px)/2 - 18px)/var(--r) + 18px);height:var(--ph);width:calc((var(--ph) - 18px)*var(--r) + 18px)}
+}
+
+/* 비평 반영: 두 그래프의 이름 칸을 같은 폭으로, 화살표 밑 밑줄 토막 제거, 휴대폰의 프로젝트 사이 간격과 주황 문장 위치 */
+.q-rows>div{grid-template-columns:5em minmax(0,1fr);column-gap:12px}
+.w-foot a{display:inline-block;min-height:0;line-height:44px}
+.w-foot a span{display:inline-block;margin-left:4px;text-decoration:none}
+.w-foot>span{text-wrap:balance}
+@media(max-width:860px){
+ .w+.w{padding-top:72px}
+}
+@media(max-width:860px) and (prefers-reduced-motion:no-preference) and (min-height:481px){
+ .opening .hot{align-content:start;padding-top:104px}
+ .opening .hot .mid{align-self:start}
+}
+
+@media(min-width:861px){
+ /* 작업 화면은 6칸 안에서 오른쪽 칸 쪽이 아니라 왼쪽 선에 붙고, 휴대폰 두 대는 칸 폭을 고르게 나눠 선다. */
+ .w-shot:has(.w-phone){justify-content:space-between;padding-right:calc(var(--gap) + 8.33%)}
 }

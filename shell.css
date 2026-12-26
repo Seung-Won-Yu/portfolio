@@ -38,7 +38,7 @@ i.dot{font-style:normal;color:var(--hot)}
 .progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--hot);transform:scaleX(0);transform-origin:0 50%;z-index:9}
 
 [hidden]{display:none!important}
-.skip{position:fixed;top:0;left:var(--side);transform:translateY(-100%);z-index:10;background:var(--paper);padding:8px}
+.skip{position:fixed;top:0;left:var(--side);transform:translateY(calc(-100% - 4px));z-index:10;background:var(--paper);padding:8px}
 .skip:focus{transform:none}
 .top a.light{color:var(--paper)}
 .top a:hover{color:var(--hot-text)}
@@ -99,3 +99,13 @@ body :is(.top,.body,.paths,.jump,.contact-links,.about,.cover,.foot) a:active{co
 /* 프로젝트 제목이 메인, 상세, 다음 프로젝트 사이를 오갈 때 같은 글자로 이어진다. */
 ::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+
+/* 메뉴 띠가 장면 위에 떠 있을 때 장면과 같은 결을 써서 띠 경계가 보이지 않게 한다. */
+.top.scrolled.over-dark,.top.scrolled.over-hot{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(max-width:860px){
+ /* 두 글자 항목이 최소 폭 안에서 가운데로 가며 간격이 달라지던 것: 마지막 항목은 오른쪽 선에 붙인다. */
+ .top nav a:last-child{justify-content:flex-end;margin-left:-21px}
+}
+@media(max-width:860px){
+ .detail-page .top nav a:last-child{justify-content:center;margin-left:0}
+}
