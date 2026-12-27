@@ -5,7 +5,6 @@
   font-display: swap;
 }
 
-
 /* 메인 시안과 같은 색, 같은 여백, 같은 12칸 */
 :root{--paper:#FCFBF8;--navy:#111F3E;--mute:#4D5667;--line:#DAD7CE;--hot:#DC5219;--hot-dark:#BA4211;--hot-text:var(--hot-dark);--hot-light:#FF8953;--phone-frame:#070D1D;--soft:#9AA6C0;--rule:#3A4A70;--side:clamp(24px,7vw,136px);--gap:24px;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -60,17 +59,14 @@ i.dot{font-style:normal;color:var(--hot)}
  .top>a,.top nav a,.foot a,.end .small a{min-width:44px;min-height:44px;display:inline-flex;align-items:center}
  .top nav{flex-wrap:nowrap;gap:clamp(0px,5vw - 20px,14px)}
  .detail-page .top nav{gap:clamp(4px,10vw - 28px,14px)}
- .top nav a::after{bottom:6px}
-}
+ .top nav a::after{bottom:6px}}
 @media(max-width:355px){
- .detail-page .top{font-size:13px}
-}
+ .detail-page .top{font-size:13px}}
 @media(prefers-reduced-motion:reduce){
  @view-transition{navigation:none}
  html:focus-within{scroll-behavior:auto}
  *,*::before,*::after{transition:none!important;animation:none!important}
- a,button,label,.box,.verdict{transition:color .15s,background-color .15s,border-color .15s,opacity .15s!important}
-}
+ a,button,label,.box,.verdict{transition:color .15s,background-color .15s,border-color .15s,opacity .15s!important}}
 
 /* 익명 처리된 관리자 홈은 원본 비율과 해상도를 유지한다. */
 .cms-shot{display:grid;gap:8px;width:min(100%,1088px);margin-inline:auto;font-size:15px;line-height:24px;font-weight:500;color:var(--soft)}
@@ -78,13 +74,12 @@ i.dot{font-style:normal;color:var(--hot)}
 .cms-shot img{display:block;width:100%;height:auto;border-radius:12px}
 .cms-shot figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 @media(min-width:861px){
- .cms-link,.case-education .hero-visual{container-type:size}
+ .case-education .hero-visual{container-type:size}
  .cms-shot{width:min(100%,1088px,calc((100cqh - 40px) * 2028 / 1566))}
  :is(.p-media .phone,.hero-visual .hero-phone){height:100%;width:auto;aspect-ratio:1170/2532;flex:none;min-width:0}
  :is(.character-preview .phone,.case-character .hero-phone){aspect-ratio:780/1424}
  .hero-visual .hero-phone{max-width:calc(50% - min(.6vw,12px))}
- :is(.p-media .pic .phone,.hero-visual .hero-phone) img{display:block;width:100%;height:100%;object-fit:contain}
-}
+ :is(.p-media .pic .phone,.hero-visual .hero-phone) img{display:block;width:100%;height:100%;object-fit:contain}}
 
 body :is(.top,.body,.paths,.jump,.contact-links,.about,.cover,.foot) a:active{color:var(--hot-text)}
 @media(prefers-reduced-motion:no-preference){
@@ -93,8 +88,7 @@ body :is(.top,.body,.paths,.jump,.contact-links,.about,.cover,.foot) a:active{co
  .jump a:is(:hover,:focus-visible) span[aria-hidden]{transform:translateY(3px)}
  :is(.zoom-hint,.evidence-zoom,#copy-email,.end .small a,.foot a[href="#top"]){display:inline-flex;align-items:center;transition:color .15s,transform 160ms var(--ease)}
  :is(.sw,.actions,.experiment,.q-row) button:enabled:active,.body :is(.choice-options,.review-switch)>label:active,
- :is(.zoom-hint,.evidence-zoom,#copy-email,.end .small a,.foot a[href="#top"]):active{transform:scale(.97)}
-}
+ :is(.zoom-hint,.evidence-zoom,#copy-email,.end .small a,.foot a[href="#top"]):active{transform:scale(.97)}}
 
 /* 프로젝트 제목이 메인, 상세, 다음 프로젝트 사이를 오갈 때 같은 글자로 이어진다. */
 ::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
@@ -104,8 +98,6 @@ body :is(.top,.body,.paths,.jump,.contact-links,.about,.cover,.foot) a:active{co
 .top.scrolled.over-dark,.top.scrolled.over-hot{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media(max-width:860px){
  /* 두 글자 항목이 최소 폭 안에서 가운데로 가며 간격이 달라지던 것: 마지막 항목은 오른쪽 선에 붙인다. */
- .top nav a:last-child{justify-content:flex-end;margin-left:-21px}
-}
+ .top nav a:last-child{justify-content:flex-end;margin-left:-21px}}
 @media(max-width:860px){
- .detail-page .top nav a:last-child{justify-content:center;margin-left:0}
-}
+ .detail-page .top nav a:last-child{justify-content:center;margin-left:0}}

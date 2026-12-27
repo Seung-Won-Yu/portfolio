@@ -53,8 +53,7 @@
 @media(prefers-reduced-motion:no-preference){
  .q-n{transition:color .16s}
  .body :is(.permissions,.detector-settings) .demo-panel:not([hidden]),.fig .q-n [data-when]{animation:compare-in .16s ease-out}
- @keyframes compare-in{from{opacity:.68}to{opacity:1}}
-}
+ @keyframes compare-in{from{opacity:.68}to{opacity:1}}}
 .q-row i{justify-self:end;display:block;height:16px;width:var(--w);background:var(--navy);border-left:2px solid var(--navy);transition:background-color .18s var(--ease),border-color .18s}
 .q-row.one{margin-top:12px;padding-top:16px;border-top:1px solid var(--line)}
 .q-row.one i{background:var(--hot);border-color:var(--hot);width:100%;transform:scaleX(0);transform-origin:100% 50%;transition:transform .18s var(--ease)}
@@ -108,10 +107,7 @@
   .ms i{animation:bar linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
   @keyframes bar{from{transform:scaleX(0)}to{transform:none}}
   .next h2{animation:slide linear both;animation-timeline:scroll(root);animation-range:calc(100% - var(--next-height)) 100%}
-  @keyframes slide{from{transform:translateX(14%)}to{transform:none}}
- }
-}
-
+  @keyframes slide{from{transform:translateX(14%)}to{transform:none}}}}
 
 @media(max-width:860px){
  body{font-size:17px}
@@ -129,8 +125,7 @@
  .box{min-height:0}
  .ms div{grid-template-columns:72px 1fr 72px;gap:12px}
  .ms b{font-size:20px}
- .next{--next-height:56svh;gap:24px}
-}
+ .next{--next-height:56svh;gap:24px}}
 
 /* Existing interactive examples fit the same six-column reading measure. */
 .sec{grid-template-columns:repeat(12,minmax(0,1fr));--ink:var(--navy);--sub:var(--mute);--stroke:var(--line);--ground:var(--paper)}
@@ -140,7 +135,7 @@
 .body :is(p,dd,li){max-width:34em}
 .body :is(p,dd,li,figcaption) + :is(p,figure,dl,ul,ol,div,a){margin-top:16px}
 .body > :is(.case-lead,.sea-tour,.exhibit,.study,.dialogue,.ieum-tour,.review-switch,.case-flow,.deployment,.case-study,.case-findings,.case-comparison,.evidence,#comparison,#pose-demo){margin:48px 0}
-.body .chapter-media + .case-outcome,.body .case-outcome + figure,.body .haru-renewal{margin-top:40px}
+.body .chapter-media + .case-outcome,.body .case-outcome + figure{margin-top:40px}
 .body a,.zoom-hint{display:inline-block;min-height:32px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .body a:hover,summary:hover,.zoom-hint:hover{color:var(--hot-text)}
 .body h3,.body details,.body table,.body th,.body td{border-color:var(--stroke)}
@@ -148,11 +143,11 @@
 .body h4,.body dt,.body .axis-name,.body .review-issues>div{margin:24px 0 8px}
 .body dt span,.body figcaption span,.body small,.body .evidence-note,.body time,.ieum-note,.sea-credit,.body .axis-name{color:var(--sub);font-size:15px}
 .body dt span,.body .diagnosis li>*,.body .case-flow strong,.body .case-flow span,.body .voice-design h4{display:block}
-.body dd,.body li p,.body .key-result p,.body .sea-caption{color:var(--sub)}
+.body dd,.body li p,.body .sea-caption{color:var(--sub)}
 .body figure:not(.fig)>figcaption{font-weight:600;margin:16px 0}
 .body figure:not(.fig)>figcaption span{display:block;font-weight:400}
-.body .key-result strong{display:block;font-size:clamp(32px,3.6vw,56px);line-height:1.16;letter-spacing:-.04em;margin:8px 0 16px}
-.body .key-result p:first-child,.body .sea-story,.body .sea-credit{margin-top:16px}
+
+.body .sea-story,.body .sea-credit{margin-top:16px}
 .case-actions,.body .tags,.body .sources{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px;list-style:none}
 .body .tags{gap:8px;border-top:1px solid var(--stroke);padding-top:24px}
 .body .tags li{border-radius:999px;border:1px solid var(--ink);padding:4px 16px;font-size:15px;line-height:32px}
@@ -178,19 +173,18 @@ summary{cursor:pointer;padding:16px 0}
 @media(max-width:860px){
  .body .phone{padding:16px 6px 6px;border-radius:26px}
  .body .phone::before{top:6px}
- .body .phone img{border-radius:16px}
-}
+ .body .phone img{border-radius:16px}}
 .sea-tour{display:flex;flex-direction:column}
 .sea-story{order:-1}
 .sea-caption{margin-bottom:16px}
-.body .case-study h2{font-size:24px;line-height:1.4;margin:8px 0 16px}
+
 .body .demo-panel h3{margin-top:16px}
 .body .duration-test input{width:100%;min-height:40px;accent-color:var(--hot)}
 .duration-axis{display:flex;justify-content:space-between;font-size:15px}
 .duration-test output,.duration-test [role=status]{font-variant-numeric:tabular-nums;display:block;font-size:24px;font-weight:700}
-.body .tide-retry ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:24px;font-size:15px}
-.tide-retry li b,.case-comparison th span{display:block}
-.tide-retry li:nth-child(4){text-decoration:underline var(--hot);text-underline-offset:4px}
+
+.case-comparison th span{display:block}
+
 .body fieldset{border:none}
 .sr-only,.choice legend,.body input[type=radio]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .choice-options{display:flex;flex-wrap:wrap;gap:4px;margin:16px 0}
@@ -215,7 +209,7 @@ summary{cursor:pointer;padding:16px 0}
 .visit-range li span{width:72px}
 .visit-range li span:last-child{text-align:right}
 .visit-range li.counted{font-weight:700}
-.comparison-bar{display:block;height:4px;width:var(--bar-width);background:var(--ink);margin-left:auto}
+
 .edu-screen{font-size:15px;border-radius:14px;border:1px solid var(--line);overflow:hidden}
 .edu-bar,.edu-menu{padding:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 .edu-visitor{color:var(--paper);background-color:var(--navy)}
@@ -225,12 +219,11 @@ summary{cursor:pointer;padding:16px 0}
  .hero{padding-bottom:32px;gap:32px}
  .next{padding-block:24px;gap:24px}
  .next h2{font-size:min(8vw,14svh)}
- .hero h1{font-size:min(7.2vw,14svh)}
-}
+ .hero h1{font-size:min(7.2vw,14svh)}}
 @media(max-width:860px){
  .facts,.paired,.change-pair{column-gap:16px}
- .body .tide-retry ol,.edu-screen,.body table{font-size:14px}
- .body .tide-retry li{overflow-wrap:normal}
+ .edu-screen,.body table{font-size:14px}
+ 
  .edu-bar span{display:none}
  .edu-banner{font-size:20px}
  .edu-menu{padding:8px}
@@ -238,8 +231,7 @@ summary{cursor:pointer;padding:16px 0}
  .body table{overflow-wrap:normal}
  .body .trial-table{display:block;overflow-x:auto}
  .next h2,.hero h1{overflow-wrap:anywhere}
- .next h2{line-height:1.08}
-}
+ .next h2{line-height:1.08}}
 
 .body .evidence-zoom,.duration-test label{display:inline-flex;align-items:center;min-height:40px;font-size:15px}
 .body .evidence-zoom{text-decoration:underline;text-underline-offset:4px}
@@ -247,23 +239,20 @@ summary{cursor:pointer;padding:16px 0}
 @media(max-width:860px){
  .facts strong{font-size:18px}
  .facts>div:nth-child(2) strong{font-variant-numeric:tabular-nums;word-spacing:-.055em}
- .body .choice-options label{padding:4px 12px}
-}
+ .body .choice-options label{padding:4px 12px}}
 
 /* 진단과 실험 결과 */
 .query-route li>span,.diagnosis li>span{display:block;font-size:15px;color:var(--sub)}
-.query-cost li,.exhibit dd:has(i){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
-.query-cost li span{grid-column:1/-1}
-.query-cost i,.exhibit dd i{display:block;height:8px;background:var(--ink);width:var(--value,var(--ratio));transform-origin:left}
+.exhibit dd:has(i){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+
+.exhibit dd i{display:block;height:8px;background:var(--ink);width:var(--value,var(--ratio));transform-origin:left}
 .pcb-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:24px 0}
 .body .pcb-counts p{margin:0;font-size:15px}
 .pcb-counts b{display:block;color:var(--ink);font-size:20px;font-weight:700}
 .pcb-delta{font-weight:700}
 @media(prefers-reduced-motion:no-preference){
  @supports(animation-timeline:view()){
-  .query-cost i,.exhibit dd i,.comparison-bar{animation:bar linear both;animation-timeline:view();animation-range:entry 20% cover 45%;transform-origin:left}
- }
-}
+  .exhibit dd i{animation:bar linear both;animation-timeline:view();animation-range:entry 20% cover 45%;transform-origin:left}}}
 
 /* Read the case from the top or go directly to the decision. */
 .hero{min-height:min(84svh,880px);gap:32px}
@@ -297,12 +286,10 @@ summary{cursor:pointer;padding:16px 0}
  :is(.experiment,.actions) button:enabled:hover{border-color:var(--ink)}
  :is(.experiment,.actions,.sw) button:enabled:not([aria-pressed=true]):hover{
   background:color-mix(in srgb,var(--ink) 9%,transparent);
- }
-}
+ }}
 @media(pointer:coarse){
  .sw button{min-height:40px}
- .body :is(.choice-options,.review-switch)>label{min-height:44px}
-}
+ .body :is(.choice-options,.review-switch)>label{min-height:44px}}
 summary:focus-visible{outline:2px solid var(--hot-text);outline-offset:4px}
 .body :is(button,summary,label){scroll-margin-block:112px 24px}
 .actions{margin:16px 0}
@@ -349,14 +336,11 @@ summary:focus-visible{outline:2px solid var(--hot-text);outline-offset:4px}
  .week-grid button{font-size:13px;letter-spacing:-.03em}
  .experiment [role=status] strong{font-size:20px}
  .branch{font-size:16px}
- .body [id]{scroll-margin-top:88px}
-}
+ .body [id]{scroll-margin-top:88px}}
 @media(max-width:410px){
- .week-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
+ .week-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:360px){
- .facts>div:nth-child(2) strong{white-space:normal}
-}
+ .facts>div:nth-child(2) strong{white-space:normal}}
 
 /* 그림이 없는 네 편은 소개와 제목의 줄 수에 관계없이 링크와 정보 줄을 맞춘다. */
 @media(min-width:861px){
@@ -369,15 +353,12 @@ summary:focus-visible{outline:2px solid var(--hot-text);outline-offset:4px}
 }
 @media(min-width:861px) and (max-width:1200px){
  .hero:not(.featured) .facts{min-height:128px}
- .hero:not(.featured) .facts strong{font-size:clamp(18px,2vw,24px);line-height:1.5}
-}
+ .hero:not(.featured) .facts strong{font-size:clamp(18px,2vw,24px);line-height:1.5}}
 @media(min-width:861px) and (max-height:800px){
  .hero:not(.featured){padding-top:104px;gap:16px}
- .hero:not(.featured) .lead{font-size:18px}
-}
+ .hero:not(.featured) .lead{font-size:18px}}
 @media(min-width:1201px) and (max-width:1599px) and (min-height:801px){
- .hero:not(.featured){padding-top:156px}
-}
+ .hero:not(.featured){padding-top:156px}}
 
 /* 대표 세 편만 소개와 미리보기를 같은 줄에 두고 사실 네 칸을 아래로 잇는다. */
 .top:not(.scrolled):has(+.hero.featured){color:var(--paper)}
@@ -397,17 +378,14 @@ summary:focus-visible{outline:2px solid var(--hot-text);outline-offset:4px}
  .featured .facts{min-height:116px;align-items:start}
  .featured .hero-visual{height:min(44svh,472px,35vw);min-width:0}
  .featured .hero-phone{padding-block:clamp(14px,1.3vw,23px)}
- .featured .hero-phone img{max-height:none}
-}
+ .featured .hero-phone img{max-height:none}}
 @media(min-width:861px) and (max-width:1200px){
  .featured .facts{min-height:132px}
- .featured .facts strong{font-size:clamp(18px,2vw,24px);line-height:1.5}
-}
+ .featured .facts strong{font-size:clamp(18px,2vw,24px);line-height:1.5}}
 @media(min-width:861px) and (max-height:800px){
  .hero.featured{padding-top:104px;row-gap:32px}
  .featured .hero-copy{gap:16px}
- .featured .lead{font-size:18px}
-}
+ .featured .lead{font-size:18px}}
 @media(max-width:860px){
  .hero.featured{display:flex;align-items:stretch;gap:16px;padding-block:88px 24px}
  .featured .hero-copy{display:contents}
@@ -422,8 +400,7 @@ summary:focus-visible{outline:2px solid var(--hot-text);outline-offset:4px}
  .hero-phone img{max-height:min(27svh,308px);border-radius:15px}
  .featured .facts{font-size:14px;line-height:1.45;row-gap:12px}
  .featured .facts strong{font-size:clamp(15px,4.4vw,18px);line-height:1.45}
- .featured .facts small{font-size:12px}
-}
+ .featured .facts small{font-size:12px}}
 
 #draft .fold + p{margin-top:16px}
 .cms-shot .screen-expand:focus-visible{outline-color:var(--hot);outline-offset:4px}
@@ -444,8 +421,7 @@ summary:focus-visible{outline:2px solid var(--hot-text);outline-offset:4px}
  .responses{grid-template-columns:minmax(0,1fr);gap:0}
  .body :is(.choice-options,.review-switch)>label,.sw button,.q-row button,.body .evidence-zoom,.zoom-hint{min-height:44px;min-width:44px}
 
- .body #question-route{scroll-margin-top:var(--menu-height)}
-}
+ .body #question-route{scroll-margin-top:var(--menu-height)}}
 
 /* 휴대폰: 문단 밖에 따로 놓인 링크와 선택 버튼은 손가락으로 누를 높이 44px를 확보한다. */
 @media(max-width:860px){
@@ -477,13 +453,11 @@ summary:focus-visible{outline:2px solid var(--hot-text);outline-offset:4px}
 .hero h1{font-size:clamp(44px,6vw,112px);line-height:1.06}
 @media(min-width:861px) and (min-height:641px){
  .hero,.hero:not(.featured){min-height:100svh}
- .hero:not(.featured) .facts{margin-top:auto}
-}
+ .hero:not(.featured) .facts{margin-top:auto}}
 @media(max-width:860px){
  .hero h1{font-size:clamp(30px,9.5vw,60px)}
  .hero .lead{font-size:16px;line-height:1.5}
- .hero:not(.featured){padding-top:88px}
-}
+ .hero:not(.featured){padding-top:88px}}
 /* 들어올 때 화면 전환 하나만 쓰고, 끝 제목 이동은 메인과 같은 폭으로 줄인다. */
 .hero>*{animation:none}
 @keyframes slide{from{transform:translateX(min(2vw,var(--gap)))}to{transform:none}}
@@ -515,8 +489,7 @@ summary:focus-visible{outline:2px solid var(--hot-text);outline-offset:4px}
 @media(min-width:861px){
  .deployment:has(.map-shot){display:grid;grid-template-columns:minmax(0,1fr) 260px;column-gap:48px;align-items:start}
  .deployment:has(.map-shot)>:not(.map-shot){grid-column:1}
- .deployment .map-shot{grid-column:2;grid-row:1/span 6;margin-top:0}
-}
+ .deployment .map-shot{grid-column:2;grid-row:1/span 6;margin-top:0}}
 @media(max-width:860px){.retry-shots,.official-chat,.official-cast,.device-row{margin:24px 0}}
 /* 최종 점검: 단계에서 벗어난 글자 크기 맞춤 */
 .chip.tmp{font-size:18px}
@@ -532,8 +505,7 @@ summary:focus-visible{outline:2px solid var(--hot-text);outline-offset:4px}
 /* 독립 리뷰 반영: 조회 횟수 숫자는 쪽 제목보다 작게, 그림 없는 첫 화면은 내용 높이에 맞춘다. */
 .q-n{font-size:clamp(40px,3.6vw,52px);line-height:1}
 @media(min-width:861px){
- .hero:not(.featured){min-height:0;gap:96px}
-}
+ .hero:not(.featured){min-height:0;gap:96px}}
 
 /* 메인의 프로젝트 제목과 같은 굵기·화살표·반응으로 맞춘다. */
 .next h2{font-weight:700}
@@ -557,8 +529,7 @@ summary:focus-visible{outline:2px solid var(--hot-text);outline-offset:4px}
  .hero.hero.hero{padding:96px var(--side) 24px;gap:16px}
  .hero.hero.hero h1{font-size:clamp(28px,8vw,40px)}
  .hero.hero.hero .lead{font-size:16px}
- .hero.hero.hero .facts{margin-top:8px}
-}
+ .hero.hero.hero .facts{margin-top:8px}}
 .hero .jump a{display:inline-block;min-height:0;line-height:44px}
 .hero .jump a span{display:inline-block;margin-left:8px;text-decoration:none}
 .facts small,.facts>div{text-wrap:balance}
