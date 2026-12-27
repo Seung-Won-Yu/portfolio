@@ -533,3 +533,13 @@ summary:focus-visible{outline:2px solid var(--hot-text);outline-offset:4px}
 .hero .jump a{display:inline-block;min-height:0;line-height:44px}
 .hero .jump a span{display:inline-block;margin-left:8px;text-decoration:none}
 .facts small,.facts>div{text-wrap:balance}
+/* 비교 상자는 채운 카드 대신 윗선과 글자만. 알약도 글자로. */
+.box,.sec:not(.dark) .box{background:none;border-radius:0;border-top:1px solid var(--line);padding:16px 0 0;min-height:112px}
+.sec.dark .box{border-top-color:var(--rule)}
+.fig[data-state=a] .box.away{outline:0;border-top-style:dashed}
+.chip.tmp{background:none;border:0;border-radius:0;padding:0;color:var(--hot-text)}
+@media(max-width:860px){.box,.sec:not(.dark) .box{min-height:0;padding-bottom:16px}}
+.verdict{background:none;border-radius:0;border-top:1px solid var(--rule);padding:16px 0 0}
+.sec:not(.dark) .verdict{border-top-color:var(--line)}
+.fig[data-state=b] .verdict{background:none;color:var(--hot-light)}
+.sec:not(.dark) .fig[data-state=b] .verdict{color:var(--hot-text)}

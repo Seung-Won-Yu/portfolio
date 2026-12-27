@@ -101,3 +101,5 @@ body :is(.top,.body,.paths,.jump,.contact-links,.about,.cover,.foot) a:active{co
  .top nav a:last-child{justify-content:flex-end;margin-left:-21px}}
 @media(max-width:860px){
  .detail-page .top nav a:last-child{justify-content:center;margin-left:0}}
+/* 주황 장면 위의 메뉴 띠: 글자 뒤는 어둡게 두고 아래쪽은 장면 색으로 풀어 경계선이 보이지 않게 한다. */
+.top.scrolled.over-hot{background-color:var(--hot);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(var(--hot-dark) 0 66%,var(--hot))}
