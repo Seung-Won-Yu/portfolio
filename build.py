@@ -1127,9 +1127,23 @@ def case_page(project, following):
     if key == "education":
         nav = [("stats", "방문 통계"), ("team", "팀 운영"), ("draft", "초안 충돌"), ("deploy", "재배포")]
     links = "".join(f'<a href="#{anchor}">{name}</a>' for anchor, name in nav)
+
+    current = ' aria-current="step"'
+
+    def steps(match):
+        # 왼쪽에 붙어 따라오는 제목 아래에 이 페이지의 구간 순서를 둔다.
+        if match[2] not in dict(nav):
+            return match[0]
+        items = "".join(
+            f'<li{current if anchor == match[2] else ""}><a href="#{anchor}">{name}</a></li>'
+            for anchor, name in nav)
+        return f'{match[1]}<ol class="steps" aria-label="이 페이지의 구간">{items}</ol>{match[3]}'
+
+    chapter = re.sub(r'(<section class="sec[^"]*" id="([a-z-]+)"[^>]*>\s*<div class="head">.*?</h2>)(</div>)',
+                     steps, render_chapter(project, base=base), flags=re.S)
     return page(f'{project["title"]} · 유승원', project["summary"], f"""
     <header class="top light"><a href="../../#preview-{key}"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav>{links}</nav></header>
-    {render_chapter(project, base=base)}
+    {chapter}
     <section class="next dark" id="next">
       <span>다음 프로젝트</span>
       <h2 style="view-transition-name:title-{following["id"]}"><a href="../{following["id"]}/">{next_title}<i class="dot">.</i><span class="case-arrow" aria-hidden="true">→</span></a></h2>

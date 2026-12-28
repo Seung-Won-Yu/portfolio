@@ -543,3 +543,18 @@ summary:focus-visible{outline:2px solid var(--hot-text);outline-offset:4px}
 .sec:not(.dark) .verdict{border-top-color:var(--line)}
 .fig[data-state=b] .verdict{background:none;color:var(--hot-light)}
 .sec:not(.dark) .fig[data-state=b] .verdict{color:var(--hot-text)}
+
+/* 왼쪽에 붙어 따라오는 제목 아래에 이 페이지의 구간 순서를 둔다. 지금 읽는 구간만 진하다. */
+.steps{display:none}
+@media(min-width:861px){
+ .steps{display:grid;gap:0;margin-top:40px;padding:0;list-style:none;font-size:15px;line-height:24px;font-weight:500}
+ .steps a{display:flex;align-items:center;gap:12px;min-height:32px;color:var(--mute);transition:color .16s}
+ .steps a::before{content:"";width:24px;height:2px;background:var(--line);transition:background-color .16s,width .16s var(--ease)}
+ .dark .steps a{color:var(--soft)}
+ .dark .steps a::before{background:var(--rule)}
+ .steps a:hover{color:var(--hot-text)}
+ .steps [aria-current] a{color:var(--navy);font-weight:700}
+ .dark .steps [aria-current] a{color:var(--paper)}
+ .steps [aria-current] a::before{width:40px;background:var(--hot)}
+ .dark .steps [aria-current] a::before{background:var(--hot-light)}
+}

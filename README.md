@@ -30,6 +30,7 @@
 
 | 프로젝트 | 직접 내린 판단 |
 | --- | --- |
+| [에이전트 키트](https://seung-won-yu.github.io/claude-agent-kit/) | Claude Code와 Codex가 요청에 맞는 스킬과 에이전트를 고르도록 설정을 짜고, 새 모델에 맞춰 고친 뒤 같은 요청으로 다시 쟀습니다. |
 | [이음](https://seung-won-yu.github.io/portfolio/cases/handoff/) | 인계 시점의 기획서 사본을 남기고, 이전 버전의 티켓을 수락할 수 없도록 서버에서 버전을 확인했습니다. |
 | [AutoLabel](https://seung-won-yu.github.io/portfolio/cases/autolabel/#comparison) | DeepPCB 500장에서 표시 기준을 낮추면 누락이 523개 줄지만 오탐이 1,471개 늘어 기본값을 유지했습니다. |
 | [생활연구소 · AI 블로그 자동화](https://seung-won-yu.github.io/portfolio/cases/blog/) | 검색 질문을 자동으로 모아 기존 글과 대조합니다. 이미 다룬 질문은 원문을 보완하고 새 질문은 AI와 함께 [블로그](https://won0322.tistory.com/)에 씁니다. |

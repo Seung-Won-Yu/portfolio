@@ -630,3 +630,30 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 /* 휴대폰: 주황 문장 아래 빈 면을 줄인다. */
 @media(max-width:860px) and (prefers-reduced-motion:no-preference) and (min-height:481px){
  .opening .hot{min-height:0;padding-top:72px;padding-bottom:72px}}
+
+/* 대표 프로젝트: 무엇을 만든 것인지 먼저 말하고, 그 안에서 다룬 문제 하나를 오른쪽에서 눌러 본다. */
+.w .say b,.w-proof figcaption b{display:block;color:var(--paper);font-weight:700}
+.w .say b{font-size:18px;line-height:1.5;margin-bottom:4px;text-wrap:balance}
+.w-proof figcaption{text-wrap:pretty}
+/* 세 장면 중 지금 어디인지: 오른쪽 여백의 짧은 선 세 개. 누르면 그 장면으로 간다. */
+.w-step{display:none}
+@media(min-width:861px){
+ .w{position:relative}
+ .w-step{display:flex;flex-direction:column;position:absolute;top:50%;right:calc(var(--side)/2 - 14px);transform:translateY(-50%)}
+ .w-step b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .w-step a{display:block;width:28px;padding:9px 6px}
+ .w-step a::before{content:"";display:block;height:2px;background:var(--rule);transition:background-color .16s}
+ .w-step a:hover::before{background:var(--soft)}
+ .w-step a[aria-current]::before{background:var(--hot-light)}
+ .w .say{max-width:36em}
+}
+/* 그 외 프로젝트: 그림을 세 칸 폭으로 키워 무엇을 만든 것인지 보이게 한다. */
+@media(min-width:861px){
+ .row strong{grid-column:1/4}
+ .row img{grid-column:4/7;width:100%;aspect-ratio:16/9}
+ .list .row{padding:20px 0}
+}
+@media(max-width:860px){
+ .row{grid-template-columns:minmax(0,1fr) 128px;column-gap:16px}
+ .row img{align-self:start;margin-top:8px}
+}

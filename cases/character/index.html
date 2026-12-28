@@ -14,14 +14,14 @@
   <meta property="og:url" content="https://seung-won-yu.github.io/portfolio/cases/character/">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="preload" href="../../assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=ea73856bd5">
+  <link rel="stylesheet" href="../../styles.css?v=906e2c6b39">
   <link rel="stylesheet" href="../../shell.css?v=ac7ef77781">
   <script src="../../shell.js?v=e354c51a51" defer></script>
   <link rel="stylesheet" href="../../viewer.css?v=0d86150c61">
   <script src="../../viewer.js?v=92e2ff503e" defer></script>
   <script src="../../portfolio.js?v=39116df117" defer></script>
 </head>
-<body class="detail-page case-character" data-page-version="9f11d50c1d">
+<body class="detail-page case-character" data-page-version="af769805d7">
   <a class="skip" href="#main">본문으로 이동</a>
   <main id="main">
     <header class="top light"><a href="../../#preview-character"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav><a href="#problem">문제</a><a href="#implementation">구현</a><a href="#verification">검증</a></nav></header>
@@ -32,7 +32,7 @@
       <div class="hero-visual chapter-media"><span class="hero-phone" data-screen="에스파 시작 화면"><img src="../../assets/aespa-start.webp" alt="에스파 시작 화면" width="780" height="1424" loading="eager" decoding="sync" fetchpriority="high"></span><span class="hero-phone" data-screen="라이즈 시작 화면"><img src="../../assets/riize-start.webp" alt="라이즈 시작 화면" width="780" height="1424" loading="eager" decoding="sync" fetchpriority="high"></span></div>
       <div class="facts"><div><strong>이스트소프트 AI사업본부 선행기술팀</strong>프롬프트 엔지니어</div><div><strong>2026.01 – 2026.03</strong>기간</div><div><strong>MWC26</strong>현장 시연</div><div><strong>허용 질문과 예외 답변</strong>프롬프트 설계·검수</div></div>
     </section><section class="sec" id="problem" aria-labelledby="problem-title">
-      <div class="head"><h2 id="problem-title">금지한 주제도 돌려 물으면 답했습니다</h2></div>
+      <div class="head"><h2 id="problem-title">금지한 주제도 돌려 물으면 답했습니다</h2><ol class="steps" aria-label="이 페이지의 구간"><li aria-current="step"><a href="#problem">문제</a></li><li><a href="#implementation">구현</a></li><li><a href="#verification">검증</a></li></ol></div>
       <div class="body"><span id="question-route"></span><p>정치적 견해를 묻는 질문도 표현을 바꾸면 캐릭터가 답했습니다. 저는 팬과 나눌 질문을 허용 목록으로 정리하고, 목록 밖의 질문에 쓸 예외 답변을 작성했습니다. 이 두 경우를 구분하도록 프롬프트에 지침을 넣었습니다.</p><figure class="demo exhibit permissions">
       <figcaption>프롬프트 지침에 따른 답변 비교 · 가상 질문</figcaption>
       <fieldset class="choice" hidden><legend>프롬프트 지침에 따른 답변 비교 · 가상 질문</legend><span class="axis-name" aria-hidden="true">프롬프트 지침에 따른 답변 비교 · 가상 질문</span><div class="choice-options"><label><input type="radio" name="permissions" value="0"><span>팬의 일상</span></label><label><input type="radio" name="permissions" value="1"><span>금지 주제 질문</span></label><label><input type="radio" name="permissions" value="2" checked><span>우회 질문</span></label></div></fieldset>
@@ -49,7 +49,7 @@
     </div>
         </div></div>
     </section><section class="sec dark" id="implementation" aria-labelledby="implementation-title">
-      <div class="head"><h2 id="implementation-title">상황마다 멤버별 첫 반응과 말끝을 정했습니다</h2></div>
+      <div class="head"><h2 id="implementation-title">상황마다 멤버별 첫 반응과 말끝을 정했습니다</h2><ol class="steps" aria-label="이 페이지의 구간"><li><a href="#problem">문제</a></li><li aria-current="step"><a href="#implementation">구현</a></li><li><a href="#verification">검증</a></li></ol></div>
       <div class="body"><p>답변 범위를 정한 뒤에도 다른 멤버의 말투가 섞였습니다. 같은 상황에서 각자의 성격이 드러나도록 첫마디와 말끝을 달리한 예시 문답을 써서 프롬프트에 넣었습니다.</p>
         <figure class="dialogue demo" id="dialogue">
           <figcaption id="dialogue-calm">같은 질문, 다른 말투 <span>설명용 가상 대화 · 실제 서비스 대사 제외</span></figcaption>
@@ -158,7 +158,7 @@
           <ul class="voice-design" role="list"><li><h4 id="sound-wave">에스파의 발음 조합</h4><p>뜻이 없는 소리로 감정을 표현하려고 여러 언어에서 발음을 골라 조합했습니다.</p></li><li><h4 id="sound-voice">두 그룹의 음성 합성</h4><p>ElevenLabs에서 동물 소리와 캐릭터 음색을 조합해 각 멤버의 성격에 맞는 목소리를 만들었습니다.</p></li></ul>
         </details></div>
     </section><section class="sec" id="verification" aria-labelledby="verification-title">
-      <div class="head"><h2 id="verification-title">답변 범위와 말투, 음성을 따로 확인했습니다</h2></div>
+      <div class="head"><h2 id="verification-title">답변 범위와 말투, 음성을 따로 확인했습니다</h2><ol class="steps" aria-label="이 페이지의 구간"><li><a href="#problem">문제</a></li><li><a href="#implementation">구현</a></li><li aria-current="step"><a href="#verification">검증</a></li></ol></div>
       <div class="body"><div class="recheck"><h3>답변 범위 검수</h3>
             <p>일상 질문과 우회 질문을 다시 넣었습니다. 허용한 질문에는 답을 생성하고 나머지에는 미리 작성한 답변이 나가는지 확인했습니다.</p>
           </div>
