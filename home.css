@@ -123,3 +123,44 @@
 /* 메뉴의 이름 옆 직함, 경력 줄의 기간 */
 .top>a span{margin-left:10px;font-weight:500;opacity:.72}
 @media(min-width:861px){.rows li b{margin-right:12px}}
+
+/* 내세울 것: 큰 숫자 네 칸 */
+.brag-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px var(--gap)}
+.brag-grid a{display:block;padding-top:20px;border-top:2px solid var(--navy);transition:border-color .15s}
+.brag-grid strong{display:block;font-size:clamp(40px,3.6vw,64px);font-weight:800;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.brag-grid small{margin-left:.12em;font-size:.4em;font-weight:700;letter-spacing:-.01em}
+.brag-grid strong span{font-size:.6em;font-weight:500;color:var(--hot);vertical-align:.12em}
+.brag-grid p{margin-top:12px;max-width:26em;font-size:16px;line-height:1.65;color:var(--mute)}
+.brag-grid a:is(:hover,:focus-visible){border-color:var(--hot)}
+.brag-grid a:is(:hover,:focus-visible) strong{color:var(--hot-dark)}
+
+/* 프로젝트 줄: 제목 링크가 줄 전체를 덮고, 그 밖의 링크는 위에 올린다 */
+.proj{position:relative}
+.proj h3 a::after{content:"";position:absolute;inset:0}
+.proj h3 a:focus-visible{outline:0}
+.proj:has(h3 a:focus-visible){outline:2px solid var(--hot);outline-offset:8px}
+.proj:has(h3 a:is(:hover,:focus-visible)) h3{color:var(--hot-dark)}
+.proj:has(h3 a:is(:hover,:focus-visible)) .case-arrow{opacity:1;transform:translateX(3px)}
+.proj:has(h3 a:is(:hover,:focus-visible)) .thumb:not(.tall) img{transform:scale(1.03)}
+.proj-links{position:relative;z-index:1;margin-top:16px;font-size:15px;font-weight:600;line-height:24px}
+.proj-links a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--navy);border-radius:8px;transition:background-color .15s,color .15s}
+.proj-links a:hover{background:var(--navy);color:var(--paper)}
+
+/* 개선 전후 막대: 화면에 들어오면 자란다 */
+.ms{display:grid;gap:6px;margin-top:20px;max-width:36em;font-size:14px;line-height:22px;font-variant-numeric:tabular-nums}
+.ms div{display:grid;grid-template-columns:4em minmax(0,1fr) 4em;column-gap:8px;align-items:center}
+.ms span{color:var(--mute);font-weight:600}
+.ms i{display:block;height:8px;width:var(--w);border-radius:2px;background:var(--line);transform-origin:0 50%}
+.ms .now i{background:var(--hot)}
+.ms b{font-weight:700;text-align:right}
+@media(prefers-reduced-motion:no-preference){
+ .js .ms i{transform:scaleX(0);transition:transform .9s var(--ease)}
+ .js .ms .now i{transition-delay:.25s}
+ .js .ms.in i{transform:none}
+ .js .brag-grid a{opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .5s var(--ease),border-color .15s}
+ .js .brag-grid a:nth-child(2){transition-delay:.06s}.js .brag-grid a:nth-child(3){transition-delay:.12s}.js .brag-grid a:nth-child(4){transition-delay:.18s}
+ .js .brag-grid.in a{opacity:1;transform:none}}
+@media(max-width:860px){
+ .brag-grid{grid-template-columns:1fr;gap:32px}
+ .brag-grid strong{font-size:44px}
+ .proj-links a{min-height:44px}}
