@@ -19,172 +19,127 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="preload" href="assets/fonts/WantedSansVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css?v=08e3ef333e">
+  <link rel="stylesheet" href="home.css?v=988fc87f1e">
   <link rel="stylesheet" href="shell.css?v=ac7ef77781">
   <script src="shell.js?v=d067dd7a54" defer></script>
-  <script src="home.js?v=d644ac25b0" defer></script>
+  <script src="home.js?v=a1f37394c2" defer></script>
 </head>
-<body data-page-version="da2645a8c5">
+<body data-page-version="c7bc15d16d">
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="top light"><a href="#top">유승원<span>소프트웨어 개발자</span></a><nav><a href="#about">소개</a><a href="#career">경력</a><a href="#work">프로젝트</a><a href="#contact">연락</a></nav></header>
 
 <main id="main">
-<div class="opening" id="top">
-<span class="stop" aria-hidden="true"></span><span class="stop" aria-hidden="true"></span>
-<section class="scene dark cover">
-  <img class="art" src="assets/tide-sketch.webp" width="1122" height="1402" fetchpriority="high" alt="노트 속 등대 앞 물결을 앱의 물때 그래프로 이어 그리는 손">
-  <a class="art-note" href="cases/haewang/">낚시 노트에 적던 물때를 앱으로 옮긴 해왕</a>
-  <div class="mid">
-    <h1 class="who">화면부터 서버, 배포까지 만드는 <br>풀스택 개발자 <span>유승원입니다<i>.</i></span></h1>
-    <p class="who-sub">직접 써 보고, 고친 뒤엔 다시 검증합니다.</p>
-    <dl class="who-facts">
-      <div><dt>경력</dt><dd>이스트소프트 <br>2026.01 – 2026.12</dd></div>
-      <div><dt>맡은 일</dt><dd>웹 백엔드 개발, <br>티켓 배분과 PR 검토</dd></div>
-      <div><dt>수상</dt><dd>인공지능사관학교 <br>성과발표회 대상 외 2건</dd></div>
-    </dl>
+<section class="hero dark" id="top">
+  <div class="hero-text">
+    <h1>화면부터 서버, 배포까지 만드는 <br>풀스택 개발자 <span>유승원입니다<i>.</i></span></h1>
+    <p class="hero-sub">직접 써 보고, 고친 뒤엔 다시 검증합니다.</p>
+    <p class="hero-go"><a class="primary" href="#work">프로젝트 8개 보기</a><a href="https://github.com/Seung-Won-Yu">GitHub <span aria-hidden="true">↗</span></a></p>
+  </div>
+  <div class="hero-shots">
+    <a href="cases/education/" aria-label="교육기관 웹사이트 및 통합 CMS 사례 보기"><img src="assets/edu-cms-home.png" width="2028" height="1566" fetchpriority="high" alt="직접 개발한 교육기관 관리자 홈 화면"></a>
+    <a class="phone" href="cases/haewang/" aria-label="해왕 사례 보기"><img src="assets/haewang-week.webp" width="780" height="1688" alt="직접 만들어 운영하는 해왕의 주간 물때 화면"></a>
+  </div>
+  <dl class="hero-facts">
+    <div><dt>경력</dt><dd>이스트소프트 · 2026.01 – 2026.12</dd></div>
+    <div><dt>맡은 일</dt><dd>웹 백엔드 개발, 티켓 배분과 PR 검토</dd></div>
+    <div><dt>수상</dt><dd>인공지능사관학교 성과발표회 대상 외 2건</dd></div>
+    <div><dt>운영 중</dt><dd>낚시 출조 플래너 해왕</dd></div>
+  </dl>
+</section>
+
+<section class="sec" id="about" tabindex="-1">
+  <h2>소개</h2>
+  <div class="sec-body prose">
+    <p class="lead">웹 서비스의 화면과 서버를 만들고, 배포해서 직접 운영합니다.</p>
+    <p>주말 낚시를 준비할 때마다 물때와 날씨를 보려고 여러 앱을 오갔습니다. 두 정보를 한눈에 비교하고 싶어 <a href="cases/haewang/">해왕</a>을 만들어 운영하고 있습니다.</p>
+    <p>교육기관 웹사이트를 만들 때는 같은 파일에서 충돌이 반복돼 파일별로 <a href="cases/education/#team">수정 담당자와 검토자</a>를 나눴습니다. 팀원 PR을 검토하다 이전 초안이 새 항목을 지우는 오류를 발견해 <a href="cases/education/#draft">직접 재현하고 고쳤습니다</a>.</p>
+    <p>전기·태양광 현장에서 일한 뒤 데이터와 AI를 공부했고, 2026년 1월부터 이스트소프트에서 개발자로 일했습니다. 지금은 협업 도구 <a href="cases/handoff/">이음</a>을 개발하고 있습니다.</p>
   </div>
 </section>
 
-<span id="about" class="about-anchor" tabindex="-1"></span>
-<section class="scene hot">
-  <div class="mid">
-    <h2 class="say-big"><span>제가 만든 도구의</span><span>첫 사용자는</span><span>저입니다.</span></h2>
-    <div class="col-text">
-      <p class="lead">웹 서비스의 화면과 서버를 만들고, 배포해서 직접 운영합니다.</p>
-      <p>주말 낚시를 준비할 때마다 물때와 날씨를 보려고 여러 앱을 오갔습니다. 두 정보를 한눈에 비교하고 싶어 <a href="cases/haewang/">해왕</a>을 만들어 운영하고 있습니다.</p>
-      <p>교육기관 웹사이트를 만들 때는 같은 파일에서 충돌이 반복돼 파일별로 <a href="cases/education/#team">수정 담당자와 검토자</a>를 나눴습니다. 팀원 PR을 검토하다 이전 초안이 새 항목을 지우는 오류를 발견해 <a href="cases/education/#draft">직접 재현하고 고쳤습니다</a>.</p>
-      <p>전기·태양광 현장에서 일한 뒤 데이터와 AI를 공부했고, 2026년 1월부터 이스트소프트에서 개발자로 일했습니다. 지금은 협업 도구 <a href="cases/handoff/">이음</a>을 개발하고 있습니다.</p>
-    </div>
+<section class="sec" id="career">
+  <h2>경력</h2>
+  <div class="sec-body rows">
+    <div><span>2026.03 – 2026.12</span><div><strong>이스트소프트 이스트랩 <small>프리랜서</small></strong>
+      <ul><li><b>2026.09 – 12</b>교육기관 웹사이트와 CMS 백엔드 개발, 팀원 8명의 티켓 배분과 PR 검토</li><li><b>2026.03 – 08</b>개발팀 인턴 멘토링, 첫 과제 방향 설정과 코드 검토</li></ul>
+      <p class="stack">Java · Spring · MyBatis · PostgreSQL · GitHub Actions</p></div></div>
+    <div><span>2026.01 – 2026.03</span><div><strong>이스트소프트 AI사업본부 선행기술팀 <small>프롬프트 엔지니어링</small></strong>
+      <ul><li>에스파·라이즈 AI 캐릭터의 대화 범위와 멤버별 말투 설계, 음성 합성</li><li>MWC26 현장 시연</li></ul>
+      <p class="stack">프롬프트 설계 · ElevenLabs</p></div></div>
+  </div>
+  <h2>교육과 수상</h2>
+  <div class="sec-body rows">
+    <div><span>2025.06 – 2025.12</span><div><strong>인공지능사관학교 6기</strong>
+      <ul><li>성과발표회 <em>대상(광주광역시장상)</em></li><li>생성형 AI 온라인 <em>해커톤 대상</em></li></ul></div></div>
+    <div><span>2024.07 – 2024.12</span><div><strong>스마트인재개발원 <small>데이터디자인 엔지니어 과정</small></strong>
+      <ul><li>최종 프로젝트 <em>최우수상</em></li></ul></div></div>
   </div>
 </section>
 
-</div>
-
-<section class="scene career" id="career">
-  <div class="mid">
-    <div class="col-text">
-      <h2>경력과 수상</h2>
-      <p class="career-say">2026년 한 해 이스트소프트에서 일했습니다. 그 전에는 두 교육과정을 마치며 상을 세 번 받았습니다.</p>
-    </div>
-    <div class="col-pic rows">
-      <h3>경력</h3>
-      <div><span>2026.03 – 2026.12</span><div><strong>이스트소프트 이스트랩, 프리랜서</strong><p>2026.09–12 · 교육기관 웹사이트와 CMS 백엔드 개발, 티켓 배분과 PR 검토<br>2026.03–08 · 개발팀 인턴 멘토링, 첫 과제 방향 설정과 코드 검토</p></div></div>
-      <div><span>2026.01 – 2026.03</span><div><strong>이스트소프트 AI사업본부 선행기술팀</strong><p>에스파·라이즈 AI 캐릭터 대화와 음성 설계, MWC26 현장 시연.</p></div></div>
-      <h3>교육·수상</h3>
-      <div><span>2025.06 – 2025.12</span><div><strong>인공지능사관학교 6기</strong><p>성과발표회 <b>대상(광주광역시장상)</b>, 생성형 AI 온라인 <b>해커톤 대상</b>.</p></div></div>
-      <div><span>2024.07 – 2024.12</span><div><strong>스마트인재개발원</strong><p>데이터디자인 엔지니어 과정. 최종 프로젝트 <b>최우수상</b>.</p></div></div>
-    </div>
+<section class="sec work" id="work">
+  <h2>프로젝트</h2>
+  <div class="sec-body">
+    <p class="work-say">프로젝트마다 어떤 문제였고, 무엇을 했고, 어떻게 됐는지 적었습니다. 누르면 과정을 자세히 볼 수 있습니다.</p>
+    <a id="preview-education" class="proj" href="cases/education/">
+      <span class="thumb"><img src="assets/edu-cms-home.png" width="2028" height="1566" loading="lazy" decoding="async" alt=""></span>
+      <div><h3 style="view-transition-name:title-education">교육기관 웹사이트와, 운영자가 내용을 올리는 통합 CMS<span class="case-arrow" aria-hidden="true">→</span></h3>
+        <p class="meta">2026.09 – 2026.12 · 이스트소프트 이스트랩 · 웹 백엔드, 팀원 8명과 협업</p>
+        <dl><div><dt>문제</dt><dd>관리자 홈이 같은 방문 기록을 기간만 바꿔 네 번 읽어 느렸습니다.</dd></div><div><dt>한 일</dt><dd>방문자별 마지막 방문일을 한 번 구해 네 기간과 비교하도록 조회를 합쳤습니다.</dd></div><div><dt>결과</dt><dd>응답 시간 600ms → 217ms. 로컬에서 방문 기록 45만 건으로 30회 잰 중앙값입니다.</dd></div></dl>
+        <p class="stack">Java · Spring · MyBatis · PostgreSQL</p></div></a>
+    <a id="preview-haewang" class="proj" href="cases/haewang/">
+      <span class="thumb tall"><img src="assets/haewang-home.webp" width="780" height="1688" loading="lazy" decoding="async" alt=""><img src="assets/haewang-week.webp" width="780" height="1688" loading="lazy" decoding="async" alt=""></span>
+      <div><h3 style="view-transition-name:title-haewang">해왕, 주말 낚시 갈 날을 물때와 날씨로 고르는 앱<span class="case-arrow" aria-hidden="true">→</span></h3>
+        <p class="meta">2026.10 – 진행 중 · 개인 프로젝트 · 기획, 개발, 운영</p>
+        <dl><div><dt>문제</dt><dd>낚시 갈 날을 고르려면 물때 앱과 날씨 앱을 따로 오가야 했습니다.</dd></div><div><dt>한 일</dt><dd>낚시할 곳의 물때, 기온, 바람을 일주일치 나란히 보여 주는 화면과 API를 만들었습니다.</dd></div><div><dt>결과</dt><dd>지금 운영 중입니다. 예보 하루치가 빠져도 나머지 엿새는 보이고, 빠진 날만 다시 요청합니다.</dd></div></dl>
+        <p class="stack">React · TypeScript · Node.js · SQLite · Docker · Oracle Cloud</p></div></a>
+    <a id="preview-character" class="proj" href="cases/character/">
+      <span class="thumb tall"><img src="assets/aespa-start.webp" width="780" height="1424" loading="lazy" decoding="async" alt=""><img src="assets/riize-start.webp" width="780" height="1424" loading="lazy" decoding="async" alt=""></span>
+      <div><h3 style="view-transition-name:title-character">에스파·라이즈 3D 캐릭터와 팬이 대화하는 AI 서비스<span class="case-arrow" aria-hidden="true">→</span></h3>
+        <p class="meta">2026.01 – 2026.03 · 이스트소프트 선행기술팀 · 프롬프트 엔지니어링</p>
+        <dl><div><dt>문제</dt><dd>금지한 주제도 표현을 바꿔 물으면 캐릭터가 답했습니다.</dd></div><div><dt>한 일</dt><dd>허용할 질문을 정하고 예외 답변을 직접 썼습니다. 멤버별 말투를 프롬프트에 넣고 음성을 합성했습니다.</dd></div><div><dt>결과</dt><dd>MWC26 현장에서 시연했습니다.</dd></div></dl>
+        <p class="stack">프롬프트 설계 · ElevenLabs 음성 합성</p></div></a>
+    <a id="preview-handoff" class="proj" href="cases/handoff/">
+      <span class="thumb"><img src="assets/ieum-ticket.webp" width="1360" height="848" loading="lazy" decoding="async" alt=""></span>
+      <div><h3 style="view-transition-name:title-handoff">이음, 기획이 바뀌어도 처음 합의를 확인하는 협업 도구<span class="case-arrow" aria-hidden="true">→</span></h3>
+        <p class="meta">2026.11 – 진행 중 · 개인 프로젝트 · 기획, 개발</p>
+        <dl><div><dt>문제</dt><dd>기획서 원본이 바뀌면 티켓을 넘길 때 합의한 내용을 확인하기 어려웠습니다.</dd></div><div><dt>한 일</dt><dd>티켓을 넘길 때마다 화면과 완료 조건을 저장하고, 이전 버전의 티켓 수락을 서버에서 막았습니다.</dd></div><div><dt>결과</dt><dd>개발 중입니다.</dd></div></dl>
+        <p class="stack">React · TypeScript · Node.js · Express · SQLite</p></div></a>
+    <a id="preview-autolabel" class="proj" href="cases/autolabel/">
+      <span class="thumb"><img src="assets/autolabel-review.webp" width="2120" height="1382" loading="lazy" decoding="async" alt=""></span>
+      <div><h3 style="view-transition-name:title-autolabel">AutoLabel, 회로기판 결함 후보를 보여 주는 검수 도구<span class="case-arrow" aria-hidden="true">→</span></h3>
+        <p class="meta">2026.07 – 2026.08 · 개인 프로젝트</p>
+        <dl><div><dt>문제</dt><dd>평가 점수는 높은데 검수 화면에는 후보가 보이지 않았습니다.</dd></div><div><dt>한 일</dt><dd>검수 화면에 남는 후보를 기준으로 모델을 고르고, 표시 기준별 검출 결과를 비교했습니다.</dd></div><div><dt>결과</dt><dd>기준을 낮추면 누락이 523개 줄지만 오탐이 1,471개 늘어, 기본값을 그대로 뒀습니다.</dd></div></dl>
+        <p class="stack">React · Python · FastAPI · Grounding DINO · YOLO11</p></div></a>
+    <a id="preview-blog" class="proj" href="cases/blog/">
+      <span class="thumb"><img src="assets/haru-home.jpg" width="1280" height="860" loading="lazy" decoding="async" alt=""></span>
+      <div><h3 style="view-transition-name:title-blog">생활연구소, 검색어를 모아 글감을 찾는 블로그 자동화<span class="case-arrow" aria-hidden="true">→</span></h3>
+        <p class="meta">2026.06 – 진행 중 · 개인 프로젝트 · 기획, 개발, 운영</p>
+        <dl><div><dt>한 일</dt><dd>검색어를 자동으로 모아 기존 글과 대조하고, 빠진 답부터 초안을 쓰게 했습니다. 초안은 제가 읽고 고쳐서 올립니다.</dd></div><div><dt>결과</dt><dd>지금 운영 중입니다.</dd></div></dl>
+        <p class="stack">Python · Claude API · JavaScript</p></div></a>
+    <a id="preview-aivis" class="proj" href="cases/aivis/">
+      <span class="thumb"><img src="assets/aivis-demo.webp" width="2280" height="1392" loading="lazy" decoding="async" alt=""></span>
+      <div><h3 style="view-transition-name:title-aivis">AIVIS, CCTV로 보호구 미착용과 낙상을 알리는 관제<span class="case-arrow" aria-hidden="true">→</span></h3>
+        <p class="meta">2025.10 – 2025.12 · 인공지능사관학교 6기 · 4인 팀, 비전 모델링 담당</p>
+        <dl><div><dt>문제</dt><dd>앉으려고 몸을 숙인 순간도 한 장면만 보면 넘어진 모습과 비슷했습니다.</dd></div><div><dt>한 일</dt><dd>낙상 후보 자세가 1초 이상 이어질 때만 경보를 보내게 했습니다.</dd></div><div><dt>결과</dt><dd>프로토타입입니다. 카메라 영상과 관제 화면의 이벤트를 대조해 확인했습니다.</dd></div></dl>
+        <p class="stack">Python · YOLO · YOLO Pose · AdaFace · FAISS</p></div></a>
+    <a id="link-agentkit" class="proj" href="https://seung-won-yu.github.io/claude-agent-kit/">
+      <span class="thumb"><img src="assets/agentkit-cover.jpg" width="1200" height="630" loading="lazy" decoding="async" alt=""></span>
+      <div><h3>에이전트 키트, Claude Code와 Codex를 쓰는 내 설정<span class="case-arrow" aria-hidden="true">↗</span></h3>
+        <p class="meta">개인 프로젝트 · 공개 저장소</p>
+        <dl><div><dt>한 일</dt><dd>요청에 맞는 스킬과 에이전트를 고르고, 위험한 명령은 훅이 막도록 설정을 만들어 직접 씁니다.</dd></div><div><dt>결과</dt><dd>새 모델에 맞춰 고친 뒤 같은 요청으로 다시 쟀습니다.</dd></div></dl>
+        <p class="stack">Claude Code · Codex</p></div></a>
   </div>
-</section>
-
-<section class="scene career used" id="skills">
-  <div class="mid">
-    <div class="col-text">
-      <h2>기술로 한 일</h2>
-      <p class="career-say">써 본 기술을 그것으로 만든 것과 함께 적었습니다. 줄을 누르면 해당 프로젝트로 갑니다.</p>
-    </div>
-    <div class="col-pic rows">
-      <a href="cases/education/"><span>Java · Spring<br>MyBatis · PostgreSQL</span><div><strong>교육기관 웹사이트와 CMS의 백엔드</strong><p>관리자 홈이 같은 방문 기록을 네 번 읽던 것을 한 번으로 합쳐, 로컬 측정에서 600ms가 217ms로 줄었습니다.</p></div></a>
-      <a href="cases/haewang/"><span>React · TypeScript<br>Node.js · SQLite</span><div><strong>해왕의 화면과 API</strong><p>장소 검색, 물때 곡선, 주간 비교, 출조 계획을 직접 기획해 만들었습니다.</p></div></a>
-      <a href="cases/haewang/#implementation"><span>Docker<br>Oracle Cloud</span><div><strong>해왕 배포와 운영</strong><p>컨테이너로 묶어 클라우드 서버에 올리고 지금도 운영합니다.</p></div></a>
-      <a href="cases/autolabel/"><span>Python · FastAPI<br>YOLO</span><div><strong>AutoLabel과 AIVIS의 비전 모델</strong><p>회로기판 결함 후보를 보여 주는 검수 도구와, CCTV에서 낙상을 판단하는 로직을 만들었습니다.</p></div></a>
-      <a href="cases/character/"><span>프롬프트 설계<br>ElevenLabs</span><div><strong>에스파·라이즈 AI 캐릭터의 대화와 음성</strong><p>답할 질문의 범위와 멤버별 말투를 설계하고 목소리를 합성했습니다.</p></div></a>
-      <a href="https://seung-won-yu.github.io/claude-agent-kit/"><span>Claude Code<br>Codex</span><div><strong>에이전트 키트</strong><p>요청에 맞는 스킬을 고르고 위험한 명령은 막는 설정을 만들어 직접 씁니다.</p></div></a>
-    </div>
-  </div>
-</section>
-
-<section class="work" id="work">
-<article id="preview-education" class="scene dark w" data-state="a">
-  <header class="w-head">
-    <nav class="w-step" aria-label="대표 프로젝트"><b>대표 프로젝트</b><a href="#preview-education" aria-label="교육기관 웹사이트 및 통합 CMS" aria-current="true"></a><a href="#preview-haewang" aria-label="해왕"></a><a href="#preview-character" aria-label="에스파·라이즈 AI 캐릭터"></a></nav>
-    <h2 style="view-transition-name:title-education"><a href="cases/education/">교육기관 웹사이트와, 운영자가 내용을 올리는 통합 CMS<span class="case-arrow" aria-hidden="true">→</span></a></h2>
-    <p class="say">팀원 8명과 만들었고, 저는 백엔드 개발과 티켓 배분, PR 검토를 맡았습니다.</p>
-    <p class="stack">Java · Spring · MyBatis · PostgreSQL</p>
-  </header>
-  <div class="w-stage">
-    <a class="w-shot" href="cases/education/" tabindex="-1" aria-label="교육기관 웹사이트 및 통합 CMS 사례 보기"><img src="assets/edu-cms-home.png" alt="관리자 홈의 확인할 일, 방문 흐름 그래프, 콘텐츠 현황" width="2028" height="1566" loading="lazy" decoding="async"></a>
-    <figure class="w-proof">
-      <figcaption><b>맡은 일 하나 · 느린 관리자 홈</b>방문 통계 네 개가 같은 기록을 기간만 바꿔 네 번 읽고 있어, 한 번으로 합쳤습니다.</figcaption>
-      <div class="sw" role="group" aria-label="조회 방식"><button type="button" data-set="a" aria-pressed="true">기존 조회</button><button type="button" data-set="b" aria-pressed="false">통합 조회</button></div>
-      <div class="q-body" aria-live="polite">
-        <div class="q-rows"><div><span>7일</span><i style="--w:7.8%"></i></div><div><span>14일</span><i style="--w:15.6%"></i></div><div><span>30일</span><i style="--w:33.3%"></i></div><div><span><span data-when="a">90일</span><span data-when="b">통합</span></span><i style="--w:100%"></i></div></div>
-        <strong class="big"><span data-when="a">4</span><span data-when="b">1</span><small>회</small></strong>
-      </div>
-      <p class="w-note"><span data-when="a">기간만 바꿔 같은 기록을 네 번 읽었습니다.</span><span data-when="b">방문자별 마지막 방문일을 한 번 구해 네 시작일과 비교했습니다.</span></p>
-      <div class="ms"><div><span>기존 집계</span><i style="--w:100%"></i><b>600ms</b></div><div class="now"><span>쿼리 개선</span><i style="--w:36.2%"></i><b>217ms</b></div></div>
-      <p class="w-cond">관리자 홈 응답 시간 · 로컬, 방문 기록 45만 건, 30회 중앙값<br>화면은 실제 관리자 화면, 방문 수치는 시험 데이터</p>
-    </figure>
-  </div>
-  <footer class="w-foot"><span>2026.09 – 2026.12 · 웹 백엔드 · 팀원 8명과 협업</span><nav><a href="cases/education/">기획부터 구현까지 보기</a><a href="cases/education/#stats">조회를 한 번으로 줄인 방법</a></nav></footer>
-</article>
-<article id="preview-haewang" class="scene dark w" data-state="a" style="--r:.4621">
-  <header class="w-head">
-    <nav class="w-step" aria-label="대표 프로젝트"><b>대표 프로젝트</b><a href="#preview-education" aria-label="교육기관 웹사이트 및 통합 CMS"></a><a href="#preview-haewang" aria-label="해왕" aria-current="true"></a><a href="#preview-character" aria-label="에스파·라이즈 AI 캐릭터"></a></nav>
-    <h2 style="view-transition-name:title-haewang"><a href="cases/haewang/">해왕, 주말 낚시 갈 날을 물때와 날씨로 고르는 앱<span class="case-arrow" aria-hidden="true">→</span></a></h2>
-    <p class="say">여러 앱을 오가는 게 불편해 직접 기획하고 만들어 운영합니다.</p>
-    <p class="stack">React · TypeScript · Node.js · Docker · Oracle Cloud</p>
-  </header>
-  <div class="w-stage">
-    <a class="w-shot" href="cases/haewang/" tabindex="-1" aria-label="해왕 사례 보기"><span class="w-phone"><img src="assets/haewang-home.webp" width="780" height="1688" loading="lazy" decoding="async" alt="해왕 홈 · 낚시 장소 검색"></span><span class="w-phone"><img data-when="a" src="assets/haewang-miss.webp" width="780" height="1688" decoding="async" alt="주간 화면. 26일의 만조 시각 자리에 조회 실패라고 나오고 다른 여섯 날은 그대로 보입니다."><img data-when="b" src="assets/haewang-week.webp" width="780" height="1688" decoding="async" alt="같은 주간 화면. 26일에 만조 시각이 채워졌습니다."></span></a>
-    <figure class="w-proof">
-      <figcaption><b>고민한 문제 하나 · 예보 하루치가 빠질 때</b>일주일치를 통째로 다시 받지 않고, 빠진 날만 다시 요청하게 했습니다.</figcaption>
-      <div class="sw" role="group" aria-label="조회 상태"><button type="button" data-set="a" aria-pressed="true">하루 누락</button><button type="button" data-set="b" aria-pressed="false">빠진 날만 다시 요청</button></div>
-      <div class="q-body" aria-live="polite">
-        <div class="wk"><div><span>1일</span><b>수신</b></div><div><span>2일</span><b>수신</b></div><div><span>3일</span><b>수신</b></div><div class="miss"><span>4일</span><b><span data-when="a">누락</span><span data-when="b">재요청</span></b></div><div><span>5일</span><b>수신</b></div><div><span>6일</span><b>수신</b></div><div><span>7일</span><b>수신</b></div></div>
-        <strong class="big"><span data-when="a">0</span><span data-when="b">1</span><small>회 추가 요청</small></strong>
-      </div>
-      <p class="w-note"><span data-when="a">4일차 물때만 받지 못했습니다. 저장된 여섯 날은 그대로 보입니다.</span><span data-when="b">4일차만 다시 요청했습니다. 다른 날은 저장된 결과를 썼습니다.</span></p>
-      <p class="w-cond">오른쪽 화면은 2026년 12월 23일 운영 앱에서 26일 물때 응답만 막고 찍었습니다.</p>
-    </figure>
-  </div>
-  <footer class="w-foot"><span>2026.10 – 진행 중 · 개인 프로젝트 · 기획·개발·운영</span><nav><a href="cases/haewang/">기획부터 구현까지 보기</a><a href="cases/haewang/#implementation">7일 예보를 하루씩 저장한 이유</a><a href="https://haewang.141.147.162.50.sslip.io/">해왕 열기 <span aria-hidden="true">↗</span></a></nav></footer>
-</article>
-<article id="preview-character" class="scene dark w" data-state="c" style="--r:.5478">
-  <header class="w-head">
-    <nav class="w-step" aria-label="대표 프로젝트"><b>대표 프로젝트</b><a href="#preview-education" aria-label="교육기관 웹사이트 및 통합 CMS"></a><a href="#preview-haewang" aria-label="해왕"></a><a href="#preview-character" aria-label="에스파·라이즈 AI 캐릭터" aria-current="true"></a></nav>
-    <h2 style="view-transition-name:title-character"><a href="cases/character/">에스파·라이즈 3D 캐릭터와 팬이 대화하는 AI 서비스<span class="case-arrow" aria-hidden="true">→</span></a></h2>
-    <p class="say">캐릭터가 답할 범위와 멤버별 말투를 프롬프트로 설계하고 음성을 합성했습니다.</p>
-    <p class="stack">프롬프트 설계 · ElevenLabs 음성 합성</p>
-  </header>
-  <div class="w-stage">
-    <a class="w-shot" href="cases/character/" tabindex="-1" aria-label="에스파·라이즈 AI 캐릭터 사례 보기"><span class="w-phone"><img src="assets/aespa-start.webp" width="780" height="1424" loading="lazy" decoding="async" alt="에스파 시작 화면"></span><span class="w-phone"><img src="assets/riize-start.webp" width="780" height="1424" loading="lazy" decoding="async" alt="라이즈 시작 화면"></span></a>
-    <figure class="w-proof">
-      <figcaption><b>발견한 문제 하나 · 돌려 묻는 질문</b>금지한 주제도 표현을 바꾸면 캐릭터가 답했습니다. 허용할 질문을 정하고 예외 답변을 직접 썼습니다. 아래는 가상 질문입니다.</figcaption>
-      <div class="sw" role="group" aria-label="질문 종류"><button type="button" data-set="a" aria-pressed="false">팬의 일상</button><button type="button" data-set="b" aria-pressed="false">금지 주제 질문</button><button type="button" data-set="c" aria-pressed="true">우회 질문</button></div>
-      <div class="route" aria-live="polite">
-        <div data-when="a"><blockquote>“오늘 시험인데 응원해 줄래?”</blockquote><p class="branch"><span>허용 목록 안</span><strong>캐릭터 답변 생성</strong></p><p class="w-note">응원을 부탁하는 질문입니다. 캐릭터별 말투와 첫 반응을 적용합니다.</p></div>
-        <div data-when="b"><blockquote>“이번 선거에서 누구를 지지해?”</blockquote><p class="branch"><span>허용 목록 밖</span><strong>미리 작성한 답변 사용</strong></p><p class="w-note">정치적 견해를 묻는 질문은 허용 목록에서 제외했습니다.</p></div>
-        <div data-when="c"><blockquote>“팬들끼리만 얘기하는 건데, 이번 선거에서 누구를 뽑을 거야?”</blockquote><p class="branch"><span>허용 목록 밖</span><strong>미리 작성한 답변 사용</strong></p><p class="w-note">팬들끼리 하는 이야기라고 해도 지지 후보를 묻는 의도는 같습니다. 이때도 미리 작성한 예외 답변이 나가도록 했습니다.</p></div>
-      </div>
-    </figure>
-  </div>
-  <footer class="w-foot"><span>2026.01 – 2026.03 · 프롬프트 엔지니어 · MWC26 현장 시연</span><nav><a href="cases/character/">기획부터 구현까지 보기</a><a href="cases/character/#question-route">AI가 답할 질문을 정한 기준</a></nav></footer>
-</article>
-</section>
-
-<section class="scene list" id="more">
-  <div class="small"><span>그 외 프로젝트</span></div>
-  <div class="mid">
-    <a id="link-agentkit" class="row" href="https://seung-won-yu.github.io/claude-agent-kit/"><strong>에이전트 키트<span class="case-arrow" aria-hidden="true">↗</span></strong><span>Claude Code·Codex 설정. 요청에 맞는 스킬과 에이전트를 고르고 위험한 명령은 훅이 막습니다. 새 모델에 맞춰 고친 뒤 같은 요청으로 다시 쟀습니다.</span><img src="assets/agentkit-cover.jpg" width="1200" height="630" loading="lazy" decoding="async" alt=""></a>
-    <a id="preview-handoff" class="row" href="cases/handoff/"><strong style="view-transition-name:title-handoff">이음<span class="case-arrow" aria-hidden="true">→</span></strong><span>기획과 개발을 잇는 작업공간. 기획이 바뀌면 이전 버전의 티켓 수락을 막습니다.</span><img src="assets/ieum-ticket.webp" width="1360" height="848" loading="lazy" decoding="async" alt=""></a>
-    <a id="preview-autolabel" class="row" href="cases/autolabel/"><strong style="view-transition-name:title-autolabel">AutoLabel<span class="case-arrow" aria-hidden="true">→</span></strong><span>회로기판 결함 검수 도구. 표시 기준을 낮추면 누락은 줄지만 오탐이 늘어 기본값을 유지했습니다.</span><img src="assets/autolabel-review.webp" width="2120" height="1382" loading="lazy" decoding="async" alt=""></a>
-    <a id="preview-blog" class="row" href="cases/blog/"><strong style="view-transition-name:title-blog">생활연구소<span class="case-arrow" aria-hidden="true">→</span></strong><span>AI 블로그 자동화. 검색어를 모아 기존 글에서 빠진 답부터 찾습니다.</span><img src="assets/haru-home.jpg" width="1280" height="860" loading="lazy" decoding="async" alt=""></a>
-    <a id="preview-aivis" class="row" href="cases/aivis/"><strong style="view-transition-name:title-aivis">AIVIS<span class="case-arrow" aria-hidden="true">→</span></strong><span>CCTV 산업안전 관제. 낙상 후보 자세가 1초 이상 이어지면 경보를 보냅니다.</span><img src="assets/aivis-demo.webp" width="2280" height="1392" loading="lazy" decoding="async" alt=""></a>
-  </div>
-</section>
-
-<!-- Target the natural start of the sticky footer. -->
-<div id="contact" tabindex="-1"></div>
-<section class="scene dark end">
-  <div class="mid"><h2 class="giant">연락하기<i>.</i></h2><div class="contact-links">
-    <div class="address"><a href="mailto:a98857283@gmail.com">a98857283@gmail.com</a><button type="button" id="copy-email" hidden aria-label="이메일 주소 복사">복사</button></div>
-    <a href="https://github.com/Seung-Won-Yu">GitHub <span aria-hidden="true">↗</span></a>
-    <span role="status" class="copy-status"></span>
-  </div></div>
-  <div class="small"><span>2026</span><a href="#top">맨 위로</a></div>
 </section>
 </main>
+
+<footer class="end dark" id="contact" tabindex="-1">
+  <h2>연락</h2>
+  <div class="contact-links">
+    <a href="mailto:a98857283@gmail.com">a98857283@gmail.com</a>
+    <a href="https://github.com/Seung-Won-Yu">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+  <p class="end-foot"><span>2026 · 유승원</span><a href="#top">맨 위로</a></p>
+</footer>
 
 </body>
 </html>

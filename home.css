@@ -1,748 +1,125 @@
-:root{--edge:48px}
-body{font-size:17px}
-img{display:block;max-width:100%}
-.small,.rows span{font-variant-numeric:tabular-nums}
-.scene{min-height:100svh;padding:var(--edge) var(--side);display:grid;grid-template-rows:auto 1fr auto;row-gap:var(--edge)}
-.scene+.scene{border-top:1px solid var(--line)}
-.dark{background-color:var(--navy);color:var(--paper);border:0!important}
-.dark+.scene{border-top:0}
-.small{display:flex;justify-content:space-between;gap:var(--gap);min-height:24px;font-size:15px;font-weight:500;line-height:24px;color:var(--mute)}
-.dark .small{color:var(--soft)}
-.small nav{display:flex;gap:32px}
-.small a{transition:color .15s}
-.small a:hover{color:var(--hot-text)}
-.dark .small a{color:var(--paper)}
-/* 가운데 내용은 12칸 격자. 글은 1~5칸, 그림은 7~12칸. 글과 그림의 위·아래 끝선을 맞춤 */
-.mid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:stretch;align-self:center}
-.col-text{grid-column:1/6;display:flex;flex-direction:column}
-.col-pic{grid-column:7/13}
-.push{margin-top:auto}
-.giant{display:block;font-size:clamp(64px,13.5vw,260px);font-weight:800;letter-spacing:-.055em;line-height:.86;white-space:nowrap}
-.giant i{font-style:normal;color:var(--hot)}
-h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-height:1.08}
-/* 표지 · 마무리 */
-.cover .mid,.end .mid{align-self:end;align-items:end}
-.cover .giant,.end .giant{grid-column:1/9}
-.cover .mid p,.contact-links{grid-column:9/13;font-size:20px;font-weight:500;line-height:1.55;padding-bottom:.4em}
-.contact-links>a,.address{display:block;border-bottom:1px solid var(--rule);padding:12px 0;transition:color .15s,border-color .15s}
-.address{border-top:1px solid var(--rule)}
-.contact-links a:hover,.address button:hover{color:var(--hot-text);border-color:currentColor}
-/* 표지 제목은 그림의 왼쪽 경계 안에서 끝난다. */
-.cover{position:relative;overflow:hidden}
-.cover .art{position:absolute;top:0;right:0;width:50vw;height:100%;max-width:none;object-fit:cover;object-position:50% 54%}
-.cover .small,.cover .mid{position:relative}
-.cover .giant{grid-column:1/7;font-size:min(9.5vw,10.4vw - 10px,200px)}
-.cover .mid p{grid-column:1/7;padding-bottom:0;margin-bottom:32px}
+/* 메인: 남색 첫 화면 → 밝은 본문(소개, 경력, 프로젝트) → 남색 연락. 상세 페이지와 같은 틀.
+   12칸 격자. 구간 이름은 1~3칸, 내용은 4~12칸. */
+.hero,.sec,.end{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding-inline:var(--side)}
 
-/* 그 외 프로젝트: 카드 대신 큰 이름이 줄지어 선 목록. 네 줄이 화면 높이를 나눠 가짐 */
-.list .mid{display:flex;flex-direction:column;align-self:stretch}
-.row{flex:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center;padding:16px 0;border-top:1px solid var(--line)}
-.row:last-child{border-bottom:1px solid var(--line)}
-.row strong{grid-column:1/5;text-decoration:underline 2px;text-underline-offset:6px;font-size:clamp(36px,4.6vw,76px);font-weight:700;letter-spacing:-.045em;line-height:1.1;transition:color .15s}
-.row span{grid-column:7/13;color:var(--mute);font-size:18px;text-wrap:pretty}
-.row img{grid-column:5/7;grid-row:1;justify-self:center;width:100%;height:auto;max-height:112px;object-fit:contain;border-radius:6px}
-@media(hover:hover) and (pointer:fine){
- .row:is(:hover,:focus-visible) strong{color:var(--hot-text)}}
-/* 프로젝트: 오른쪽 남색 무대는 화면에 고정되고, 왼쪽 글이 스크롤되며 무대의 화면이 바뀜 */
-.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+/* 첫 화면 */
+.hero{min-height:min(100svh,1000px);padding-top:136px;padding-bottom:40px;row-gap:56px;grid-template-rows:1fr auto;align-items:center}
+.hero-text{grid-column:1/8}
+.hero h1{font-size:clamp(34px,3.5vw,64px);font-weight:800;line-height:1.22;letter-spacing:-.022em}
+.hero h1 span{white-space:nowrap}
+.hero h1 i{font-style:normal;color:var(--hot)}
+.hero-sub{margin-top:20px;font-size:clamp(18px,1.3vw,22px);line-height:1.5;color:var(--soft)}
+.hero-go{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;font-size:16px;font-weight:600;line-height:24px}
+.hero-go a{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 20px;border:1px solid var(--rule);border-radius:8px;transition:background-color .15s,border-color .15s,color .15s}
+.hero-go a:hover{border-color:var(--paper)}
+.hero-go .primary{background:var(--paper);border-color:var(--paper);color:var(--navy)}
+.hero-go .primary:hover{background:var(--hot-light);border-color:var(--hot-light)}
+.hero-go a:active{transform:scale(.98)}
+.hero-shots{grid-column:8/13;position:relative;margin-bottom:6%}
+.hero-shots a{display:block;transition:transform .25s var(--ease)}
+.hero-shots a:hover{transform:translateY(-4px)}
+.hero-shots img{display:block;width:100%;height:auto}
+.hero-shots>a:first-child img{border-radius:10px;box-shadow:0 24px 60px rgba(4,9,22,.5)}
+.hero-shots .phone{position:absolute;left:-9%;bottom:-12%;width:25%;border:5px solid var(--phone-frame);border-radius:18px;overflow:hidden;background:var(--phone-frame);box-shadow:0 16px 40px rgba(4,9,22,.55)}
+.hero-shots .phone img{border-radius:13px}
+.hero-facts{grid-column:1/13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap);padding-top:20px;border-top:1px solid var(--rule)}
+.hero-facts dt{font-size:14px;line-height:24px;color:var(--soft)}
+.hero-facts dd{font-size:16px;font-weight:600;line-height:1.5;text-wrap:balance}
 
-.p-stage{position:sticky;top:0;height:100svh;background-color:var(--navy);color:var(--paper);overflow:hidden}
-.p-media{position:absolute;inset:0;padding:var(--edge) var(--side) var(--edge) var(--gap);display:grid;grid-template-rows:auto 1fr auto;row-gap:var(--edge);opacity:0;}
-.p-media.on{opacity:1}
-@media(min-width:861px) and (min-height:481px) and (prefers-reduced-motion:no-preference){
- @supports (animation-timeline:view()){
-  /* Swap result text immediately so consecutive measurements never overlap. */
-  .p-media:not(.on){pointer-events:none;visibility:hidden}
-  .p-media.on .col-pic{animation:preview-in .16s var(--ease)}
-  @keyframes preview-in{from{opacity:.7}to{opacity:1}}}}
+/* 본문 구간 */
+.sec{padding-block:96px;row-gap:72px;border-top:1px solid var(--line)}
+#about.sec{border-top:0}
+.sec:focus{outline:0}
+.sec>h2{grid-column:1/4;align-self:start;position:sticky;top:104px;font-size:28px;font-weight:700;line-height:1.3;letter-spacing:-.015em}
+.sec-body{grid-column:4/13;min-width:0}
+.prose{display:grid;gap:16px;max-width:38em;font-size:18px;line-height:1.75}
+.prose .lead{font-size:clamp(22px,1.7vw,28px);font-weight:700;line-height:1.4;letter-spacing:-.015em;margin-bottom:8px}
+.prose a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--hot);transition:color .15s}
+.prose a:hover{color:var(--hot-dark)}
 
-.p-media .small{justify-content:flex-end;color:var(--soft)}
-.p-media .col-pic{grid-column:auto;align-self:center}
+/* 경력, 교육 */
+.rows{display:grid;gap:40px}
+.rows>div{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gap)}
+.rows>div>span{grid-column:1/3;font-size:15px;line-height:30px;color:var(--mute);font-variant-numeric:tabular-nums}
+.rows>div>div{grid-column:3/10}
+.rows strong{display:block;font-size:20px;font-weight:700;line-height:30px;letter-spacing:-.012em}
+.rows small{margin-left:8px;font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0}
+.rows ul{list-style:none;display:grid;gap:4px;margin-top:8px;font-size:17px;line-height:1.65}
+.rows li b{display:inline-block;min-width:6.4em;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+.rows em{font-style:normal;font-weight:700}
+.stack{margin-top:12px;font-size:14px;line-height:22px;color:var(--mute)}
 
-/* 표지는 고정된 채 주황 장면이 그 위로 열림 */
+/* 프로젝트 목록 */
+.work-say{max-width:38em;margin-bottom:32px;font-size:17px;line-height:1.7;color:var(--mute)}
+.proj{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gap);align-items:start;padding-block:40px;border-top:1px solid var(--line)}
+.proj:last-child{padding-bottom:0}
+.thumb{grid-column:1/4;display:block;aspect-ratio:4/3;overflow:hidden;border-radius:8px;border:1px solid var(--line);background:#F1EFE8}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0;transition:transform .5s var(--ease)}
+.thumb.tall{display:flex;justify-content:center;gap:5%;padding:8% 8% 0;border-color:var(--navy);background:var(--navy)}
+.thumb.tall img{width:40%;height:auto;align-self:flex-start;border-radius:10px}
+.proj>div{grid-column:4/10;min-width:0}
+.proj h3{font-size:clamp(21px,1.5vw,26px);font-weight:700;line-height:1.36;letter-spacing:-.018em;text-wrap:balance;transition:color .15s}
+.case-arrow{display:inline-block;margin-left:.4em;font-size:.72em;opacity:.4;transition:opacity .16s,transform .16s var(--ease)}
+.proj .meta{margin-top:6px;font-size:15px;line-height:24px;color:var(--mute)}
+.proj dl{display:grid;gap:6px;margin-top:20px}
+.proj dl div{display:grid;grid-template-columns:4em minmax(0,1fr);column-gap:8px}
+.proj dt{font-size:15px;font-weight:600;line-height:28px;color:var(--mute)}
+.proj dd{font-size:17px;line-height:28px;max-width:36em}
+.proj:is(:hover,:focus-visible) h3{color:var(--hot-dark)}
+.proj:is(:hover,:focus-visible) .case-arrow{opacity:1;transform:translateX(3px)}
+.proj:is(:hover,:focus-visible) .thumb:not(.tall) img{transform:scale(1.03)}
+.proj:focus-visible{outline-offset:8px}
 
-.opening .hot{position:relative;min-height:0}
-/* 맨 위 진행선 */
-.progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--hot);transform-origin:0 50%;transform:scaleX(0);z-index:6}
-@media(prefers-reduced-motion:no-preference){
- @supports (animation-timeline:view()){
-  .progress{animation:grow linear both;animation-timeline:scroll(root)}
-  @keyframes grow{to{transform:scaleX(1)}}}}
-.say-big span{display:block}
+/* 연락 */
+.end{padding-top:88px;padding-bottom:32px;row-gap:72px}
+.end:focus{outline:0}
+.end h2{grid-column:1/4;font-size:28px;font-weight:700;line-height:1.3;letter-spacing:-.015em}
+.contact-links{grid-column:4/13;display:flex;flex-wrap:wrap;gap:8px 40px;align-items:baseline;font-size:clamp(20px,1.7vw,28px);font-weight:600;line-height:1.4}
+.contact-links a{overflow-wrap:anywhere;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:var(--rule);transition:color .15s,text-decoration-color .15s}
+.contact-links a:hover{color:var(--hot-light);text-decoration-color:currentColor}
+.end-foot{grid-column:1/13;display:flex;justify-content:space-between;padding-top:20px;border-top:1px solid var(--rule);font-size:14px;line-height:24px;color:var(--soft)}
+.end-foot a:hover{color:var(--paper)}
 
-/* 정보 장면(소개, 목록, 경력)은 화면 높이에 맞추지 않고 내용만큼만 차지 */
-.about,.career,.list{min-height:0;padding-top:96px;padding-bottom:96px;row-gap:64px}
-.list .row{flex:none;padding:40px 0}
-/* 마무리 장면은 화면 바닥에 깔려 있고, 위 내용이 걷히며 드러남 */
-.scene,.projects,.opening{position:relative;z-index:1}
-.scene:not(.dark):not(.hot),.projects{background-color:var(--paper)}
-.scene.end{position:sticky;bottom:0;z-index:0}
-/* 표지 그림이 마우스를 따라 조금 움직임 */
-.cover .art{transform:scale(1.05) translate(var(--mx,0),var(--my,0));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-/* 같은 열에서 미리보기를 유지해 포인터가 글을 가리지 않게 한다. */
-@media(hover:hover) and (pointer:fine) and (min-width:861px) and (prefers-reduced-motion:no-preference){
- .row img{opacity:.78;transition:opacity .16s,transform .16s var(--ease)}
- .row:is(:hover,:focus-visible) img{opacity:1;transform:scale(1.06)}
-}
-@media(prefers-reduced-motion:no-preference){
- @supports (animation-timeline:view()){
-  .end .giant{animation:slide linear both;animation-timeline:scroll(root);animation-range:calc(100% - 100svh) 100%}
-  @keyframes slide{from{transform:translateX(min(2vw,var(--gap)))}to{transform:none}}}}
-/* 표지의 주황 점이 그대로 커져 주황 화면이 됨.
-   표지와 주황 장면을 같은 자리에 겹쳐 고정하고, 스크롤한 만큼 점(--dx,--dy,--dr: 스크립트가 잰 점의 위치와 반지름)에서 원이 커짐 */
-@media(prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:481px){
- @supports (animation-timeline:view()){
-  .opening .cover{position:sticky;top:0}
-  .opening{height:156svh;view-timeline-name:--open;view-timeline-axis:block}
-  .opening .hot{min-height:100svh;position:sticky;top:0;margin-top:-100svh;animation:open linear both;animation-timeline:--open;animation-range:contain 0% contain 100%}
-  @keyframes open{from{clip-path:circle(var(--dr,0px) at var(--dx,65%) var(--dy,82%))}35%{clip-path:circle(34vmax at var(--dx,65%) var(--dy,82%))}60%,to{clip-path:circle(150vmax at var(--dx,65%) var(--dy,82%))}}
-  /* 한 화면을 내려도 문장 첫 줄이 고정 메뉴 아래에 남도록 한다. */
-  .opening .say-big{font-size:min(9vw,11svh,168px)}
-  .say-big span{animation:rise linear both;animation-timeline:--open}
-  @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-  .say-big span:nth-child(1){animation-range:contain 39% contain 53%}
-  .say-big span:nth-child(2){animation-range:contain 47% contain 61%}
-  .say-big span:nth-child(3){animation-range:contain 55% contain 69%}
- }
-}
-.cover,.hot{grid-template-rows:1fr}
-.about{grid-template-rows:auto}
-.list,.career{grid-template-rows:auto auto}
-.end{grid-template-rows:1fr auto}
-.hot .mid{padding-bottom:16px}
-/* 프로젝트 소개의 제목과 링크를 같은 높이에 놓는다. */
+[id]{scroll-margin-top:88px}
+#top{scroll-margin-top:0}
 
-.cover{padding-bottom:72px}
-
-.case-arrow{display:inline-block;font-size:.55em;vertical-align:.16em;margin-left:.4em;line-height:1}
-@media(hover:hover) and (pointer:fine) and (min-width:861px){
- .case-arrow{opacity:0;transition:opacity .16s,transform .16s var(--ease)}
- :has(h2 a:is(:hover,:focus-visible))) .case-arrow{opacity:1;transform:translateX(3px)}}
-
-/* 소개 그림: 들어올 때 위에서 아래로 열림 */
-@media(prefers-reduced-motion:no-preference){
- @supports (animation-timeline:view()){
-  .about .col-pic{animation:wipe linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
-  @keyframes wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
- }
-}
-/* 휴대폰 화면은 폰 틀 안에: 어두운 테두리, 둥근 모서리, 위쪽 카메라 구멍 */
-
-.phone{position:relative;flex:none;height:100%;padding:10px;border-radius:44px;background:var(--phone-frame)}
-.phone::before{content:"";position:absolute;z-index:1;top:22px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:999px;background:var(--rule);pointer-events:none}
-
-/* 선언 장면: 주황 한 화면에 한 문장. 표지의 마침표가 커지며 열림 */
-.hot{background-color:var(--hot);color:var(--paper);border:0!important}
-.hot+.scene{border-top:0}
-.hot .small{color:var(--paper)}
-.hot .mid{display:block;align-self:end}
-.say-big{font-size:clamp(40px,9vw,168px);font-weight:800;letter-spacing:-.04em;line-height:1.04}
-
-/* 소개 */
-.about .col-pic{grid-column:1/6;order:-1;position:relative}
-.about .col-text{grid-column:7/13}
-.about img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
-.about h2+p{margin-top:24px}
-.about .lead{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.4;margin:24px 0 16px}
-.about .col-text p:not(.lead){color:var(--mute);max-width:34em}
-.about .col-text p+p{margin-top:8px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--mute)}
-.stats strong{font-variant-numeric:tabular-nums;display:block;white-space:nowrap;font-size:24px;line-height:36px;color:var(--navy);font-weight:700;letter-spacing:-.02em}
-/* 프로젝트 */
-
-/* 경력 */
-.rows>div{display:grid;grid-template-columns:2fr 4fr;gap:var(--gap);padding:16px 0;border-top:1px solid var(--line)}
-.rows>div:last-child{border-bottom:1px solid var(--line)}
-.rows span{font-size:15px;font-weight:500;line-height:28px;color:var(--mute)}
-.rows strong{font-size:18px;font-weight:700;letter-spacing:-.02em;display:block}
-.rows p{color:var(--mute);font-size:15px}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pills span{border:1px solid var(--navy);border-radius:999px;padding:4px 16px;font-size:15px;font-weight:500;line-height:24px}
-@media(max-height:800px) and (min-width:861px){
- :root{--edge:32px}
- h2{font-size:clamp(36px,4.4vw,64px)}}
-@media(max-width:860px){
- :root{--edge:32px}
- .mid{grid-template-columns:minmax(0,1fr);row-gap:32px;align-self:start}
- .col-text,.col-pic,.about .col-pic,.about .col-text{grid-column:1/-1}
-
- .push{margin-top:24px}
- .stats{gap:8px;grid-template-columns:3fr 4fr 3fr;text-wrap:balance}
- .stats strong{font-size:clamp(17px,5vw,24px)}
- .about img{position:static;height:auto;aspect-ratio:4/3;object-position:50% 48%}
- 
- .small{flex-direction:column;gap:0}.cover .small,.end .small{flex-direction:row}
- .small nav{display:none}
- .cover .giant,.end .giant,.cover .mid p,.contact-links{grid-column:1/-1}
- .cover .mid,.end .mid{align-self:end}
- .giant{font-size:clamp(56px,17vw,120px)}
- .say-big{font-size:11vw}
-
- .phone{height:auto;width:calc(50% - 12px);padding:6px;border-radius:26px}
- .phone::before{top:6px;width:32px;height:4px;margin-left:-16px}
- .p-media .phone{padding-top:16px}
- 
-
- 
- 
- .about,.career,.list{padding-top:var(--edge);padding-bottom:var(--edge);row-gap:32px}
- .list .row{padding:16px 0}
- .scene.end{position:relative}
- .cover .art{transform:none}
- 
- .projects{grid-template-columns:minmax(0,1fr)}
- .p-stage{display:contents}
- 
- 
- 
- .p-media{position:static;opacity:1;transform:none;background:var(--navy);color:var(--paper);padding:32px var(--side);row-gap:24px}
- .p-media:nth-child(1){order:2}.p-media:nth-child(2){order:4}.p-media:nth-child(3){order:6}
- .p-media .small{justify-content:flex-start}
- .opening .cover{position:relative}
- .row{grid-template-columns:minmax(0,1fr) 96px;row-gap:4px}
- .row strong{grid-column:1;font-size:28px}.row span{grid-column:1;font-size:15px}
- .row img{grid-column:2;grid-row:1/3}
- .cover{display:flex;flex-direction:column;padding-top:var(--menu-height);row-gap:clamp(32px,6svh,64px)}
- .cover .art{position:static;flex:1 0 0;width:calc(100% + 2 * var(--side));margin-inline:calc(-1 * var(--side));height:0;min-height:24svh;object-position:center 53%}
- .cover .mid{align-self:stretch}
- .cover .giant{font-size:clamp(56px,17vw,120px)}
-
- .hot{min-height:0;animation:none}
- .top>a[href="#top"] span{display:inline}
- .rows>div{grid-template-columns:minmax(0,1fr);gap:0}}
-
-/* 오른쪽 날짜와 결과 사이에 세 프로젝트가 같은 공간을 쓴다. */
-.p-media{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
-
-.phone{border:1px solid var(--rule);max-width:calc(50% - 12px)}
-
-.stats{margin-top:auto}
-.about .col-text p:last-of-type{margin-bottom:32px}
-
-.scene.end{overflow:clip}
-@media(min-width:861px){
- .p-media{container-type:inline-size}
- 
- .p-media .col-pic{display:flex;align-items:center;justify-content:center;height:min(64svh,680px,calc((100cqw - 32px) * var(--screen-height,2532) / var(--pair-width,2340)));min-height:0;max-height:100%}
- .p-media .phone{max-width:calc(50% - 16px);padding-block:32px 14px}
- .phone::before{top:13px}
- 
- 
- }
-@media(min-width:861px) and (max-width:1152px){
- .stats{gap:16px;grid-template-columns:3fr 4fr 3fr;text-wrap:balance}
- .stats strong{font-size:clamp(20px,2.3vw,24px)}
- }
-/* 날짜는 왼쪽 상단에 두고, 본문과 그림은 하단 선 위의 공간 전체를 기준으로 맞춘다. */
-@media(min-width:861px){
- .dates-left{--result-height:62px}
- .dates-left :is(.p-item,.p-media){
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  grid-template-rows:24px minmax(0,1fr) auto;
-  row-gap:0;
-  padding-block:var(--edge);
- }
- .dates-left .p-item+.p-item{border-top:0;position:relative}
- .dates-left .p-item+.p-item::before{content:"";position:absolute;inset:0 0 auto;border-top:1px solid var(--line)}
- .dates-left .p-item>.small:first-child{grid-area:1/1}
- .dates-left :is(.col-text,.col-pic){grid-area:1/1/3/2;align-self:center}
- .dates-left .col-text{margin-block:32px}
- .dates-left .p-media .col-pic{
-  height:min(72svh,820px,calc((100cqw - 32px) * var(--screen-height,2532) / var(--pair-width,2340)));
-  justify-content:space-between;
- }
- .dates-left .p-item>.small:last-child,.dates-left .project-result{
-  grid-area:3/1;
-  min-height:var(--result-height);
-  margin-top:0;
-  max-width:none;
-  align-items:center;
- }
-}
+@media(max-width:1100px) and (min-width:861px){
+ .hero-text{grid-column:1/13}
+ .hero-shots{grid-column:3/11;margin-top:16px}
+ .hero{grid-template-rows:auto auto auto}}
 
 @media(max-width:860px){
- .p-media{grid-template-rows:auto auto auto}
- 
- 
- .row,.row>*{min-width:0}
- 
- .cover .mid p{margin-bottom:0;font-size:clamp(16px,5vw,20px)}
- .cover .mid{row-gap:32px}}
-@media(prefers-reduced-motion:reduce), (max-height:480px){
- .scene.end,.opening .cover,.opening .hot{position:relative;bottom:auto;margin-top:0}
- .opening{height:auto}
- .cover .art{transform:none}}
+ .hero,.sec,.end{display:block}
+ .hero{min-height:0;padding-top:112px;padding-bottom:32px}
+ .hero h1{font-size:clamp(28px,7.6vw,40px)}
+ .hero h1 br{display:none}
+ .hero-go{margin-top:28px}
+ .hero-go a{flex:1 1 auto;justify-content:center}
+ .hero-shots{margin:48px 0 16% 9%}
+ .hero-facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
+ .sec{padding-block:64px}
+ .sec>h2{position:static;margin-bottom:24px;font-size:24px}
+ .sec-body+h2{margin-top:64px}
+ .prose{font-size:17px}
+ .rows{gap:32px}
+ .rows>div{display:block}
+ .rows>div>span{display:block;line-height:24px}
+ .rows strong{font-size:19px}
+ .rows small{display:block;margin-left:0}
+ .rows ul{font-size:16px}
+ .rows li b{display:block;min-width:0}
+ .proj{display:block;padding-block:32px}
+ .thumb{aspect-ratio:16/10;margin-bottom:20px}
+ .thumb.tall{padding:6% 14% 0}
+ .proj dl div{grid-template-columns:3.6em minmax(0,1fr)}
+ .proj dd{font-size:16px;line-height:26px}
+ .proj dt{line-height:26px}
+ .end{padding-top:64px}
+ .end h2{margin-bottom:20px;font-size:24px}
+ .contact-links{flex-direction:column;gap:8px;font-size:19px}
+ .contact-links a{min-height:44px;display:inline-flex;align-items:center}
+ .end-foot{margin-top:48px}}
 
-@media(min-width:861px){
- @supports not (animation-timeline:view()){
- .projects{grid-template-columns:repeat(2,minmax(0,1fr))}
- .p-stage{display:contents}
- 
- .p-media{grid-column:2;grid-row:var(--pair);background:var(--navy);position:static;opacity:1}
- .p-media{transition:none}
- .projects :is(.p-media,.p-item):nth-child(1){--pair:1}
- .projects :is(.p-media,.p-item):nth-child(2){--pair:2}
- .projects :is(.p-media,.p-item):nth-child(3){--pair:3}
- .scene.end{position:relative;bottom:auto}}}
-@media(min-width:861px) and (prefers-reduced-motion:reduce), (min-width:861px) and (max-height:480px){
- .projects{grid-template-columns:repeat(2,minmax(0,1fr))}
- .p-stage{display:contents}
- 
- .p-media{grid-column:2;grid-row:var(--pair);background:var(--navy);position:static;opacity:1}
- .p-media{transition:none}
- .projects :is(.p-media,.p-item):nth-child(1){--pair:1}
- .projects :is(.p-media,.p-item):nth-child(2){--pair:2}
- .projects :is(.p-media,.p-item):nth-child(3){--pair:3}
- .scene.end{position:relative;bottom:auto}}
-
-.about .lead{max-width:21em;text-wrap:balance}
-.about .col-text p+p{margin-top:16px}
-.about p a{white-space:nowrap;text-decoration:underline;text-underline-offset:4px;color:var(--navy)}
-.about p a:hover,.contact-links a:hover{color:var(--hot-text)}
-
-.address,.contact-links>a{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.address button,.copy-status{font-size:15px}
-.address button{min-height:40px;text-decoration:underline;text-underline-offset:4px}
-.contact-links{position:relative}
-.copy-status{position:absolute;top:100%;left:0;color:var(--soft)}
-.row{scroll-margin-top:30svh}
-@media(min-width:861px){
- .career{padding-block:128px}
- .contact-links{grid-column:8/13}
- .end .giant{grid-column:1/8}
- .about{padding-block:64px;scroll-margin-top:96px}
- .about .col-text{padding:16px 0}
- .about .col-pic{max-height:720px}}
-@media(max-width:860px){
- .about .lead{font-size:20px}
- .about .mid{row-gap:24px}
- .about .col-text p:last-of-type{margin-bottom:24px}
- .hot .mid{padding-bottom:0}
- .about p a{position:relative}
- .about p a:after{content:"";position:absolute;inset:-6px -2px}
- 
- 
- 
- .contact-links{font-size:18px;min-width:0}
- .end .mid{row-gap:32px}
- #about,#work,#career{scroll-margin-top:var(--menu-height)}
- .p-media{padding-block:24px;row-gap:16px}}
-@media(max-width:400px){
- header.top{font-size:clamp(12px,3.5vw,14px)}}
-
-.cover-proof{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:5px}
-.cover-proof{margin-top:8px;color:var(--soft);font-variant-numeric:tabular-nums}
-.cover-proof:hover{color:var(--hot-text)}
-
-#more{scroll-margin-top:var(--menu-height,96px)}
-.career h2{font-size:clamp(32px,3.8vw,64px);line-height:1.16}
-.skills{display:grid;gap:16px;padding-top:32px}
-.skills dt{color:var(--mute);font-size:15px;margin-bottom:4px}
-.skills .pills span{padding-inline:12px}
-@media(max-width:860px){
- .skills{padding-top:0}
- .cover .mid{row-gap:16px}
- #copy-email,.address a{min-height:44px;min-width:44px;display:inline-flex;align-items:center}}
-@media(min-width:401px){.top>a[href="#top"] span::before{content:", "}}
-@media(max-width:400px){
- header.top nav{gap:clamp(0px,10vw - 32px,8px)}
- .top>a[href="#top"]{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:16px}
- .top>a[href="#top"] span{font-size:12px}}
-
-/* 주황 화면은 고정된 채 머물고, 소개가 그 위로 올라와 덮는다. */
-@media(prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:481px){
- @supports (animation-timeline:view()){
-  .opening{height:290svh}
-  .opening .hot{animation-range:contain 0% contain 29.5%}
-  .say-big span:nth-child(1){animation-range:contain 11% contain 16%}
-  .say-big span:nth-child(2){animation-range:contain 14% contain 19%}
-  .say-big span:nth-child(3){animation-range:contain 17% contain 22%}
-  .opening .say-big{animation:recede linear both;animation-timeline:--open;animation-range:contain 47.4% contain 100%}
-  @keyframes recede{to{transform:translateY(-14svh)}}
-  .about{margin-top:-100svh}
- }
-}
-
-/* 휴대폰: 날짜는 그림이 아니라 제목 바로 위에 둔다. */
-@media(max-width:860px){
- .p-item>.small:first-child{margin-bottom:8px}
-}
-
-/* 소개는 주황 화면을 덮은 뒤 한 화면을 꽉 채운다. 다음 구간이 아래로 비치지 않는다. */
-@media(min-width:861px) and (min-height:641px){
- .about{min-height:100svh;grid-template-rows:1fr}
- .about .mid{align-self:center}
-}
-
-/* 프로젝트: 글과 그림이 한 줄로 묶여 함께 올라온다. 고정 무대는 쓰지 않는다. */
-@media(min-width:861px){
- .projects{grid-template-columns:repeat(2,minmax(0,1fr))}
- .p-text,.p-stage{display:contents}
- #work :is(.p-item,.p-media):nth-child(1){--pair:1}
- #work :is(.p-item,.p-media):nth-child(2){--pair:2}
- #work :is(.p-item,.p-media):nth-child(3){--pair:3}
- #work .p-item{grid-column:1;grid-row:var(--pair)}
- #work .p-media{grid-column:2;grid-row:var(--pair);position:relative;inset:auto;min-height:100svh;opacity:1;visibility:visible;pointer-events:auto;background:inherit}
- /* 왼쪽 경계선이 남색 면까지 한 줄로 이어진다. */
- #work .p-media:nth-child(n+2)::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--rule)}
- #work .p-media .col-pic{animation:none}
- #work .p-media .col-pic>*{transition:transform .24s var(--ease)}
-}
-@media(min-width:861px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- /* 제목에 올리면 같은 줄의 그림이 살짝 들린다. */
- #work:has(#preview-education h2 a:is(:hover,:focus-visible)) .p-media:nth-child(1) .col-pic>*,
- #work:has(#preview-haewang h2 a:is(:hover,:focus-visible)) .p-media:nth-child(2) .col-pic>*,
- #work:has(#preview-character h2 a:is(:hover,:focus-visible)) .p-media:nth-child(3) .col-pic>*,
- #work .p-media .col-pic:hover>*{transform:translateY(-8px)}}
-@media(min-width:861px) and (min-height:481px) and (prefers-reduced-motion:no-preference){
- @supports (animation-timeline:view()){
-  /* 그림은 글보다 조금 느리게 지나가고, 줄이 화면 가운데 오면 제자리에 선다. */
-  #work .p-media .col-pic{animation:drift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
-  @keyframes drift{from{transform:translateY(7svh)}to{transform:translateY(-7svh)}}}}
-
-/* 선과 테두리 덜어내기: 줄 사이 경계선 하나만 남기고, 기술 이름은 테두리 없는 글로 둔다. */
-
-.pills{gap:4px 20px}
-.pills span{border:0;border-radius:0;padding:0;line-height:28px}
-.skills .pills span{padding-inline:0}
-.rows strong{letter-spacing:0}
-
-/* 검토 반영: 제목 크기 두 단계, 밑줄·선·썸네일 정리 */
-@media(min-width:861px){
- .about h2,.p-item h2,.row strong{font-size:min(4.5vw,72px);letter-spacing:-.04em}
- .career h2{font-size:clamp(32px,3.6vw,56px);letter-spacing:-.04em}
-}
-.scene+.scene,.projects{border-top:0}
-.career{grid-template-rows:auto}
-/* 그 외 프로젝트: 상시 밑줄 대신 대표 프로젝트와 같은 화살표를 쓴다. */
-.row strong{text-decoration:none}
-.row .case-arrow{opacity:.35}
-.row:is(:hover,:focus-visible,:active) .case-arrow{opacity:1;transform:translateX(3px)}
-.row:active strong{color:var(--hot-text)}
-
-.row img{aspect-ratio:16/10;height:auto;max-height:none;object-fit:cover;object-position:0 0}
-@media(min-width:861px){.row img{justify-self:start;width:min(100%,184px)}}
-/* 굵은 링크 밑줄을 옆 링크와 같은 높이로 맞춘다. */
-
-.about p a,.address button{text-underline-offset:5px}
-.about p a,.cover-proof{transition:color .16s}
-/* 그림은 줄이 화면 가운데에 있는 동안 글과 한 덩어리로 움직이고, 드나들 때만 조금 늦게 따라온다. */
-@media(min-width:861px) and (min-height:481px) and (prefers-reduced-motion:no-preference){
- @supports (animation-timeline:view()){
-  @keyframes drift{
-   0%{transform:translateY(-5svh);animation-timing-function:ease-out}
-   40%{transform:none;animation-timing-function:linear}
-   60%{transform:none;animation-timing-function:ease-in}
-   100%{transform:translateY(5svh)}
-  }
- }
-}
-@media(min-width:861px) and (min-height:641px){.about{scroll-margin-top:0}}
-
-/* 장면 정착: 스크롤을 놓으면 장면의 시작에 선다.
-   표지 구간에는 표지(0)와 주황 문장이 다 올라온 지점, 두 곳에 멈춤 표시(.stop)를 둔다.
-   data-leaving은 스크립트가 떠나온 장면에 잠시 붙여, 움직인 방향의 다음 장면에 서게 한다. */
-.stop{display:none}
-@media(prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:641px){
- @supports (animation-timeline:view()){
-  html{scroll-snap-type:y mandatory}
-  .stop{display:block;position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none}
-  .stop+.stop{top:70svh}
-  .stop,.about,.w,.list,.career,#contact{scroll-snap-align:start}
-  [data-leaving]{scroll-snap-align:none!important}
-  #more{scroll-margin-top:0}
-  /* 경력도 한 화면을 채워, 멈췄을 때 아래 장면이 비치지 않는다. */
-  .career{min-height:100svh;grid-template-rows:1fr;padding-block:min(128px,13svh)}
-  .career .mid{align-self:center}}}
-
-/* 리뷰 반영: 연락하기를 표지보다 작게, 표지 구간을 짧게. */
-@media(min-width:861px){
- .scene.end{min-height:60svh}
- .end .giant{font-size:min(8vw,120px)}
-}
-@media(prefers-reduced-motion:no-preference){
- @supports (animation-timeline:view()){
-  .end .giant{animation-range:calc(100% - 60svh) 100%}}}
-@media(prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:481px){
- @supports (animation-timeline:view()){
-  /* 주황 화면은 36svh에서 다 열리고, 소개는 50svh부터 올라온다. */
-  .opening{height:250svh}
-  .opening .hot{animation-range:contain 0% contain 24%}
-  .say-big span:nth-child(1){animation-range:contain 9.3% contain 14.7%}
-  .say-big span:nth-child(2){animation-range:contain 12% contain 17.3%}
-  .say-big span:nth-child(3){animation-range:contain 14.7% contain 20%}
-  .opening .say-big{animation-range:contain 33.3% contain 100%}}}
-@media(prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:641px){
- @supports (animation-timeline:view()){
-  .stop+.stop{top:45svh}}}
-
-/* 독립 리뷰 반영: 그 외 프로젝트는 대표 프로젝트보다 한 단계 작게, 연락 링크는 다른 장면과 같은 정렬선에. */
-@media(min-width:861px){
- .row strong{font-size:min(2.8vw,40px);letter-spacing:-.03em}
- .list .row{padding:24px 0}
- .row img{width:min(100%,144px)}
- .end .giant{grid-column:1/7}
- .contact-links{grid-column:7/13}
-}
-@media(max-width:860px){
- /* 휴대폰에서 연락하기는 한 화면을 채우지 않고 내용만큼만. */
- .scene.end{min-height:0}}
-
-/* 대표 프로젝트: 남색 한 화면. 제목은 작게, 작업 화면(1~7칸)과 전후 비교(8~12칸)를 크게 둔다.
-   --stage는 화면과 비교가 함께 쓰는 높이라 세 프로젝트의 윗선·아랫선이 같다. */
-.w{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;row-gap:24px}
-.w h2{font-size:min(9vw,44px);letter-spacing:-.04em;line-height:1.12}
-.w h2 a{transition:color .16s}
-.w .case-arrow{opacity:.35}
-.w .say{color:var(--soft);font-size:16px;line-height:1.6;text-wrap:pretty}
-.w-head,.w-stage{display:flex;flex-direction:column;gap:16px}
-.w-stage{gap:32px}
-.w-shot{display:flex;gap:16px;min-width:0}
-.w-shot>img{width:100%;height:auto;border-radius:6px}
-.w-phone{flex:1 1 0;min-width:0;display:grid;padding:6px;border-radius:26px;background:var(--phone-frame);border:1px solid var(--rule)}
-.w-phone img{grid-area:1/1;width:100%;height:auto;border-radius:20px}
-.w[data-state=a] [data-when]:not([data-when=a]),.w[data-state=b] [data-when]:not([data-when=b]),.w[data-state=c] [data-when]:not([data-when=c]){display:none}
-.w-proof{display:flex;flex-direction:column;min-width:0;margin:0}
-.w-proof figcaption,.w-foot,.w-note{font-size:15px;line-height:24px;color:var(--soft)}
-.sw{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:4px}
-.sw button{min-height:44px;padding:0;border:0;border-bottom:2px solid transparent;background:none;color:var(--soft);font:inherit;font-size:17px;font-weight:700;cursor:pointer;transition:color .16s,border-color .16s}
-.sw button[aria-pressed=true]{color:var(--paper);border-color:var(--hot)}
-.sw button:hover{color:var(--paper)}
-.q-body{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:end;margin-top:32px}
-.q-rows{display:grid;gap:10px}
-.q-rows>div{display:grid;grid-template-columns:3em minmax(0,1fr);align-items:center;font-size:15px;line-height:20px;color:var(--soft)}
-.q-rows i,.ms i{display:block;height:10px;width:var(--w)}
-.q-rows i{background:var(--paper);transform-origin:0 50%;transition:transform .3s var(--ease),background-color .3s}
-.w[data-state=b] .q-rows>div:not(:last-child) i{transform:scaleX(0)}
-.w[data-state=b] .q-rows>div:last-child i{background:var(--hot-light)}
-.big{display:block;font-size:clamp(56px,6.4vw,104px);font-weight:800;letter-spacing:-.05em;line-height:.86;font-variant-numeric:tabular-nums;white-space:nowrap}
-.big small{margin-left:6px;font-size:15px;font-weight:500;letter-spacing:0;color:var(--soft)}
-.w-note{margin-top:16px;min-height:48px;text-wrap:pretty}
-.route blockquote{min-height:2lh}
-.route .w-note{min-height:72px}
-.q-rows>div>span{transition:opacity .3s}
-.w[data-state=b] .q-rows>div:not(:last-child)>span{opacity:.4}
-.ms{display:grid;gap:8px;margin-top:32px}
-.ms>div{display:grid;grid-template-columns:5em minmax(0,1fr) 4em;align-items:center;column-gap:12px;font-size:15px;line-height:20px;color:var(--soft)}
-.ms i{background:var(--rule)}
-.ms .now i{background:var(--hot-light)}
-.ms b{text-align:right;color:var(--paper);font-variant-numeric:tabular-nums}
-.w-cond{margin-top:12px;font-size:13px;line-height:20px;color:var(--soft)}
-.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;align-self:end}
-.wk>div{padding-top:8px;border-top:2px solid var(--rule);font-size:13px;line-height:20px;color:var(--soft)}
-.wk b{display:block;color:var(--paper);font-size:15px;font-weight:600;white-space:nowrap}
-.wk .miss{border-color:var(--hot-light)}
-.wk .miss b{color:var(--hot-light)}
-.w[data-state=b] .wk .miss{border-color:var(--paper)}
-.w:has(.wk) .q-body{grid-template-columns:minmax(0,1fr);row-gap:32px}
-.route{margin-top:32px}
-.route blockquote{font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:-.03em;line-height:1.35;text-wrap:balance}
-.branch{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:24px;font-size:15px;color:var(--soft)}
-.branch strong{font-size:clamp(20px,2vw,28px);letter-spacing:-.03em;color:var(--hot-light)}
-.w-foot{display:flex;flex-direction:column;gap:4px;font-weight:500;font-variant-numeric:tabular-nums}
-.w-foot nav{display:flex;flex-wrap:wrap;gap:0 24px}
-.w-foot a{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--paper);font-weight:700;text-decoration:underline 2px;text-underline-offset:5px;transition:color .16s}
-.w-foot a:hover,.w h2 a:active{color:var(--hot-text)}
-@media(hover:hover) and (pointer:fine){.w h2 a:hover{color:var(--hot-text)}.w h2 a:hover .case-arrow{opacity:1;transform:translateX(3px)}}
-@media(max-width:860px){
- .w{min-height:0;scroll-margin-top:var(--menu-height)}
- .w+.w{padding-top:16px}}
-@media(min-width:861px){
- /* 작업 화면은 1~6칸, 비교는 7~12칸. 7칸 시작선은 소개·경력·목록의 오른쪽 열과 같다.
-    무대 높이는 화면 높이에서 제목·아랫줄·여백을 뺀 값을 넘지 않아, 장면이 한 화면에 들어온다. */
- .w{--zone:calc((100vw - 2*var(--side) - 11*var(--gap))/2 + 5.5*var(--gap));--title:min(3.6vw,56px);--stage:min(58svh,max(var(--zone)/1.295,392px),100svh - 96px - 1.16*var(--title) - 40px - 64px - 44px - var(--edge) - 8px);padding-top:96px;row-gap:32px}
- .w-head,.w-stage{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--gap)}
- .w-head{align-items:end}
- .w h2{grid-column:1/7;font-size:var(--title)}
- .w .say{grid-column:7/13;font-size:17px;max-width:34em}
- .w-stage{align-self:center;height:var(--stage)}
- .w-shot{grid-column:1/7;gap:32px;height:100%;min-height:0}
- .w-shot>img{width:auto;height:100%;border-radius:8px}
- /* 틀의 폭은 무대 높이와 화면 비율(--r)로 정한다. */
- .w-phone{flex:none;position:relative;display:block;box-sizing:border-box;height:100%;width:calc((var(--stage) - 18px)*var(--r) + 18px);padding:0;border-radius:36px}
- .w-phone img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:cover;border-radius:28px}
- .w-proof{grid-column:7/13;height:100%;min-height:0}
- /* 비교 칸: 단추 아래에 내용이 바로 붙고, 측정 조건·출처 줄만 바닥에 놓인다. 세 프로젝트가 같은 높이를 쓴다. */
- .q-body,.route{margin-top:clamp(16px,3.2svh,32px)}
- .ms{margin-top:auto}
- .w-proof>.w-cond:nth-last-child(1):not(.ms+.w-cond){margin-top:auto}
- .w-foot{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--gap);min-height:44px}}
-
-/* 휴대폰·좁은 화면: 표지는 제자리에 있고 주황 화면이 그 위로 올라와 한 화면을 덮는다.
-   화면을 붙잡거나 장면 단위로 끌어가지 않고, 손가락을 따라 움직이기만 한다. */
-@media(max-width:860px) and (prefers-reduced-motion:no-preference) and (min-height:481px){
- .opening .cover{position:sticky;top:min(0px,100svh - 100%)}
- .opening .hot{min-height:56svh;z-index:1;padding-bottom:48px}
- @supports (animation-timeline:view()){
-  /* 문장은 주황 화면이 올라오는 동안 한 줄씩 자리 잡는다. */
-  .opening .say-big span{animation:line-in linear both;animation-timeline:view();animation-range:entry 20% cover 28%}
-  .opening .say-big span:nth-child(2){animation-range:entry 60% cover 32%}
-  .opening .say-big span:nth-child(3){animation-range:entry 100% cover 36%}
-  @keyframes line-in{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
-  /* 프로젝트의 작업 화면과 비교는 들어올 때 조금 아래에서 올라와 선다. */
-  .w-shot,.w-proof{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
-  @keyframes lift{from{opacity:.35;transform:translateY(40px)}to{opacity:1;transform:none}}
- }
-}
-
-/* 좁은 데스크톱: 무대 높이는 비교 칸이 들어갈 만큼 두고, 작업 화면은 칸 폭 안에서 비율대로 줄인다. */
-@media(min-width:861px){
- .w-shot{align-items:flex-start}
- .w-shot>img{width:auto;height:auto;max-width:100%;max-height:100%}
-}
-@media(min-width:861px) and (max-height:760px){
- .w{row-gap:24px}
- .q-body,.route{margin-top:16px}
- .w-note{margin-top:12px}}
-@media(min-width:861px){
- /* 휴대폰 두 대가 6칸 폭을 넘지 않도록, 높이를 칸 폭에서 거꾸로 계산한 값으로 묶는다. */
- .w-phone{--ph:min(var(--stage),((var(--zone) - 56px)/2 - 18px)/var(--r) + 18px);height:var(--ph);width:calc((var(--ph) - 18px)*var(--r) + 18px)}}
-
-/* 비평 반영: 두 그래프의 이름 칸을 같은 폭으로, 화살표 밑 밑줄 토막 제거, 휴대폰의 프로젝트 사이 간격과 주황 문장 위치 */
-.q-rows>div{grid-template-columns:5em minmax(0,1fr);column-gap:12px}
-.w-foot a{display:inline-block;min-height:0;line-height:44px}
-.w-foot a span{display:inline-block;margin-left:4px;text-decoration:none}
-.w-foot>span{text-wrap:balance}
-@media(max-width:860px){
- .w+.w{padding-top:72px}}
-@media(max-width:860px) and (prefers-reduced-motion:no-preference) and (min-height:481px){
- .opening .hot{align-content:start;padding-top:104px}
- .opening .hot .mid{align-self:start}}
-
-@media(min-width:861px){
- /* 작업 화면은 6칸 안에서 오른쪽 칸 쪽이 아니라 왼쪽 선에 붙고, 휴대폰 두 대는 칸 폭을 고르게 나눠 선다. */
- .w-shot:has(.w-phone){justify-content:space-between;padding-right:calc(var(--gap) + 8.33%)}}
-/* 경력과 교육을 나눠 적고, 수상은 본문보다 진하게. */
-.rows h3{font-size:15px;font-weight:400;line-height:24px;color:var(--mute);margin-bottom:8px}
-.rows h3:not(:first-child){margin-top:32px}
-.rows>div:has(+h3){border-bottom:1px solid var(--line)}
-.rows p b{color:var(--navy);font-weight:600}
-
-/* 마지막 화면: 연락 구간 위에 그 나머지 높이만큼 빈 면을 둬, 끝에서 멈췄을 때 경력의 잘린 줄이 걸리지 않는다. */
-@media(prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:641px){
- @supports (animation-timeline:view()){
-  #contact{height:40svh}}}
-@media(prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:641px) and (max-height:820px){
- @supports (animation-timeline:view()){
-  .career{padding-bottom:32px}}}
-
-/* 휴대폰: 주황 문장 아래 빈 면을 줄인다. */
-@media(max-width:860px) and (prefers-reduced-motion:no-preference) and (min-height:481px){
- .opening .hot{min-height:0;padding-top:72px;padding-bottom:72px}}
-
-/* 대표 프로젝트: 무엇을 만든 것인지 먼저 말하고, 그 안에서 다룬 문제 하나를 오른쪽에서 눌러 본다. */
-.w .say b,.w-proof figcaption b{display:block;color:var(--paper);font-weight:700}
-.w .say b{font-size:18px;line-height:1.5;margin-bottom:4px;text-wrap:balance}
-.w-proof figcaption{text-wrap:pretty}
-/* 세 장면 중 지금 어디인지: 오른쪽 여백의 짧은 선 세 개. 누르면 그 장면으로 간다. */
-.w-step{display:none}
-@media(min-width:861px){
- .w{position:relative}
- .w-step{display:flex;flex-direction:column;position:absolute;top:50%;right:calc(var(--side)/2 - 14px);transform:translateY(-50%)}
- .w-step b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- .w-step a{display:block;width:28px;padding:9px 6px}
- .w-step a::before{content:"";display:block;height:2px;background:var(--rule);transition:background-color .16s}
- .w-step a:hover::before{background:var(--soft)}
- .w-step a[aria-current]::before{background:var(--hot-light)}
- .w .say{max-width:36em}
-}
-/* 그 외 프로젝트: 그림을 세 칸 폭으로 키워 무엇을 만든 것인지 보이게 한다. */
-@media(min-width:861px){
- .row strong{grid-column:1/4}
- .row img{grid-column:4/7;width:100%;aspect-ratio:16/9}
- .list .row{padding:20px 0}
-}
-@media(max-width:860px){
- .row{grid-template-columns:minmax(0,1fr) 128px;column-gap:16px}
- .row img{align-self:start;margin-top:8px}
-}
-
-/* 첫 화면: 큰 낱말 대신 누구인지를 가장 크게 적고, 바로 아래에 경력·맡은 일·수상을 둔다. */
-.cover .art{width:42vw}
-.who{grid-column:1/8;font-size:min(3.6vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.2;text-wrap:initial}
-.who span{white-space:nowrap}
-.who i{font-style:normal;color:var(--hot)}
-.cover .mid .who-sub{grid-column:1/8;margin:20px 0 0;padding:0;font-size:22px;font-weight:500;line-height:1.5;color:var(--soft)}
-.who-facts{grid-column:1/8;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:56px;padding-top:16px;border-top:1px solid var(--rule)}
-.who-facts dt{font-size:15px;line-height:24px;color:var(--soft)}
-.who-facts dd{margin-top:4px;font-size:17px;font-weight:600;line-height:1.5;font-variant-numeric:tabular-nums}
-.art-note{position:absolute;right:var(--side);bottom:32px;z-index:1;padding:4px 12px;background:var(--navy);font-size:15px;font-weight:500;line-height:24px;text-decoration:underline;text-underline-offset:5px;transition:color .16s}
-.art-note:hover{color:var(--hot-text)}
-/* 경력, 기술: 왼쪽 제목 아래 한 줄 설명. 기술은 이름만 늘어놓지 않고 그것으로 만든 것을 적는다. */
-.career-say{margin-top:24px;max-width:22em;color:var(--mute)}
-.rows>a{display:grid;grid-template-columns:2fr 4fr;gap:var(--gap);padding:16px 0;border-top:1px solid var(--line)}
-.rows>a:last-child{border-bottom:1px solid var(--line)}
-.used .rows span{color:var(--navy);font-weight:600;line-height:24px;padding-top:2px}
-.rows>a strong{transition:color .16s}
-.rows>a:is(:hover,:focus-visible,:active) strong{color:var(--hot-text)}
-.rows>a strong::after{content:"→";display:inline-block;margin-left:8px;font-weight:500;opacity:.35;transition:opacity .16s,transform .16s var(--ease)}
-.rows>a:is(:hover,:focus-visible) strong::after{opacity:1;transform:translateX(3px)}
-#skills{scroll-margin-top:var(--menu-height,0px)}
-/* 대표 프로젝트: 설명 아래에 쓴 기술 한 줄. */
-.w .say .stack{display:block;margin-top:8px;font-size:15px;font-weight:600;line-height:24px;color:var(--paper)}
-@media(max-width:860px){
- .cover .art{width:calc(100% + 2 * var(--side))}
- .who{font-size:clamp(26px,7.4vw,40px);text-wrap:balance}
- .who br{display:none}
- .who span{white-space:normal}
- .cover .mid .who-sub{margin-top:0;font-size:17px}
- .who-facts{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:8px}
- .who-facts>div{display:grid;grid-template-columns:4.5em minmax(0,1fr);column-gap:12px}
- .who-facts dd{margin-top:0;font-size:15px;line-height:24px}
- .who-facts dd br{display:none}
- .art-note{position:static;align-self:flex-start;margin-top:-16px;padding:0;background:none;color:var(--soft)}
- .rows>a{grid-template-columns:minmax(0,1fr);gap:0}
- .career-say{margin-top:16px}}
-@media(max-width:860px){.who-facts dd{text-wrap:balance}}
-
-/* 주황 화면이 곧 소개다: 왼쪽에 한 문장, 오른쪽에 그 문장을 풀어 쓴 글. 따로 있던 소개 구간은 없앴다. */
-.about-anchor{display:block;height:0;scroll-margin-top:var(--menu-height,0px)}
-.hot .mid{display:grid;align-items:end;align-self:end;padding-bottom:16px}
-.hot .say-big{grid-column:1/7}
-.hot .col-text{grid-column:7/13;gap:16px;font-size:19px;font-weight:600;line-height:1.6}
-.hot .lead{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.4;text-wrap:balance}
-.hot .col-text a{white-space:nowrap;text-decoration:underline;text-underline-offset:5px;transition:color .16s}
-.hot .col-text a:is(:hover,:active){color:var(--navy)}
-.hot .col-text a:focus-visible{outline-color:var(--paper)}
-@media(min-width:861px){
- .say-big{font-size:min(5.2vw,88px)}}
-@media(prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:481px){
- @supports (animation-timeline:view()){
-  .about-anchor{position:absolute;top:45svh;left:0}
-  .opening .say-big{font-size:min(5.2vw,10svh,88px);animation:none}
-  .opening .hot .mid{animation:recede linear both;animation-timeline:--open;animation-range:contain 33.3% contain 100%}
-  .hot .col-text{animation:rise linear both;animation-timeline:--open;animation-range:contain 16% contain 22%}
-  /* 주황 화면은 머물러 있고 경력이 그 위로 올라와 덮는다. */
-  #career{margin-top:-100svh}}}
-@media(max-width:860px){
- .hot .say-big,.hot .col-text{grid-column:1/-1}
- .hot .col-text{font-size:17px}
- .hot .lead{font-size:20px}
- .hot .col-text a{position:relative}
- .hot .col-text a::after{content:"";position:absolute;inset:-6px -2px}}
-
-/* 대표 프로젝트 머리: 이름 대신 무엇인지 알려 주는 긴 제목 한 줄. 그 아래 맡은 일(1~6칸)과 쓴 기술(7~12칸)이 아래 화면·비교 칸과 같은 세로선에 선다. */
-.w .stack{font-size:15px;font-weight:600;line-height:24px;color:var(--paper)}
-.w h2{text-wrap:balance}
-@media(min-width:861px){
- .w{--title:min(3.05vw,44px)}
- .w-head{align-items:start;row-gap:12px}
- .w h2{grid-column:1/-1;line-height:1.16}
- .w .say{grid-column:1/7;max-width:none;font-size:17px;line-height:28px}
- .w .stack{grid-column:7/13;line-height:28px}}
-@media(max-width:860px){
- .w h2{font-size:26px;line-height:1.25}
- .w-head{gap:8px}}
-
-/* 큰 화면 점검 반영: 주황 소개는 바닥에 몰지 않고 화면 가운데에 두고, 왼쪽 문장과 오른쪽 글의 윗선을 맞춘다. 글 줄은 읽기 좋은 길이에서 끊는다. */
-@media(min-width:861px){
- .hot .mid{align-items:start;align-self:center;padding-bottom:0}
- .hot .col-text{max-width:34em;padding-top:.24em}
- .hot .lead{font-size:clamp(24px,1.6vw,30px)}
- .who{font-size:min(3.6vw,72px)}
- .cover .mid .who-sub{font-size:clamp(20px,1.35vw,26px)}
- .who-facts{margin-top:clamp(40px,6svh,72px)}}
-@media(prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:481px){
- @supports (animation-timeline:view()){
-  .opening .say-big{font-size:min(5.2vw,11svh,104px)}}}
+/* 메뉴의 이름 옆 직함, 경력 줄의 기간 */
+.top>a span{margin-left:10px;font-weight:500;opacity:.72}
+@media(min-width:861px){.rows li b{margin-right:12px}}
