@@ -359,3 +359,8 @@ body .top nav a:last-child{margin-left:0}
  .shot-caps{margin-top:20px}
  .shot-caps strong{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.shot,.shot-caps p{transition:none}.shot img{transition:none;translate:0 var(--y,0px)}}
+/* 좁은 화면에서 누르는 곳을 44px 이상으로 */
+@media(max-width:860px){
+ .shot-dots{margin-top:4px}
+ .shot-dots button{height:44px}
+ .more a,.end-foot a{display:inline-block;padding-block:12px;margin-block:-12px}}

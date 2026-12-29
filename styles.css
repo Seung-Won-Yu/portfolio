@@ -562,3 +562,7 @@ summary:focus-visible{outline:2px solid var(--hot-text);outline-offset:4px}
 /* 머리에서 무엇으로 만들었는지 바로 보인다. */
 .hero-stack{display:block;margin-top:16px;font-size:15px;line-height:24px;color:var(--paper)}
 .hero-stack b{margin-right:12px;font-weight:500;color:var(--soft)}
+/* 다음 프로젝트 제목: 화살표만 다음 줄로 떨어지지 않게 */
+.next .tail{white-space:nowrap}
+/* 좁은 화면에서 누르는 곳을 44px 이상으로 */
+@media(max-width:860px){.actions button{min-width:44px}}

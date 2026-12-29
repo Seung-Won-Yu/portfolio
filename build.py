@@ -1146,7 +1146,7 @@ def case_page(project, following):
     {chapter}
     <section class="next dark" id="next">
       <span>다음 프로젝트</span>
-      <h2 style="view-transition-name:title-{following["id"]}"><a href="../{following["id"]}/">{next_title}<i class="dot">.</i><span class="case-arrow" aria-hidden="true">→</span></a></h2>
+      <h2 style="view-transition-name:title-{following["id"]}"><a href="../{following["id"]}/">{next_title}<span class="tail"><i class="dot">.</i><span class="case-arrow" aria-hidden="true">→</span></span></a></h2>
       <div class="foot">
         <div><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{GITHUB}">GitHub {ARROW}</a></div>
         <div><a href="../../#preview-{key}">프로젝트 목록</a><a href="#top">맨 위로</a></div>
