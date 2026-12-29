@@ -734,3 +734,15 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
 @media(max-width:860px){
  .w h2{font-size:26px;line-height:1.25}
  .w-head{gap:8px}}
+
+/* 큰 화면 점검 반영: 주황 소개는 바닥에 몰지 않고 화면 가운데에 두고, 왼쪽 문장과 오른쪽 글의 윗선을 맞춘다. 글 줄은 읽기 좋은 길이에서 끊는다. */
+@media(min-width:861px){
+ .hot .mid{align-items:start;align-self:center;padding-bottom:0}
+ .hot .col-text{max-width:34em;padding-top:.24em}
+ .hot .lead{font-size:clamp(24px,1.6vw,30px)}
+ .who{font-size:min(3.6vw,72px)}
+ .cover .mid .who-sub{font-size:clamp(20px,1.35vw,26px)}
+ .who-facts{margin-top:clamp(40px,6svh,72px)}}
+@media(prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:481px){
+ @supports (animation-timeline:view()){
+  .opening .say-big{font-size:min(5.2vw,11svh,104px)}}}
