@@ -16,7 +16,7 @@ if (!document.getElementById(hash) && Object.hasOwn(aliases, hash)) {
 
 const menu = document.querySelector('.top');
 const sections = [...menu.querySelectorAll('nav a')].map(a => [a, document.querySelector(a.hash)]);
-const lastSection = document.querySelector('#career') || sections.at(-1)[1];
+const lastSection = document.querySelector('#more') || sections.filter(([, el]) => el.id !== 'contact').at(-1)[1];
 let lastScroll = scrollY;
 function updateMenu() {
   const y = scrollY;
@@ -27,7 +27,6 @@ function updateMenu() {
   const atAnchor = target && Math.abs(target.getBoundingClientRect().top - height) <= 1 &&
     parseFloat(getComputedStyle(target).scrollMarginTop) === height;
   if (atAnchor) menu.classList.remove('hide');
-  else if (y !== lastScroll) menu.classList.toggle('hide', y > lastScroll && y > innerHeight / 2);
   lastScroll = y;
   const sampleY = atAnchor ? height + 1 : height / 2;
   menu.classList.toggle('scrolled', y > 0);

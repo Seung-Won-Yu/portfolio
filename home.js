@@ -1,6 +1,6 @@
 // 표지 주황 점의 위치와 크기를 재서 주황 화면이 거기서 열리게 함
 (function(){
-  var o=document.querySelector('.opening'),cv=document.querySelector('.cover'),dot=cv&&cv.querySelector('.giant i');
+  var o=document.querySelector('.opening'),cv=document.querySelector('.cover'),dot=cv&&cv.querySelector('.who i');
   if(!o||!dot)return;
   function place(){
     var mark=document.createElement('span');mark.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';

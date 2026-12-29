@@ -657,3 +657,41 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
  .row{grid-template-columns:minmax(0,1fr) 128px;column-gap:16px}
  .row img{align-self:start;margin-top:8px}
 }
+
+/* 첫 화면: 큰 낱말 대신 누구인지를 가장 크게 적고, 바로 아래에 경력·맡은 일·수상을 둔다. */
+.cover .art{width:42vw}
+.who{grid-column:1/8;font-size:min(3.6vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.2;text-wrap:initial}
+.who span{white-space:nowrap}
+.who i{font-style:normal;color:var(--hot)}
+.cover .mid .who-sub{grid-column:1/8;margin:20px 0 0;padding:0;font-size:22px;font-weight:500;line-height:1.5;color:var(--soft)}
+.who-facts{grid-column:1/8;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:56px;padding-top:16px;border-top:1px solid var(--rule)}
+.who-facts dt{font-size:15px;line-height:24px;color:var(--soft)}
+.who-facts dd{margin-top:4px;font-size:17px;font-weight:600;line-height:1.5;font-variant-numeric:tabular-nums}
+.art-note{position:absolute;right:var(--side);bottom:32px;z-index:1;padding:4px 12px;background:var(--navy);font-size:15px;font-weight:500;line-height:24px;text-decoration:underline;text-underline-offset:5px;transition:color .16s}
+.art-note:hover{color:var(--hot-text)}
+/* 경력, 기술: 왼쪽 제목 아래 한 줄 설명. 기술은 이름만 늘어놓지 않고 그것으로 만든 것을 적는다. */
+.career-say{margin-top:24px;max-width:22em;color:var(--mute)}
+.rows>a{display:grid;grid-template-columns:2fr 4fr;gap:var(--gap);padding:16px 0;border-top:1px solid var(--line)}
+.rows>a:last-child{border-bottom:1px solid var(--line)}
+.used .rows span{color:var(--navy);font-weight:600;line-height:24px;padding-top:2px}
+.rows>a strong{transition:color .16s}
+.rows>a:is(:hover,:focus-visible,:active) strong{color:var(--hot-text)}
+.rows>a strong::after{content:"→";display:inline-block;margin-left:8px;font-weight:500;opacity:.35;transition:opacity .16s,transform .16s var(--ease)}
+.rows>a:is(:hover,:focus-visible) strong::after{opacity:1;transform:translateX(3px)}
+#skills{scroll-margin-top:var(--menu-height,0px)}
+/* 대표 프로젝트: 설명 아래에 쓴 기술 한 줄. */
+.w .say .stack{display:block;margin-top:8px;font-size:15px;font-weight:600;line-height:24px;color:var(--paper)}
+@media(max-width:860px){
+ .cover .art{width:calc(100% + 2 * var(--side))}
+ .who{font-size:clamp(26px,7.4vw,40px);text-wrap:balance}
+ .who br{display:none}
+ .who span{white-space:normal}
+ .cover .mid .who-sub{margin-top:0;font-size:17px}
+ .who-facts{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:8px}
+ .who-facts>div{display:grid;grid-template-columns:4.5em minmax(0,1fr);column-gap:12px}
+ .who-facts dd{margin-top:0;font-size:15px;line-height:24px}
+ .who-facts dd br{display:none}
+ .art-note{position:static;align-self:flex-start;margin-top:-16px;padding:0;background:none;color:var(--soft)}
+ .rows>a{grid-template-columns:minmax(0,1fr);gap:0}
+ .career-say{margin-top:16px}}
+@media(max-width:860px){.who-facts dd{text-wrap:balance}}

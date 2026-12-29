@@ -955,7 +955,7 @@ def education_chapter(project, base):
     template = (ROOT / "templates/education.html").read_text(encoding="utf-8")
     return template.format(
         cms=cms_capture(base, detail=True), actions=hero_actions("education"), screens=education_screens(base), flow=case_flow(project, base),
-        intro=escape(project["intro"]), problem=escape(project["problem"]),
+        intro=escape(project["intro"]) + f'<span class="hero-stack"><b>쓴 기술</b>{escape(" · ".join(project["stack"]))}</span>', problem=escape(project["problem"]),
         design_reason=escape(project["design_reason"]), checks=verification_checks(project),
         review=review_example(project["review"]),
     )
@@ -1019,7 +1019,7 @@ def hero(project, base):
     actions = hero_actions(project["id"], blog_url=project["url"] if project["id"] == "blog" else None)
     title = escape(project['title']).replace(' · ', '<span class="title-break"> · </span>')
     copy = f"""<h1 style="view-transition-name:title-{project['id']}">{title}<i class="dot">.</i></h1>
-      <p class="lead">{escape(project["intro"])}</p>
+      <p class="lead">{escape(project["intro"])}<span class="hero-stack"><b>{"맡은 작업" if project["id"] == "character" else "쓴 기술"}</b>{escape(" · ".join(project["stack"]))}</span></p>
       {actions}"""
     featured = project["id"] in ("character", "haewang")
     if featured:

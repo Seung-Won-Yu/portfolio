@@ -558,3 +558,7 @@ summary:focus-visible{outline:2px solid var(--hot-text);outline-offset:4px}
  .steps [aria-current] a::before{width:40px;background:var(--hot)}
  .dark .steps [aria-current] a::before{background:var(--hot-light)}
 }
+
+/* 머리에서 무엇으로 만들었는지 바로 보인다. */
+.hero-stack{display:block;margin-top:16px;font-size:15px;line-height:24px;color:var(--paper)}
+.hero-stack b{margin-right:12px;font-weight:500;color:var(--soft)}
