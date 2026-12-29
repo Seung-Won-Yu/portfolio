@@ -1,21 +1,3 @@
-// 첫 화면의 프로젝트 무대: 탭을 누르면 화면과 한 줄 성과가 바뀐다.
-const stage = document.querySelector('.stage');
-if (stage) {
-  const tabs = [...stage.querySelectorAll('[role="tab"]')];
-  const show = tab => {
-    stage.dataset.on = tab.dataset.p;
-    for (const t of tabs) t.setAttribute('aria-selected', String(t === tab));
-  };
-  for (const tab of tabs) {
-    tab.addEventListener('click', () => show(tab));
-    tab.addEventListener('keydown', e => {
-      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!step) return;
-      const next = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length];
-      next.focus(); show(next);
-    });
-  }
-}
 // 대표 프로젝트의 고치기 전·후 단추
 for (const feat of document.querySelectorAll('.feat')) {
   const buttons = [...feat.querySelectorAll('[data-set]')];
@@ -24,7 +6,7 @@ for (const feat of document.querySelectorAll('.feat')) {
     for (const o of buttons) o.setAttribute('aria-pressed', String(o === b));
   });
 }
-// 첫 화면 입체물: 포인터 위치에 따라 기울기를 부드럽게 따라간다.
+// 첫 화면 판: 포인터 위치에 따라 기울기를 부드럽게 따라간다.
 const board = document.querySelector('.board');
 const hero = document.querySelector('.hero');
 if (board && matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference) and (min-width:861px)').matches) {
@@ -44,8 +26,7 @@ if (board && matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference
   });
   hero.addEventListener('pointerleave', () => { tx = 5; ty = -13; if (!raf) raf = requestAnimationFrame(tick); });
 }
-
-// 첫 화면 틀: 프로젝트 화면을 차례로 바꾼다. 올려 두거나 초점이 들어오면 멈춘다.
+// 첫 화면 장면: 프로젝트 화면을 차례로 바꾼다. 올려 두거나 초점이 들어오면 멈춘다.
 const scene = document.querySelector('.scene3d');
 if (scene) {
   const dots = [...scene.querySelectorAll('.shot-dots button')];

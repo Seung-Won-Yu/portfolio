@@ -77,13 +77,13 @@ i.dot{font-style:normal;color:var(--hot)}
  .case-education .hero-visual{container-type:size}
  .cms-shot{width:min(100%,1088px,calc((100cqh - 40px) * 2028 / 1566))}
  :is(.p-media .phone,.hero-visual .hero-phone){height:100%;width:auto;aspect-ratio:1170/2532;flex:none;min-width:0}
- :is(.character-preview .phone,.case-character .hero-phone){aspect-ratio:780/1424}
+ .case-character .hero-phone{aspect-ratio:780/1424}
  .hero-visual .hero-phone{max-width:calc(50% - min(.6vw,12px))}
- :is(.p-media .pic .phone,.hero-visual .hero-phone) img{display:block;width:100%;height:100%;object-fit:contain}}
+ .hero-visual .hero-phone img{display:block;width:100%;height:100%;object-fit:contain}}
 
-body :is(.top,.body,.paths,.jump,.contact-links,.about,.cover,.foot) a:active{color:var(--hot-text)}
+body :is(.top,.body,.jump,.contact-links,.about,.cover,.foot) a:active{color:var(--hot-text)}
 @media(prefers-reduced-motion:no-preference){
- :is(.jump,.paths,.contact-links,.foot) a{transition:color .16s var(--ease)}
+ :is(.jump,.contact-links,.foot) a{transition:color .16s var(--ease)}
  .jump a span[aria-hidden]{transition:transform .16s var(--ease)}
  .jump a:is(:hover,:focus-visible) span[aria-hidden]{transform:translateY(3px)}
  :is(.zoom-hint,.evidence-zoom,#copy-email,.end .small a,.foot a[href="#top"]){display:inline-flex;align-items:center;transition:color .15s,transform 160ms var(--ease)}

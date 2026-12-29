@@ -134,7 +134,7 @@
 .facts strong{white-space:normal;text-wrap:balance}
 .body :is(p,dd,li){max-width:34em}
 .body :is(p,dd,li,figcaption) + :is(p,figure,dl,ul,ol,div,a){margin-top:16px}
-.body > :is(.case-lead,.sea-tour,.exhibit,.study,.dialogue,.ieum-tour,.review-switch,.case-flow,.deployment,.case-study,.case-findings,.case-comparison,.evidence,#comparison,#pose-demo){margin:48px 0}
+.body > :is(.case-lead,.sea-tour,.exhibit,.study,.dialogue,.ieum-tour,.review-switch,.case-flow,.deployment,.case-findings,.case-comparison,.evidence,#comparison,#pose-demo){margin:48px 0}
 .body .chapter-media + .case-outcome,.body .case-outcome + figure{margin-top:40px}
 .body a,.zoom-hint{display:inline-block;min-height:32px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .body a:hover,summary:hover,.zoom-hint:hover{color:var(--hot-text)}
@@ -153,7 +153,7 @@
 .body .tags li{border-radius:999px;border:1px solid var(--ink);padding:4px 16px;font-size:15px;line-height:32px}
 .body ul[role=list],.body ol[role=list]{list-style:none}
 .body ol:not([role=list]){padding-left:24px}
-.body li+li:not(.tags li,.sources li,.tide-retry li,.visit-range li){margin-top:16px}
+.body li+li:not(.tags li,.sources li,.visit-range li){margin-top:16px}
 .body mark,.body ins{background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:var(--hot);text-underline-offset:4px}
 .body details{border-top:1px solid var(--stroke);margin-top:24px}
 summary{cursor:pointer;padding:16px 0}
