@@ -6,7 +6,7 @@
 }
 
 /* 메인 시안과 같은 색, 같은 여백, 같은 12칸 */
-:root{--paper:#FCFBF8;--navy:#111F3E;--mute:#4D5667;--line:#DAD7CE;--hot:#DC5219;--hot-dark:#BA4211;--hot-text:var(--hot-dark);--hot-light:#FF8953;--phone-frame:#070D1D;--soft:#9AA6C0;--rule:#3A4A70;--side:clamp(24px,7vw,136px);--gap:24px;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{--paper:#F7F8FA;--navy:#111F3E;--mute:#4D5667;--line:#D9DCE4;--hot:#DC5219;--hot-dark:#BA4211;--hot-text:var(--hot-dark);--hot-light:#FF8953;--phone-frame:#070D1D;--soft:#9AA6C0;--rule:#3A4A70;--side:clamp(24px,7vw,136px);--gap:24px;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html:focus-within{scroll-behavior:smooth}
 html,body{overflow-x:clip}

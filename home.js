@@ -1,6 +1,26 @@
-// 화면에 들어온 성과 칸과 개선 막대를 한 번 움직인다. 스크립트가 없으면 처음부터 다 보인다.
-document.documentElement.classList.add('js');
-const seen = new IntersectionObserver(entries => {
-  for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
-}, {threshold: .35});
-for (const el of document.querySelectorAll('.ms,.brag-grid')) seen.observe(el);
+// 첫 화면의 프로젝트 무대: 탭을 누르면 화면과 한 줄 성과가 바뀐다.
+const stage = document.querySelector('.stage');
+if (stage) {
+  const tabs = [...stage.querySelectorAll('[role="tab"]')];
+  const show = tab => {
+    stage.dataset.on = tab.dataset.p;
+    for (const t of tabs) t.setAttribute('aria-selected', String(t === tab));
+  };
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => show(tab));
+    tab.addEventListener('keydown', e => {
+      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      const next = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length];
+      next.focus(); show(next);
+    });
+  }
+}
+// 대표 프로젝트의 고치기 전·후 단추
+for (const feat of document.querySelectorAll('.feat')) {
+  const buttons = [...feat.querySelectorAll('[data-set]')];
+  for (const b of buttons) b.addEventListener('click', () => {
+    feat.dataset.state = b.dataset.set;
+    for (const o of buttons) o.setAttribute('aria-pressed', String(o === b));
+  });
+}
