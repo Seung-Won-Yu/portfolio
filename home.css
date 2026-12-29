@@ -695,3 +695,29 @@ h2{font-size:clamp(40px,5.2vw,88px);font-weight:700;letter-spacing:-.045em;line-
  .rows>a{grid-template-columns:minmax(0,1fr);gap:0}
  .career-say{margin-top:16px}}
 @media(max-width:860px){.who-facts dd{text-wrap:balance}}
+
+/* 주황 화면이 곧 소개다: 왼쪽에 한 문장, 오른쪽에 그 문장을 풀어 쓴 글. 따로 있던 소개 구간은 없앴다. */
+.about-anchor{display:block;height:0;scroll-margin-top:var(--menu-height,0px)}
+.hot .mid{display:grid;align-items:end;align-self:end;padding-bottom:16px}
+.hot .say-big{grid-column:1/7}
+.hot .col-text{grid-column:7/13;gap:16px;font-size:19px;font-weight:600;line-height:1.6}
+.hot .lead{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.4;text-wrap:balance}
+.hot .col-text a{white-space:nowrap;text-decoration:underline;text-underline-offset:5px;transition:color .16s}
+.hot .col-text a:is(:hover,:active){color:var(--navy)}
+.hot .col-text a:focus-visible{outline-color:var(--paper)}
+@media(min-width:861px){
+ .say-big{font-size:min(5.2vw,88px)}}
+@media(prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:481px){
+ @supports (animation-timeline:view()){
+  .about-anchor{position:absolute;top:45svh;left:0}
+  .opening .say-big{font-size:min(5.2vw,10svh,88px);animation:none}
+  .opening .hot .mid{animation:recede linear both;animation-timeline:--open;animation-range:contain 33.3% contain 100%}
+  .hot .col-text{animation:rise linear both;animation-timeline:--open;animation-range:contain 16% contain 22%}
+  /* 주황 화면은 머물러 있고 경력이 그 위로 올라와 덮는다. */
+  #career{margin-top:-100svh}}}
+@media(max-width:860px){
+ .hot .say-big,.hot .col-text{grid-column:1/-1}
+ .hot .col-text{font-size:17px}
+ .hot .lead{font-size:20px}
+ .hot .col-text a{position:relative}
+ .hot .col-text a::after{content:"";position:absolute;inset:-6px -2px}}
