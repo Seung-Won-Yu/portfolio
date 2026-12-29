@@ -24,3 +24,23 @@ for (const feat of document.querySelectorAll('.feat')) {
     for (const o of buttons) o.setAttribute('aria-pressed', String(o === b));
   });
 }
+// 첫 화면 입체물: 포인터 위치에 따라 기울기를 부드럽게 따라간다.
+const board = document.querySelector('.board');
+const hero = document.querySelector('.hero');
+if (board && matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference) and (min-width:861px)').matches) {
+  let tx = 7, ty = -17, cx = tx, cy = ty, raf = 0;
+  const tick = () => {
+    cx += (tx - cx) * .08; cy += (ty - cy) * .08;
+    board.style.setProperty('--rx', cx.toFixed(2) + 'deg');
+    board.style.setProperty('--ry', cy.toFixed(2) + 'deg');
+    raf = Math.abs(tx - cx) + Math.abs(ty - cy) > .02 ? requestAnimationFrame(tick) : 0;
+  };
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    board.classList.add('live');
+    tx = 7 - ((e.clientY - r.top) / r.height - .5) * 12;
+    ty = -17 + ((e.clientX - r.left) / r.width - .5) * 22;
+    if (!raf) raf = requestAnimationFrame(tick);
+  });
+  hero.addEventListener('pointerleave', () => { tx = 7; ty = -17; if (!raf) raf = requestAnimationFrame(tick); });
+}

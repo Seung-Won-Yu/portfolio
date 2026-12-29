@@ -21,13 +21,13 @@
   <script src="../../viewer.js?v=92e2ff503e" defer></script>
   <script src="../../portfolio.js?v=39116df117" defer></script>
 </head>
-<body class="detail-page case-autolabel" data-page-version="f7e7fd538e">
+<body class="detail-page case-autolabel" data-page-version="33cef95f78">
   <a class="skip" href="#main">본문으로 이동</a>
   <main id="main">
     <header class="top light"><a href="../../#preview-autolabel"><span>유승원, 프로젝트 목록</span><span class="compact-back">← 목록</span></a><nav><a href="#problem">문제</a><a href="#implementation">구현</a><a href="#verification">검증</a></nav></header>
     <section class="hero dark" id="top">
       <h1 style="view-transition-name:title-autolabel">AutoLabel 이미지 라벨링<i class="dot">.</i></h1>
-      <p class="lead">회로기판 결함을 찾아 사람이 검수할 후보를 보여 주는 도구입니다. DeepPCB 500장에서 표시 기준을 0.30에서 0.10으로 낮추면 누락은 523개 줄지만 오탐이 1,471개 늘어납니다. 검수 부담을 고려해 기본값을 0.30으로 유지했습니다.<span class="hero-stack"><b>쓴 기술</b>React · Konva · Python · FastAPI · SQLite · Grounding DINO · SAM 3 · YOLO11</span></p>
+      <p class="lead">AI가 찾은 후보를 사람이 검수하는 이미지 라벨링 도구입니다. 회로기판 결함 사진 DeepPCB 500장에서 표시 기준을 0.30에서 0.10으로 낮추면 누락은 523개 줄지만 오탐이 1,471개 늘어납니다. 검수 부담을 고려해 기본값을 0.30으로 유지했습니다.<span class="hero-stack"><b>쓴 기술</b>React · Konva · Python · FastAPI · SQLite · Grounding DINO · SAM 3 · YOLO11</span></p>
       <nav class="jump" aria-label="사례 바로가기"><a href="#comparison">누락과 오탐 비교 <span aria-hidden="true">↓</span></a></nav>
       <div class="facts"><div><strong>개인 프로젝트</strong>기획·개발</div><div><strong>2026.07 – 2026.08</strong>2026.12 검수 실험</div><div><strong>DeepPCB 500장</strong>배포 모델 설정 비교</div><div><strong>기본 0.30</strong>후보를 더 모을 때 0.10</div></div>
     </section><section class="sec" id="problem" aria-labelledby="problem-title">
@@ -59,7 +59,7 @@
         </figure></div>
     </section><section class="sec dark" id="implementation" aria-labelledby="implementation-title">
       <div class="head"><h2 id="implementation-title">검수 화면에 남는 후보를 기준으로 모델을 골랐습니다</h2><ol class="steps" aria-label="이 페이지의 구간"><li><a href="#problem">문제</a></li><li aria-current="step"><a href="#implementation">구현</a></li><li><a href="#verification">검증</a></li></ol></div>
-      <div class="body"><p>모델을 교체할 때와 검수 화면에 후보를 표시할 때는 기준이 다릅니다. 검증 사진에서 정밀도와 재현율을 함께 반영하는 F1 점수를 구했습니다. 결함 종류별로 F1이 가장 높은 지점을 표시 기준으로 정하고, 같은 기준에서 학습 중 최고 점수를 낸 모델과 마지막 모델을 비교했습니다.</p><figure class="case-flow">
+      <div class="body"><p>mAP50이 높아도 표시 기준을 넘는 후보가 없을 수 있어, 화면에 남는 후보를 재는 기준을 따로 뒀습니다. 검증 사진에서 정밀도와 재현율을 함께 반영하는 F1 점수를 구했습니다. 결함 종류별로 F1이 가장 높은 지점을 표시 기준으로 정하고, 같은 기준에서 학습 중 최고 점수를 낸 모델과 마지막 모델을 비교했습니다.</p><figure class="case-flow">
         <figcaption>사진 한 장을 검수한 뒤 다음 사진에 적용하기까지</figcaption>
         <ol role="list"><li><strong>초안 생성</strong><span>Grounding DINO로 검출하고 필요하면 SAM 3의 예측을 병합</span></li><li><strong>검수와 수정</strong><span>두 모델의 결과가 다른 곳부터 박스와 마스크를 편집</span></li><li><strong>YOLO11 학습</strong><span>승인한 라벨만 모아 그룹 단위로 데이터를 분할</span></li><li><strong>모델 교체</strong><span>기존 모델도 같은 검증 사진에서 다시 평가한 뒤 교체 여부 결정</span></li></ol>
       </figure><div class="label-example">
@@ -88,11 +88,11 @@
           <dl class="case-findings"><div><dt>교체 보류 · 학습 60장</dt><dd>후보 모델 학습에 사진 60장을 썼습니다. 기존 모델과 후보를 같은 검증 사진으로 비교했을 때 후보의 점수가 낮아 기존 모델을 유지했습니다.</dd></div></dl>
           <details class="fold">
             <summary id="replace-title">재학습 모델 교체 판단</summary>
-            <ul class="spread-steps" role="list"><li><h3>데이터 분리</h3><p>같은 영상에서 나온 프레임은 한 그룹으로 묶어 학습용과 검증용에 섞이지 않게 했습니다.</p></li><li><h3>교체 기준</h3><p>운영 F1과 mAP50이 모두 0.30 이상인 후보만 남겼습니다. 그다음 같은 검증 사진에서 mAP50이 기존 모델보다 낮으면 교체를 보류했습니다.</p></li></ul><dl class="case-findings"><div><dt>별도 실험 · 학습 300장</dt><dd>배포 모델과는 다른 과거 실험입니다. 이 가중치는 배포하지 않았습니다. 같은 PCB 모델의 mAP50이 검증 사진 12장에서는 0.569, 학습과 교체 판단에 쓰지 않은 다른 사진에서는 0.963이었습니다. 표본에 따라 평가가 달라져 검증용으로 최소 30장을 배정하는 것을 목표로 삼았습니다.</dd></div><div><dt>자동 승인 제한</dt><dd>검증된 전용 모델만 자동 승인하도록 했습니다. 범용 모델은 신뢰도가 0.99여도 사람이 확인하도록 테스트했습니다.</dd></div></dl>
+            <ul class="spread-steps" role="list"><li><h3>데이터 분리</h3><p>같은 영상에서 나온 프레임은 한 그룹으로 묶어 학습용과 검증용에 섞이지 않게 했습니다.</p></li><li><h3>교체 기준</h3><p>운영 F1과 mAP50이 모두 0.30 이상인 후보만 남겼습니다. 그다음 같은 검증 사진에서 mAP50이 기존 모델보다 낮으면 교체를 보류했습니다.</p></li></ul><dl class="case-findings"><div><dt>별도 실험 · 학습 300장</dt><dd>배포 모델과는 다른 과거 실험입니다. 이 가중치는 배포하지 않았습니다. 같은 PCB 모델의 mAP50이 검증 사진 12장에서는 0.569, 학습과 교체 판단에 쓰지 않은 다른 사진에서는 0.963이었습니다. 표본에 따라 평가가 달라져 검증용으로 최소 30장을 배정하는 것을 목표로 삼았습니다.</dd></div><div><dt>자동 승인 제한</dt><dd>검증된 전용 모델만 자동 승인하도록 했습니다. 범용 모델은 신뢰도가 0.99여도 자동 승인되지 않고 사람 확인으로 넘어가는지 테스트했습니다.</dd></div></dl>
           </details>
         </div></div>
     </section><section class="sec" id="verification" aria-labelledby="verification-title">
-      <div class="head"><h2 id="verification-title">누락을 523개 줄이고도 기본값을 유지했습니다</h2><ol class="steps" aria-label="이 페이지의 구간"><li><a href="#problem">문제</a></li><li><a href="#implementation">구현</a></li><li aria-current="step"><a href="#verification">검증</a></li></ol></div>
+      <div class="head"><h2 id="verification-title">누락이 523개 줄어도 오탐이 1,471개 늘어 기본값 0.30을 유지했습니다</h2><ol class="steps" aria-label="이 페이지의 구간"><li><a href="#problem">문제</a></li><li><a href="#implementation">구현</a></li><li aria-current="step"><a href="#verification">검증</a></li></ol></div>
       <div class="body"><p class="case-prose">여기서는 모델을 바꾸지 않고 DeepPCB 500장에서 결함 후보를 보여 줄 신뢰도 기준만 바꿨습니다. 학습 사진 목록이 없어 평가 사진과의 중복 여부는 확인하지 못했습니다.</p><div id="comparison"><figure class="demo exhibit detector-settings">
       <figcaption>기본값 0.30과 비교</figcaption>
       <fieldset class="choice" hidden><legend>기본값 0.30과 비교</legend><span class="axis-name" aria-hidden="true">기본값 0.30과 비교</span><div class="choice-options"><label><input type="radio" name="detector-settings" value="0"><span>0.30</span></label><label><input type="radio" name="detector-settings" value="1" checked><span>0.10</span></label><label><input type="radio" name="detector-settings" value="2"><span>0.10 + TTA</span></label></div></fieldset>
@@ -146,13 +146,13 @@
         </table>
       </details><details class="fold" id="search-trial">
           <summary id="search-trial-title">검색 방식에 따른 검수 시간과 조작 수</summary>
-          <p class="case-prose">기존 검색과 승인 라벨을 예시로 쓰는 맞춤 검색을 비교했습니다. 같은 서명 사진에서 검수 동작을 자동으로 재현했습니다.</p>
+          <p class="case-prose">기존 검색과 승인 라벨을 예시로 쓰는 맞춤 검색을 비교했습니다. 같은 문서 서명 사진에서 검수 동작을 자동으로 재현했습니다.</p>
           <figure class="demo exhibit search-cost">
       <figcaption>서명 20장 · 검수 동작 자동 재현</figcaption>
       <fieldset class="choice" hidden><legend>서명 20장 · 검수 동작 자동 재현</legend><span class="axis-name" aria-hidden="true">서명 20장 · 검수 동작 자동 재현</span><div class="choice-options"><label><input type="radio" name="search-cost" value="0"><span>총 조작</span></label><label><input type="radio" name="search-cost" value="1" checked><span>조작과 대기</span></label></div></fieldset>
       <div aria-live="polite" aria-atomic="true"><div class="demo-panel" data-selection="0" hidden><dl aria-label="총 조작"><div><dt>기존 검색</dt><dd><i style="--value:100.00%"></i>20회</dd></div><div><dt>맞춤 검색</dt><dd><i style="--value:100.00%"></i>20회</dd></div></dl></div><div class="demo-panel" data-selection="1"><dl aria-label="조작과 대기"><div><dt>기존 검색</dt><dd><i style="--value:32.30%"></i>7.63초</dd></div><div><dt>맞춤 검색</dt><dd><i style="--value:100.00%"></i>23.62초</dd></div></dl></div></div>
     </figure><p class="search-verdict">박스는 두 개 덜 그렸지만 수락이 두 번 늘었습니다. 조작 수가 같아 더 빠른 기존 검색을 유지했습니다.</p><table class="trial-table">
-        <caption>문서 서명 20장 · 조건별 2회 평균</caption>
+        <caption>문서 서명 사진 20장 · 조건별 2회 평균</caption>
         <thead><tr><th scope="col">검수 과정</th><th scope="col">기존 검색<small>기본값 유지</small></th><th scope="col">맞춤 검색</th></tr></thead>
         <tbody><tr><th scope="row">직접 그린 박스</th><td>13개</td><td>11개</td></tr><tr><th scope="row">제안 수락</th><td>7개</td><td>9개</td></tr><tr><th scope="row">검색 대기</th><td>4.58초</td><td>20.91초</td></tr><tr><th scope="row">조작과 대기 합계</th><td>7.63초</td><td>23.62초</td></tr></tbody>
       </table>
